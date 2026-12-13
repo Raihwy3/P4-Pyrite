@@ -1,0 +1,278 @@
+{
+ "schema": 1,
+ "note": "Command ids, call sites, immediate pushes, counts and the recovered play-data layout only. Handler bodies: Golden 2020 i386 P4G.exe (RomWright); field.bf: init_free.bin of data_e.cpk.",
+ "field_bf": {
+  "size": 215762,
+  "total_calls": 2168,
+  "calls": [
+   {
+    "pc": 50,
+    "command": 4149,
+    "pushes": [
+     0
+    ]
+   },
+   {
+    "pc": 182,
+    "command": 4155,
+    "pushes": [
+     1
+    ]
+   },
+   {
+    "pc": 1198,
+    "command": 4167,
+    "pushes": [
+     4
+    ]
+   },
+   {
+    "pc": 1199,
+    "command": 4168,
+    "pushes": []
+   },
+   {
+    "pc": 1522,
+    "command": 4150,
+    "pushes": [
+     64,
+     32,
+     0
+    ]
+   },
+   {
+    "pc": 1536,
+    "command": 4151,
+    "pushes": [
+     16,
+     96,
+     1
+    ]
+   },
+   {
+    "pc": 2291,
+    "command": 4167,
+    "pushes": []
+   },
+   {
+    "pc": 2292,
+    "command": 4168,
+    "pushes": []
+   },
+   {
+    "pc": 9301,
+    "command": 154,
+    "pushes": []
+   },
+   {
+    "pc": 9434,
+    "command": 155,
+    "pushes": []
+   },
+   {
+    "pc": 9482,
+    "command": 156,
+    "pushes": []
+   },
+   {
+    "pc": 15267,
+    "command": 141,
+    "pushes": []
+   }
+  ]
+ },
+ "all_scripts_scanned": {
+  "scripts_with_hits": 41,
+  "scripts_scanned": 1080,
+  "per_command": {
+   "141": {
+    "calls": 10,
+    "scripts": 10
+   },
+   "4151": {
+    "calls": 2,
+    "scripts": 2
+   },
+   "4150": {
+    "calls": 10,
+    "scripts": 2
+   },
+   "154": {
+    "calls": 14,
+    "scripts": 14
+   },
+   "155": {
+    "calls": 15,
+    "scripts": 14
+   },
+   "156": {
+    "calls": 14,
+    "scripts": 14
+   },
+   "4149": {
+    "calls": 1,
+    "scripts": 1
+   },
+   "4155": {
+    "calls": 19,
+    "scripts": 19
+   },
+   "4167": {
+    "calls": 36,
+    "scripts": 19
+   },
+   "4168": {
+    "calls": 70,
+    "scripts": 19
+   }
+  }
+ },
+ "table": {
+  "141": {
+   "name": "sdlScheduler start",
+   "params": 0,
+   "uses_all_installed": 127,
+   "exact": "Gate 0x6623F0 (yield 0 while a field-map entity has a nonzero +0x168 whose check 0x822E90 returns 0); then if a task named sdlScheduler exists set bit 0 of the dword at +8 of its block; mode setter 0x795D50(0, 2); return 1.",
+   "stage_a": {
+    "params": 0,
+    "ret": 1,
+    "result": null,
+    "note": "gate passes (no field map); scheduler task absent; mode switch not modelled"
+   }
+  },
+  "154": {
+   "name": "scene state enter",
+   "params": 0,
+   "uses_all_installed": 360,
+   "exact": "Swap: stage the player state, apply the scene state (default state when the scene-present bit 0x10 of flags+0x28C is clear); return 1.",
+   "stage_a": {
+    "params": 0,
+    "ret": 1,
+    "result": null,
+    "note": "labelled deviation: no scene state swap"
+   }
+  },
+  "155": {
+   "name": "scene state return",
+   "params": 0,
+   "uses_all_installed": 387,
+   "exact": "Swap back: stage the scene state, apply the player state, set the scene-present bit; return 1.",
+   "stage_a": {
+    "params": 0,
+    "ret": 1,
+    "result": null,
+    "note": "labelled deviation: no scene state swap"
+   }
+  },
+  "156": {
+   "name": "ADN_SERVER_CASH request",
+   "params": 0,
+   "uses_all_installed": 360,
+   "exact": "If [0x4E5DC6C] != 0 and a task ADN_SERVER_CASH exists: store 0x16 into the halfword at +2 of its block; return 1 (never yields).",
+   "stage_a": {
+    "params": 0,
+    "ret": 1,
+    "result": null,
+    "note": "task absent: no-op"
+   }
+  },
+  "4149": {
+   "name": "play-data restore",
+   "params": 0,
+   "uses_all_installed": 9,
+   "exact": "memcpy(live play data 0x4DDC3B0, snapshot 0x4DE66F8, 0xA344); return 1.",
+   "stage_a": {
+    "params": 0,
+    "ret": 1,
+    "result": null,
+    "note": "labelled deviation: no snapshot exists, nothing is restored"
+   }
+  },
+  "4150": {
+   "name": "floor scan A",
+   "params": 0,
+   "uses_all_installed": 90,
+   "exact": "Floor task gone: result 0. Else scan 24 x 16 floor slots for a live slot whose object byte +0xA8 == 1 and whose bit is set in the row mask: result 1/0; return 1.",
+   "stage_a": {
+    "params": 0,
+    "ret": 1,
+    "result": 0,
+    "note": "floor task gone"
+   }
+  },
+  "4151": {
+   "name": "floor scan B",
+   "params": 0,
+   "uses_all_installed": 18,
+   "exact": "As 4150 with the object byte +0x04 == 6.",
+   "stage_a": {
+    "params": 0,
+    "ret": 1,
+    "result": 0,
+    "note": "floor task gone"
+   }
+  },
+  "4155": {
+   "name": "field task end flag",
+   "params": 0,
+   "uses_all_installed": 36,
+   "exact": "Result = (dword 0xDDBE48 == 1); the dword is refreshed by 0x6563F0 as (state word of the task at [0x21EB4A28] == 0x3FF); return 1.",
+   "stage_a": {
+    "params": 0,
+    "ret": 1,
+    "result": 0,
+    "note": "no task, flag never set"
+   }
+  },
+  "4167": {
+   "name": "party costume talk start",
+   "params": 4,
+   "uses_all_installed": 77,
+   "exact": "Unless a task \"party costume talk\" exists: read i3,i2 (u16), i1 (s32), i0 (u16), create the task, store mode (i0 0..6 -> 5..11), i1 (if nonzero), i2, i3; return 1.",
+   "stage_a": {
+    "params": 4,
+    "ret": 1,
+    "result": null,
+    "note": "task not created (labelled deviation: no party costume talk)"
+   }
+  },
+  "4168": {
+   "name": "party costume talk absent?",
+   "params": 0,
+   "uses_all_installed": 136,
+   "exact": "Return 1 when no task \"party costume talk\" exists, 0 (yield) while it does.",
+   "stage_a": {
+    "params": 0,
+    "ret": 1,
+    "result": null,
+    "note": "task absent"
+   }
+  }
+ },
+ "play_data": {
+  "base": "0x4ddc3b0",
+  "size": 41796,
+  "snapshot": "0x4de66f8",
+  "language_word": "0x4de66cc",
+  "offsets": {
+   "0x4df0a3c": 0,
+   "0xd854b4": 16,
+   "0xd854dc": 64,
+   "0xdc54e8": 3204,
+   "0x4e1ce40": 4524,
+   "0x4e1ce4c": 5356,
+   "0xd85418": 6380,
+   "0xdc6618": 6392,
+   "0xdc661c": 6768,
+   "0xdc8dd4": 6944,
+   "0xdc71f8": 9504,
+   "0xdc728c": 21792,
+   "0xc522f0": 21824,
+   "0xc522f4": 22024,
+   "0xdc7284": 22396,
+   "0x4e5dc78": 38688,
+   "0x4e0a838": 38816,
+   "0x4e0a834": 39072
+  }
+ }
+}

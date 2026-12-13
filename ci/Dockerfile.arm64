@@ -1,0 +1,32 @@
+# The native AArch64 Linux image (GitHub's ubuntu-24.04-arm runners, .github/workflows/land.yml): the 64-bit build compiled and run on the
+# machine's own architecture, with Debian's clang and arm64 SDL3, FFmpeg and Mesa (llvmpipe), the same packages ci/Dockerfile.a64 adds as
+# the cross sysroot on x86_64. The i386 headers and libraries are the layout oracle's and the name tables' (compiled and read, never run).
+#   docker build -t p4pc-ci-arm64 -f ci/Dockerfile.arm64 ci/
+FROM debian:trixie-slim
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN dpkg --add-architecture i386 \
+ && dpkg --add-architecture amd64 \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends \
+      ca-certificates git python3 python3-pil cmake ninja-build ccache file make \
+      clang lld llvm binutils gcc g++ gdb \
+      libsdl3-dev libsdl3-0 libavcodec-dev libavutil-dev libswscale-dev \
+      libgl1-mesa-dri libglx-mesa0 libegl-mesa0 libgl1 libegl1 libgles2 \
+      xvfb xauth curl xz-utils \
+      libc6-dev:i386 libc6-dev:amd64 libsdl3-dev:i386 libavcodec-dev:i386 libavutil-dev:i386 libswscale-dev:i386 \
+ && rm -rf /var/lib/apt/lists/*
+
+# Same 2026-11-07 nightly as cmake/zig/pin.cmake, using its native ARM host archive.
+ARG ZIG_VERSION=0.18.0-dev.935+ead8f5a7a
+ARG ZIG_SHA256=37902e91ffbdbaf3e62bf94ba3c7721da13a7d0dbf89a3378d30f5100d3ac0b2
+RUN curl -fsSL --proto '=https' --retry 6 --retry-all-errors --retry-delay 10 -o /tmp/zig.tar.xz https://ziglang.org/builds/zig-aarch64-linux-${ZIG_VERSION}.tar.xz \
+ && echo "${ZIG_SHA256}  /tmp/zig.tar.xz" | sha256sum -c - \
+ && mkdir -p /opt/zig-${ZIG_VERSION} \
+ && tar -xJf /tmp/zig.tar.xz -C /opt/zig-${ZIG_VERSION} --strip-components=1 \
+ && rm /tmp/zig.tar.xz \
+ && test "$(/opt/zig-${ZIG_VERSION}/zig version)" = "${ZIG_VERSION}"
+ENV P4_ZIG=/opt/zig-${ZIG_VERSION}/zig
+
+ENV CCACHE_DIR=/ccache
+WORKDIR /lane

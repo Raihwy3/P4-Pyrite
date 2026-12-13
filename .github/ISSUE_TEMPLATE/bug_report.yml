@@ -1,0 +1,36 @@
+name: Bug report
+description: Report a crash, slowdown, or gameplay issue in P4PyriteCTR.
+labels: [bug]
+body:
+  - type: input
+    id: build
+    attributes:
+      label: Build
+      description: Enter the commit or build identifier if you know it.
+  - type: input
+    id: system
+    attributes:
+      label: Console or emulator
+      description: Include the console model or emulator version and graphics backend.
+      placeholder: New 3DS XL, or Azahar Plus with Vulkan
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps and what happened
+      description: Include the scene or in-game date and whether the issue repeats.
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Settings and replacements
+      description: Include display mode, 3D slider position and any installed mods.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        Attach p4pyrite.log and p4pyrite_out.log from the app folder if available.
+        Keep disc images, extracted game files and memory card files out of the report.

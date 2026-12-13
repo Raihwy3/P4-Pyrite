@@ -1,0 +1,1020 @@
+{
+  "schema": 1,
+  "proof_id": "L1-c12-battle-slot-axes",
+  "decision": "PROVEN",
+  "runtime_status": "pending-seam",
+  "source_boundary": "Original ELF/pinned18016afe6 typed source and SDK contract, ordinary Steam10836033 .shared/.xpdata source only. No .arch decoding, NSO/runtime execution, whole-function match or value-similarity-only admission.",
+  "source_pins": {
+    "steam_build": 10836033,
+    "steam_image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+    "original_source_pin": "18016afe6",
+    "original_function": {
+      "address": "0x1951f0",
+      "size": 832,
+      "sha256": "49da5887e03c756040eeac8167b40b8a801d1022672236fed092ab57be26268b"
+    },
+    "ordinary_owners": {
+      "0xc2cd0": {
+        "start": "0xc2cd0",
+        "end": "0xc3054",
+        "size": 900,
+        "sha256": "4267d6563951eef7c25ab5bd07c90302c7beb52528c47a0aa01fbff58e517afa",
+        "unwind_fragments": [
+          [
+            "0xc2cd0",
+            "0xc2e44"
+          ],
+          [
+            "0xc2e44",
+            "0xc2fbf"
+          ],
+          [
+            "0xc2fbf",
+            "0xc3034"
+          ],
+          [
+            "0xc3034",
+            "0xc3054"
+          ]
+        ]
+      },
+      "0x4ff8a0": {
+        "start": "0x4ff8a0",
+        "end": "0x4fff0b",
+        "size": 1643,
+        "sha256": "8d106f560507b74738d4e1bb7ed9dc8ffea5f48f051a13e24f5dfbe2bf8adf6f",
+        "unwind_fragments": [
+          [
+            "0x4ff8a0",
+            "0x4ff978"
+          ],
+          [
+            "0x4ff978",
+            "0x4ffdb4"
+          ],
+          [
+            "0x4ffdb4",
+            "0x4fff0b"
+          ]
+        ]
+      }
+    }
+  },
+  "structural_correspondence": "Original1951f0 and complete ordinary Steamc2cd0..c3054 share low8 slot2/flag01000000 reroute, anchor rotation copy and scaled signed16 slot coordinates on the normal branch, and target sphere/motion-distance+50, coincident-aware XZ yaw, transformed negativeZ forward distance then transformed X lateral side offset, XYZ output withY0 and optional facing rotation on the special branch. Original1953f0/f4->195400 supplies60a100;195454/458->195464 supplies60a0d0, both count1 through3dcb40. Nativec2f02->c2f0e usesa2f5d8; c2f22->c2f61 usesa2f608, both actualcount1 through4ff8a0. Ordered roles, parameters and typed access identify each actual source, not unit-vector byte search.",
+  "typed_extent": {
+    "original_sdk": "<decomp>/include/rw/sky2/rtquat.h:544-548 declares RwV3d* RtQuatTransformVectors(RwV3d*, const RwV3d*, RwInt32, const RtQuat*)",
+    "original_reader": "<decomp>/src/Battle/btlUnit_inferred_00194ff0.c:183-261: direction[3], position[3], scaled[3], origin[3]; only rotation[4]. Actual materializations/calls independently observed in ELF.",
+    "native_reader": "4ff8a0 saves inputRDX inRBP and quaternionR9 inRBX; count1 tail setsRCX=input+8 at4ffdc7, reads inputY/X/Z at4ffdce/4ffdd3/4ffddb, increments input/output by12 at4ffeac/4ffeb8. Input+12 is not a fourth axis component. The quaternion+c load at4ff8f8 is from distinctRBX quaternion, not the axis.",
+    "partition_rule": "Each selected16B original geometric basis has12B XYZ semantic value plus4B nonsemantic alignment. Golden supplies qualified XYZ; old alignment may remain inactive, but no fourth Golden component, source16B copy or native16B stride is authorized. All old users are recorded; unpaired aliases are explicit runtime seams, not a claim that they are already qualified."
+  },
+  "producer_contract": {
+    "unit": "realNativeunitR13; charIDu16+a4; scalef32+2c; do not assume oldwork layout",
+    "slot_table": "real pointer loaded viaRIPc2f43, record stride88 atc2f36; signed16 slot0X+0c atc2f4a. This is not the distinct232B character/skill-side table in the movement-speed proof.",
+    "controls": "Slot narrowedlow8 atc2d09, motion narrowedlow16 atc2d0e; slot2 and actual battle flag01000000 control alternative branch. Preserve native optional outputs and genuine model/target/sphere/motion state.",
+    "paired_yaw_companion": "l1-radian-degree-scale-proof.json: actual native slot owner inlines same yaw conversion atc2edd/c2ffc. Constant identity does not qualify protected math import binding or whole helper implementations."
+  },
+  "slot_reader_instructions": [
+    {
+      "rva": "0xc2e44",
+      "bytes": "0f29b424c0000000",
+      "op": "movaps xmmword ptr [rsp + 0xc0], xmm6"
+    },
+    {
+      "rva": "0xc2e4c",
+      "bytes": "4c8d442438",
+      "op": "lea r8, [rsp + 0x38]"
+    },
+    {
+      "rva": "0xc2e51",
+      "bytes": "0f29bc24b0000000",
+      "op": "movaps xmmword ptr [rsp + 0xb0], xmm7"
+    },
+    {
+      "rva": "0xc2e59",
+      "bytes": "488bd6",
+      "op": "mov rdx, rsi"
+    },
+    {
+      "rva": "0xc2e5c",
+      "bytes": "440f298424a0000000",
+      "op": "movaps xmmword ptr [rsp + 0xa0], xmm8"
+    },
+    {
+      "rva": "0xc2e65",
+      "bytes": "498bcf",
+      "op": "mov rcx, r15"
+    },
+    {
+      "rva": "0xc2e68",
+      "bytes": "440f298c2490000000",
+      "op": "movaps xmmword ptr [rsp + 0x90], xmm9"
+    },
+    {
+      "rva": "0xc2e71",
+      "bytes": "440f29942480000000",
+      "op": "movaps xmmword ptr [rsp + 0x80], xmm10"
+    },
+    {
+      "rva": "0xc2e7a",
+      "bytes": "440f295c2470",
+      "op": "movaps xmmword ptr [rsp + 0x70], xmm11"
+    },
+    {
+      "rva": "0xc2e80",
+      "bytes": "e81b080000",
+      "op": "call 0xc36a0"
+    },
+    {
+      "rva": "0xc2e85",
+      "bytes": "450fb7c4",
+      "op": "movzx r8d, r12w"
+    },
+    {
+      "rva": "0xc2e89",
+      "bytes": "498bd7",
+      "op": "mov rdx, r15"
+    },
+    {
+      "rva": "0xc2e8c",
+      "bytes": "498bcd",
+      "op": "mov rcx, r13"
+    },
+    {
+      "rva": "0xc2e8f",
+      "bytes": "e8ec1b0000",
+      "op": "call 0xc4a80"
+    },
+    {
+      "rva": "0xc2e94",
+      "bytes": "f3440f105c2438",
+      "op": "movss xmm11, dword ptr [rsp + 0x38]"
+    },
+    {
+      "rva": "0xc2e9b",
+      "bytes": "0f28f0",
+      "op": "movaps xmm6, xmm0"
+    },
+    {
+      "rva": "0xc2e9e",
+      "bytes": "f3440f10542440",
+      "op": "movss xmm10, dword ptr [rsp + 0x40]"
+    },
+    {
+      "rva": "0xc2ea5",
+      "bytes": "410f28c3",
+      "op": "movaps xmm0, xmm11"
+    },
+    {
+      "rva": "0xc2ea9",
+      "bytes": "f30f5c4604",
+      "op": "subss xmm0, dword ptr [rsi + 4]"
+    },
+    {
+      "rva": "0xc2eae",
+      "bytes": "f30f583562238a00",
+      "op": "addss xmm6, dword ptr [rip + 0x8a2362]"
+    },
+    {
+      "rva": "0xc2eb6",
+      "bytes": "450f57c9",
+      "op": "xorps xmm9, xmm9"
+    },
+    {
+      "rva": "0xc2eba",
+      "bytes": "410f28ca",
+      "op": "movaps xmm1, xmm10"
+    },
+    {
+      "rva": "0xc2ebe",
+      "bytes": "f30f5c4e0c",
+      "op": "subss xmm1, dword ptr [rsi + 0xc]"
+    },
+    {
+      "rva": "0xc2ec3",
+      "bytes": "410f2ec1",
+      "op": "ucomiss xmm0, xmm9"
+    },
+    {
+      "rva": "0xc2ec7",
+      "bytes": "7a0f",
+      "op": "jp 0xc2ed8"
+    },
+    {
+      "rva": "0xc2ec9",
+      "bytes": "750d",
+      "op": "jne 0xc2ed8"
+    },
+    {
+      "rva": "0xc2ecb",
+      "bytes": "410f2ec9",
+      "op": "ucomiss xmm1, xmm9"
+    },
+    {
+      "rva": "0xc2ecf",
+      "bytes": "7a07",
+      "op": "jp 0xc2ed8"
+    },
+    {
+      "rva": "0xc2ed1",
+      "bytes": "7505",
+      "op": "jne 0xc2ed8"
+    },
+    {
+      "rva": "0xc2ed3",
+      "bytes": "0f57c0",
+      "op": "xorps xmm0, xmm0"
+    },
+    {
+      "rva": "0xc2ed6",
+      "bytes": "eb0d",
+      "op": "jmp 0xc2ee5"
+    },
+    {
+      "rva": "0xc2ed8",
+      "bytes": "e84d237600",
+      "op": "call 0x82522a"
+    },
+    {
+      "rva": "0xc2edd",
+      "bytes": "f30f590563238a00",
+      "op": "mulss xmm0, dword ptr [rip + 0x8a2363]"
+    },
+    {
+      "rva": "0xc2ee5",
+      "bytes": "0f28d0",
+      "op": "movaps xmm2, xmm0"
+    },
+    {
+      "rva": "0xc2ee8",
+      "bytes": "488d15d9c69600",
+      "op": "lea rdx, [rip + 0x96c6d9]"
+    },
+    {
+      "rva": "0xc2eef",
+      "bytes": "488d4d87",
+      "op": "lea rcx, [rbp - 0x79]"
+    },
+    {
+      "rva": "0xc2ef3",
+      "bytes": "e8d8d94300",
+      "op": "call 0x5008d0"
+    },
+    {
+      "rva": "0xc2ef8",
+      "bytes": "4c8d4d87",
+      "op": "lea r9, [rbp - 0x79]"
+    },
+    {
+      "rva": "0xc2efc",
+      "bytes": "41b801000000",
+      "op": "mov r8d, 1"
+    },
+    {
+      "rva": "0xc2f02",
+      "bytes": "488d15cfc69600",
+      "op": "lea rdx, [rip + 0x96c6cf]"
+    },
+    {
+      "rva": "0xc2f09",
+      "bytes": "488d4c2438",
+      "op": "lea rcx, [rsp + 0x38]"
+    },
+    {
+      "rva": "0xc2f0e",
+      "bytes": "e88dc94300",
+      "op": "call 0x4ff8a0"
+    },
+    {
+      "rva": "0xc2f13",
+      "bytes": "0fb7442420",
+      "op": "movzx eax, word ptr [rsp + 0x20]"
+    },
+    {
+      "rva": "0xc2f18",
+      "bytes": "4c8d4d87",
+      "op": "lea r9, [rbp - 0x79]"
+    },
+    {
+      "rva": "0xc2f1c",
+      "bytes": "f30f107c2438",
+      "op": "movss xmm7, dword ptr [rsp + 0x38]"
+    },
+    {
+      "rva": "0xc2f22",
+      "bytes": "488d15dfc69600",
+      "op": "lea rdx, [rip + 0x96c6df]"
+    },
+    {
+      "rva": "0xc2f29",
+      "bytes": "f3440f10442440",
+      "op": "movss xmm8, dword ptr [rsp + 0x40]"
+    },
+    {
+      "rva": "0xc2f30",
+      "bytes": "41b801000000",
+      "op": "mov r8d, 1"
+    },
+    {
+      "rva": "0xc2f36",
+      "bytes": "486bc858",
+      "op": "imul rcx, rax, 0x58"
+    },
+    {
+      "rva": "0xc2f3a",
+      "bytes": "f30f59fe",
+      "op": "mulss xmm7, xmm6"
+    },
+    {
+      "rva": "0xc2f3e",
+      "bytes": "f3440f59c6",
+      "op": "mulss xmm8, xmm6"
+    },
+    {
+      "rva": "0xc2f43",
+      "bytes": "488b05bed9df00",
+      "op": "mov rax, qword ptr [rip + 0xdfd9be]"
+    },
+    {
+      "rva": "0xc2f4a",
+      "bytes": "0fbf4c010c",
+      "op": "movsx ecx, word ptr [rcx + rax + 0xc]"
+    },
+    {
+      "rva": "0xc2f4f",
+      "bytes": "660f6ef1",
+      "op": "movd xmm6, ecx"
+    },
+    {
+      "rva": "0xc2f53",
+      "bytes": "488d4c2438",
+      "op": "lea rcx, [rsp + 0x38]"
+    },
+    {
+      "rva": "0xc2f58",
+      "bytes": "0f5bf6",
+      "op": "cvtdq2ps xmm6, xmm6"
+    },
+    {
+      "rva": "0xc2f5b",
+      "bytes": "f3410f59752c",
+      "op": "mulss xmm6, dword ptr [r13 + 0x2c]"
+    },
+    {
+      "rva": "0xc2f61",
+      "bytes": "e83ac94300",
+      "op": "call 0x4ff8a0"
+    },
+    {
+      "rva": "0xc2f66",
+      "bytes": "f30f104c2438",
+      "op": "movss xmm1, dword ptr [rsp + 0x38]"
+    },
+    {
+      "rva": "0xc2f6c",
+      "bytes": "f30f10542440",
+      "op": "movss xmm2, dword ptr [rsp + 0x40]"
+    },
+    {
+      "rva": "0xc2f72",
+      "bytes": "f30f59ce",
+      "op": "mulss xmm1, xmm6"
+    },
+    {
+      "rva": "0xc2f76",
+      "bytes": "c744242c00000000",
+      "op": "mov dword ptr [rsp + 0x2c], 0"
+    },
+    {
+      "rva": "0xc2f7e",
+      "bytes": "f30f59d6",
+      "op": "mulss xmm2, xmm6"
+    },
+    {
+      "rva": "0xc2f82",
+      "bytes": "0f28b424c0000000",
+      "op": "movaps xmm6, xmmword ptr [rsp + 0xc0]"
+    },
+    {
+      "rva": "0xc2f8a",
+      "bytes": "f30f58cf",
+      "op": "addss xmm1, xmm7"
+    },
+    {
+      "rva": "0xc2f8e",
+      "bytes": "0f28bc24b0000000",
+      "op": "movaps xmm7, xmmword ptr [rsp + 0xb0]"
+    },
+    {
+      "rva": "0xc2f96",
+      "bytes": "f3410f58d0",
+      "op": "addss xmm2, xmm8"
+    },
+    {
+      "rva": "0xc2f9b",
+      "bytes": "440f288424a0000000",
+      "op": "movaps xmm8, xmmword ptr [rsp + 0xa0]"
+    },
+    {
+      "rva": "0xc2fa4",
+      "bytes": "f3410f58cb",
+      "op": "addss xmm1, xmm11"
+    },
+    {
+      "rva": "0xc2fa9",
+      "bytes": "f3410f58d2",
+      "op": "addss xmm2, xmm10"
+    },
+    {
+      "rva": "0xc2fae",
+      "bytes": "f30f114c2428",
+      "op": "movss dword ptr [rsp + 0x28], xmm1"
+    },
+    {
+      "rva": "0xc2fb4",
+      "bytes": "f30f11542430",
+      "op": "movss dword ptr [rsp + 0x30], xmm2"
+    },
+    {
+      "rva": "0xc2fba",
+      "bytes": "4885ff",
+      "op": "test rdi, rdi"
+    },
+    {
+      "rva": "0xc2fbd",
+      "bytes": "7411",
+      "op": "je 0xc2fd0"
+    },
+    {
+      "rva": "0xc2fbf",
+      "bytes": "f20f10442428",
+      "op": "movsd xmm0, qword ptr [rsp + 0x28]"
+    },
+    {
+      "rva": "0xc2fc5",
+      "bytes": "8b442430",
+      "op": "mov eax, dword ptr [rsp + 0x30]"
+    },
+    {
+      "rva": "0xc2fc9",
+      "bytes": "f20f1107",
+      "op": "movsd qword ptr [rdi], xmm0"
+    },
+    {
+      "rva": "0xc2fcd",
+      "bytes": "894708",
+      "op": "mov dword ptr [rdi + 8], eax"
+    },
+    {
+      "rva": "0xc2fd0",
+      "bytes": "4885db",
+      "op": "test rbx, rbx"
+    },
+    {
+      "rva": "0xc2fd3",
+      "bytes": "7447",
+      "op": "je 0xc301c"
+    },
+    {
+      "rva": "0xc2fd5",
+      "bytes": "f3440f5cd9",
+      "op": "subss xmm11, xmm1"
+    },
+    {
+      "rva": "0xc2fda",
+      "bytes": "f3440f5cd2",
+      "op": "subss xmm10, xmm2"
+    },
+    {
+      "rva": "0xc2fdf",
+      "bytes": "450f2ed9",
+      "op": "ucomiss xmm11, xmm9"
+    },
+    {
+      "rva": "0xc2fe3",
+      "bytes": "7a0a",
+      "op": "jp 0xc2fef"
+    },
+    {
+      "rva": "0xc2fe5",
+      "bytes": "7508",
+      "op": "jne 0xc2fef"
+    },
+    {
+      "rva": "0xc2fe7",
+      "bytes": "450f2ed1",
+      "op": "ucomiss xmm10, xmm9"
+    },
+    {
+      "rva": "0xc2feb",
+      "bytes": "7a02",
+      "op": "jp 0xc2fef"
+    },
+    {
+      "rva": "0xc2fed",
+      "bytes": "741a",
+      "op": "je 0xc3009"
+    },
+    {
+      "rva": "0xc2fef",
+      "bytes": "410f28ca",
+      "op": "movaps xmm1, xmm10"
+    },
+    {
+      "rva": "0xc2ff3",
+      "bytes": "410f28c3",
+      "op": "movaps xmm0, xmm11"
+    },
+    {
+      "rva": "0xc2ff7",
+      "bytes": "e82e227600",
+      "op": "call 0x82522a"
+    },
+    {
+      "rva": "0xc2ffc",
+      "bytes": "440f28c8",
+      "op": "movaps xmm9, xmm0"
+    },
+    {
+      "rva": "0xc3000",
+      "bytes": "f3440f590d3f228a00",
+      "op": "mulss xmm9, dword ptr [rip + 0x8a223f]"
+    },
+    {
+      "rva": "0xc3009",
+      "bytes": "410f28d1",
+      "op": "movaps xmm2, xmm9"
+    },
+    {
+      "rva": "0xc300d",
+      "bytes": "488d15b4c59600",
+      "op": "lea rdx, [rip + 0x96c5b4]"
+    },
+    {
+      "rva": "0xc3014",
+      "bytes": "488bcb",
+      "op": "mov rcx, rbx"
+    },
+    {
+      "rva": "0xc3017",
+      "bytes": "e8b4d84300",
+      "op": "call 0x5008d0"
+    },
+    {
+      "rva": "0xc301c",
+      "bytes": "440f28942480000000",
+      "op": "movaps xmm10, xmmword ptr [rsp + 0x80]"
+    },
+    {
+      "rva": "0xc3025",
+      "bytes": "440f288c2490000000",
+      "op": "movaps xmm9, xmmword ptr [rsp + 0x90]"
+    },
+    {
+      "rva": "0xc302e",
+      "bytes": "440f285c2470",
+      "op": "movaps xmm11, xmmword ptr [rsp + 0x70]"
+    }
+  ],
+  "source_verification": {
+    "script": "<scratch>/GoldenRE-notes/l1/l1c12_slot_axis_proof.py",
+    "observed_result": "exit0 SLOT_AXIS_SOURCE_PASS2",
+    "checks": "Full pinned Steam image hash; exact original axis pointer materializations and actual transform calls; both actual native RIP sources/count1 calls; slot/flag/record88/scale/50 operands; complete900B owner with all4unwind fragments; actual1643B typed vector primitive with all3fragments, XYZ input offsets and12B input/output stride; exact12B source payload hashes and observed old4B alignment. Prior single-fragment inventory stopped751B/868B; complete unwind-chain inventory closes actual900B reader, no function matching asserted."
+  },
+  "objects": {
+    "0x0060a0d0": {
+      "address": "0x0060a0d0",
+      "size": 16,
+      "decision": "PROVEN",
+      "axis": "X",
+      "logical_type": "f32[3]",
+      "live_size": 12,
+      "value_bits": [
+        "0x3f800000",
+        "0x00000000",
+        "0x00000000"
+      ],
+      "source": {
+        "container": "P4G.exe",
+        "source_build": 10836033,
+        "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+        "rva": "0xa2f608",
+        "raw_offset": 10673672,
+        "section": ".xpdata",
+        "size": 12,
+        "hex": "0000803f0000000000000000",
+        "sha256": "480376c6bf738a0227f2bbf2b3506b7cde209152c0ba9a9077e5527169eb292e",
+        "kind": "fixed-geometric-f32-xyz-basis",
+        "mapping_proven": true,
+        "proof": "l1-battle-slot-axes-proof.json#/objects/0x0060a0d0"
+      },
+      "following_native_four_bytes_not_part_of_axis": "8fc58eea",
+      "ps2_observed_aliases": [
+        "btlAct_ALL",
+        "func_001951f0",
+        "func_0019a150",
+        "func_0019a370",
+        "func_0019a680",
+        "func_001b70c0",
+        "func_001be990",
+        "func_001c2ee0",
+        "func_001c6f40",
+        "func_001c80f0",
+        "func_001c88d0",
+        "func_001cc0a0",
+        "func_001ce620",
+        "func_001ce8c0",
+        "func_001cf1f0",
+        "func_001cf350",
+        "func_00219130"
+      ],
+      "ps2_reader_census": [
+        {
+          "function": "0x1951f0",
+          "name": "func_001951f0",
+          "file": "src/Battle/btlUnit_inferred_00194ff0.c",
+          "line": 179
+        },
+        {
+          "function": "0x19a150",
+          "name": "func_0019a150",
+          "file": "src/Battle/btlUnit_inferred_0019a130.c",
+          "line": 99
+        },
+        {
+          "function": "0x19a370",
+          "name": "func_0019a370",
+          "file": "src/Battle/btlUnit.c",
+          "line": 1821
+        },
+        {
+          "function": "0x19a680",
+          "name": "func_0019a680",
+          "file": "src/Battle/btlUnit_inferred_0019a660.c",
+          "line": 100
+        },
+        {
+          "function": "0x1b70c0",
+          "name": "func_001b70c0",
+          "file": "src/Battle/btlMain_inferred_001b5ec0.c",
+          "line": 659
+        },
+        {
+          "function": "0x1be990",
+          "name": "func_001be990",
+          "file": "src/Battle/btlCamera_inferred_001be900.c",
+          "line": 136
+        },
+        {
+          "function": "0x1c2ee0",
+          "name": "func_001c2ee0",
+          "file": "src/Battle/btlCamera_inferred_001c0e40.c",
+          "line": 908
+        },
+        {
+          "function": "0x1c6f40",
+          "name": "func_001c6f40",
+          "file": "src/Battle/btlCamera.c",
+          "line": 1102
+        },
+        {
+          "function": "0x1c80f0",
+          "name": "func_001c80f0",
+          "file": "src/Battle/btlCamera_inferred_001c79e0.c",
+          "line": 290
+        },
+        {
+          "function": "0x1c88d0",
+          "name": "func_001c88d0",
+          "file": "src/Battle/btlCamera_inferred_001c79e0.c",
+          "line": 469
+        },
+        {
+          "function": "0x1cc0a0",
+          "name": "func_001cc0a0",
+          "file": "src/Battle/btlCamera.c",
+          "line": 1395
+        },
+        {
+          "function": "0x1ce620",
+          "name": "func_001ce620",
+          "file": "src/Battle/btlCamera_inferred_001ce470.c",
+          "line": 185
+        },
+        {
+          "function": "0x1ce8c0",
+          "name": "func_001ce8c0",
+          "file": "src/Battle/btlCamera_inferred_001ce470.c",
+          "line": 261
+        },
+        {
+          "function": "0x1cf1f0",
+          "name": "func_001cf1f0",
+          "file": "src/Battle/btlCamera_inferred_001ce470.c",
+          "line": 537
+        },
+        {
+          "function": "0x1cf350",
+          "name": "func_001cf350",
+          "file": "src/Battle/btlCamera_inferred_001ce470.c",
+          "line": 573
+        },
+        {
+          "function": "0x1cf730",
+          "name": "btlAct_ALL",
+          "file": "src/Battle/btlCamera_inferred_001ce470.c",
+          "line": 702
+        },
+        {
+          "function": "0x219130",
+          "name": "func_00219130",
+          "file": "src/Battle/btlPanelAnalyze.c",
+          "line": 369
+        }
+      ],
+      "required_seams": [
+        {
+          "owner": "Qualified Golden float3 X basis and every observed alias",
+          "requirement": "Route exact12-byte Golden X source at0xa2f608 (0x3f800000/0x00000000/0x00000000) to every guest/native/inlined source alias listed here. Logical type isXYZ f32[3], not a four-component quaternion. The selected old16B partition includes4B nonsemantic axis alignment at+12; never copy the following unrelated native bytes or invent a fourth Golden component/16B native axis stride. Preserve padding only as inactive alignment, not a PS2-value fallback. Any actual alias requiring a fourth semantic component must be separately qualified before runtime closure."
+        },
+        {
+          "owner": "Actual slot, actor, character and motion-distance producers",
+          "requirement": "Bind real unit/anchor/target instances, low8 slot, u16 motion/charID, battle flag01000000, actual unit.scale and actual88-byte character-record/slot signed16XYZ state. Native mode2 reroutes to0 under that flag; otherwise native sphere-center helperc36a0 and actual motion-distance helperc4a80 plus50 feed the paired yaw/negativeZ forward/X lateral calculation. Preserve real model/sphere/animation/resource/pose lifetime, default branch signed slot offsets, optional output guards and native work/handle projections. No fixed mode2, empty character table, synthetic position, motion distance or unit scale; this constant proof does not prove helper implementations or unchanged PS2 field offsets."
+        },
+        {
+          "owner": "Native quaternion/vector math and shared basis consumers",
+          "requirement": "Preserve real heading/quaternion inputs and native zero/unordered angle branches, radian-degree conversion and actual count1 XYZ transform/evaluation/precision. Source primitive4ff8a0 has12-byte input/output stride; quaternion is a distinct four-component value, not an axis fourth component. Cover compiled/inlined camera/action/unit/panel/voice consumers and real state/producers, not only guest data writes. No universal replacement of equal unit vectors or unchanged-PS2 native-consumer assumption. Every alias remains pending runtime qualification."
+        }
+      ]
+    },
+    "0x0060a100": {
+      "address": "0x0060a100",
+      "size": 16,
+      "decision": "PROVEN",
+      "axis": "negativeZ",
+      "logical_type": "f32[3]",
+      "live_size": 12,
+      "value_bits": [
+        "0x00000000",
+        "0x00000000",
+        "0xbf800000"
+      ],
+      "source": {
+        "container": "P4G.exe",
+        "source_build": 10836033,
+        "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+        "rva": "0xa2f5d8",
+        "raw_offset": 10673624,
+        "section": ".xpdata",
+        "size": 12,
+        "hex": "0000000000000000000080bf",
+        "sha256": "02f50cc13892e5a15486c38f5fcaa7dd69c7fb56b5b8d0e874feb3699835898f",
+        "kind": "fixed-geometric-f32-xyz-basis",
+        "mapping_proven": true,
+        "proof": "l1-battle-slot-axes-proof.json#/objects/0x0060a100"
+      },
+      "following_native_four_bytes_not_part_of_axis": "97490001",
+      "ps2_observed_aliases": [
+        "btlAct_ALL",
+        "btlAct_NOP",
+        "btlAct_PURSUIT",
+        "btlAct_SKILL_RECITE_E",
+        "func_001951f0",
+        "func_00197a80",
+        "func_001ad550",
+        "func_001be050",
+        "func_001be990",
+        "func_001bf5e0",
+        "func_001c04e0",
+        "func_001c09b0",
+        "func_001c21d0",
+        "func_001c2ee0",
+        "func_001c3f70",
+        "func_001c5500",
+        "func_001c6f40",
+        "func_001c79f0",
+        "func_001c80f0",
+        "func_001c8e90",
+        "func_001c9820",
+        "func_001ca590",
+        "func_001cb610",
+        "func_001cb970",
+        "func_001cc0a0",
+        "func_001cc5d0",
+        "func_001cde50",
+        "func_001cf350",
+        "func_001d07e0",
+        "func_002250a0",
+        "func_002266b0",
+        "func_00229020"
+      ],
+      "ps2_reader_census": [
+        {
+          "function": "0x1951f0",
+          "name": "func_001951f0",
+          "file": "src/Battle/btlUnit_inferred_00194ff0.c",
+          "line": 179
+        },
+        {
+          "function": "0x197a80",
+          "name": "func_00197a80",
+          "file": "src/Battle/btlUnit_inferred_00197a80.c",
+          "line": 95
+        },
+        {
+          "function": "0x1ad550",
+          "name": "func_001ad550",
+          "file": "src/Battle/btlAction_inferred_001a1450.c",
+          "line": 6316
+        },
+        {
+          "function": "0x1be050",
+          "name": "func_001be050",
+          "file": "src/Battle/btlCamera.c",
+          "line": 468
+        },
+        {
+          "function": "0x1be990",
+          "name": "func_001be990",
+          "file": "src/Battle/btlCamera_inferred_001be900.c",
+          "line": 136
+        },
+        {
+          "function": "0x1bf5e0",
+          "name": "func_001bf5e0",
+          "file": "src/Battle/btlCamera_inferred_001be900.c",
+          "line": 489
+        },
+        {
+          "function": "0x1bfc00",
+          "name": "btlAct_SKILL_RECITE_E",
+          "file": "src/Battle/btlCamera_inferred_001be900.c",
+          "line": 668
+        },
+        {
+          "function": "0x1c04e0",
+          "name": "func_001c04e0",
+          "file": "src/Battle/btlCamera_inferred_001c04e0.c",
+          "line": 91
+        },
+        {
+          "function": "0x1c09b0",
+          "name": "func_001c09b0",
+          "file": "src/Battle/btlCamera.c",
+          "line": 669
+        },
+        {
+          "function": "0x1c21d0",
+          "name": "func_001c21d0",
+          "file": "src/Battle/btlCamera_inferred_001c0e40.c",
+          "line": 615
+        },
+        {
+          "function": "0x1c2ee0",
+          "name": "func_001c2ee0",
+          "file": "src/Battle/btlCamera_inferred_001c0e40.c",
+          "line": 908
+        },
+        {
+          "function": "0x1c3f70",
+          "name": "func_001c3f70",
+          "file": "src/Battle/btlCamera_inferred_001c0e40.c",
+          "line": 1295
+        },
+        {
+          "function": "0x1c5500",
+          "name": "func_001c5500",
+          "file": "src/Battle/btlCamera_inferred_001c0e40.c",
+          "line": 1816
+        },
+        {
+          "function": "0x1c6f40",
+          "name": "func_001c6f40",
+          "file": "src/Battle/btlCamera.c",
+          "line": 1102
+        },
+        {
+          "function": "0x1c79f0",
+          "name": "func_001c79f0",
+          "file": "src/Battle/btlCamera_inferred_001c79e0.c",
+          "line": 125
+        },
+        {
+          "function": "0x1c80f0",
+          "name": "func_001c80f0",
+          "file": "src/Battle/btlCamera_inferred_001c79e0.c",
+          "line": 290
+        },
+        {
+          "function": "0x1c8e90",
+          "name": "func_001c8e90",
+          "file": "src/Battle/btlCamera_inferred_001c79e0.c",
+          "line": 680
+        },
+        {
+          "function": "0x1c9820",
+          "name": "func_001c9820",
+          "file": "src/Battle/btlCamera_inferred_001c79e0.c",
+          "line": 916
+        },
+        {
+          "function": "0x1ca590",
+          "name": "func_001ca590",
+          "file": "src/Battle/btlCamera_inferred_001ca590.c",
+          "line": 108
+        },
+        {
+          "function": "0x1cb610",
+          "name": "func_001cb610",
+          "file": "src/Battle/btlCamera_inferred_001ca590.c",
+          "line": 563
+        },
+        {
+          "function": "0x1cb970",
+          "name": "func_001cb970",
+          "file": "src/Battle/btlCamera_inferred_001ca590.c",
+          "line": 664
+        },
+        {
+          "function": "0x1cc0a0",
+          "name": "func_001cc0a0",
+          "file": "src/Battle/btlCamera.c",
+          "line": 1395
+        },
+        {
+          "function": "0x1cc5d0",
+          "name": "func_001cc5d0",
+          "file": "src/Battle/btlCamera.c",
+          "line": 1558
+        },
+        {
+          "function": "0x1ccdb0",
+          "name": "btlAct_NOP",
+          "file": "src/Battle/btlCamera.c",
+          "line": 1810
+        },
+        {
+          "function": "0x1cde50",
+          "name": "func_001cde50",
+          "file": "src/Battle/btlCamera.c",
+          "line": 2205
+        },
+        {
+          "function": "0x1cf350",
+          "name": "func_001cf350",
+          "file": "src/Battle/btlCamera_inferred_001ce470.c",
+          "line": 573
+        },
+        {
+          "function": "0x1cf730",
+          "name": "btlAct_ALL",
+          "file": "src/Battle/btlCamera_inferred_001ce470.c",
+          "line": 702
+        },
+        {
+          "function": "0x1d01c0",
+          "name": "btlAct_PURSUIT",
+          "file": "src/Battle/btlCamera_inferred_001d01c0.c",
+          "line": 61
+        },
+        {
+          "function": "0x1d07e0",
+          "name": "func_001d07e0",
+          "file": "src/Battle/btlCamera.c",
+          "line": 2473
+        },
+        {
+          "function": "0x2250a0",
+          "name": "func_002250a0",
+          "file": "src/unplaced/unplaced_inferred_00223ed0.c",
+          "line": 631
+        },
+        {
+          "function": "0x2266b0",
+          "name": "func_002266b0",
+          "file": "src/Battle/btlVoice_inferred.c",
+          "line": 411
+        },
+        {
+          "function": "0x229020",
+          "name": "func_00229020",
+          "file": "src/Battle/btlVoice_inferred.c",
+          "line": 1525
+        }
+      ],
+      "required_seams": [
+        {
+          "owner": "Qualified Golden float3 negativeZ basis and every observed alias",
+          "requirement": "Route exact12-byte Golden negativeZ source at0xa2f5d8 (0x00000000/0x00000000/0xbf800000) to every guest/native/inlined source alias listed here. Logical type isXYZ f32[3], not a four-component quaternion. The selected old16B partition includes4B nonsemantic axis alignment at+12; never copy the following unrelated native bytes or invent a fourth Golden component/16B native axis stride. Preserve padding only as inactive alignment, not a PS2-value fallback. Any actual alias requiring a fourth semantic component must be separately qualified before runtime closure."
+        },
+        {
+          "owner": "Actual slot, actor, character and motion-distance producers",
+          "requirement": "Bind real unit/anchor/target instances, low8 slot, u16 motion/charID, battle flag01000000, actual unit.scale and actual88-byte character-record/slot signed16XYZ state. Native mode2 reroutes to0 under that flag; otherwise native sphere-center helperc36a0 and actual motion-distance helperc4a80 plus50 feed the paired yaw/negativeZ forward/X lateral calculation. Preserve real model/sphere/animation/resource/pose lifetime, default branch signed slot offsets, optional output guards and native work/handle projections. No fixed mode2, empty character table, synthetic position, motion distance or unit scale; this constant proof does not prove helper implementations or unchanged PS2 field offsets."
+        },
+        {
+          "owner": "Native quaternion/vector math and shared basis consumers",
+          "requirement": "Preserve real heading/quaternion inputs and native zero/unordered angle branches, radian-degree conversion and actual count1 XYZ transform/evaluation/precision. Source primitive4ff8a0 has12-byte input/output stride; quaternion is a distinct four-component value, not an axis fourth component. Cover compiled/inlined camera/action/unit/panel/voice consumers and real state/producers, not only guest data writes. No universal replacement of equal unit vectors or unchanged-PS2 native-consumer assumption. Every alias remains pending runtime qualification."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1479 @@
+{
+  "schema_version": 1,
+  "source_kind": "measured-install-utf-schema",
+  "inventory_sha256": "150454e1b60d50ccdd58346b6da4e18e363860bf49bb22a679db379dee3771f8",
+  "byte_order": "big-endian",
+  "utf_offsets_relative_to": "byte8, immediately after @UTF and size",
+  "assertions": {
+    "sources": 3,
+    "controllers": 37,
+    "track_references": 37,
+    "graphs": 38,
+    "graph_type_counts": {
+      "1": 23,
+      "15": 15
+    },
+    "graph_point_count_histogram": {
+      "1": 2,
+      "2": 27,
+      "3": 5,
+      "4": 4
+    },
+    "all_curve_elements": 100,
+    "all_standard_graph_dispatch_bytes": true,
+    "all_time_domain_controls": true,
+    "all_graph_indices_in_range": true,
+    "all_point_arrays_consistent": true,
+    "coincident_control_pairs": 1
+  },
+  "measurement_sha256": "787c2647a38c29a690c753a22a5fc8c9c733ea3a50ef452497065a5ea43f6876",
+  "scope": "Schema metadata and cardinalities only; no audio payload or complete authored graph point arrays.",
+  "sources": [
+    {
+      "asset": "data.cpk::skill/0A5.pac::0A5.acb",
+      "sha256": "20567ef59f4e01eeb4a40cd7713588eb67639d868acc32ca0c9c655b40270e57",
+      "version": "0x01350000",
+      "tables": {
+        "Header": {
+          "name": "Header",
+          "rows": 1,
+          "row_width": 379,
+          "declared_per_row_extent": 379,
+          "declared_columns": 64,
+          "row_data_offset_from_utf8": 344,
+          "columns": [
+            {
+              "name": "AisacTable",
+              "ordinal": 10,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 74,
+              "row_offset": 47,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "252": 1
+              }
+            },
+            {
+              "name": "GraphTable",
+              "ordinal": 11,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 79,
+              "row_offset": 55,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "188": 1
+              }
+            },
+            {
+              "name": "TrackTable",
+              "ordinal": 16,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 104,
+              "row_offset": 95,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "308": 1
+              }
+            }
+          ]
+        },
+        "TrackTable": {
+          "name": "Track",
+          "rows": 2,
+          "row_width": 12,
+          "declared_per_row_extent": 12,
+          "declared_columns": 12,
+          "row_data_offset_from_utf8": 106,
+          "columns": [
+            {
+              "name": "LocalAisacs",
+              "ordinal": 2,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 34,
+              "row_offset": 4,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "0": 1,
+                "2": 1
+              }
+            }
+          ]
+        },
+        "AisacTable": {
+          "name": "Aisac",
+          "rows": 1,
+          "row_width": 33,
+          "declared_per_row_extent": 33,
+          "declared_columns": 10,
+          "row_data_offset_from_utf8": 74,
+          "columns": [
+            {
+              "name": "Id",
+              "ordinal": 0,
+              "flags": "0x53",
+              "kind": 3,
+              "type": "int16",
+              "storage": "per-row",
+              "value_width": 2,
+              "descriptor_offset_from_utf8": 24,
+              "row_offset": 0,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 0,
+                "maximum": 0,
+                "distinct": 1,
+                "rows": 1
+              }
+            },
+            {
+              "name": "Type",
+              "ordinal": 1,
+              "flags": "0x50",
+              "kind": 0,
+              "type": "uint8",
+              "storage": "per-row",
+              "value_width": 1,
+              "descriptor_offset_from_utf8": 29,
+              "row_offset": 2,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 1,
+                "maximum": 1,
+                "distinct": 1,
+                "rows": 1
+              }
+            },
+            {
+              "name": "ControlId",
+              "ordinal": 2,
+              "flags": "0x52",
+              "kind": 2,
+              "type": "uint16",
+              "storage": "per-row",
+              "value_width": 2,
+              "descriptor_offset_from_utf8": 34,
+              "row_offset": 3,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 2000,
+                "maximum": 2000,
+                "distinct": 1,
+                "rows": 1
+              }
+            },
+            {
+              "name": "RandomRange",
+              "ordinal": 3,
+              "flags": "0x58",
+              "kind": 8,
+              "type": "float32",
+              "storage": "per-row",
+              "value_width": 4,
+              "descriptor_offset_from_utf8": 39,
+              "row_offset": 5,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 0.0,
+                "maximum": 0.0,
+                "distinct": 1,
+                "rows": 1
+              }
+            },
+            {
+              "name": "AutoModulationIndex",
+              "ordinal": 4,
+              "flags": "0x52",
+              "kind": 2,
+              "type": "uint16",
+              "storage": "per-row",
+              "value_width": 2,
+              "descriptor_offset_from_utf8": 44,
+              "row_offset": 9,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 65535,
+                "maximum": 65535,
+                "distinct": 1,
+                "rows": 1
+              }
+            },
+            {
+              "name": "GraphIndexes",
+              "ordinal": 5,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 49,
+              "row_offset": 11,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "2": 1
+              }
+            },
+            {
+              "name": "DefaultControlFlag",
+              "ordinal": 6,
+              "flags": "0x50",
+              "kind": 0,
+              "type": "uint8",
+              "storage": "per-row",
+              "value_width": 1,
+              "descriptor_offset_from_utf8": 54,
+              "row_offset": 19,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 0,
+                "maximum": 0,
+                "distinct": 1,
+                "rows": 1
+              }
+            },
+            {
+              "name": "DefaultControl",
+              "ordinal": 7,
+              "flags": "0x58",
+              "kind": 8,
+              "type": "float32",
+              "storage": "per-row",
+              "value_width": 4,
+              "descriptor_offset_from_utf8": 59,
+              "row_offset": 20,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 0.0,
+                "maximum": 0.0,
+                "distinct": 1,
+                "rows": 1
+              }
+            },
+            {
+              "name": "GraphBitFlag",
+              "ordinal": 8,
+              "flags": "0x50",
+              "kind": 0,
+              "type": "uint8",
+              "storage": "per-row",
+              "value_width": 1,
+              "descriptor_offset_from_utf8": 64,
+              "row_offset": 24,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 0,
+                "maximum": 0,
+                "distinct": 1,
+                "rows": 1
+              }
+            },
+            {
+              "name": "GraphTypeIndexes",
+              "ordinal": 9,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 69,
+              "row_offset": 25,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "1": 1
+              }
+            }
+          ]
+        },
+        "GraphTable": {
+          "name": "Graph",
+          "rows": 1,
+          "row_width": 34,
+          "declared_per_row_extent": 34,
+          "declared_columns": 6,
+          "row_data_offset_from_utf8": 54,
+          "columns": [
+            {
+              "name": "Type",
+              "ordinal": 0,
+              "flags": "0x52",
+              "kind": 2,
+              "type": "uint16",
+              "storage": "per-row",
+              "value_width": 2,
+              "descriptor_offset_from_utf8": 24,
+              "row_offset": 0,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 1,
+                "maximum": 1,
+                "distinct": 1,
+                "rows": 1
+              }
+            },
+            {
+              "name": "Controls",
+              "ordinal": 1,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 29,
+              "row_offset": 2,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "8": 1
+              }
+            },
+            {
+              "name": "Destinations",
+              "ordinal": 2,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 34,
+              "row_offset": 10,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "4": 1
+              }
+            },
+            {
+              "name": "Curve",
+              "ordinal": 3,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 39,
+              "row_offset": 18,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "4": 1
+              }
+            },
+            {
+              "name": "ControlWorkArea",
+              "ordinal": 4,
+              "flags": "0x58",
+              "kind": 8,
+              "type": "float32",
+              "storage": "per-row",
+              "value_width": 4,
+              "descriptor_offset_from_utf8": 44,
+              "row_offset": 26,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": -1.0,
+                "maximum": -1.0,
+                "distinct": 1,
+                "rows": 1
+              }
+            },
+            {
+              "name": "DestinationWorkArea",
+              "ordinal": 5,
+              "flags": "0x58",
+              "kind": 8,
+              "type": "float32",
+              "storage": "per-row",
+              "value_width": 4,
+              "descriptor_offset_from_utf8": 49,
+              "row_offset": 30,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 0.0,
+                "maximum": 0.0,
+                "distinct": 1,
+                "rows": 1
+              }
+            }
+          ]
+        }
+      },
+      "cardinality": {
+        "track_controller_references": 1,
+        "controller_graph_count_histogram": {
+          "1": 1
+        },
+        "graph_type_histogram": {
+          "1": 1
+        },
+        "point_count_histogram": {
+          "2": 1
+        },
+        "coincident_control_pairs": 0
+      }
+    },
+    {
+      "asset": "data.cpk::sound/adx2/bgm/snd00_bgm.acb",
+      "sha256": "55dc9632f03e8f4724d786d038bd5387c5e24087601574a5a65fac8e6cda0485",
+      "version": "0x01400000",
+      "tables": {
+        "Header": {
+          "name": "Header",
+          "rows": 1,
+          "row_width": 415,
+          "declared_per_row_extent": 439,
+          "declared_columns": 96,
+          "row_data_offset_from_utf8": 504,
+          "columns": [
+            {
+              "name": "AisacTable",
+              "ordinal": 10,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 74,
+              "row_offset": 47,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "2372": 1
+              }
+            },
+            {
+              "name": "GraphTable",
+              "ordinal": 11,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 79,
+              "row_offset": 55,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "1976": 1
+              }
+            },
+            {
+              "name": "TrackTable",
+              "ordinal": 16,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 104,
+              "row_offset": 95,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "55056": 1
+              }
+            }
+          ]
+        },
+        "TrackTable": {
+          "name": "Track",
+          "rows": 912,
+          "row_width": 42,
+          "declared_per_row_extent": 42,
+          "declared_columns": 13,
+          "row_data_offset_from_utf8": 89,
+          "columns": [
+            {
+              "name": "LocalAisacs",
+              "ordinal": 2,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 34,
+              "row_offset": 4,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "0": 878,
+                "2": 34
+              }
+            }
+          ]
+        },
+        "AisacTable": {
+          "name": "Aisac",
+          "rows": 34,
+          "row_width": 43,
+          "declared_per_row_extent": 43,
+          "declared_columns": 13,
+          "row_data_offset_from_utf8": 89,
+          "columns": [
+            {
+              "name": "Id",
+              "ordinal": 0,
+              "flags": "0x53",
+              "kind": 3,
+              "type": "int16",
+              "storage": "per-row",
+              "value_width": 2,
+              "descriptor_offset_from_utf8": 24,
+              "row_offset": 0,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 0,
+                "maximum": 0,
+                "distinct": 1,
+                "rows": 34
+              }
+            },
+            {
+              "name": "Type",
+              "ordinal": 1,
+              "flags": "0x50",
+              "kind": 0,
+              "type": "uint8",
+              "storage": "per-row",
+              "value_width": 1,
+              "descriptor_offset_from_utf8": 29,
+              "row_offset": 2,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 1,
+                "maximum": 1,
+                "distinct": 1,
+                "rows": 34
+              }
+            },
+            {
+              "name": "ControlId",
+              "ordinal": 2,
+              "flags": "0x52",
+              "kind": 2,
+              "type": "uint16",
+              "storage": "per-row",
+              "value_width": 2,
+              "descriptor_offset_from_utf8": 34,
+              "row_offset": 3,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 0,
+                "maximum": 33,
+                "distinct": 34,
+                "rows": 34
+              }
+            },
+            {
+              "name": "RandomRange",
+              "ordinal": 3,
+              "flags": "0x58",
+              "kind": 8,
+              "type": "float32",
+              "storage": "per-row",
+              "value_width": 4,
+              "descriptor_offset_from_utf8": 39,
+              "row_offset": 5,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 0.0,
+                "maximum": 0.0,
+                "distinct": 1,
+                "rows": 34
+              }
+            },
+            {
+              "name": "AutoModulationIndex",
+              "ordinal": 4,
+              "flags": "0x52",
+              "kind": 2,
+              "type": "uint16",
+              "storage": "per-row",
+              "value_width": 2,
+              "descriptor_offset_from_utf8": 44,
+              "row_offset": 9,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 65535,
+                "maximum": 65535,
+                "distinct": 1,
+                "rows": 34
+              }
+            },
+            {
+              "name": "GraphIndexes",
+              "ordinal": 5,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 49,
+              "row_offset": 11,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "2": 33,
+                "4": 1
+              }
+            },
+            {
+              "name": "DefaultControlFlag",
+              "ordinal": 6,
+              "flags": "0x50",
+              "kind": 0,
+              "type": "uint8",
+              "storage": "per-row",
+              "value_width": 1,
+              "descriptor_offset_from_utf8": 54,
+              "row_offset": 19,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 0,
+                "maximum": 0,
+                "distinct": 1,
+                "rows": 34
+              }
+            },
+            {
+              "name": "DefaultControl",
+              "ordinal": 7,
+              "flags": "0x58",
+              "kind": 8,
+              "type": "float32",
+              "storage": "per-row",
+              "value_width": 4,
+              "descriptor_offset_from_utf8": 59,
+              "row_offset": 20,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 0.0,
+                "maximum": 0.0,
+                "distinct": 1,
+                "rows": 34
+              }
+            },
+            {
+              "name": "GraphBitFlag",
+              "ordinal": 8,
+              "flags": "0x50",
+              "kind": 0,
+              "type": "uint8",
+              "storage": "per-row",
+              "value_width": 1,
+              "descriptor_offset_from_utf8": 64,
+              "row_offset": 24,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 0,
+                "maximum": 0,
+                "distinct": 1,
+                "rows": 34
+              }
+            },
+            {
+              "name": "GraphTypeIndexes",
+              "ordinal": 9,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 69,
+              "row_offset": 25,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "1": 33,
+                "2": 1
+              }
+            },
+            {
+              "name": "ControlType",
+              "ordinal": 10,
+              "flags": "0x50",
+              "kind": 0,
+              "type": "uint8",
+              "storage": "per-row",
+              "value_width": 1,
+              "descriptor_offset_from_utf8": 74,
+              "row_offset": 33,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 2,
+                "maximum": 2,
+                "distinct": 1,
+                "rows": 34
+              }
+            },
+            {
+              "name": "Guid",
+              "ordinal": 11,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 79,
+              "row_offset": 34,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "16": 34
+              }
+            },
+            {
+              "name": "PreviewWork",
+              "ordinal": 12,
+              "flags": "0x50",
+              "kind": 0,
+              "type": "uint8",
+              "storage": "per-row",
+              "value_width": 1,
+              "descriptor_offset_from_utf8": 84,
+              "row_offset": 42,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 0,
+                "maximum": 33,
+                "distinct": 34,
+                "rows": 34
+              }
+            }
+          ]
+        },
+        "GraphTable": {
+          "name": "Graph",
+          "rows": 35,
+          "row_width": 34,
+          "declared_per_row_extent": 34,
+          "declared_columns": 6,
+          "row_data_offset_from_utf8": 54,
+          "columns": [
+            {
+              "name": "Type",
+              "ordinal": 0,
+              "flags": "0x52",
+              "kind": 2,
+              "type": "uint16",
+              "storage": "per-row",
+              "value_width": 2,
+              "descriptor_offset_from_utf8": 24,
+              "row_offset": 0,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 1,
+                "maximum": 15,
+                "distinct": 2,
+                "rows": 35
+              }
+            },
+            {
+              "name": "Controls",
+              "ordinal": 1,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 29,
+              "row_offset": 2,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "4": 2,
+                "8": 24,
+                "12": 5,
+                "16": 4
+              }
+            },
+            {
+              "name": "Destinations",
+              "ordinal": 2,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 34,
+              "row_offset": 10,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "2": 2,
+                "4": 24,
+                "6": 5,
+                "8": 4
+              }
+            },
+            {
+              "name": "Curve",
+              "ordinal": 3,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 39,
+              "row_offset": 18,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "2": 2,
+                "4": 24,
+                "6": 5,
+                "8": 4
+              }
+            },
+            {
+              "name": "ControlWorkArea",
+              "ordinal": 4,
+              "flags": "0x58",
+              "kind": 8,
+              "type": "float32",
+              "storage": "per-row",
+              "value_width": 4,
+              "descriptor_offset_from_utf8": 44,
+              "row_offset": 26,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": -33967.0,
+                "maximum": -1.0,
+                "distinct": 35,
+                "rows": 35
+              }
+            },
+            {
+              "name": "DestinationWorkArea",
+              "ordinal": 5,
+              "flags": "0x58",
+              "kind": 8,
+              "type": "float32",
+              "storage": "per-row",
+              "value_width": 4,
+              "descriptor_offset_from_utf8": 49,
+              "row_offset": 30,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 0.0,
+                "maximum": 34.0,
+                "distinct": 35,
+                "rows": 35
+              }
+            }
+          ]
+        }
+      },
+      "cardinality": {
+        "track_controller_references": 34,
+        "controller_graph_count_histogram": {
+          "1": 33,
+          "2": 1
+        },
+        "graph_type_histogram": {
+          "1": 20,
+          "15": 15
+        },
+        "point_count_histogram": {
+          "2": 24,
+          "1": 2,
+          "4": 4,
+          "3": 5
+        },
+        "coincident_control_pairs": 1
+      }
+    },
+    {
+      "asset": "data.cpk::sound/adx2/bgm_en/snd00_bgm.acb",
+      "sha256": "fffe2b854470d4194f9d23800e5ebcc6ade421cfd1188e02cc1cd618de5bdfcd",
+      "version": "0x01400000",
+      "tables": {
+        "Header": {
+          "name": "Header",
+          "rows": 1,
+          "row_width": 415,
+          "declared_per_row_extent": 439,
+          "declared_columns": 96,
+          "row_data_offset_from_utf8": 504,
+          "columns": [
+            {
+              "name": "AisacTable",
+              "ordinal": 10,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 74,
+              "row_offset": 47,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "384": 1
+              }
+            },
+            {
+              "name": "GraphTable",
+              "ordinal": 11,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 79,
+              "row_offset": 55,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "240": 1
+              }
+            },
+            {
+              "name": "TrackTable",
+              "ordinal": 16,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 104,
+              "row_offset": 95,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "11852": 1
+              }
+            }
+          ]
+        },
+        "TrackTable": {
+          "name": "Track",
+          "rows": 193,
+          "row_width": 42,
+          "declared_per_row_extent": 42,
+          "declared_columns": 13,
+          "row_data_offset_from_utf8": 89,
+          "columns": [
+            {
+              "name": "LocalAisacs",
+              "ordinal": 2,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 34,
+              "row_offset": 4,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "0": 191,
+                "2": 2
+              }
+            }
+          ]
+        },
+        "AisacTable": {
+          "name": "Aisac",
+          "rows": 2,
+          "row_width": 43,
+          "declared_per_row_extent": 43,
+          "declared_columns": 13,
+          "row_data_offset_from_utf8": 89,
+          "columns": [
+            {
+              "name": "Id",
+              "ordinal": 0,
+              "flags": "0x53",
+              "kind": 3,
+              "type": "int16",
+              "storage": "per-row",
+              "value_width": 2,
+              "descriptor_offset_from_utf8": 24,
+              "row_offset": 0,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 0,
+                "maximum": 0,
+                "distinct": 1,
+                "rows": 2
+              }
+            },
+            {
+              "name": "Type",
+              "ordinal": 1,
+              "flags": "0x50",
+              "kind": 0,
+              "type": "uint8",
+              "storage": "per-row",
+              "value_width": 1,
+              "descriptor_offset_from_utf8": 29,
+              "row_offset": 2,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 1,
+                "maximum": 1,
+                "distinct": 1,
+                "rows": 2
+              }
+            },
+            {
+              "name": "ControlId",
+              "ordinal": 2,
+              "flags": "0x52",
+              "kind": 2,
+              "type": "uint16",
+              "storage": "per-row",
+              "value_width": 2,
+              "descriptor_offset_from_utf8": 34,
+              "row_offset": 3,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 0,
+                "maximum": 1,
+                "distinct": 2,
+                "rows": 2
+              }
+            },
+            {
+              "name": "RandomRange",
+              "ordinal": 3,
+              "flags": "0x58",
+              "kind": 8,
+              "type": "float32",
+              "storage": "per-row",
+              "value_width": 4,
+              "descriptor_offset_from_utf8": 39,
+              "row_offset": 5,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 0.0,
+                "maximum": 0.0,
+                "distinct": 1,
+                "rows": 2
+              }
+            },
+            {
+              "name": "AutoModulationIndex",
+              "ordinal": 4,
+              "flags": "0x52",
+              "kind": 2,
+              "type": "uint16",
+              "storage": "per-row",
+              "value_width": 2,
+              "descriptor_offset_from_utf8": 44,
+              "row_offset": 9,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 65535,
+                "maximum": 65535,
+                "distinct": 1,
+                "rows": 2
+              }
+            },
+            {
+              "name": "GraphIndexes",
+              "ordinal": 5,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 49,
+              "row_offset": 11,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "2": 2
+              }
+            },
+            {
+              "name": "DefaultControlFlag",
+              "ordinal": 6,
+              "flags": "0x50",
+              "kind": 0,
+              "type": "uint8",
+              "storage": "per-row",
+              "value_width": 1,
+              "descriptor_offset_from_utf8": 54,
+              "row_offset": 19,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 0,
+                "maximum": 0,
+                "distinct": 1,
+                "rows": 2
+              }
+            },
+            {
+              "name": "DefaultControl",
+              "ordinal": 7,
+              "flags": "0x58",
+              "kind": 8,
+              "type": "float32",
+              "storage": "per-row",
+              "value_width": 4,
+              "descriptor_offset_from_utf8": 59,
+              "row_offset": 20,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 0.0,
+                "maximum": 0.0,
+                "distinct": 1,
+                "rows": 2
+              }
+            },
+            {
+              "name": "GraphBitFlag",
+              "ordinal": 8,
+              "flags": "0x50",
+              "kind": 0,
+              "type": "uint8",
+              "storage": "per-row",
+              "value_width": 1,
+              "descriptor_offset_from_utf8": 64,
+              "row_offset": 24,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 0,
+                "maximum": 0,
+                "distinct": 1,
+                "rows": 2
+              }
+            },
+            {
+              "name": "GraphTypeIndexes",
+              "ordinal": 9,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 69,
+              "row_offset": 25,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "1": 2
+              }
+            },
+            {
+              "name": "ControlType",
+              "ordinal": 10,
+              "flags": "0x50",
+              "kind": 0,
+              "type": "uint8",
+              "storage": "per-row",
+              "value_width": 1,
+              "descriptor_offset_from_utf8": 74,
+              "row_offset": 33,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 2,
+                "maximum": 2,
+                "distinct": 1,
+                "rows": 2
+              }
+            },
+            {
+              "name": "Guid",
+              "ordinal": 11,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 79,
+              "row_offset": 34,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "16": 2
+              }
+            },
+            {
+              "name": "PreviewWork",
+              "ordinal": 12,
+              "flags": "0x50",
+              "kind": 0,
+              "type": "uint8",
+              "storage": "per-row",
+              "value_width": 1,
+              "descriptor_offset_from_utf8": 84,
+              "row_offset": 42,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 0,
+                "maximum": 1,
+                "distinct": 2,
+                "rows": 2
+              }
+            }
+          ]
+        },
+        "GraphTable": {
+          "name": "Graph",
+          "rows": 2,
+          "row_width": 34,
+          "declared_per_row_extent": 34,
+          "declared_columns": 6,
+          "row_data_offset_from_utf8": 54,
+          "columns": [
+            {
+              "name": "Type",
+              "ordinal": 0,
+              "flags": "0x52",
+              "kind": 2,
+              "type": "uint16",
+              "storage": "per-row",
+              "value_width": 2,
+              "descriptor_offset_from_utf8": 24,
+              "row_offset": 0,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 1,
+                "maximum": 1,
+                "distinct": 1,
+                "rows": 2
+              }
+            },
+            {
+              "name": "Controls",
+              "ordinal": 1,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 29,
+              "row_offset": 2,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "8": 2
+              }
+            },
+            {
+              "name": "Destinations",
+              "ordinal": 2,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 34,
+              "row_offset": 10,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "4": 2
+              }
+            },
+            {
+              "name": "Curve",
+              "ordinal": 3,
+              "flags": "0x5B",
+              "kind": 11,
+              "type": "data",
+              "storage": "per-row",
+              "value_width": 8,
+              "descriptor_offset_from_utf8": 39,
+              "row_offset": 18,
+              "fits_encoded_row": true,
+              "observed_blob_lengths": {
+                "4": 2
+              }
+            },
+            {
+              "name": "ControlWorkArea",
+              "ordinal": 4,
+              "flags": "0x58",
+              "kind": 8,
+              "type": "float32",
+              "storage": "per-row",
+              "value_width": 4,
+              "descriptor_offset_from_utf8": 44,
+              "row_offset": 26,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": -1000.0,
+                "maximum": -1.0,
+                "distinct": 2,
+                "rows": 2
+              }
+            },
+            {
+              "name": "DestinationWorkArea",
+              "ordinal": 5,
+              "flags": "0x58",
+              "kind": 8,
+              "type": "float32",
+              "storage": "per-row",
+              "value_width": 4,
+              "descriptor_offset_from_utf8": 49,
+              "row_offset": 30,
+              "fits_encoded_row": true,
+              "observed_value_summary": {
+                "minimum": 0.0,
+                "maximum": 1.0,
+                "distinct": 2,
+                "rows": 2
+              }
+            }
+          ]
+        }
+      },
+      "cardinality": {
+        "track_controller_references": 2,
+        "controller_graph_count_histogram": {
+          "1": 2
+        },
+        "graph_type_histogram": {
+          "1": 2
+        },
+        "point_count_histogram": {
+          "2": 2
+        },
+        "coincident_control_pairs": 0
+      }
+    }
+  ],
+  "column_laws": {
+    "Header.AisacTable": {
+      "nested_utf_name": "Aisac",
+      "purpose": "local controller rows"
+    },
+    "Header.GraphTable": {
+      "nested_utf_name": "Graph",
+      "purpose": "graph rows"
+    },
+    "Header.TrackTable": {
+      "nested_utf_name": "Track",
+      "purpose": "track rows"
+    },
+    "TrackTable.LocalAisacs": {
+      "payload_element": "BE uint16 AisacTable row ordinal",
+      "length_rule": "2 * reference count",
+      "measured_nonempty_length": 2,
+      "not_an_id_column": true
+    },
+    "AisacTable.Type": {
+      "measured": 1,
+      "law": "time-controlled local AISAC; not Graph.Type or ControlType"
+    },
+    "AisacTable.ControlId": {
+      "law": "normalize with actual sheet Version and ControlType; then look up the playback-clock control domain"
+    },
+    "AisacTable.ControlType": {
+      "measured_when_present": 2,
+      "law": "modern domain = ControlId | (ControlType << 16)",
+      "absence": "only measured old skill/0A5 Version0x01350000 uses legacy Type1 ControlId2000 +0x1F830; no universal default"
+    },
+    "AisacTable.RandomRange": {
+      "measured": 0.0,
+      "law": "no random control perturbation; does not disable time graph"
+    },
+    "AisacTable.AutoModulationIndex": {
+      "measured": 65535,
+      "law": "no auto-modulation reference"
+    },
+    "AisacTable.GraphIndexes": {
+      "payload_element": "BE uint16 GraphTable row ordinal",
+      "length_rule": "2 * graph count",
+      "law": "follow each index in encoded order; do not zip controller and graph rows"
+    },
+    "AisacTable.GraphTypeIndexes": {
+      "payload_element": "uint8 graph dispatch selector",
+      "length_rule": "one byte per GraphIndexes element",
+      "measured": 0,
+      "law": "standard graph payload path; not Graph.Type or a disabled flag"
+    },
+    "AisacTable.DefaultControlFlag": {
+      "measured": 0,
+      "law": "no injected default control; elapsed-time control still runs"
+    },
+    "AisacTable.DefaultControl": {
+      "measured": 0.0,
+      "law": "not the graph output or cue start time"
+    },
+    "AisacTable.Id": {
+      "measured": 0,
+      "law": "not the row ordinal; duplicates in measured table, never use as graph-reference key"
+    },
+    "AisacTable.GraphBitFlag": {
+      "measured": 0,
+      "law": "does not make the nonempty GraphIndexes list absent"
+    },
+    "AisacTable.Guid": {
+      "law": "measured modern metadata; not a graph index or time-control scalar"
+    },
+    "AisacTable.PreviewWork": {
+      "law": "measured modern work byte; not an extra graph or output gain"
+    },
+    "GraphTable.Type": {
+      "1": {
+        "runtime_slot": 0,
+        "destination_divisor": 10000,
+        "unit": "linear gain",
+        "operator": "multiply"
+      },
+      "15": {
+        "runtime_slot": 5,
+        "destination_divisor": 10,
+        "unit": "degrees",
+        "operator": "add"
+      }
+    },
+    "GraphTable.Controls": {
+      "payload_element": "BE IEEE754 float32",
+      "unit": "playback event-clock milliseconds",
+      "length_rule": "4 * point count",
+      "ordering": "nondecreasing, preserve coincident points in encoded order"
+    },
+    "GraphTable.Destinations": {
+      "payload_element": "BE int16",
+      "length_rule": "2 * point count",
+      "law": "divide by Graph.Type divisor before interpolation"
+    },
+    "GraphTable.Curve": {
+      "payload_element": "BE uint16",
+      "length_rule": "2 * point count",
+      "measured": 100,
+      "law": "present curve payload uses paired linear-interpolation branch"
+    },
+    "GraphTable.ControlWorkArea": {
+      "law": "float32 cached input, not authored graph control point"
+    },
+    "GraphTable.DestinationWorkArea": {
+      "law": "float32 cached output, not initial audible parameter"
+    }
+  },
+  "interpolation": {
+    "endpoint_precedence": [
+      "if t <= x[0], return y[0]",
+      "otherwise scan for first subsequent x[k] >= t",
+      "if no such point, return final y",
+      "interpolate from immediately preceding point to that x[k]"
+    ],
+    "float32_operation_order": [
+      "dy=y[k]-y[k-1]",
+      "dx=x[k]-x[k-1]",
+      "dt=t-x[k-1]",
+      "result=y[k-1]+dt*(dy/dx)"
+    ],
+    "coincident_points": "Do not sort, deduplicate, reject, or evaluate a zero-width segment. Earlier coincident point wins at that exact control time; after it, scan past the coincident points."
+  },
+  "code_evidence": {
+    "steam_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+    "nso_sha256": "854c7a1e33de1619abf009fa7f32b8c012960d685c8bf1bf99a92a6a4d0bda1c",
+    "pairs": [
+      {
+        "operation": "graph interpolation",
+        "steam_rva": "0x66AD70",
+        "nso_va": "0x71003F83E4"
+      },
+      {
+        "operation": "graph evaluation",
+        "steam_rva": "0x668404",
+        "nso_va": "0x71003F8508"
+      },
+      {
+        "operation": "graph application",
+        "steam_rva": "0x638DEC",
+        "nso_va": "0x71003C94E8"
+      }
+    ]
+  }
+}

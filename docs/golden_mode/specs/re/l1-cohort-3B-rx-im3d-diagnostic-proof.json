@@ -1,0 +1,691 @@
+{
+  "proof_id": "L1-C3B-Rx-FastIm3D-diagnostic-replacement-owner-ruling",
+  "objects": [
+    {
+      "address": "0x0070b0e0",
+      "size": 24,
+      "decision": "D10c",
+      "literal": "FastIm3DTransform",
+      "partition_hex": "46617374496d33445472616e73666f726d00000000000000",
+      "partition_sha256": "e9c2ce2a3dbc407a96ad80f97e42d5bd45efa0cf210a95c6e33f2050d8009160",
+      "runtime_status": "pending-seam"
+    }
+  ],
+  "scope": {
+    "objects": 1,
+    "ps2_bytes": 24
+  },
+  "authority": {
+    "owner": "Main",
+    "ruling": "Admit diagnostic-onlyD10c: this is error context on the PS2 Rx pipeline failure path. Whole positive GPU-backend replacement (actual NVN device/queue plus sealed Steam D3D11 import/failure format) and16-section old context absence suffice, same class as MPEG decoder diagnostic. No new immediate-primitive creator is required to decide the row.",
+    "behaviour_obligation_correction": "Use the exact observed callback semantics: count>0, pointer batch+4 forwarded to+0x18, render-state function(state1,arg0) when !(flags@+0xc &1). No12-byte vertex copy or stride is established or pinned. Leave vertex format to NativeIm3D contract.",
+    "boundary": "Diagnostic-only ruling, not blanket admission of non-diagnostic pipeline/VIF/microcode/data.70c3d0 has its own separate explicit hardware-packet proof."
+  },
+  "images": {
+    "steam_build": 10836033,
+    "steam_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+    "nso_sha256": "854c7a1e33de1619abf009fa7f32b8c012960d685c8bf1bf99a92a6a4d0bda1c",
+    "mapped_nso_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637",
+    "ps2_source_commit": "18016afe60c6c73bdc5d0c72177a29c6f25878c6"
+  },
+  "complete_old_owner": {
+    "builder": "3cc2c0 creates, locks, appends node70b0a0 and unlocks the Rx pipeline; failures destroy partial pipeline and report old error code80000006 with70b0e0 context, returning0. FastIm3DTransform is a failure context string, not the node definition name or normal vertex data.",
+    "node_definition": {
+      "address": "0x70b0a0",
+      "size": 64,
+      "words_u32le": [
+        "0x70b080",
+        "0x3cc250",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "sha256": "7cc008a1640efe0caf79e45e1dda70172b54783d54aaf238f6deb76f2051e6f6",
+      "name_address": "0x70b080",
+      "name": "PS2Im3DFastTransform.csl",
+      "body_callback": "0x3cc250"
+    },
+    "callback_observed": "3cc250 loads batch from argument1. If unsigned16 count at batch+0 is not positive, returns0. Otherwise stores pointer from batch+4 at batch+0x18. If flags word at+0xc has bit0 set, returns1 directly. Otherwise calls the function pointer loaded from887300 with argument0=1,argument1=0, then returns1. It does not dereference/copy vertex records or establish their stride.",
+    "complete_bodies": [
+      {
+        "start": "0x3cc2c0",
+        "end_exclusive": "0x3cc370",
+        "sha256": "99973e4af579c59e84311158bd6256844b7b2c959cc40f095620d40dc75b7260",
+        "instructions": [
+          {
+            "address": "0x3cc2c0",
+            "mnemonic": "addiu",
+            "operands": "$sp, $sp, -0x30"
+          },
+          {
+            "address": "0x3cc2c4",
+            "mnemonic": ".byte",
+            "operands": "0x10, 0x00, 0xbf, 0xff"
+          },
+          {
+            "address": "0x3cc2c8",
+            "mnemonic": "jal",
+            "operands": "0x4115d0"
+          },
+          {
+            "address": "0x3cc2cc",
+            "mnemonic": "ext",
+            "operands": "$s0, $sp, 0, 1"
+          },
+          {
+            "address": "0x3cc2d0",
+            "mnemonic": ".byte",
+            "operands": "0x2d, 0x80, 0x40, 0x00"
+          },
+          {
+            "address": "0x3cc2d4",
+            "mnemonic": "beqz",
+            "operands": "$s0, 0x3cc334"
+          },
+          {
+            "address": "0x3cc2d8",
+            "mnemonic": "nop",
+            "operands": ""
+          },
+          {
+            "address": "0x3cc2dc",
+            "mnemonic": "addiu",
+            "operands": "$v0, $zero, 1"
+          },
+          {
+            "address": "0x3cc2e0",
+            "mnemonic": ".byte",
+            "operands": "0x2d, 0x20, 0x00, 0x02"
+          },
+          {
+            "address": "0x3cc2e4",
+            "mnemonic": "jal",
+            "operands": "0x412ca0"
+          },
+          {
+            "address": "0x3cc2e8",
+            "mnemonic": "sw",
+            "operands": "$v0, 0x2c($s0)"
+          },
+          {
+            "address": "0x3cc2ec",
+            "mnemonic": "beqz",
+            "operands": "$v0, 0x3cc32c"
+          },
+          {
+            "address": "0x3cc2f0",
+            "mnemonic": "nop",
+            "operands": ""
+          },
+          {
+            "address": "0x3cc2f4",
+            "mnemonic": "lui",
+            "operands": "$a2, 0x71"
+          },
+          {
+            "address": "0x3cc2f8",
+            "mnemonic": ".byte",
+            "operands": "0x2d, 0x20, 0x40, 0x00"
+          },
+          {
+            "address": "0x3cc2fc",
+            "mnemonic": ".byte",
+            "operands": "0x2d, 0x28, 0x00, 0x00"
+          },
+          {
+            "address": "0x3cc300",
+            "mnemonic": "addiu",
+            "operands": "$a2, $a2, -0x4f60"
+          },
+          {
+            "address": "0x3cc304",
+            "mnemonic": "jal",
+            "operands": "0x412fb0"
+          },
+          {
+            "address": "0x3cc308",
+            "mnemonic": ".byte",
+            "operands": "0x2d, 0x38, 0x00, 0x00"
+          },
+          {
+            "address": "0x3cc30c",
+            "mnemonic": "beqz",
+            "operands": "$v0, 0x3cc32c"
+          },
+          {
+            "address": "0x3cc310",
+            "mnemonic": "nop",
+            "operands": ""
+          },
+          {
+            "address": "0x3cc314",
+            "mnemonic": "jal",
+            "operands": "0x4125e0"
+          },
+          {
+            "address": "0x3cc318",
+            "mnemonic": ".byte",
+            "operands": "0x2d, 0x20, 0x40, 0x00"
+          },
+          {
+            "address": "0x3cc31c",
+            "mnemonic": "beqz",
+            "operands": "$v0, 0x3cc32c"
+          },
+          {
+            "address": "0x3cc320",
+            "mnemonic": "nop",
+            "operands": ""
+          },
+          {
+            "address": "0x3cc324",
+            "mnemonic": "b",
+            "operands": "0x3cc360"
+          },
+          {
+            "address": "0x3cc328",
+            "mnemonic": ".byte",
+            "operands": "0x2d, 0x10, 0x00, 0x02"
+          },
+          {
+            "address": "0x3cc32c",
+            "mnemonic": "jal",
+            "operands": "0x411670"
+          },
+          {
+            "address": "0x3cc330",
+            "mnemonic": ".byte",
+            "operands": "0x2d, 0x20, 0x00, 0x02"
+          },
+          {
+            "address": "0x3cc334",
+            "mnemonic": "addiu",
+            "operands": "$v1, $zero, 2"
+          },
+          {
+            "address": "0x3cc338",
+            "mnemonic": "lui",
+            "operands": "$v0, 0x8000"
+          },
+          {
+            "address": "0x3cc33c",
+            "mnemonic": "lui",
+            "operands": "$a1, 0x71"
+          },
+          {
+            "address": "0x3cc340",
+            "mnemonic": "sw",
+            "operands": "$v1, 0x28($sp)"
+          },
+          {
+            "address": "0x3cc344",
+            "mnemonic": "ori",
+            "operands": "$a0, $v0, 6"
+          },
+          {
+            "address": "0x3cc348",
+            "mnemonic": "jal",
+            "operands": "0x3df590"
+          },
+          {
+            "address": "0x3cc34c",
+            "mnemonic": "addiu",
+            "operands": "$a1, $a1, -0x4f20"
+          },
+          {
+            "address": "0x3cc350",
+            "mnemonic": "sw",
+            "operands": "$v0, 0x2c($sp)"
+          },
+          {
+            "address": "0x3cc354",
+            "mnemonic": "jal",
+            "operands": "0x3df4d0"
+          },
+          {
+            "address": "0x3cc358",
+            "mnemonic": "addiu",
+            "operands": "$a0, $sp, 0x28"
+          },
+          {
+            "address": "0x3cc35c",
+            "mnemonic": ".byte",
+            "operands": "0x2d, 0x10, 0x00, 0x00"
+          },
+          {
+            "address": "0x3cc360",
+            "mnemonic": ".byte",
+            "operands": "0x10, 0x00, 0xbf, 0xdf"
+          },
+          {
+            "address": "0x3cc364",
+            "mnemonic": "xori.b",
+            "operands": "$w0, $w0, 0xb0"
+          },
+          {
+            "address": "0x3cc368",
+            "mnemonic": "jr",
+            "operands": "$ra"
+          },
+          {
+            "address": "0x3cc36c",
+            "mnemonic": "addiu",
+            "operands": "$sp, $sp, 0x30"
+          }
+        ],
+        "unsupported_instruction_policy": "Unsupported R5900 words preserved verbatim as .byte; manually decoded daddu moves are identified in analysis."
+      },
+      {
+        "start": "0x3cc250",
+        "end_exclusive": "0x3cc2c0",
+        "sha256": "4ae52ebc5a8aa96e401a634a61886ad4273f1f514c961d1fa237ef2289178642",
+        "instructions": [
+          {
+            "address": "0x3cc250",
+            "mnemonic": "addiu",
+            "operands": "$sp, $sp, -0x10"
+          },
+          {
+            "address": "0x3cc254",
+            "mnemonic": "lw",
+            "operands": "$v1, ($a1)"
+          },
+          {
+            "address": "0x3cc258",
+            "mnemonic": ".byte",
+            "operands": "0x00, 0x00, 0xbf, 0xff"
+          },
+          {
+            "address": "0x3cc25c",
+            "mnemonic": "lhu",
+            "operands": "$v0, ($v1)"
+          },
+          {
+            "address": "0x3cc260",
+            "mnemonic": "blez",
+            "operands": "$v0, 0x3cc288"
+          },
+          {
+            "address": "0x3cc264",
+            "mnemonic": "nop",
+            "operands": ""
+          },
+          {
+            "address": "0x3cc268",
+            "mnemonic": "lw",
+            "operands": "$v0, 4($v1)"
+          },
+          {
+            "address": "0x3cc26c",
+            "mnemonic": "sw",
+            "operands": "$v0, 0x18($v1)"
+          },
+          {
+            "address": "0x3cc270",
+            "mnemonic": "lw",
+            "operands": "$v0, 0xc($v1)"
+          },
+          {
+            "address": "0x3cc274",
+            "mnemonic": "andi",
+            "operands": "$v0, $v0, 1"
+          },
+          {
+            "address": "0x3cc278",
+            "mnemonic": "beqz",
+            "operands": "$v0, 0x3cc290"
+          },
+          {
+            "address": "0x3cc27c",
+            "mnemonic": "nop",
+            "operands": ""
+          },
+          {
+            "address": "0x3cc280",
+            "mnemonic": "b",
+            "operands": "0x3cc2ac"
+          },
+          {
+            "address": "0x3cc284",
+            "mnemonic": "addiu",
+            "operands": "$v0, $zero, 1"
+          },
+          {
+            "address": "0x3cc288",
+            "mnemonic": "b",
+            "operands": "0x3cc2ac"
+          },
+          {
+            "address": "0x3cc28c",
+            "mnemonic": ".byte",
+            "operands": "0x2d, 0x10, 0x00, 0x00"
+          },
+          {
+            "address": "0x3cc290",
+            "mnemonic": "lui",
+            "operands": "$v0, 0x88"
+          },
+          {
+            "address": "0x3cc294",
+            "mnemonic": "addiu",
+            "operands": "$a0, $zero, 1"
+          },
+          {
+            "address": "0x3cc298",
+            "mnemonic": "lw",
+            "operands": "$v0, 0x7300($v0)"
+          },
+          {
+            "address": "0x3cc29c",
+            "mnemonic": "jalr",
+            "operands": "$v0"
+          },
+          {
+            "address": "0x3cc2a0",
+            "mnemonic": ".byte",
+            "operands": "0x2d, 0x28, 0x00, 0x00"
+          },
+          {
+            "address": "0x3cc2a4",
+            "mnemonic": "b",
+            "operands": "0x3cc280"
+          },
+          {
+            "address": "0x3cc2a8",
+            "mnemonic": "nop",
+            "operands": ""
+          },
+          {
+            "address": "0x3cc2ac",
+            "mnemonic": ".byte",
+            "operands": "0x00, 0x00, 0xbf, 0xdf"
+          },
+          {
+            "address": "0x3cc2b0",
+            "mnemonic": "jr",
+            "operands": "$ra"
+          },
+          {
+            "address": "0x3cc2b4",
+            "mnemonic": "addiu",
+            "operands": "$sp, $sp, 0x10"
+          },
+          {
+            "address": "0x3cc2b8",
+            "mnemonic": "nop",
+            "operands": ""
+          },
+          {
+            "address": "0x3cc2bc",
+            "mnemonic": "nop",
+            "operands": ""
+          }
+        ],
+        "unsupported_instruction_policy": "Unsupported R5900 words preserved verbatim as .byte; manually decoded daddu moves are identified in analysis."
+      }
+    ],
+    "no_false_hardware_claim": "The callback is pointer forwarding/render-state setup, not direct VIF command emission. Removal is the explicitly admitted positive owning-renderer replacement, not a PS2 name label or an inference that this callback itself writes the VIF FIFO."
+  },
+  "positive_Golden_GPU_backend": {
+    "proof": "l1-cohort-3B-vif1-gif-removal-proof.json",
+    "sha256": "ce7f16b0be4cdcb908aaa279e16a92ac614c6daf6e5ef64b1c39869f9c7ca4b9",
+    "qualified_native_chain": "Actual engine30ae14 ->314b48 ->530508 ->named nvnDeviceInitialize and314dd0 ->52d7c0 ->named nvnQueueInitialize, with full ordinary bodies/exact names/RELA/GOT/PLT links.",
+    "qualified_Steam_backend": "Actual PE D3D11CreateDeviceAndSwapChain IAT3783d6c8 and failure format94cfd0; complete descriptor/name/IAT evidence sealed in dependency. Main explicitly requires no independently located immediate-primitive creator or Steam bootstrap body for this diagnostic.",
+    "arch_rule": ".arch is untouched/excluded, never decoded/scanned."
+  },
+  "native-obligation": {
+    "owner": "NativeIm3D contract",
+    "row_blocker": false,
+    "requirements": [
+      "Golden still requires an Im3D-equivalent immediate primitive path preserving actual consumer behavior: count>0, forward vertex pointer batch+4 ->batch+0x18, and when !(flags@+0xc &1) perform the render-state set equivalent to indirect887300(state1,arg0).",
+      "Vertex format/stride belongs to the native immediate-primitive contract. No12-byte vertex copy, layout equivalence or retained PS2 Rx-node implementation is established by this row.",
+      "Keep real primitive drawing, state, native GPU initialization/resources/results/errors/lifetimes. Diagnostic retirement is not permission for a no-op/success stub or dropped primitives."
+    ]
+  },
+  "Steam_absence": {
+    "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+    "sections": [
+      {
+        "section": ".shared",
+        "rva": 4096,
+        "virtual_size": 8934912,
+        "raw_offset": 1536,
+        "raw_size": 8934912,
+        "characteristics": "0x60000020",
+        "readable": true,
+        "sha256": "c4a56941449dab7acf2aff2cd37a7df4e3d18c523007e90008149faff9909175",
+        "occurrences": {
+          "literal_with_NUL": 0,
+          "text_without_NUL": 0
+        }
+      },
+      {
+        "section": ".sdata",
+        "rva": 8941568,
+        "virtual_size": 1675264,
+        "raw_offset": 8936448,
+        "raw_size": 1674240,
+        "characteristics": "0x40000040",
+        "readable": true,
+        "sha256": "aad0bdc1f37e48e0f980ef9ee0e79a96a7381ec6a6fa1c7df537f2a5edce2050",
+        "occurrences": {
+          "literal_with_NUL": 0,
+          "text_without_NUL": 0
+        }
+      },
+      {
+        "section": ".xpdata",
+        "rva": 10616832,
+        "virtual_size": 497131520,
+        "raw_offset": 10610688,
+        "raw_size": 1810944,
+        "characteristics": "0xc0000040",
+        "readable": true,
+        "sha256": "53ce0c9100aa919f973dfb4dc367cf922fbc7df08694dd6ea1fbdde88250ace5",
+        "occurrences": {
+          "literal_with_NUL": 0,
+          "text_without_NUL": 0
+        }
+      },
+      {
+        "section": ".edata",
+        "rva": 507748352,
+        "virtual_size": 450560,
+        "raw_offset": 12421632,
+        "raw_size": 512,
+        "characteristics": "0x40000040",
+        "readable": true,
+        "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
+        "occurrences": {
+          "literal_with_NUL": 0,
+          "text_without_NUL": 0
+        }
+      },
+      {
+        "section": ".ecode",
+        "rva": 508198912,
+        "virtual_size": 4096,
+        "raw_offset": 12422144,
+        "raw_size": 1024,
+        "characteristics": "0x40000040",
+        "readable": true,
+        "sha256": "d3f1319745290d431b59f450ce5766019fba8f6c50e2ce739edbec9278df00c0",
+        "occurrences": {
+          "literal_with_NUL": 0,
+          "text_without_NUL": 0
+        }
+      },
+      {
+        "section": ".sbss",
+        "rva": 508203008,
+        "virtual_size": 28672,
+        "raw_offset": 12423168,
+        "raw_size": 28160,
+        "characteristics": "0xc0000040",
+        "readable": true,
+        "sha256": "14bd080038e447442cc1f9f78eefe954bd7d06f21b82ad4e8bd63f21b1733848",
+        "occurrences": {
+          "literal_with_NUL": 0,
+          "text_without_NUL": 0
+        }
+      },
+      {
+        "section": ".link",
+        "rva": 508231680,
+        "virtual_size": 4096,
+        "raw_offset": 12451328,
+        "raw_size": 3584,
+        "characteristics": "0x40000040",
+        "readable": true,
+        "sha256": "d41beef529e64e240bd62ad09dd0a7368999c686f22ffcd32b62e2b1299163a8",
+        "occurrences": {
+          "literal_with_NUL": 0,
+          "text_without_NUL": 0
+        }
+      },
+      {
+        "section": ".debug",
+        "rva": 508235776,
+        "virtual_size": 274432,
+        "raw_offset": 12454912,
+        "raw_size": 271360,
+        "characteristics": "0x40000040",
+        "readable": true,
+        "sha256": "0f2043e11d7baf3a79a2a604d2da21e688d240389ea548825bb3ea8a4a063586",
+        "occurrences": {
+          "literal_with_NUL": 0,
+          "text_without_NUL": 0
+        }
+      },
+      {
+        "section": ".xcode",
+        "rva": 508510208,
+        "virtual_size": 49152,
+        "raw_offset": 12726272,
+        "raw_size": 512,
+        "characteristics": "0x42000040",
+        "readable": true,
+        "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
+        "occurrences": {
+          "literal_with_NUL": 0,
+          "text_without_NUL": 0
+        }
+      },
+      {
+        "section": ".didata",
+        "rva": 931352576,
+        "virtual_size": 7607,
+        "raw_offset": 435519488,
+        "raw_size": 7680,
+        "characteristics": "0x60000020",
+        "readable": true,
+        "sha256": "3b9eb6a0b99afb710dc77c0c912c98ca06d4652398502b3fd115339b9c386883",
+        "occurrences": {
+          "literal_with_NUL": 0,
+          "text_without_NUL": 0
+        }
+      },
+      {
+        "section": ".reloc",
+        "rva": 931360768,
+        "virtual_size": 9,
+        "raw_offset": 435527168,
+        "raw_size": 512,
+        "characteristics": "0x60000020",
+        "readable": true,
+        "sha256": "ed3b609bea8804bb9d8c4642e3b6bd609336a85a6e10ab31964fe024bd91beb8",
+        "occurrences": {
+          "literal_with_NUL": 0,
+          "text_without_NUL": 0
+        }
+      },
+      {
+        "section": ".rsrc",
+        "rva": 931364864,
+        "virtual_size": 5,
+        "raw_offset": 435527680,
+        "raw_size": 512,
+        "characteristics": "0x60000020",
+        "readable": true,
+        "sha256": "4d8090c5e9101a21a24e782bec8c28d77e7ba4fbeb6e3b29104a905ebb75ee12",
+        "occurrences": {
+          "literal_with_NUL": 0,
+          "text_without_NUL": 0
+        }
+      },
+      {
+        "section": ".text1",
+        "rva": 931368960,
+        "virtual_size": 97,
+        "raw_offset": 435528192,
+        "raw_size": 512,
+        "characteristics": "0xe0000020",
+        "readable": true,
+        "sha256": "90134ce7612976ec7cb8ddf19d422e556b8ddee29a48dd16c6bdc67f6884e5ee",
+        "occurrences": {
+          "literal_with_NUL": 0,
+          "text_without_NUL": 0
+        }
+      },
+      {
+        "section": ".udata",
+        "rva": 931373056,
+        "virtual_size": 11592,
+        "raw_offset": 435528704,
+        "raw_size": 11776,
+        "characteristics": "0xc0000020",
+        "readable": true,
+        "sha256": "1674a7cb0e88f5d174dd57eeef5ccd326ae44b48a436d4289d211bb10de64dd3",
+        "occurrences": {
+          "literal_with_NUL": 0,
+          "text_without_NUL": 0
+        }
+      },
+      {
+        "section": ".text",
+        "rva": 931385344,
+        "virtual_size": 25550,
+        "raw_offset": 435540480,
+        "raw_size": 25600,
+        "characteristics": "0x40000040",
+        "readable": true,
+        "sha256": "3f20b28890c81dc9fb1b04e010a1e0573766a1a9cb930a924984bbb96f2ccd96",
+        "occurrences": {
+          "literal_with_NUL": 0,
+          "text_without_NUL": 0
+        }
+      },
+      {
+        "section": ".rdata",
+        "rva": 931414016,
+        "virtual_size": 450288,
+        "raw_offset": 435566080,
+        "raw_size": 450560,
+        "characteristics": "0x40000040",
+        "readable": true,
+        "sha256": "ce0f8574639db858e1cfa7b7a8f5fcede940947130e1d6b2bef0b318e4cdaac5",
+        "occurrences": {
+          "literal_with_NUL": 0,
+          "text_without_NUL": 0
+        }
+      }
+    ],
+    "method": "Every byte offset of all16 complete hashed readable ordinary file-backed sections searched for exact NUL literal and bare context text; all0. .arch excluded. Positive renderer replacement, not absence alone, decides the diagnostic."
+  },
+  "required_seams": [
+    "Golden must not consult70b0e0 or retain old Rx pipeline failure-context creation as its renderer implementation. Use real native GPU backend, preserve actual errors/resources/lifetimes and the NativeIm3D immediate-primitive behavior obligation; no fake initialization or dropped/no-op primitives.",
+    "NativeIm3D owns actual vertex format; only the observed count/pointer-forward/render-state behavior is pinned, not12-byte copying. All direct/translated/native/inlined/computed users require GoldenM6b runtime qualification. Original PS2 Rx behavior remains unchanged; NSO/private proof files are static only, never runtime dependencies."
+  ],
+  "runtime_status": "pending-seam"
+}

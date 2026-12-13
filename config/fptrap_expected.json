@@ -1,0 +1,15 @@
+{
+  "about": "Sites tools/fptrap_report.py treats as expected: the innermost resolved frame is in the EE-emulation numerics, where the host SSE unit reports an exception that the EE defines a result for (the host adder overflowing to +-FLT_MAX under round toward zero, a clamped divide, the libm and double-libm translations). A glob matches the end of the source path or a function name.",
+  "files": [
+    "include/p4pc/eefloat.h",
+    "src/platform/ee_float.c",
+    "src/platform/ee_libm.c",
+    "src/platform/ee_dlibm.c",
+    "src/platform/ee_dfloat.c",
+    "src/platform/ps2_fpbit.c",
+    "src/vu0.c",
+    "include/p4pc/vu0.h"
+  ],
+  "functions": ["p4pc_ee_*"],
+  "drivers": ["libgallium*", "libLLVM*", "libGL*", "libEGL*", "libGLES*", "libSDL3*", "libav*", "libsw*", "libvulkan*", "*_dri.so", "libdrm*", "libX11*", "libwayland*", "anon", "unknown"]
+}

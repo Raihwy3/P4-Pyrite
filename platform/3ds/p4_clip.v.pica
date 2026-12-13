@@ -1,0 +1,15 @@
+; CPU-transformed 3D geometry in OpenGL clip space.
+.constf depth(0.0, 0.0, -0.5, -0.5)
+
+.out outpos position
+.out outclr color
+.out outuv texcoord0
+
+.proc main
+    mov outpos.xw, v0.yyyw
+    mov outpos.y, -v0.xxxx
+    dp4 outpos.z, depth, v0
+    mov outclr, v1
+    mov outuv, v2
+    end
+.end

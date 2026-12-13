@@ -1,0 +1,2 @@
+# Functions the fall-off guard (tools/fall_off_guard.py) does not judge: dead code the port never runs. Format: function<TAB>reason.
+DCT_AcInit	CRI mpv decoder table builder (dct_ac.c): its pool pointers are asm-emitted PS2 addresses, so the matching C stores through null and clang drops the body behind the first store. Dead on the PC: movies play through FFmpeg, nothing calls it (breakpoints on it never hit through boot, the opening movies and the Compendium walks)

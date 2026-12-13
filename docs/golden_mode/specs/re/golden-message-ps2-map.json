@@ -1,0 +1,9312 @@
+{
+ "schema": 1,
+ "status": "measured; reference model tests/golden_message_ps2.py",
+ "sources": {
+  "golden": "Steam build 10836033: data.cpk (Japanese base) with data_e.cpk overriding it (the English view); banks = BF section 3 (FLW0), standalone MSG1, CHNK/PAK members, field arcs; files above 3 MB are not searched",
+  "ps2": "SLUS_217.82 (SHA-256 f90675b8a38138ddb5dc5cdf641550f41800fcb86bb499c586073e964fb41836) and the PS2 disc (BF/BMD/BIN/PAC/P00/P01/PAK message sections)"
+ },
+ "corpus": {
+  "golden_banks": 1353,
+  "golden_english_source_banks": 665,
+  "golden_common_archive_banks": 688,
+  "ps2_banks": 751,
+  "english_pages": 109870,
+  "common_archive_pages": 22754,
+  "ps2_pages": 56541
+ },
+ "container": {
+  "golden_banks": 1353,
+  "golden_relocation_superset": 27,
+  "golden_trailing_bytes_after_size": 15,
+  "golden_version_2": 1353,
+  "ps2_banks": 751,
+  "ps2_relocation_superset": 50,
+  "ps2_version_2": 751,
+  "same_name_banks_identical": 445,
+  "same_name_banks_different": 161
+ },
+ "ps2_command_table": {
+  "table_va": "0x63BA00",
+  "groups": [
+   {
+    "group": 0,
+    "count": 8,
+    "slots": [
+     null,
+     "0x26E4C0",
+     "0x26E560",
+     "0x26E590",
+     "0x26E630",
+     "0x26E6D0",
+     "0x26E700",
+     "0x26E7F0"
+    ]
+   },
+   {
+    "group": 1,
+    "count": 8,
+    "slots": [
+     null,
+     "0x26E910",
+     "0x26E940",
+     "0x26EA50",
+     "0x26EBA0",
+     "0x26EBE0",
+     "0x26ED00",
+     "0x26EE00"
+    ]
+   },
+   {
+    "group": 2,
+    "count": 8,
+    "slots": [
+     null,
+     "0x26EF00",
+     "0x26EF60",
+     "0x26F0A0",
+     "0x26F1E0",
+     "0x26F2C0",
+     "0x26F5A0",
+     "0x26F5E0"
+    ]
+   },
+   {
+    "group": 3,
+    "count": 2,
+    "slots": [
+     null,
+     "0x26F860"
+    ]
+   },
+   {
+    "group": 4,
+    "count": 10,
+    "slots": [
+     null,
+     "0x26FBA0",
+     "0x26FC20",
+     "0x26FCA0",
+     "0x26FD90",
+     "0x26FFF0",
+     "0x270100",
+     "0x270390",
+     "0x2703D0",
+     "0x2704F0"
+    ]
+   },
+   {
+    "group": 5,
+    "count": 14,
+    "slots": [
+     null,
+     "0x2706F0",
+     "0x270750",
+     "0x270780",
+     "0x270870",
+     "0x270910",
+     "0x2709B0",
+     "0x270A80",
+     "0x270B80",
+     "0x270E30",
+     "0x270E90",
+     "0x270EF0",
+     "0x270F50",
+     "0x270CA0"
+    ]
+   }
+  ],
+  "entry_6": "{NULL, 1024}"
+ },
+ "controls": [
+  {
+   "code": "F104",
+   "group": 0,
+   "index": 4,
+   "golden_declared_pairs": 0,
+   "ps2_handler": "0x26E630",
+   "ps2_dispatch_assert": false,
+   "golden_english": 0,
+   "golden_common_archive": 14791,
+   "ps2": 0,
+   "policy": null,
+   "golden_english_actions": {}
+  },
+  {
+   "code": "F10A",
+   "group": 0,
+   "index": 10,
+   "golden_declared_pairs": 0,
+   "ps2_handler": null,
+   "ps2_dispatch_assert": true,
+   "golden_english": 0,
+   "golden_common_archive": 254,
+   "ps2": 0,
+   "policy": null,
+   "golden_english_actions": {}
+  },
+  {
+   "code": "F10B",
+   "group": 0,
+   "index": 11,
+   "golden_declared_pairs": 0,
+   "ps2_handler": null,
+   "ps2_dispatch_assert": true,
+   "golden_english": 0,
+   "golden_common_archive": 76,
+   "ps2": 0,
+   "policy": null,
+   "golden_english_actions": {}
+  },
+  {
+   "code": "F110",
+   "group": 0,
+   "index": 16,
+   "golden_declared_pairs": 0,
+   "ps2_handler": null,
+   "ps2_dispatch_assert": true,
+   "golden_english": 0,
+   "golden_common_archive": 31,
+   "ps2": 0,
+   "policy": null,
+   "golden_english_actions": {}
+  },
+  {
+   "code": "F121",
+   "group": 1,
+   "index": 1,
+   "golden_declared_pairs": 0,
+   "ps2_handler": "0x26E910",
+   "ps2_dispatch_assert": false,
+   "golden_english": 96596,
+   "golden_common_archive": 5615,
+   "ps2": 47215,
+   "policy": "end of page: E |= 1, stop",
+   "golden_english_actions": {
+    "keep": 96596
+   }
+  },
+  {
+   "code": "F124",
+   "group": 1,
+   "index": 4,
+   "golden_declared_pairs": 0,
+   "ps2_handler": "0x26EBA0",
+   "ps2_dispatch_assert": false,
+   "golden_english": 2166,
+   "golden_common_archive": 80,
+   "ps2": 1298,
+   "policy": "end of page and signal: E |= 3, stop",
+   "golden_english_actions": {
+    "keep": 2166
+   }
+  },
+  {
+   "code": "F125",
+   "group": 1,
+   "index": 5,
+   "golden_declared_pairs": 0,
+   "ps2_handler": "0x26EBE0",
+   "ps2_dispatch_assert": false,
+   "golden_english": 2448,
+   "golden_common_archive": 300,
+   "ps2": 2296,
+   "policy": "copy the line up to the next LF into the label buffer",
+   "golden_english_actions": {
+    "keep": 2448
+   }
+  },
+  {
+   "code": "F12F",
+   "group": 1,
+   "index": 15,
+   "golden_declared_pairs": 0,
+   "ps2_handler": null,
+   "ps2_dispatch_assert": true,
+   "golden_english": 0,
+   "golden_common_archive": 607,
+   "ps2": 0,
+   "policy": null,
+   "golden_english_actions": {}
+  },
+  {
+   "code": "F131",
+   "group": 1,
+   "index": 17,
+   "golden_declared_pairs": 0,
+   "ps2_handler": null,
+   "ps2_dispatch_assert": true,
+   "golden_english": 0,
+   "golden_common_archive": 174,
+   "ps2": 0,
+   "policy": null,
+   "golden_english_actions": {}
+  },
+  {
+   "code": "F138",
+   "group": 1,
+   "index": 24,
+   "golden_declared_pairs": 0,
+   "ps2_handler": null,
+   "ps2_dispatch_assert": true,
+   "golden_english": 0,
+   "golden_common_archive": 2,
+   "ps2": 0,
+   "policy": null,
+   "golden_english_actions": {}
+  },
+  {
+   "code": "F13F",
+   "group": 1,
+   "index": 31,
+   "golden_declared_pairs": 0,
+   "ps2_handler": null,
+   "ps2_dispatch_assert": true,
+   "golden_english": 0,
+   "golden_common_archive": 16368,
+   "ps2": 0,
+   "policy": null,
+   "golden_english_actions": {}
+  },
+  {
+   "code": "F141",
+   "group": 2,
+   "index": 1,
+   "golden_declared_pairs": 0,
+   "ps2_handler": "0x26EF00",
+   "ps2_dispatch_assert": false,
+   "golden_english": 109870,
+   "golden_common_archive": 6417,
+   "ps2": 56541,
+   "policy": "reset: the PS2 stores reveal speed 20 where Golden stores 40 (labelled deviation)",
+   "golden_english_actions": {
+    "keep": 109870
+   }
+  },
+  {
+   "code": "F181",
+   "group": 4,
+   "index": 1,
+   "golden_declared_pairs": 0,
+   "ps2_handler": "0x26FBA0",
+   "ps2_dispatch_assert": false,
+   "golden_english": 325,
+   "golden_common_archive": 17,
+   "ps2": 15,
+   "policy": "first name part",
+   "golden_english_actions": {
+    "keep": 325
+   }
+  },
+  {
+   "code": "F182",
+   "group": 4,
+   "index": 2,
+   "golden_declared_pairs": 0,
+   "ps2_handler": "0x26FC20",
+   "ps2_dispatch_assert": false,
+   "golden_english": 1474,
+   "golden_common_archive": 30,
+   "ps2": 653,
+   "policy": "second name part",
+   "golden_english_actions": {
+    "keep": 1474
+   }
+  },
+  {
+   "code": "F183",
+   "group": 4,
+   "index": 3,
+   "golden_declared_pairs": 0,
+   "ps2_handler": "0x26FCA0",
+   "ps2_dispatch_assert": false,
+   "golden_english": 1,
+   "golden_common_archive": 0,
+   "ps2": 3,
+   "policy": "both name parts (PS2 order: second, space, first)",
+   "golden_english_actions": {
+    "keep": 1
+   }
+  },
+  {
+   "code": "F201",
+   "group": 0,
+   "index": 1,
+   "golden_declared_pairs": 1,
+   "ps2_handler": "0x26E4C0",
+   "ps2_dispatch_assert": false,
+   "golden_english": 12779,
+   "golden_common_archive": 0,
+   "ps2": 5809,
+   "policy": "colour: PS2 palette 0..3 (the values the PS2 text uses and Golden English text uses)",
+   "golden_english_actions": {
+    "keep": 12779
+   }
+  },
+  {
+   "code": "F202",
+   "group": 0,
+   "index": 2,
+   "golden_declared_pairs": 1,
+   "ps2_handler": "0x26E560",
+   "ps2_dispatch_assert": false,
+   "golden_english": 0,
+   "golden_common_archive": 87,
+   "ps2": 0,
+   "policy": null,
+   "golden_english_actions": {}
+  },
+  {
+   "code": "F203",
+   "group": 0,
+   "index": 3,
+   "golden_declared_pairs": 1,
+   "ps2_handler": "0x26E590",
+   "ps2_dispatch_assert": false,
+   "golden_english": 0,
+   "golden_common_archive": 169,
+   "ps2": 0,
+   "policy": null,
+   "golden_english_actions": {}
+  },
+  {
+   "code": "F204",
+   "group": 0,
+   "index": 4,
+   "golden_declared_pairs": 1,
+   "ps2_handler": "0x26E630",
+   "ps2_dispatch_assert": false,
+   "golden_english": 16,
+   "golden_common_archive": 0,
+   "ps2": 13,
+   "policy": "speed 255 = instant",
+   "golden_english_actions": {
+    "keep": 16
+   }
+  },
+  {
+   "code": "F205",
+   "group": 0,
+   "index": 5,
+   "golden_declared_pairs": 1,
+   "ps2_handler": "0x26E6D0",
+   "ps2_dispatch_assert": false,
+   "golden_english": 109870,
+   "golden_common_archive": 6417,
+   "ps2": 56541,
+   "policy": "no-op (both engines)",
+   "golden_english_actions": {
+    "keep": 109870
+   }
+  },
+  {
+   "code": "F207",
+   "group": 0,
+   "index": 7,
+   "golden_declared_pairs": 1,
+   "ps2_handler": "0x26E7F0",
+   "ps2_dispatch_assert": false,
+   "golden_english": 0,
+   "golden_common_archive": 0,
+   "ps2": 0,
+   "policy": null,
+   "golden_english_actions": {}
+  },
+  {
+   "code": "F208",
+   "group": 0,
+   "index": 8,
+   "golden_declared_pairs": 1,
+   "ps2_handler": null,
+   "ps2_dispatch_assert": false,
+   "golden_english": 0,
+   "golden_common_archive": 16368,
+   "ps2": 0,
+   "policy": null,
+   "golden_english_actions": {}
+  },
+  {
+   "code": "F214",
+   "group": 0,
+   "index": 20,
+   "golden_declared_pairs": 1,
+   "ps2_handler": null,
+   "ps2_dispatch_assert": true,
+   "golden_english": 0,
+   "golden_common_archive": 89,
+   "ps2": 0,
+   "policy": null,
+   "golden_english_actions": {}
+  },
+  {
+   "code": "F219",
+   "group": 0,
+   "index": 25,
+   "golden_declared_pairs": 1,
+   "ps2_handler": null,
+   "ps2_dispatch_assert": true,
+   "golden_english": 0,
+   "golden_common_archive": 16,
+   "ps2": 0,
+   "policy": null,
+   "golden_english_actions": {}
+  },
+  {
+   "code": "F21D",
+   "group": 0,
+   "index": 29,
+   "golden_declared_pairs": 1,
+   "ps2_handler": null,
+   "ps2_dispatch_assert": true,
+   "golden_english": 0,
+   "golden_common_archive": 25,
+   "ps2": 0,
+   "policy": null,
+   "golden_english_actions": {}
+  },
+  {
+   "code": "F222",
+   "group": 1,
+   "index": 2,
+   "golden_declared_pairs": 1,
+   "ps2_handler": "0x26E940",
+   "ps2_dispatch_assert": false,
+   "golden_english": 45,
+   "golden_common_archive": 0,
+   "ps2": 1,
+   "policy": "wait",
+   "golden_english_actions": {
+    "keep": 45
+   }
+  },
+  {
+   "code": "F223",
+   "group": 1,
+   "index": 3,
+   "golden_declared_pairs": 1,
+   "ps2_handler": "0x26EA50",
+   "ps2_dispatch_assert": false,
+   "golden_english": 738,
+   "golden_common_archive": 2500,
+   "ps2": 111,
+   "policy": "deferred wait until the voice ends",
+   "golden_english_actions": {
+    "keep": 738
+   }
+  },
+  {
+   "code": "F226",
+   "group": 1,
+   "index": 6,
+   "golden_declared_pairs": 1,
+   "ps2_handler": "0x26ED00",
+   "ps2_dispatch_assert": false,
+   "golden_english": 161,
+   "golden_common_archive": 274,
+   "ps2": 114,
+   "policy": "conditional wait",
+   "golden_english_actions": {
+    "keep": 161
+   }
+  },
+  {
+   "code": "F22E",
+   "group": 1,
+   "index": 14,
+   "golden_declared_pairs": 1,
+   "ps2_handler": null,
+   "ps2_dispatch_assert": true,
+   "golden_english": 0,
+   "golden_common_archive": 10,
+   "ps2": 0,
+   "policy": null,
+   "golden_english_actions": {}
+  },
+  {
+   "code": "F244",
+   "group": 2,
+   "index": 4,
+   "golden_declared_pairs": 1,
+   "ps2_handler": "0x26F1E0",
+   "ps2_dispatch_assert": false,
+   "golden_english": 3998,
+   "golden_common_archive": 53,
+   "ps2": 2937,
+   "policy": "bound text slot",
+   "golden_english_actions": {
+    "keep": 3998
+   }
+  },
+  {
+   "code": "F287",
+   "group": 4,
+   "index": 7,
+   "golden_declared_pairs": 1,
+   "ps2_handler": "0x270390",
+   "ps2_dispatch_assert": false,
+   "golden_english": 328,
+   "golden_common_archive": 0,
+   "ps2": 0,
+   "policy": "bank settle (the PS2 handler takes no operand)",
+   "golden_english_actions": {
+    "keep": 328
+   }
+  },
+  {
+   "code": "F2A7",
+   "group": 5,
+   "index": 7,
+   "golden_declared_pairs": 1,
+   "ps2_handler": "0x270A80",
+   "ps2_dispatch_assert": false,
+   "golden_english": 0,
+   "golden_common_archive": 0,
+   "ps2": 2,
+   "policy": null,
+   "golden_english_actions": {}
+  },
+  {
+   "code": "F306",
+   "group": 0,
+   "index": 6,
+   "golden_declared_pairs": 2,
+   "ps2_handler": "0x26E700",
+   "ps2_dispatch_assert": false,
+   "golden_english": 3,
+   "golden_common_archive": 0,
+   "ps2": 0,
+   "policy": "intensity and height",
+   "golden_english_actions": {
+    "keep": 3
+   }
+  },
+  {
+   "code": "F31A",
+   "group": 0,
+   "index": 26,
+   "golden_declared_pairs": 2,
+   "ps2_handler": null,
+   "ps2_dispatch_assert": true,
+   "golden_english": 0,
+   "golden_common_archive": 39,
+   "ps2": 0,
+   "policy": null,
+   "golden_english_actions": {}
+  },
+  {
+   "code": "F324",
+   "group": 1,
+   "index": 4,
+   "golden_declared_pairs": 2,
+   "ps2_handler": "0x26EBA0",
+   "ps2_dispatch_assert": false,
+   "golden_english": 0,
+   "golden_common_archive": 51,
+   "ps2": 0,
+   "policy": null,
+   "golden_english_actions": {}
+  },
+  {
+   "code": "F329",
+   "group": 1,
+   "index": 9,
+   "golden_declared_pairs": 2,
+   "ps2_handler": null,
+   "ps2_dispatch_assert": true,
+   "golden_english": 0,
+   "golden_common_archive": 43,
+   "ps2": 0,
+   "policy": null,
+   "golden_english_actions": {}
+  },
+  {
+   "code": "F330",
+   "group": 1,
+   "index": 16,
+   "golden_declared_pairs": 2,
+   "ps2_handler": null,
+   "ps2_dispatch_assert": true,
+   "golden_english": 0,
+   "golden_common_archive": 25,
+   "ps2": 0,
+   "policy": null,
+   "golden_english_actions": {}
+  },
+  {
+   "code": "F342",
+   "group": 2,
+   "index": 2,
+   "golden_declared_pairs": 2,
+   "ps2_handler": "0x26EF60",
+   "ps2_dispatch_assert": false,
+   "golden_english": 4,
+   "golden_common_archive": 15,
+   "ps2": 4,
+   "policy": "data flag set (table, offset)",
+   "golden_english_actions": {
+    "keep": 4
+   },
+   "golden_english_tuples": [
+    [
+     [
+      1,
+      1774
+     ],
+     1
+    ],
+    [
+     [
+      1,
+      1775
+     ],
+     1
+    ],
+    [
+     [
+      1,
+      1771
+     ],
+     1
+    ],
+    [
+     [
+      1,
+      1770
+     ],
+     1
+    ]
+   ],
+   "ps2_tuples": [
+    [
+     [
+      1,
+      1774
+     ],
+     1
+    ],
+    [
+     [
+      1,
+      1775
+     ],
+     1
+    ],
+    [
+     [
+      1,
+      1771
+     ],
+     1
+    ],
+    [
+     [
+      1,
+      1770
+     ],
+     1
+    ]
+   ]
+  },
+  {
+   "code": "F343",
+   "group": 2,
+   "index": 3,
+   "golden_declared_pairs": 2,
+   "ps2_handler": "0x26F0A0",
+   "ps2_dispatch_assert": false,
+   "golden_english": 0,
+   "golden_common_archive": 15,
+   "ps2": 0,
+   "policy": null,
+   "golden_english_actions": {}
+  },
+  {
+   "code": "F385",
+   "group": 4,
+   "index": 5,
+   "golden_declared_pairs": 2,
+   "ps2_handler": "0x26FFF0",
+   "ps2_dispatch_assert": false,
+   "golden_english": 8,
+   "golden_common_archive": 0,
+   "ps2": 10,
+   "policy": "item count delta",
+   "golden_english_actions": {
+    "keep": 8
+   },
+   "golden_english_tuples": [
+    [
+     [
+      1233,
+      1
+     ],
+     6
+    ],
+    [
+     [
+      4151,
+      1
+     ],
+     2
+    ]
+   ],
+   "ps2_tuples": [
+    [
+     [
+      1233,
+      1
+     ],
+     5
+    ],
+    [
+     [
+      1056,
+      1
+     ],
+     2
+    ],
+    [
+     [
+      1057,
+      1
+     ],
+     2
+    ],
+    [
+     [
+      4151,
+      1
+     ],
+     1
+    ]
+   ]
+  },
+  {
+   "code": "F388",
+   "group": 4,
+   "index": 8,
+   "golden_declared_pairs": 2,
+   "ps2_handler": "0x2703D0",
+   "ps2_dispatch_assert": false,
+   "golden_english": 2075,
+   "golden_common_archive": 0,
+   "ps2": 565,
+   "policy": "emotion icon task",
+   "golden_english_actions": {
+    "neutral": 2075
+   },
+   "golden_english_tuples": [
+    [
+     [
+      900,
+      10
+     ],
+     370
+    ],
+    [
+     [
+      4,
+      10
+     ],
+     93
+    ],
+    [
+     [
+      80,
+      11
+     ],
+     88
+    ],
+    [
+     [
+      80,
+      16
+     ],
+     80
+    ],
+    [
+     [
+      3,
+      10
+     ],
+     73
+    ],
+    [
+     [
+      900,
+      8
+     ],
+     69
+    ],
+    [
+     [
+      900,
+      5
+     ],
+     60
+    ],
+    [
+     [
+      900,
+      16
+     ],
+     58
+    ],
+    [
+     [
+      82,
+      24
+     ],
+     56
+    ],
+    [
+     [
+      2,
+      10
+     ],
+     55
+    ],
+    [
+     [
+      5,
+      10
+     ],
+     44
+    ],
+    [
+     [
+      10,
+      10
+     ],
+     40
+    ]
+   ],
+   "ps2_tuples": [
+    [
+     [
+      80,
+      11
+     ],
+     88
+    ],
+    [
+     [
+      80,
+      16
+     ],
+     80
+    ],
+    [
+     [
+      82,
+      24
+     ],
+     56
+    ],
+    [
+     [
+      81,
+      5
+     ],
+     40
+    ],
+    [
+     [
+      82,
+      5
+     ],
+     32
+    ],
+    [
+     [
+      80,
+      12
+     ],
+     32
+    ],
+    [
+     [
+      51,
+      8
+     ],
+     24
+    ],
+    [
+     [
+      82,
+      8
+     ],
+     24
+    ],
+    [
+     [
+      80,
+      5
+     ],
+     16
+    ],
+    [
+     [
+      81,
+      15
+     ],
+     16
+    ],
+    [
+     [
+      80,
+      8
+     ],
+     16
+    ],
+    [
+     [
+      80,
+      4
+     ],
+     8
+    ]
+   ]
+  },
+  {
+   "code": "F3A8",
+   "group": 5,
+   "index": 8,
+   "golden_declared_pairs": 2,
+   "ps2_handler": "0x270B80",
+   "ps2_dispatch_assert": false,
+   "golden_english": 170,
+   "golden_common_archive": 0,
+   "ps2": 131,
+   "policy": "community points",
+   "golden_english_actions": {
+    "keep": 170
+   },
+   "golden_english_tuples": [
+    [
+     [
+      0,
+      10
+     ],
+     170
+    ]
+   ],
+   "ps2_tuples": [
+    [
+     [
+      0,
+      10
+     ],
+     131
+    ]
+   ]
+  },
+  {
+   "code": "F420",
+   "group": 1,
+   "index": 0,
+   "golden_declared_pairs": 3,
+   "ps2_handler": null,
+   "ps2_dispatch_assert": false,
+   "golden_english": 0,
+   "golden_common_archive": 537,
+   "ps2": 0,
+   "policy": null,
+   "golden_english_actions": {}
+  },
+  {
+   "code": "F445",
+   "group": 2,
+   "index": 5,
+   "golden_declared_pairs": 3,
+   "ps2_handler": "0x26F2C0",
+   "ps2_dispatch_assert": false,
+   "golden_english": 1552,
+   "golden_common_archive": 31,
+   "ps2": 218,
+   "policy": "bound item",
+   "golden_english_actions": {
+    "keep": 1552
+   },
+   "golden_english_tuples": [
+    [
+     [
+      3,
+      65535,
+      0
+     ],
+     574
+    ],
+    [
+     [
+      3,
+      65535,
+      1
+     ],
+     152
+    ],
+    [
+     [
+      3,
+      65535,
+      2
+     ],
+     149
+    ],
+    [
+     [
+      3,
+      13,
+      0
+     ],
+     145
+    ],
+    [
+     [
+      3,
+      65535,
+      3
+     ],
+     106
+    ],
+    [
+     [
+      3,
+      65535,
+      4
+     ],
+     94
+    ],
+    [
+     [
+      3,
+      13,
+      2
+     ],
+     73
+    ],
+    [
+     [
+      3,
+      13,
+      1
+     ],
+     50
+    ],
+    [
+     [
+      3,
+      65535,
+      5
+     ],
+     45
+    ],
+    [
+     [
+      3,
+      65535,
+      6
+     ],
+     30
+    ],
+    [
+     [
+      3,
+      65535,
+      14
+     ],
+     28
+    ],
+    [
+     [
+      3,
+      65535,
+      16
+     ],
+     28
+    ]
+   ],
+   "ps2_tuples": [
+    [
+     [
+      3,
+      65535,
+      0
+     ],
+     77
+    ],
+    [
+     [
+      3,
+      65535,
+      1
+     ],
+     41
+    ],
+    [
+     [
+      3,
+      13,
+      0
+     ],
+     35
+    ],
+    [
+     [
+      3,
+      65535,
+      14
+     ],
+     21
+    ],
+    [
+     [
+      3,
+      65535,
+      16
+     ],
+     21
+    ],
+    [
+     [
+      3,
+      65535,
+      15
+     ],
+     9
+    ],
+    [
+     [
+      3,
+      65535,
+      17
+     ],
+     9
+    ],
+    [
+     [
+      3,
+      65535,
+      2
+     ],
+     5
+    ]
+   ]
+  },
+  {
+   "code": "F484",
+   "group": 4,
+   "index": 4,
+   "golden_declared_pairs": 3,
+   "ps2_handler": "0x26FD90",
+   "ps2_dispatch_assert": false,
+   "golden_english": 1342,
+   "golden_common_archive": 0,
+   "ps2": 1029,
+   "policy": "item name",
+   "golden_english_actions": {
+    "keep": 1340,
+    "refuse": 2
+   },
+   "golden_english_tuples": [
+    [
+     [
+      3,
+      1,
+      849
+     ],
+     68
+    ],
+    [
+     [
+      3,
+      1,
+      1016
+     ],
+     57
+    ],
+    [
+     [
+      3,
+      1,
+      833
+     ],
+     56
+    ],
+    [
+     [
+      3,
+      1,
+      810
+     ],
+     54
+    ],
+    [
+     [
+      3,
+      1,
+      1233
+     ],
+     38
+    ],
+    [
+     [
+      3,
+      1,
+      1013
+     ],
+     34
+    ],
+    [
+     [
+      3,
+      1,
+      806
+     ],
+     32
+    ],
+    [
+     [
+      3,
+      1,
+      808
+     ],
+     32
+    ],
+    [
+     [
+      3,
+      1,
+      812
+     ],
+     32
+    ],
+    [
+     [
+      3,
+      1,
+      797
+     ],
+     26
+    ],
+    [
+     [
+      3,
+      1,
+      1235
+     ],
+     25
+    ],
+    [
+     [
+      3,
+      1,
+      807
+     ],
+     24
+    ]
+   ],
+   "ps2_tuples": [
+    [
+     [
+      3,
+      1,
+      849
+     ],
+     49
+    ],
+    [
+     [
+      3,
+      1,
+      810
+     ],
+     37
+    ],
+    [
+     [
+      3,
+      1,
+      1233
+     ],
+     37
+    ],
+    [
+     [
+      3,
+      1,
+      1013
+     ],
+     33
+    ],
+    [
+     [
+      3,
+      1,
+      806
+     ],
+     26
+    ],
+    [
+     [
+      3,
+      1,
+      808
+     ],
+     26
+    ],
+    [
+     [
+      3,
+      1,
+      812
+     ],
+     26
+    ],
+    [
+     [
+      3,
+      1,
+      833
+     ],
+     24
+    ],
+    [
+     [
+      3,
+      1,
+      797
+     ],
+     23
+    ],
+    [
+     [
+      3,
+      1,
+      1235
+     ],
+     21
+    ],
+    [
+     [
+      3,
+      1,
+      853
+     ],
+     20
+    ],
+    [
+     [
+      3,
+      1,
+      854
+     ],
+     20
+    ]
+   ]
+  },
+  {
+   "code": "F487",
+   "group": 4,
+   "index": 7,
+   "golden_declared_pairs": 3,
+   "ps2_handler": "0x270390",
+   "ps2_dispatch_assert": false,
+   "golden_english": 2671,
+   "golden_common_archive": 247,
+   "ps2": 1281,
+   "policy": "bank settle (the PS2 handler takes no operand)",
+   "golden_english_actions": {
+    "keep": 2671
+   }
+  },
+  {
+   "code": "F4AD",
+   "group": 5,
+   "index": 13,
+   "golden_declared_pairs": 3,
+   "ps2_handler": "0x270CA0",
+   "ps2_dispatch_assert": false,
+   "golden_english": 110,
+   "golden_common_archive": 0,
+   "ps2": 78,
+   "policy": "community points (checked)",
+   "golden_english_actions": {
+    "refuse": 6,
+    "keep": 104
+   },
+   "golden_english_tuples": [
+    [
+     [
+      0,
+      10,
+      52
+     ],
+     39
+    ],
+    [
+     [
+      0,
+      10,
+      53
+     ],
+     20
+    ],
+    [
+     [
+      0,
+      10,
+      56
+     ],
+     14
+    ],
+    [
+     [
+      0,
+      10,
+      54
+     ],
+     8
+    ],
+    [
+     [
+      0,
+      10,
+      51
+     ],
+     7
+    ],
+    [
+     [
+      0,
+      10,
+      50
+     ],
+     7
+    ],
+    [
+     [
+      0,
+      10,
+      55
+     ],
+     4
+    ],
+    [
+     [
+      2,
+      5,
+      901
+     ],
+     3
+    ],
+    [
+     [
+      0,
+      10,
+      58
+     ],
+     3
+    ],
+    [
+     [
+      8,
+      5,
+      902
+     ],
+     2
+    ],
+    [
+     [
+      0,
+      10,
+      60
+     ],
+     2
+    ],
+    [
+     [
+      24,
+      5,
+      901
+     ],
+     1
+    ]
+   ],
+   "ps2_tuples": [
+    [
+     [
+      0,
+      10,
+      53
+     ],
+     20
+    ],
+    [
+     [
+      0,
+      10,
+      52
+     ],
+     20
+    ],
+    [
+     [
+      0,
+      10,
+      56
+     ],
+     14
+    ],
+    [
+     [
+      0,
+      10,
+      51
+     ],
+     7
+    ],
+    [
+     [
+      0,
+      10,
+      50
+     ],
+     7
+    ],
+    [
+     [
+      0,
+      10,
+      54
+     ],
+     4
+    ],
+    [
+     [
+      0,
+      10,
+      55
+     ],
+     4
+    ],
+    [
+     [
+      0,
+      10,
+      60
+     ],
+     2
+    ]
+   ]
+  },
+  {
+   "code": "F51F",
+   "group": 0,
+   "index": 31,
+   "golden_declared_pairs": 4,
+   "ps2_handler": null,
+   "ps2_dispatch_assert": true,
+   "golden_english": 0,
+   "golden_common_archive": 4790,
+   "ps2": 0,
+   "policy": null,
+   "golden_english_actions": {}
+  },
+  {
+   "code": "F547",
+   "group": 2,
+   "index": 7,
+   "golden_declared_pairs": 4,
+   "ps2_handler": "0x26F5E0",
+   "ps2_dispatch_assert": false,
+   "golden_english": 5,
+   "golden_common_archive": 0,
+   "ps2": 0,
+   "policy": "guarded flag write with Golden-only flag ids",
+   "golden_english_actions": {
+    "refuse": 5
+   }
+  },
+  {
+   "code": "F561",
+   "group": 3,
+   "index": 1,
+   "golden_declared_pairs": 4,
+   "ps2_handler": "0x26F860",
+   "ps2_dispatch_assert": false,
+   "golden_english": 4650,
+   "golden_common_archive": 2786,
+   "ps2": 847,
+   "policy": "voice cue / stop (kind 5, a Golden-only ambience channel, is a no-op on the PS2 = neutral)",
+   "golden_english_actions": {
+    "keep": 4639,
+    "neutral": 11
+   },
+   "golden_english_tuples": [
+    [
+     [
+      1,
+      0,
+      0,
+      0
+     ],
+     439
+    ],
+    [
+     [
+      3,
+      0,
+      6,
+      237
+     ],
+     60
+    ],
+    [
+     [
+      3,
+      0,
+      6,
+      234
+     ],
+     58
+    ],
+    [
+     [
+      3,
+      0,
+      6,
+      822
+     ],
+     57
+    ],
+    [
+     [
+      3,
+      0,
+      6,
+      980
+     ],
+     51
+    ],
+    [
+     [
+      1,
+      0,
+      0,
+      153
+     ],
+     50
+    ],
+    [
+     [
+      3,
+      0,
+      6,
+      317
+     ],
+     45
+    ],
+    [
+     [
+      3,
+      0,
+      6,
+      821
+     ],
+     42
+    ],
+    [
+     [
+      1,
+      0,
+      0,
+      157
+     ],
+     41
+    ],
+    [
+     [
+      1,
+      0,
+      0,
+      957
+     ],
+     39
+    ],
+    [
+     [
+      3,
+      0,
+      6,
+      340
+     ],
+     39
+    ],
+    [
+     [
+      3,
+      0,
+      6,
+      705
+     ],
+     39
+    ]
+   ],
+   "ps2_tuples": [
+    [
+     [
+      1,
+      0,
+      0,
+      0
+     ],
+     55
+    ],
+    [
+     [
+      3,
+      0,
+      6,
+      313
+     ],
+     39
+    ],
+    [
+     [
+      3,
+      0,
+      6,
+      251
+     ],
+     36
+    ],
+    [
+     [
+      3,
+      0,
+      6,
+      238
+     ],
+     21
+    ],
+    [
+     [
+      3,
+      0,
+      6,
+      288
+     ],
+     20
+    ],
+    [
+     [
+      3,
+      0,
+      6,
+      202
+     ],
+     19
+    ],
+    [
+     [
+      3,
+      0,
+      6,
+      218
+     ],
+     14
+    ],
+    [
+     [
+      3,
+      0,
+      6,
+      338
+     ],
+     12
+    ],
+    [
+     [
+      3,
+      0,
+      6,
+      305
+     ],
+     10
+    ],
+    [
+     [
+      3,
+      0,
+      6,
+      252
+     ],
+     10
+    ],
+    [
+     [
+      1,
+      0,
+      0,
+      1279
+     ],
+     9
+    ],
+    [
+     [
+      3,
+      0,
+      6,
+      205
+     ],
+     9
+    ]
+   ]
+  },
+  {
+   "code": "F586",
+   "group": 4,
+   "index": 6,
+   "golden_declared_pairs": 4,
+   "ps2_handler": "0x270100",
+   "ps2_dispatch_assert": false,
+   "golden_english": 16630,
+   "golden_common_archive": 2278,
+   "ps2": 5987,
+   "policy": "bank request",
+   "golden_english_actions": {
+    "keep": 16630
+   },
+   "golden_english_tuples": [
+    [
+     [
+      17,
+      2,
+      0,
+      1
+     ],
+     940
+    ],
+    [
+     [
+      8,
+      1,
+      0,
+      1
+     ],
+     633
+    ],
+    [
+     [
+      11,
+      1,
+      0,
+      1
+     ],
+     498
+    ],
+    [
+     [
+      17,
+      1,
+      0,
+      1
+     ],
+     481
+    ],
+    [
+     [
+      7,
+      10,
+      65535,
+      1
+     ],
+     347
+    ],
+    [
+     [
+      28,
+      2,
+      65535,
+      1
+     ],
+     345
+    ],
+    [
+     [
+      2,
+      10,
+      65535,
+      1
+     ],
+     332
+    ],
+    [
+     [
+      4,
+      20,
+      65535,
+      1
+     ],
+     331
+    ],
+    [
+     [
+      6,
+      10,
+      65535,
+      1
+     ],
+     301
+    ],
+    [
+     [
+      10,
+      1,
+      65535,
+      1
+     ],
+     300
+    ],
+    [
+     [
+      10,
+      2,
+      65535,
+      1
+     ],
+     300
+    ],
+    [
+     [
+      3,
+      2,
+      65535,
+      1
+     ],
+     261
+    ]
+   ],
+   "ps2_tuples": [
+    [
+     [
+      8,
+      1,
+      0,
+      1
+     ],
+     399
+    ],
+    [
+     [
+      2,
+      10,
+      65535,
+      1
+     ],
+     211
+    ],
+    [
+     [
+      6,
+      10,
+      65535,
+      1
+     ],
+     210
+    ],
+    [
+     [
+      7,
+      10,
+      65535,
+      1
+     ],
+     195
+    ],
+    [
+     [
+      4,
+      20,
+      65535,
+      1
+     ],
+     193
+    ],
+    [
+     [
+      11,
+      1,
+      0,
+      1
+     ],
+     118
+    ],
+    [
+     [
+      3,
+      11,
+      65535,
+      1
+     ],
+     110
+    ],
+    [
+     [
+      5,
+      10,
+      65535,
+      1
+     ],
+     109
+    ],
+    [
+     [
+      3,
+      10,
+      65535,
+      1
+     ],
+     109
+    ],
+    [
+     [
+      6,
+      12,
+      65535,
+      1
+     ],
+     108
+    ],
+    [
+     [
+      2,
+      1,
+      65535,
+      1
+     ],
+     104
+    ],
+    [
+     [
+      4,
+      21,
+      65535,
+      1
+     ],
+     101
+    ]
+   ]
+  },
+  {
+   "code": "F5C1",
+   "group": 6,
+   "index": 1,
+   "golden_declared_pairs": 4,
+   "ps2_handler": null,
+   "ps2_dispatch_assert": false,
+   "golden_english": 274,
+   "golden_common_archive": 0,
+   "ps2": 0,
+   "policy": "group 6 does not exist on the PS2",
+   "golden_english_actions": {
+    "neutral": 274
+   }
+  },
+  {
+   "code": "F63C",
+   "group": 1,
+   "index": 28,
+   "golden_declared_pairs": 5,
+   "ps2_handler": null,
+   "ps2_dispatch_assert": true,
+   "golden_english": 0,
+   "golden_common_archive": 321,
+   "ps2": 0,
+   "policy": null,
+   "golden_english_actions": {}
+  },
+  {
+   "code": "F689",
+   "group": 4,
+   "index": 9,
+   "golden_declared_pairs": 5,
+   "ps2_handler": "0x2704F0",
+   "ps2_dispatch_assert": false,
+   "golden_english": 2180,
+   "golden_common_archive": 0,
+   "ps2": 559,
+   "policy": "resource motion task",
+   "golden_english_actions": {
+    "neutral": 2180
+   },
+   "golden_english_tuples": [
+    [
+     [
+      900,
+      3,
+      5,
+      0,
+      5
+     ],
+     595
+    ],
+    [
+     [
+      3,
+      3,
+      5,
+      0,
+      5
+     ],
+     107
+    ],
+    [
+     [
+      4,
+      3,
+      5,
+      0,
+      5
+     ],
+     100
+    ],
+    [
+     [
+      9,
+      14,
+      5,
+      13,
+      5
+     ],
+     96
+    ],
+    [
+     [
+      5,
+      14,
+      5,
+      13,
+      5
+     ],
+     82
+    ],
+    [
+     [
+      2,
+      3,
+      5,
+      0,
+      5
+     ],
+     77
+    ],
+    [
+     [
+      14,
+      1,
+      5,
+      0,
+      5
+     ],
+     74
+    ],
+    [
+     [
+      6,
+      3,
+      5,
+      0,
+      5
+     ],
+     67
+    ],
+    [
+     [
+      15,
+      14,
+      5,
+      13,
+      5
+     ],
+     65
+    ],
+    [
+     [
+      7,
+      3,
+      5,
+      0,
+      5
+     ],
+     58
+    ],
+    [
+     [
+      900,
+      14,
+      5,
+      13,
+      5
+     ],
+     57
+    ],
+    [
+     [
+      6,
+      1,
+      5,
+      0,
+      5
+     ],
+     53
+    ]
+   ],
+   "ps2_tuples": [
+    [
+     [
+      14,
+      1,
+      5,
+      0,
+      5
+     ],
+     56
+    ],
+    [
+     [
+      15,
+      14,
+      5,
+      13,
+      5
+     ],
+     53
+    ],
+    [
+     [
+      16,
+      14,
+      5,
+      13,
+      5
+     ],
+     39
+    ],
+    [
+     [
+      6,
+      1,
+      5,
+      0,
+      5
+     ],
+     35
+    ],
+    [
+     [
+      17,
+      14,
+      5,
+      13,
+      5
+     ],
+     33
+    ],
+    [
+     [
+      1,
+      1,
+      5,
+      0,
+      5
+     ],
+     30
+    ],
+    [
+     [
+      11,
+      14,
+      5,
+      13,
+      5
+     ],
+     30
+    ],
+    [
+     [
+      19,
+      1,
+      5,
+      0,
+      5
+     ],
+     28
+    ],
+    [
+     [
+      7,
+      3,
+      5,
+      0,
+      5
+     ],
+     26
+    ],
+    [
+     [
+      20,
+      14,
+      5,
+      13,
+      5
+     ],
+     25
+    ],
+    [
+     [
+      9,
+      14,
+      5,
+      13,
+      5
+     ],
+     22
+    ],
+    [
+     [
+      18,
+      14,
+      5,
+      13,
+      5
+     ],
+     21
+    ]
+   ]
+  }
+ ],
+ "glyphs": {
+  "english_pair_occurrences": 33991,
+  "english_distinct_pairs": 791,
+  "english_ascii_occurrences": 5233582,
+  "bands": {
+   "128..339 shared art": {
+    "occurrences": 15750,
+    "distinct": 125
+   },
+   "340..503 golden-only art": {
+    "occurrences": 42,
+    "distinct": 11
+   },
+   "96..127": {
+    "occurrences": 6952,
+    "distinct": 32
+   },
+   ">=504": {
+    "occurrences": 6943,
+    "distinct": 591
+   },
+   "ascii-range 0..94": {
+    "occurrences": 4304,
+    "distinct": 32
+   }
+  },
+  "common_archive_pair_occurrences": 429780
+ },
+ "english": {
+  "dialogs": 51781,
+  "clean": 48509,
+  "neutralised": 2458,
+  "refused": 814,
+  "neutral_controls": 4509,
+  "refusal_reasons": {
+   "glyph>=504": 792,
+   "speaker-text": 15,
+   "F4AD:operand-domain": 5,
+   "F484:operand-domain": 2
+  }
+ },
+ "common_archive": {
+  "note": "banks of data.cpk with no data_e.cpk override: Japanese-vocabulary banks (F2 08 .. F1 3F), kanji glyphs; every dialog is refused by an exact name or admitted only when it is control- and glyph-clean"
+ },
+ "ps2_seen": {
+  "F342": [
+   [
+    1,
+    1770
+   ],
+   [
+    1,
+    1771
+   ],
+   [
+    1,
+    1774
+   ],
+   [
+    1,
+    1775
+   ]
+  ],
+  "F385": [
+   [
+    1056,
+    1
+   ],
+   [
+    1057,
+    1
+   ],
+   [
+    1233,
+    1
+   ],
+   [
+    4151,
+    1
+   ]
+  ]
+ },
+ "banks": [
+  {
+   "path": "battle/result/simple_s.arc::sysmsg0_br.bmd",
+   "sha256": "2fb3f1cd5abf624b77258d4ab44ebacb",
+   "size": 3168,
+   "dialogs": 29,
+   "clean": 29,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "battle/result/simple_s.arc::sysmsg1_br.bmd",
+   "sha256": "4b8fb79436fd2400c4acba4ef63d4f23",
+   "size": 1600,
+   "dialogs": 11,
+   "clean": 11,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "battle/result/simple_w.arc::sysmsg0_br.bmd",
+   "sha256": "2fb3f1cd5abf624b77258d4ab44ebacb",
+   "size": 3168,
+   "dialogs": 29,
+   "clean": 29,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "battle/result/simple_w.arc::sysmsg1_br.bmd",
+   "sha256": "4b8fb79436fd2400c4acba4ef63d4f23",
+   "size": 1600,
+   "dialogs": 11,
+   "clean": 11,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "camp/skladd.arc::msg_ps_skill.bmd",
+   "sha256": "74d129a0a0525e91d44d9ac15b092b40",
+   "size": 832,
+   "dialogs": 8,
+   "clean": 8,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "camp/skladd.arc::msg_support_skill.bmd",
+   "sha256": "bdc4d360e74f22c55d62d21a7ddaff46",
+   "size": 1600,
+   "dialogs": 11,
+   "clean": 11,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "camp/skladdex.arc::msg_ps_skill.bmd",
+   "sha256": "74d129a0a0525e91d44d9ac15b092b40",
+   "size": 832,
+   "dialogs": 8,
+   "clean": 8,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "commu/msg_poem.bmd",
+   "sha256": "e008ce6ac368e7317e72c8cf1bba73ea",
+   "size": 8640,
+   "dialogs": 21,
+   "clean": 0,
+   "neutralised": 21,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e090_001a.bf::msg3",
+   "sha256": "f9871103958ed09a734ef791c559b39d",
+   "size": 282,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e102_001a.bf::msg3",
+   "sha256": "39102728695ff03aa9d550fad475b9a5",
+   "size": 170,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e174_001a.bf::msg3",
+   "sha256": "2265384259feeeb8f41297a1a646b00b",
+   "size": 299,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e176_001a.bf::msg3",
+   "sha256": "c5377c5a724cca952b5c20268d2a7dcf",
+   "size": 1506,
+   "dialogs": 8,
+   "clean": 8,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e204_001a.bf::msg3",
+   "sha256": "54e5803d2c18662bcc106ce7c1a27d60",
+   "size": 1047,
+   "dialogs": 7,
+   "clean": 7,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e226_500a.bf::msg3",
+   "sha256": "b4c19ea473c706e4d8ae5976305adae4",
+   "size": 403,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e226_505a.bf::msg3",
+   "sha256": "b17bc9db06c9cda034ebfffa53033e37",
+   "size": 311,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e228_001a.bf::msg3",
+   "sha256": "75d2772f45f32471a36d2b331df0d88e",
+   "size": 412,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e280_001a.bf::msg3",
+   "sha256": "d950d35805e8bdc136020b5a2d665708",
+   "size": 695,
+   "dialogs": 4,
+   "clean": 4,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e285_510a.bf::msg3",
+   "sha256": "8c622369e8052d791ce00ea5d147e5b1",
+   "size": 440,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e331_001a.bf::msg3",
+   "sha256": "b28f53958386f5c70f1718326de1cc51",
+   "size": 231,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e336_001a.bf::msg3",
+   "sha256": "ec373adcf42e1285e7820a498e9b1550",
+   "size": 416,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e337_001a.bf::msg3",
+   "sha256": "aaa25eac705751ab2ba750d11cfc6d86",
+   "size": 223,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e340_501a.bf::msg3",
+   "sha256": "e83abb0ab3c3867bf1cfd711a27df61a",
+   "size": 303,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e343_001a.bf::msg3",
+   "sha256": "ca00f35eae7b1c56b5283ed272673125",
+   "size": 712,
+   "dialogs": 4,
+   "clean": 4,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e390_001a.bf::msg3",
+   "sha256": "35d7582fb7ecae373dda1d11d1b50e55",
+   "size": 469,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e399_001a.bf::msg3",
+   "sha256": "ab9229bc635aaa91ae36693e2ce5c3ff",
+   "size": 7075,
+   "dialogs": 24,
+   "clean": 24,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e425_001a.bf::msg3",
+   "sha256": "39b4951b300adf965516bbe4c55db617",
+   "size": 287,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e441_500a.bf::msg3",
+   "sha256": "5d05ba1e8bcd6c7b022da177122025ad",
+   "size": 5070,
+   "dialogs": 23,
+   "clean": 14,
+   "neutralised": 9,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e444_500a.bf::msg3",
+   "sha256": "0aff6690954656d3a2e77c5315a6a1fb",
+   "size": 4685,
+   "dialogs": 32,
+   "clean": 32,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e448_505a.bf::msg3",
+   "sha256": "4cfbf117d838a3a5452bea6d72ce2345",
+   "size": 953,
+   "dialogs": 7,
+   "clean": 0,
+   "neutralised": 0,
+   "refused": 7,
+   "reasons": {
+    "glyph>=504": 7
+   }
+  },
+  {
+   "path": "event_data/script/e450_003a.bf::msg3",
+   "sha256": "ff84024af26a8d86c94bde42a589643f",
+   "size": 110,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e451_501a.bf::msg3",
+   "sha256": "5d2af8fb47da7972975c31a0230aeef8",
+   "size": 5873,
+   "dialogs": 38,
+   "clean": 0,
+   "neutralised": 0,
+   "refused": 38,
+   "reasons": {
+    "glyph>=504": 36,
+    "speaker-text": 2
+   }
+  },
+  {
+   "path": "event_data/script/e453_500a.bf::msg3",
+   "sha256": "2afbb06e6be1754183c836971b431979",
+   "size": 6387,
+   "dialogs": 40,
+   "clean": 40,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e455_504a.bf::msg3",
+   "sha256": "1b11ca3ee21ff58ac5c61919b49ff121",
+   "size": 231,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e458_500a.bf::msg3",
+   "sha256": "a48d04ec3a4de3b96129aba4b1e64aeb",
+   "size": 4056,
+   "dialogs": 32,
+   "clean": 32,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e459_504a.bf::msg3",
+   "sha256": "17d0396e5dab2e05e53dc47ddfbd0a3e",
+   "size": 10869,
+   "dialogs": 60,
+   "clean": 35,
+   "neutralised": 0,
+   "refused": 25,
+   "reasons": {
+    "glyph>=504": 25
+   }
+  },
+  {
+   "path": "event_data/script/e491_500a.bf::msg3",
+   "sha256": "5754102af3045eabd9db3976e79bcb1b",
+   "size": 5361,
+   "dialogs": 31,
+   "clean": 27,
+   "neutralised": 4,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e520_010a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e520_020a.bf::msg3",
+   "sha256": "f5bf4a2f4aef6fcf55a9cba6aecbd118",
+   "size": 507,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e520_050a.bf::msg3",
+   "sha256": "683272b486642d827fdd0db18c4ec91a",
+   "size": 249,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e520_060a.bf::msg3",
+   "sha256": "702a169a5f69ebef0aaabf5a158f5b17",
+   "size": 154,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e520_081a.bf::msg3",
+   "sha256": "d5a508844cdb2afff1ba1f5da1023927",
+   "size": 258,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e520_100a.bf::msg3",
+   "sha256": "d594f8af749855809e193bae5aeda9c4",
+   "size": 162,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e530_010a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e530_020a.bf::msg3",
+   "sha256": "f5bf4a2f4aef6fcf55a9cba6aecbd118",
+   "size": 507,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e530_061a.bf::msg3",
+   "sha256": "702a169a5f69ebef0aaabf5a158f5b17",
+   "size": 154,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e530_071a.bf::msg3",
+   "sha256": "b3198d2e1239382cf50eb9b51dfe748b",
+   "size": 146,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e530_080a.bf::msg3",
+   "sha256": "86f72b1cf07bafad531f18f1255e1394",
+   "size": 362,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e530_090a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e540_010a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e540_020a.bf::msg3",
+   "sha256": "2adebe86accf244cec2ab32bb473caff",
+   "size": 1095,
+   "dialogs": 6,
+   "clean": 6,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e540_030a.bf::msg3",
+   "sha256": "b3198d2e1239382cf50eb9b51dfe748b",
+   "size": 146,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e540_031a.bf::msg3",
+   "sha256": "69c3c74770143908d5b89c240fecc725",
+   "size": 150,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e540_040a.bf::msg3",
+   "sha256": "b3198d2e1239382cf50eb9b51dfe748b",
+   "size": 146,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e540_041a.bf::msg3",
+   "sha256": "b3198d2e1239382cf50eb9b51dfe748b",
+   "size": 146,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e540_050a.bf::msg3",
+   "sha256": "bff513018b08e85a701a76b8adb48006",
+   "size": 285,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e540_060a.bf::msg3",
+   "sha256": "69c3c74770143908d5b89c240fecc725",
+   "size": 150,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e540_070a.bf::msg3",
+   "sha256": "7117c307dbb2c292356ca6510a8a2afa",
+   "size": 253,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e540_080a.bf::msg3",
+   "sha256": "0d1ff2dd4832aa7f4a13092c54de4cd3",
+   "size": 359,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e540_081a.bf::msg3",
+   "sha256": "b3198d2e1239382cf50eb9b51dfe748b",
+   "size": 146,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e540_082a.bf::msg3",
+   "sha256": "14f90dd7371fe366b5d920e8321343ec",
+   "size": 364,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e540_090a.bf::msg3",
+   "sha256": "a983a1189d415515175567a8cff654f5",
+   "size": 362,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e550_020a.bf::msg3",
+   "sha256": "f5bf4a2f4aef6fcf55a9cba6aecbd118",
+   "size": 507,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e550_070a.bf::msg3",
+   "sha256": "e30ea7c208bfc3c03a241592dd0f98c7",
+   "size": 257,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e550_090a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e560_010a.bf::msg3",
+   "sha256": "b3198d2e1239382cf50eb9b51dfe748b",
+   "size": 146,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e560_020a.bf::msg3",
+   "sha256": "f5bf4a2f4aef6fcf55a9cba6aecbd118",
+   "size": 507,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e560_030a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e560_040a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e560_050a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e560_060a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e560_070a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e560_080a.bf::msg3",
+   "sha256": "b3198d2e1239382cf50eb9b51dfe748b",
+   "size": 146,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e560_090a.bf::msg3",
+   "sha256": "97df6d89a17210b99a6e1051508845d6",
+   "size": 166,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e560_100a.bf::msg3",
+   "sha256": "86546ec01ff0798e5662d42d7be860c4",
+   "size": 326,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e560_500a.bf::msg3",
+   "sha256": "2b31266b5224635c915cd083699f8966",
+   "size": 279,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e570_005a.bf::msg3",
+   "sha256": "426b6b6aac3e8d156030cc78ae5420c2",
+   "size": 306,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e570_010a.bf::msg3",
+   "sha256": "426b6b6aac3e8d156030cc78ae5420c2",
+   "size": 306,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e570_020a.bf::msg3",
+   "sha256": "c9b87d319f42fb9971b5554055aba290",
+   "size": 765,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e570_030a.bf::msg3",
+   "sha256": "6d7c6f272342f17f575d5bc3aa9338c9",
+   "size": 237,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e570_031a.bf::msg3",
+   "sha256": "88f6fc7b5dda373aee6d573fff48c7d2",
+   "size": 179,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e570_040a.bf::msg3",
+   "sha256": "6d7c6f272342f17f575d5bc3aa9338c9",
+   "size": 237,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e570_041a.bf::msg3",
+   "sha256": "88f6fc7b5dda373aee6d573fff48c7d2",
+   "size": 179,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e570_050a.bf::msg3",
+   "sha256": "14cc0cccad4ce220f4baab1685b0a164",
+   "size": 412,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e570_060a.bf::msg3",
+   "sha256": "6d7c6f272342f17f575d5bc3aa9338c9",
+   "size": 237,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e570_061a.bf::msg3",
+   "sha256": "88f6fc7b5dda373aee6d573fff48c7d2",
+   "size": 179,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e570_070a.bf::msg3",
+   "sha256": "426b6b6aac3e8d156030cc78ae5420c2",
+   "size": 306,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e570_080a.bf::msg3",
+   "sha256": "426b6b6aac3e8d156030cc78ae5420c2",
+   "size": 306,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e570_090a.bf::msg3",
+   "sha256": "426b6b6aac3e8d156030cc78ae5420c2",
+   "size": 306,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e570_100a.bf::msg3",
+   "sha256": "6d7c6f272342f17f575d5bc3aa9338c9",
+   "size": 237,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e570_101a.bf::msg3",
+   "sha256": "88f6fc7b5dda373aee6d573fff48c7d2",
+   "size": 179,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e580_020a.bf::msg3",
+   "sha256": "f5bf4a2f4aef6fcf55a9cba6aecbd118",
+   "size": 507,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e580_030a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e580_031a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e580_040a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e580_050a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e580_070a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e580_080a.bf::msg3",
+   "sha256": "51c29f1fab3afef19c2c64ee5a988e3d",
+   "size": 351,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e580_090a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e590_010a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e590_020a.bf::msg3",
+   "sha256": "f5bf4a2f4aef6fcf55a9cba6aecbd118",
+   "size": 507,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e590_030a.bf::msg3",
+   "sha256": "b3198d2e1239382cf50eb9b51dfe748b",
+   "size": 146,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e590_035a.bf::msg3",
+   "sha256": "b3198d2e1239382cf50eb9b51dfe748b",
+   "size": 146,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e590_040a.bf::msg3",
+   "sha256": "b3198d2e1239382cf50eb9b51dfe748b",
+   "size": 146,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e590_045a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e590_070a.bf::msg3",
+   "sha256": "b3198d2e1239382cf50eb9b51dfe748b",
+   "size": 146,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e590_080a.bf::msg3",
+   "sha256": "b3198d2e1239382cf50eb9b51dfe748b",
+   "size": 146,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e590_090a.bf::msg3",
+   "sha256": "9b4cc8725d078d9d8ec2d08e5b69474b",
+   "size": 313,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e600_001a.bf::msg3",
+   "sha256": "b662fdd8772c176faf1494d513f59ef9",
+   "size": 4399,
+   "dialogs": 27,
+   "clean": 18,
+   "neutralised": 0,
+   "refused": 9,
+   "reasons": {
+    "glyph>=504": 9
+   }
+  },
+  {
+   "path": "event_data/script/e600_002a.bf::msg3",
+   "sha256": "68dba2d8b9f8b69ac427dcf04d175cea",
+   "size": 1705,
+   "dialogs": 12,
+   "clean": 12,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e600_011a.bf::msg3",
+   "sha256": "22fd07bedba52c36f82afbd0440c2dc8",
+   "size": 268,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e600_012a.bf::msg3",
+   "sha256": "67f5f33d4b963ad51e03ec357fc37051",
+   "size": 270,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e610_020a.bf::msg3",
+   "sha256": "0476e1ce15926bb6ef367cd5e8a3f0b1",
+   "size": 610,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e610_041a.bf::msg3",
+   "sha256": "702a169a5f69ebef0aaabf5a158f5b17",
+   "size": 154,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e610_052a.bf::msg3",
+   "sha256": "702a169a5f69ebef0aaabf5a158f5b17",
+   "size": 154,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e610_081a.bf::msg3",
+   "sha256": "8dbbff03ae359a10be1c775592cfb7f7",
+   "size": 362,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e620_020a.bf::msg3",
+   "sha256": "f5bf4a2f4aef6fcf55a9cba6aecbd118",
+   "size": 507,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e620_070a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e620_071a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e620_081a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e620_110a.bf::msg3",
+   "sha256": "0db6c80e375e719f63a993d885ae6aec",
+   "size": 388,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e630_001a.bf::msg3",
+   "sha256": "5ce4d8bc8f60a3c1529186a056da7376",
+   "size": 2424,
+   "dialogs": 10,
+   "clean": 10,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e630_020a.bf::msg3",
+   "sha256": "f5bf4a2f4aef6fcf55a9cba6aecbd118",
+   "size": 507,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e630_050a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e630_051a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e630_060a.bf::msg3",
+   "sha256": "702a169a5f69ebef0aaabf5a158f5b17",
+   "size": 154,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e630_110a.bf::msg3",
+   "sha256": "c0789d92920a2bb8c0ea187134ed00f4",
+   "size": 384,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e640_020a.bf::msg3",
+   "sha256": "f5bf4a2f4aef6fcf55a9cba6aecbd118",
+   "size": 507,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e640_030a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e640_040a.bf::msg3",
+   "sha256": "683272b486642d827fdd0db18c4ec91a",
+   "size": 249,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e640_050a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e640_060a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e640_070a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e640_090a.bf::msg3",
+   "sha256": "702a169a5f69ebef0aaabf5a158f5b17",
+   "size": 154,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e650_020a.bf::msg3",
+   "sha256": "f5bf4a2f4aef6fcf55a9cba6aecbd118",
+   "size": 507,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e650_030a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e650_040a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e650_050a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e650_080a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e650_090a.bf::msg3",
+   "sha256": "735331c7486093ce4a5a6fe364c7d013",
+   "size": 122,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e660_001a.bf::msg3",
+   "sha256": "09629911b11015f21e677efae591bb33",
+   "size": 8328,
+   "dialogs": 10,
+   "clean": 10,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e660_010a.bf::msg3",
+   "sha256": "3c0b23a2892811cc659a3aff9217bf89",
+   "size": 515,
+   "dialogs": 4,
+   "clean": 4,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e670_021a.bf::msg3",
+   "sha256": "f5bf4a2f4aef6fcf55a9cba6aecbd118",
+   "size": 507,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e670_062a.bf::msg3",
+   "sha256": "44343857101e31c84699e47c299f383d",
+   "size": 457,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e675_100a.bf::msg3",
+   "sha256": "eacaecda70068ca8e1f28f1fcfd1746f",
+   "size": 281,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e680_010a.bf::msg3",
+   "sha256": "4c9a084388265f690802f1b738a9afe2",
+   "size": 576,
+   "dialogs": 5,
+   "clean": 5,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e680_020a.bf::msg3",
+   "sha256": "8cbfec3ab669937268f9f73ddc564ee3",
+   "size": 1141,
+   "dialogs": 7,
+   "clean": 7,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e680_030a.bf::msg3",
+   "sha256": "4dd949884e395d0f57d50943171d2c38",
+   "size": 478,
+   "dialogs": 4,
+   "clean": 4,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e680_040a.bf::msg3",
+   "sha256": "0382c5947c19b99566764fca49350698",
+   "size": 576,
+   "dialogs": 5,
+   "clean": 5,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e680_050a.bf::msg3",
+   "sha256": "dcc9119abf86c38cbe23ea4ceac0351d",
+   "size": 584,
+   "dialogs": 5,
+   "clean": 5,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e680_060a.bf::msg3",
+   "sha256": "4dd949884e395d0f57d50943171d2c38",
+   "size": 478,
+   "dialogs": 4,
+   "clean": 4,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e680_070a.bf::msg3",
+   "sha256": "4dd949884e395d0f57d50943171d2c38",
+   "size": 478,
+   "dialogs": 4,
+   "clean": 4,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e680_080a.bf::msg3",
+   "sha256": "4b29b450c9d63196ce0e172d51809681",
+   "size": 694,
+   "dialogs": 6,
+   "clean": 6,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e680_090a.bf::msg3",
+   "sha256": "3c1c4a66292f544717167aa693eec110",
+   "size": 474,
+   "dialogs": 4,
+   "clean": 4,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e680_095a.bf::msg3",
+   "sha256": "3c1c4a66292f544717167aa693eec110",
+   "size": 474,
+   "dialogs": 4,
+   "clean": 4,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e680_100a.bf::msg3",
+   "sha256": "4dd949884e395d0f57d50943171d2c38",
+   "size": 478,
+   "dialogs": 4,
+   "clean": 4,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e700_010a.bf::msg3",
+   "sha256": "b3198d2e1239382cf50eb9b51dfe748b",
+   "size": 146,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e700_020a.bf::msg3",
+   "sha256": "f5bf4a2f4aef6fcf55a9cba6aecbd118",
+   "size": 507,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e700_100a.bf::msg3",
+   "sha256": "c4094f1bf6ca9650d12d0884803e8eb1",
+   "size": 322,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e700_101a.bf::msg3",
+   "sha256": "b3198d2e1239382cf50eb9b51dfe748b",
+   "size": 146,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e710_002a.bf::msg3",
+   "sha256": "6ee266fce737a4ad9d27c6948abb9932",
+   "size": 3364,
+   "dialogs": 15,
+   "clean": 15,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e710_003a.bf::msg3",
+   "sha256": "81cf30ffdd4d5b2462058e90164bab2a",
+   "size": 2665,
+   "dialogs": 12,
+   "clean": 12,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e710_010a.bf::msg3",
+   "sha256": "b3198d2e1239382cf50eb9b51dfe748b",
+   "size": 146,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e710_020a.bf::msg3",
+   "sha256": "84511dae90876d49c3ab942d502ec76c",
+   "size": 614,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e710_040a.bf::msg3",
+   "sha256": "b3198d2e1239382cf50eb9b51dfe748b",
+   "size": 146,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e710_041a.bf::msg3",
+   "sha256": "811ee1a08b8aef3d51c928cf77f36ffd",
+   "size": 372,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e710_050a.bf::msg3",
+   "sha256": "702a169a5f69ebef0aaabf5a158f5b17",
+   "size": 154,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e710_070a.bf::msg3",
+   "sha256": "b3198d2e1239382cf50eb9b51dfe748b",
+   "size": 146,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e710_081a.bf::msg3",
+   "sha256": "7450f257e135338ba2c9974271be9cbd",
+   "size": 621,
+   "dialogs": 5,
+   "clean": 5,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e710_090a.bf::msg3",
+   "sha256": "b3198d2e1239382cf50eb9b51dfe748b",
+   "size": 146,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e720_005a.bf::msg3",
+   "sha256": "f3ba88e0f559cfcd5662cfd538de01a0",
+   "size": 285,
+   "dialogs": 2,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "event_data/script/e720_010a.bf::msg3",
+   "sha256": "489407c15aaf01cfc280e8f97612a862",
+   "size": 294,
+   "dialogs": 2,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "event_data/script/e720_011a.bf::msg3",
+   "sha256": "1703205ba817b67fc7c202970d532f3e",
+   "size": 159,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e720_020a.bf::msg3",
+   "sha256": "2e3bef7ce7d845b130e2af9dd893a050",
+   "size": 753,
+   "dialogs": 3,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "event_data/script/e720_030a.bf::msg3",
+   "sha256": "489407c15aaf01cfc280e8f97612a862",
+   "size": 294,
+   "dialogs": 2,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "event_data/script/e720_040a.bf::msg3",
+   "sha256": "f3ba88e0f559cfcd5662cfd538de01a0",
+   "size": 285,
+   "dialogs": 2,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "event_data/script/e720_050a.bf::msg3",
+   "sha256": "1a515340e39523215c4d897f2b582702",
+   "size": 395,
+   "dialogs": 3,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "event_data/script/e720_051a.bf::msg3",
+   "sha256": "1703205ba817b67fc7c202970d532f3e",
+   "size": 159,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e720_060a.bf::msg3",
+   "sha256": "f3ba88e0f559cfcd5662cfd538de01a0",
+   "size": 285,
+   "dialogs": 2,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "event_data/script/e720_061a.bf::msg3",
+   "sha256": "1703205ba817b67fc7c202970d532f3e",
+   "size": 159,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e720_070a.bf::msg3",
+   "sha256": "f3ba88e0f559cfcd5662cfd538de01a0",
+   "size": 285,
+   "dialogs": 2,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "event_data/script/e720_071a.bf::msg3",
+   "sha256": "1703205ba817b67fc7c202970d532f3e",
+   "size": 159,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e720_080a.bf::msg3",
+   "sha256": "f3ba88e0f559cfcd5662cfd538de01a0",
+   "size": 285,
+   "dialogs": 2,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "event_data/script/e720_081a.bf::msg3",
+   "sha256": "1703205ba817b67fc7c202970d532f3e",
+   "size": 159,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e720_090a.bf::msg3",
+   "sha256": "f3ba88e0f559cfcd5662cfd538de01a0",
+   "size": 285,
+   "dialogs": 2,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "event_data/script/e720_100a.bf::msg3",
+   "sha256": "f3ba88e0f559cfcd5662cfd538de01a0",
+   "size": 285,
+   "dialogs": 2,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "event_data/script/e720_110a.bf::msg3",
+   "sha256": "489407c15aaf01cfc280e8f97612a862",
+   "size": 294,
+   "dialogs": 2,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "event_data/script/e740_580a.bf::msg3",
+   "sha256": "95098e9a4951a523866be404e3e0970c",
+   "size": 194,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e810_002a.bf::msg3",
+   "sha256": "dde73639910584f7068e08bd2f092a3e",
+   "size": 19469,
+   "dialogs": 117,
+   "clean": 117,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e810_003a.bf::msg3",
+   "sha256": "153b74a826292c2071e0569c00424b84",
+   "size": 2280,
+   "dialogs": 13,
+   "clean": 9,
+   "neutralised": 0,
+   "refused": 4,
+   "reasons": {
+    "glyph>=504": 4
+   }
+  },
+  {
+   "path": "event_data/script/e830_011a.bf::msg3",
+   "sha256": "d29d6acd58414fb88818cf65cb95c2e3",
+   "size": 4019,
+   "dialogs": 30,
+   "clean": 30,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e830_012a.bf::msg3",
+   "sha256": "aa35ae4f9d399623b54707d9541ed603",
+   "size": 3634,
+   "dialogs": 27,
+   "clean": 27,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e830_013a.bf::msg3",
+   "sha256": "7030c27b8e8923a5a57249f036a0c5b6",
+   "size": 1070,
+   "dialogs": 8,
+   "clean": 8,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e830_014a.bf::msg3",
+   "sha256": "6bbaf93c447fe79f91fdcc0bdacfe695",
+   "size": 5405,
+   "dialogs": 54,
+   "clean": 54,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e830_514a.bf::msg3",
+   "sha256": "674e5cd372ffc74e6365b0ada2a987f6",
+   "size": 6345,
+   "dialogs": 64,
+   "clean": 64,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e840_017a.bf::msg3",
+   "sha256": "dac6699c01f2c1ed96654226bd4a334f",
+   "size": 380,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e840_018a.bf::msg3",
+   "sha256": "39f4dcd9810c4307f5ad1e9b62d3d5d3",
+   "size": 384,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e840_019a.bf::msg3",
+   "sha256": "39f4dcd9810c4307f5ad1e9b62d3d5d3",
+   "size": 384,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e840_020a.bf::msg3",
+   "sha256": "39f4dcd9810c4307f5ad1e9b62d3d5d3",
+   "size": 384,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e840_028a.bf::msg3",
+   "sha256": "39f4dcd9810c4307f5ad1e9b62d3d5d3",
+   "size": 384,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e840_152a.bf::msg3",
+   "sha256": "6dad9e379bd0bdd86078eae6d130ffbb",
+   "size": 175,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e840_153a.bf::msg3",
+   "sha256": "6dad9e379bd0bdd86078eae6d130ffbb",
+   "size": 175,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e840_154a.bf::msg3",
+   "sha256": "6dad9e379bd0bdd86078eae6d130ffbb",
+   "size": 175,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e840_155a.bf::msg3",
+   "sha256": "6dad9e379bd0bdd86078eae6d130ffbb",
+   "size": 175,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e840_156a.bf::msg3",
+   "sha256": "6dad9e379bd0bdd86078eae6d130ffbb",
+   "size": 175,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e840_158a.bf::msg3",
+   "sha256": "6dad9e379bd0bdd86078eae6d130ffbb",
+   "size": 175,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e840_159a.bf::msg3",
+   "sha256": "6dad9e379bd0bdd86078eae6d130ffbb",
+   "size": 175,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e840_161a.bf::msg3",
+   "sha256": "6dad9e379bd0bdd86078eae6d130ffbb",
+   "size": 175,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e840_164a.bf::msg3",
+   "sha256": "6dad9e379bd0bdd86078eae6d130ffbb",
+   "size": 175,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e840_167a.bf::msg3",
+   "sha256": "6dad9e379bd0bdd86078eae6d130ffbb",
+   "size": 175,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e840_510a.bf::msg3",
+   "sha256": "81044deecdaf34696b51ce4fa036243f",
+   "size": 374,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e840_520a.bf::msg3",
+   "sha256": "a6a6fa9679bc73d4e1a76250da336f56",
+   "size": 370,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e845_500a.bf::msg3",
+   "sha256": "0bc78b9f43559ada0837b9d51cb75dc2",
+   "size": 47611,
+   "dialogs": 244,
+   "clean": 110,
+   "neutralised": 134,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e845_501a.bf::msg3",
+   "sha256": "25faa41d8f1cc6befda2cb74099fecde",
+   "size": 59132,
+   "dialogs": 300,
+   "clean": 147,
+   "neutralised": 153,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e845_502a.bf::msg3",
+   "sha256": "3672f96e24761e795ac2cc740fcbc9de",
+   "size": 58611,
+   "dialogs": 276,
+   "clean": 133,
+   "neutralised": 143,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e845_503a.bf::msg3",
+   "sha256": "7b60373b28cbb9c661c5339eb988b24a",
+   "size": 38552,
+   "dialogs": 205,
+   "clean": 100,
+   "neutralised": 105,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e845_504a.bf::msg3",
+   "sha256": "ed36e6e994429c76bd8d5c3ba1a068e6",
+   "size": 42111,
+   "dialogs": 213,
+   "clean": 109,
+   "neutralised": 104,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e845_505a.bf::msg3",
+   "sha256": "b7d1e9970844aec457e4e5973d150273",
+   "size": 28840,
+   "dialogs": 132,
+   "clean": 69,
+   "neutralised": 63,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e845_506a.bf::msg3",
+   "sha256": "fe031db52274f900219b49e5f902b883",
+   "size": 26941,
+   "dialogs": 140,
+   "clean": 70,
+   "neutralised": 70,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e845_507a.bf::msg3",
+   "sha256": "2927858ef7f1466001bd02fbcdd4d77d",
+   "size": 29925,
+   "dialogs": 159,
+   "clean": 84,
+   "neutralised": 75,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e845_508a.bf::msg3",
+   "sha256": "a73ab6659b1f0bb8228cdbaff2d66f42",
+   "size": 98885,
+   "dialogs": 488,
+   "clean": 271,
+   "neutralised": 217,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e845_509a.bf::msg3",
+   "sha256": "f76d8c397680a2f45edf893963b62c7b",
+   "size": 40625,
+   "dialogs": 198,
+   "clean": 108,
+   "neutralised": 90,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e845_510a.bf::msg3",
+   "sha256": "5b877196ace8c7549cc0b80d4797cbe0",
+   "size": 25701,
+   "dialogs": 132,
+   "clean": 67,
+   "neutralised": 65,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e845_511a.bf::msg3",
+   "sha256": "a30f141936c94b8975341763a261ad27",
+   "size": 120318,
+   "dialogs": 553,
+   "clean": 273,
+   "neutralised": 280,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e850_001a.bf::msg3",
+   "sha256": "55172c73efb10ff6e3f60bf778ea4d01",
+   "size": 351,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e850_002a.bf::msg3",
+   "sha256": "55172c73efb10ff6e3f60bf778ea4d01",
+   "size": 351,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e850_003a.bf::msg3",
+   "sha256": "55172c73efb10ff6e3f60bf778ea4d01",
+   "size": 351,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e850_004a.bf::msg3",
+   "sha256": "55172c73efb10ff6e3f60bf778ea4d01",
+   "size": 351,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e850_005a.bf::msg3",
+   "sha256": "55172c73efb10ff6e3f60bf778ea4d01",
+   "size": 351,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e850_006a.bf::msg3",
+   "sha256": "55172c73efb10ff6e3f60bf778ea4d01",
+   "size": 351,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e850_007a.bf::msg3",
+   "sha256": "654b749b79dcfa3e0918f6ce28c24552",
+   "size": 945,
+   "dialogs": 6,
+   "clean": 6,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e850_008a.bf::msg3",
+   "sha256": "55172c73efb10ff6e3f60bf778ea4d01",
+   "size": 351,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e850_009a.bf::msg3",
+   "sha256": "9956cdf4cfdd72996ddedbc49c1cf878",
+   "size": 343,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e850_010a.bf::msg3",
+   "sha256": "849928f976f6ba3d142c5634c489989b",
+   "size": 347,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e850_011a.bf::msg3",
+   "sha256": "4602669e24967e35388298dc6b22e095",
+   "size": 347,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e850_012a.bf::msg3",
+   "sha256": "55172c73efb10ff6e3f60bf778ea4d01",
+   "size": 351,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e850_013a.bf::msg3",
+   "sha256": "55172c73efb10ff6e3f60bf778ea4d01",
+   "size": 351,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e850_014a.bf::msg3",
+   "sha256": "36403a665e224106af63d32a1f09b051",
+   "size": 941,
+   "dialogs": 6,
+   "clean": 6,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e850_015a.bf::msg3",
+   "sha256": "55172c73efb10ff6e3f60bf778ea4d01",
+   "size": 351,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e850_016a.bf::msg3",
+   "sha256": "1a634e8f236baa2cc7cd475eca66c1c8",
+   "size": 1535,
+   "dialogs": 10,
+   "clean": 10,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e850_065a.bf::msg3",
+   "sha256": "6992db8f43351c6751ad540c5e9551a1",
+   "size": 894,
+   "dialogs": 10,
+   "clean": 10,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e850_081a.bf::msg3",
+   "sha256": "6992db8f43351c6751ad540c5e9551a1",
+   "size": 894,
+   "dialogs": 10,
+   "clean": 10,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e860_023a.bf::msg3",
+   "sha256": "b8eac307dc97a2a580405d8e9f2a704a",
+   "size": 912,
+   "dialogs": 6,
+   "clean": 4,
+   "neutralised": 0,
+   "refused": 2,
+   "reasons": {
+    "glyph>=504": 2
+   }
+  },
+  {
+   "path": "event_data/script/e860_032a.bf::msg3",
+   "sha256": "44a62e588eca1a68123414ebb52614ff",
+   "size": 368,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e860_033a.bf::msg3",
+   "sha256": "2c2a523b2ef5918941775d2d3ae8b65e",
+   "size": 1566,
+   "dialogs": 12,
+   "clean": 12,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e860_034a.bf::msg3",
+   "sha256": "a19ba6b1b7f43af5aeb62ed4f0e9105f",
+   "size": 16353,
+   "dialogs": 82,
+   "clean": 65,
+   "neutralised": 0,
+   "refused": 17,
+   "reasons": {
+    "glyph>=504": 17
+   }
+  },
+  {
+   "path": "event_data/script/e860_065a.bf::msg3",
+   "sha256": "15bb5e354d07786eee8271dcca4621d2",
+   "size": 4988,
+   "dialogs": 22,
+   "clean": 20,
+   "neutralised": 0,
+   "refused": 2,
+   "reasons": {
+    "glyph>=504": 2
+   }
+  },
+  {
+   "path": "event_data/script/e860_073a.bf::msg3",
+   "sha256": "31234cc7cb31dd0857da7f89c63cc7c3",
+   "size": 384,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e860_074a.bf::msg3",
+   "sha256": "b23777010c51baa85545cb2c8cf94b79",
+   "size": 11871,
+   "dialogs": 70,
+   "clean": 70,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e860_082a.bf::msg3",
+   "sha256": "ec17686b25275a7724b32a1467f5885c",
+   "size": 4235,
+   "dialogs": 32,
+   "clean": 32,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e860_500a.bf::msg3",
+   "sha256": "c60f3c0619cf9854347fcb22b4c7f487",
+   "size": 24679,
+   "dialogs": 167,
+   "clean": 122,
+   "neutralised": 0,
+   "refused": 45,
+   "reasons": {
+    "glyph>=504": 42,
+    "F4AD:operand-domain": 1,
+    "speaker-text": 2
+   }
+  },
+  {
+   "path": "event_data/script/e860_501a.bf::msg3",
+   "sha256": "c20c41d9dd4ae89065c91c144b9390c7",
+   "size": 34548,
+   "dialogs": 243,
+   "clean": 199,
+   "neutralised": 0,
+   "refused": 44,
+   "reasons": {
+    "glyph>=504": 41,
+    "F4AD:operand-domain": 3
+   }
+  },
+  {
+   "path": "event_data/script/e860_502a.bf::msg3",
+   "sha256": "2eed2c647add7aaea70f2d775cbe28d0",
+   "size": 11129,
+   "dialogs": 88,
+   "clean": 18,
+   "neutralised": 0,
+   "refused": 70,
+   "reasons": {
+    "glyph>=504": 69,
+    "F4AD:operand-domain": 1
+   }
+  },
+  {
+   "path": "event_data/script/e860_503a.bf::msg3",
+   "sha256": "0ef988cd10135141a9a715de1f34cb74",
+   "size": 6731,
+   "dialogs": 61,
+   "clean": 25,
+   "neutralised": 0,
+   "refused": 36,
+   "reasons": {
+    "glyph>=504": 36
+   }
+  },
+  {
+   "path": "event_data/script/e860_510a.bf::msg3",
+   "sha256": "78f7ff02ea1f3c9308eed5c345cf7087",
+   "size": 2446,
+   "dialogs": 19,
+   "clean": 18,
+   "neutralised": 1,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e860_581a.bf::msg3",
+   "sha256": "3bc45ea849a948b99536fcff99c49bdd",
+   "size": 8878,
+   "dialogs": 33,
+   "clean": 33,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e860_582a.bf::msg3",
+   "sha256": "bb35d08b87da934df76bfdcaff635a52",
+   "size": 6349,
+   "dialogs": 42,
+   "clean": 42,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e860_583a.bf::msg3",
+   "sha256": "555e25ae702956de640c25962e3fc347",
+   "size": 4474,
+   "dialogs": 33,
+   "clean": 33,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e860_584a.bf::msg3",
+   "sha256": "895b3dfb2794a4e13deb354206d13727",
+   "size": 604,
+   "dialogs": 4,
+   "clean": 4,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e860_585a.bf::msg3",
+   "sha256": "bdaf92eac550bb662d2e720db0c332bc",
+   "size": 705,
+   "dialogs": 6,
+   "clean": 6,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e860_586a.bf::msg3",
+   "sha256": "ebd5f9821e31a03e4d92dc642b19b716",
+   "size": 6322,
+   "dialogs": 40,
+   "clean": 40,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e861_033a.bf::msg3",
+   "sha256": "be8f483c96919c50a6fb25dba66707d6",
+   "size": 2216,
+   "dialogs": 15,
+   "clean": 15,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e862_001a.bf::msg3",
+   "sha256": "e5470a442f9af21711406ad9b00804cc",
+   "size": 392,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e862_002a.bf::msg3",
+   "sha256": "e5470a442f9af21711406ad9b00804cc",
+   "size": 392,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e862_003a.bf::msg3",
+   "sha256": "e5470a442f9af21711406ad9b00804cc",
+   "size": 392,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e862_004a.bf::msg3",
+   "sha256": "e5470a442f9af21711406ad9b00804cc",
+   "size": 392,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e862_005a.bf::msg3",
+   "sha256": "e5470a442f9af21711406ad9b00804cc",
+   "size": 392,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e862_006a.bf::msg3",
+   "sha256": "e5470a442f9af21711406ad9b00804cc",
+   "size": 392,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e862_007a.bf::msg3",
+   "sha256": "e5470a442f9af21711406ad9b00804cc",
+   "size": 392,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e862_008a.bf::msg3",
+   "sha256": "e5470a442f9af21711406ad9b00804cc",
+   "size": 392,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e862_009a.bf::msg3",
+   "sha256": "e5470a442f9af21711406ad9b00804cc",
+   "size": 392,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e862_021a.bf::msg3",
+   "sha256": "b9c210a25dae00daf786c56296a6bf8d",
+   "size": 530,
+   "dialogs": 4,
+   "clean": 4,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e862_022a.bf::msg3",
+   "sha256": "9f44e059147039083fe417d5189e8b23",
+   "size": 1998,
+   "dialogs": 16,
+   "clean": 16,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e862_023a.bf::msg3",
+   "sha256": "c0f39710f22a4ab4640442dc1c328246",
+   "size": 257,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e865_033a.bf::msg3",
+   "sha256": "05e3af208be6b34f5b3036c379ef6a54",
+   "size": 4715,
+   "dialogs": 38,
+   "clean": 26,
+   "neutralised": 0,
+   "refused": 12,
+   "reasons": {
+    "glyph>=504": 12
+   }
+  },
+  {
+   "path": "event_data/script/e865_034a.bf::msg3",
+   "sha256": "9ae106c719fc63cdaf8a5f24631fcac9",
+   "size": 5282,
+   "dialogs": 38,
+   "clean": 26,
+   "neutralised": 0,
+   "refused": 12,
+   "reasons": {
+    "glyph>=504": 12
+   }
+  },
+  {
+   "path": "event_data/script/e865_035a.bf::msg3",
+   "sha256": "a04686a6e50ea58ef3e110215280e631",
+   "size": 4764,
+   "dialogs": 38,
+   "clean": 29,
+   "neutralised": 0,
+   "refused": 9,
+   "reasons": {
+    "glyph>=504": 9
+   }
+  },
+  {
+   "path": "event_data/script/e865_036a.bf::msg3",
+   "sha256": "c61a45b6bc1e09408568ff7bea89654e",
+   "size": 1023,
+   "dialogs": 7,
+   "clean": 7,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e865_037a.bf::msg3",
+   "sha256": "9df954a3de373425b009180a603959f2",
+   "size": 1270,
+   "dialogs": 9,
+   "clean": 9,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e865_102a.bf::msg3",
+   "sha256": "a7c2214ef62235e5f0ab29eaa26a5c56",
+   "size": 670,
+   "dialogs": 5,
+   "clean": 5,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e865_111a.bf::msg3",
+   "sha256": "83135826c2912dc565dfba6813567dcf",
+   "size": 604,
+   "dialogs": 5,
+   "clean": 5,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e865_118a.bf::msg3",
+   "sha256": "42ad463a111dcd09b8814e5f58eb5c67",
+   "size": 428,
+   "dialogs": 3,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "event_data/script/e865_500a.bf::msg3",
+   "sha256": "2519d77b0e6043efb7466d940f866925",
+   "size": 3409,
+   "dialogs": 23,
+   "clean": 14,
+   "neutralised": 8,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "event_data/script/e865_510a.bf::msg3",
+   "sha256": "8600ac7f1ff229bba424cbe045876d99",
+   "size": 1651,
+   "dialogs": 14,
+   "clean": 14,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e865_520a.bf::msg3",
+   "sha256": "575e7616d42162ed168571f2433c4128",
+   "size": 1135,
+   "dialogs": 6,
+   "clean": 6,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e865_521a.bf::msg3",
+   "sha256": "b10fd44f474f57d2d81a4d9dfafc3103",
+   "size": 3324,
+   "dialogs": 13,
+   "clean": 13,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e865_530a.bf::msg3",
+   "sha256": "38a9b42e59e5ee664c039d9482613c53",
+   "size": 326,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e865_541a.bf::msg3",
+   "sha256": "63b772747a8f38eadc98e3a60467b5ee",
+   "size": 1495,
+   "dialogs": 11,
+   "clean": 11,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e865_542a.bf::msg3",
+   "sha256": "b4db98351e378ee649220c36e31dddf2",
+   "size": 1503,
+   "dialogs": 11,
+   "clean": 11,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e865_543a.bf::msg3",
+   "sha256": "1b742355b13e5c2a0ae91367b1a901a9",
+   "size": 1487,
+   "dialogs": 11,
+   "clean": 11,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e865_550a.bf::msg3",
+   "sha256": "9dbc4d62828a937edadcd2ac493a9063",
+   "size": 999,
+   "dialogs": 7,
+   "clean": 6,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "event_data/script/e865_551a.bf::msg3",
+   "sha256": "9dbc4d62828a937edadcd2ac493a9063",
+   "size": 999,
+   "dialogs": 7,
+   "clean": 6,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "event_data/script/e865_552a.bf::msg3",
+   "sha256": "4be60a3fd58cbed5d9a9cf7bcf16e0b7",
+   "size": 869,
+   "dialogs": 6,
+   "clean": 6,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e865_553a.bf::msg3",
+   "sha256": "56b05b3fb310def2465d3ae6abd211c1",
+   "size": 987,
+   "dialogs": 7,
+   "clean": 7,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e865_560a.bf::msg3",
+   "sha256": "fc86979c243813b9f9f0d879b1908f4e",
+   "size": 768,
+   "dialogs": 4,
+   "clean": 0,
+   "neutralised": 0,
+   "refused": 4,
+   "reasons": {
+    "glyph>=504": 4
+   }
+  },
+  {
+   "path": "event_data/script/e865_570a.bf::msg3",
+   "sha256": "fdf8a336885bfc9e43a78fd7d41e38c9",
+   "size": 2475,
+   "dialogs": 18,
+   "clean": 18,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e871_002a.bf::msg3",
+   "sha256": "e5573f22573af7ab995be14950ae68a1",
+   "size": 178,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e871_003a.bf::msg3",
+   "sha256": "e5573f22573af7ab995be14950ae68a1",
+   "size": 178,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e871_004a.bf::msg3",
+   "sha256": "e5573f22573af7ab995be14950ae68a1",
+   "size": 178,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e872_001a.bf::msg3",
+   "sha256": "c5f18d479478076fbc3a7d0e4c11c5f5",
+   "size": 5750,
+   "dialogs": 17,
+   "clean": 17,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e880_031a.bf::msg3",
+   "sha256": "b0cc0250e5d756819f6ffdaf3dbc42a9",
+   "size": 147,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e880_032a.bf::msg3",
+   "sha256": "70ecd644d43505d17b8bbe8d622d3fbd",
+   "size": 376,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e880_033a.bf::msg3",
+   "sha256": "40c16f429e30563ab14b6a913d082315",
+   "size": 1703,
+   "dialogs": 8,
+   "clean": 8,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e880_509a.bf::msg3",
+   "sha256": "df2c02bd02182050efb4b3598484b211",
+   "size": 1317,
+   "dialogs": 12,
+   "clean": 0,
+   "neutralised": 0,
+   "refused": 12,
+   "reasons": {
+    "glyph>=504": 12
+   }
+  },
+  {
+   "path": "event_data/script/e881_500a.bf::msg3",
+   "sha256": "59b853da95422cb3bbfb5c3aa0381b49",
+   "size": 1976,
+   "dialogs": 10,
+   "clean": 10,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e881_501a.bf::msg3",
+   "sha256": "cb9f43ef3ce09bdbc024143fe10959ca",
+   "size": 1597,
+   "dialogs": 9,
+   "clean": 9,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e881_502a.bf::msg3",
+   "sha256": "7b4effeb8799c3bcf36e7321639ceda1",
+   "size": 1956,
+   "dialogs": 10,
+   "clean": 10,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e881_503a.bf::msg3",
+   "sha256": "fe364f54bcdc265ea6c17848b72ae3a4",
+   "size": 3795,
+   "dialogs": 23,
+   "clean": 23,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e883_502a.bf::msg3",
+   "sha256": "761a6b46f86bc42c7e731b9f3b848b76",
+   "size": 675,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e883_503a.bf::msg3",
+   "sha256": "7c67a66730c2eefd0de7edabca812bbf",
+   "size": 683,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e883_506a.bf::msg3",
+   "sha256": "f95021e3c5931c6378eed3be5ce7a9e0",
+   "size": 359,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e883_507a.bf::msg3",
+   "sha256": "bf10399c966be01cb73df4037e44927d",
+   "size": 659,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e883_509a.bf::msg3",
+   "sha256": "972e2b36c7203a781e1c7cda85e99aaf",
+   "size": 715,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e890_031a.bf::msg3",
+   "sha256": "d2d37c533555cebfbd8b7da9b20de23a",
+   "size": 310,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e890_035a.bf::msg3",
+   "sha256": "d2d37c533555cebfbd8b7da9b20de23a",
+   "size": 310,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e890_041a.bf::msg3",
+   "sha256": "9edc71f06a44a2f39bb6adb38b0344d1",
+   "size": 187,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e890_045a.bf::msg3",
+   "sha256": "e1bfc2cc2f52079bd1bd146c687fe8ec",
+   "size": 640,
+   "dialogs": 4,
+   "clean": 4,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e890_051a.bf::msg3",
+   "sha256": "6646ea2a112bea2115ff359c74269a51",
+   "size": 6168,
+   "dialogs": 37,
+   "clean": 37,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e890_072a.bf::msg3",
+   "sha256": "5b3ddadefa99dba23db9286afce40814",
+   "size": 347,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e890_073a.bf::msg3",
+   "sha256": "f50f7c2168aab91c1c0b671fc0aeaee4",
+   "size": 782,
+   "dialogs": 5,
+   "clean": 5,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e890_074a.bf::msg3",
+   "sha256": "459e6609c4259b902f901ea707342537",
+   "size": 770,
+   "dialogs": 5,
+   "clean": 5,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e890_111a.bf::msg3",
+   "sha256": "8100d91831614ad11f9846640faea792",
+   "size": 3942,
+   "dialogs": 34,
+   "clean": 34,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e890_134a.bf::msg3",
+   "sha256": "b1058cd8f1bc3e5857807c57cf74e3aa",
+   "size": 209,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e890_500a.bf::msg3",
+   "sha256": "9edc71f06a44a2f39bb6adb38b0344d1",
+   "size": 187,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e890_501a.bf::msg3",
+   "sha256": "9edc71f06a44a2f39bb6adb38b0344d1",
+   "size": 187,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "event_data/script/e890_502a.bf::msg3",
+   "sha256": "9edc71f06a44a2f39bb6adb38b0344d1",
+   "size": 187,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "facility/book.arc::book.bf::msg3",
+   "sha256": "b57421b5aaf89f29734a3a97a9e5b4f2",
+   "size": 505,
+   "dialogs": 3,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "facility/book.arc::msg_book.bmd",
+   "sha256": "648c7a310134d2533fff5814aca5d980",
+   "size": 1248,
+   "dialogs": 18,
+   "clean": 17,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "facility/item.arc::item.bf::msg3",
+   "sha256": "2579a2bfc548a507b751dc3215906069",
+   "size": 1402,
+   "dialogs": 7,
+   "clean": 7,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "facility/item.arc::msg_item.bmd",
+   "sha256": "14c4a3320f9a982fa23834d974073aca",
+   "size": 11616,
+   "dialogs": 52,
+   "clean": 50,
+   "neutralised": 0,
+   "refused": 2,
+   "reasons": {
+    "glyph>=504": 2
+   }
+  },
+  {
+   "path": "facility/market.arc::market.bf::msg3",
+   "sha256": "a4c00562cf8fba62510bda70709ab399",
+   "size": 142,
+   "dialogs": 1,
+   "clean": 0,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "facility/market.arc::msg_market.bmd",
+   "sha256": "94bc13b337b6d10c9347aa0499f7a6b7",
+   "size": 1280,
+   "dialogs": 18,
+   "clean": 17,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "facility/movie.arc::msg_combine_lvup.bmd",
+   "sha256": "93f5ff0eadf6895cf536f81a8594f380",
+   "size": 2400,
+   "dialogs": 20,
+   "clean": 20,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "facility/movie.arc::msg_support_skill.bmd",
+   "sha256": "bdc4d360e74f22c55d62d21a7ddaff46",
+   "size": 1600,
+   "dialogs": 11,
+   "clean": 11,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "facility/trade.arc::msg_trade.bmd",
+   "sha256": "8e4aa14719ed7b38c7df287faae1fb50",
+   "size": 9920,
+   "dialogs": 45,
+   "clean": 45,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "facility/trade.arc::trade.bf::msg3",
+   "sha256": "9513b4027d059ae4a7845e7bace45dec",
+   "size": 16484,
+   "dialogs": 61,
+   "clean": 61,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "facility/weapon.arc::msg_weapon.bmd",
+   "sha256": "756760d5815016a0a092287dddd617c9",
+   "size": 15072,
+   "dialogs": 53,
+   "clean": 53,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "facility/weapon.arc::weapon.bf::msg3",
+   "sha256": "868ce4906eb4055f5c4a2abd29f4d1c3",
+   "size": 6747,
+   "dialogs": 37,
+   "clean": 37,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd006_001.arc::f006.bf::msg3",
+   "sha256": "be7f5511a9dbf3d89b399205ce4a9c5c",
+   "size": 117582,
+   "dialogs": 657,
+   "clean": 657,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd006_001.arc::n006_001.bf::msg3",
+   "sha256": "ca232bc894722c073811805c1f214b84",
+   "size": 77578,
+   "dialogs": 316,
+   "clean": 315,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/pack/fd006_002.arc::f006.bf::msg3",
+   "sha256": "be7f5511a9dbf3d89b399205ce4a9c5c",
+   "size": 117582,
+   "dialogs": 657,
+   "clean": 657,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd006_002.arc::n006_002.bf::msg3",
+   "sha256": "320f52b4e34cc44cb913b21c2f577731",
+   "size": 57554,
+   "dialogs": 217,
+   "clean": 191,
+   "neutralised": 25,
+   "refused": 1,
+   "reasons": {
+    "speaker-text": 1
+   }
+  },
+  {
+   "path": "field/pack/fd006_003.arc::f006.bf::msg3",
+   "sha256": "be7f5511a9dbf3d89b399205ce4a9c5c",
+   "size": 117582,
+   "dialogs": 657,
+   "clean": 657,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd006_003.arc::n006_003.bf::msg3",
+   "sha256": "94455ac673e16b3013b1c00ec8c0f442",
+   "size": 50666,
+   "dialogs": 210,
+   "clean": 209,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/pack/fd006_004.arc::f006.bf::msg3",
+   "sha256": "be7f5511a9dbf3d89b399205ce4a9c5c",
+   "size": 117582,
+   "dialogs": 657,
+   "clean": 657,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd006_004.arc::n006_004.bf::msg3",
+   "sha256": "7efe9c7cdca43a90bfaf522b60e7f02f",
+   "size": 58546,
+   "dialogs": 155,
+   "clean": 155,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd006_005.arc::f006.bf::msg3",
+   "sha256": "be7f5511a9dbf3d89b399205ce4a9c5c",
+   "size": 117582,
+   "dialogs": 657,
+   "clean": 657,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd006_005.arc::n006_005.bf::msg3",
+   "sha256": "aeb87b2df8dbd105fa91e79db3066cbc",
+   "size": 54406,
+   "dialogs": 225,
+   "clean": 225,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd006_006.arc::f006.bf::msg3",
+   "sha256": "be7f5511a9dbf3d89b399205ce4a9c5c",
+   "size": 117582,
+   "dialogs": 657,
+   "clean": 657,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd006_006.arc::n006_006.bf::msg3",
+   "sha256": "f7e96ec4f4f1d36b4361f6da66a43486",
+   "size": 69595,
+   "dialogs": 277,
+   "clean": 277,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd006_007.arc::f006.bf::msg3",
+   "sha256": "be7f5511a9dbf3d89b399205ce4a9c5c",
+   "size": 117582,
+   "dialogs": 657,
+   "clean": 657,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd006_007.arc::n006_007.bf::msg3",
+   "sha256": "75bb0d47f9037ffdebc8632760b17158",
+   "size": 951,
+   "dialogs": 5,
+   "clean": 5,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd006_008.arc::f006.bf::msg3",
+   "sha256": "be7f5511a9dbf3d89b399205ce4a9c5c",
+   "size": 117582,
+   "dialogs": 657,
+   "clean": 657,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd006_008.arc::n006_008.bf::msg3",
+   "sha256": "ef2deeabadf9aa94c423fe608b0401eb",
+   "size": 130,
+   "dialogs": 1,
+   "clean": 0,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/pack/fd006_009.arc::f006.bf::msg3",
+   "sha256": "be7f5511a9dbf3d89b399205ce4a9c5c",
+   "size": 117582,
+   "dialogs": 657,
+   "clean": 657,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd006_009.arc::n006_009.bf::msg3",
+   "sha256": "ef2deeabadf9aa94c423fe608b0401eb",
+   "size": 130,
+   "dialogs": 1,
+   "clean": 0,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/pack/fd006_010.arc::f006.bf::msg3",
+   "sha256": "be7f5511a9dbf3d89b399205ce4a9c5c",
+   "size": 117582,
+   "dialogs": 657,
+   "clean": 657,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd006_010.arc::n006_010.bf::msg3",
+   "sha256": "ef2deeabadf9aa94c423fe608b0401eb",
+   "size": 130,
+   "dialogs": 1,
+   "clean": 0,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/pack/fd006_011.arc::f006.bf::msg3",
+   "sha256": "be7f5511a9dbf3d89b399205ce4a9c5c",
+   "size": 117582,
+   "dialogs": 657,
+   "clean": 657,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd006_011.arc::n006_011.bf::msg3",
+   "sha256": "302bd4c8a32d1101174bf0eb344b31dd",
+   "size": 4966,
+   "dialogs": 36,
+   "clean": 35,
+   "neutralised": 1,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd006_012.arc::f006.bf::msg3",
+   "sha256": "be7f5511a9dbf3d89b399205ce4a9c5c",
+   "size": 117582,
+   "dialogs": 657,
+   "clean": 657,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd006_012.arc::n006_012.bf::msg3",
+   "sha256": "ef2deeabadf9aa94c423fe608b0401eb",
+   "size": 130,
+   "dialogs": 1,
+   "clean": 0,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/pack/fd006_013.arc::f006.bf::msg3",
+   "sha256": "be7f5511a9dbf3d89b399205ce4a9c5c",
+   "size": 117582,
+   "dialogs": 657,
+   "clean": 657,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd006_013.arc::n006_013.bf::msg3",
+   "sha256": "ef2deeabadf9aa94c423fe608b0401eb",
+   "size": 130,
+   "dialogs": 1,
+   "clean": 0,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/pack/fd006_014.arc::f006.bf::msg3",
+   "sha256": "be7f5511a9dbf3d89b399205ce4a9c5c",
+   "size": 117582,
+   "dialogs": 657,
+   "clean": 657,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd006_014.arc::n006_014.bf::msg3",
+   "sha256": "a9c9c7d8579bf87797d84ee4ef0d7952",
+   "size": 10441,
+   "dialogs": 42,
+   "clean": 41,
+   "neutralised": 1,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd006_015.arc::f006.bf::msg3",
+   "sha256": "be7f5511a9dbf3d89b399205ce4a9c5c",
+   "size": 117582,
+   "dialogs": 657,
+   "clean": 657,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd006_015.arc::n006_015.bf::msg3",
+   "sha256": "ef2deeabadf9aa94c423fe608b0401eb",
+   "size": 130,
+   "dialogs": 1,
+   "clean": 0,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/pack/fd006_016.arc::f006.bf::msg3",
+   "sha256": "be7f5511a9dbf3d89b399205ce4a9c5c",
+   "size": 117582,
+   "dialogs": 657,
+   "clean": 657,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd006_016.arc::n006_016.bf::msg3",
+   "sha256": "b9ce53065f7181ea53452b64cd72634c",
+   "size": 3293,
+   "dialogs": 12,
+   "clean": 12,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd006_017.arc::f006.bf::msg3",
+   "sha256": "be7f5511a9dbf3d89b399205ce4a9c5c",
+   "size": 117582,
+   "dialogs": 657,
+   "clean": 657,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd007_001.arc::f007.bf::msg3",
+   "sha256": "a3a0686f0963d705b5f9a15ecc8c2e5e",
+   "size": 165793,
+   "dialogs": 1000,
+   "clean": 1000,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd007_001.arc::n007_001.bf::msg3",
+   "sha256": "4e54bd05a474091195c5b67a51c96be9",
+   "size": 20082,
+   "dialogs": 84,
+   "clean": 81,
+   "neutralised": 0,
+   "refused": 3,
+   "reasons": {
+    "glyph>=504": 3
+   }
+  },
+  {
+   "path": "field/pack/fd007_001.arc::n007_001_yoru.bf::msg3",
+   "sha256": "dbea1194362a03231ed6bd97155be228",
+   "size": 267,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd007_002.arc::f007.bf::msg3",
+   "sha256": "a3a0686f0963d705b5f9a15ecc8c2e5e",
+   "size": 165793,
+   "dialogs": 1000,
+   "clean": 1000,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd007_002.arc::n007_002.bf::msg3",
+   "sha256": "e6ef72c0df92dc49d59c3e98e72da830",
+   "size": 155,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd007_003.arc::f007.bf::msg3",
+   "sha256": "a3a0686f0963d705b5f9a15ecc8c2e5e",
+   "size": 165793,
+   "dialogs": 1000,
+   "clean": 1000,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd008_001.arc::f008.bf::msg3",
+   "sha256": "f78f7793350be24c0b115cdacd6e6633",
+   "size": 91305,
+   "dialogs": 526,
+   "clean": 526,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd008_001.arc::n008_001.bf::msg3",
+   "sha256": "e5999e7abcf14ee56eae2744de500a7e",
+   "size": 148389,
+   "dialogs": 577,
+   "clean": 552,
+   "neutralised": 0,
+   "refused": 25,
+   "reasons": {
+    "glyph>=504": 25
+   }
+  },
+  {
+   "path": "field/pack/fd008_001.arc::n008_001_yoru.bf::msg3",
+   "sha256": "3bf5bb09b462c1366423689325de856a",
+   "size": 9286,
+   "dialogs": 39,
+   "clean": 39,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd008_002.arc::f008.bf::msg3",
+   "sha256": "f78f7793350be24c0b115cdacd6e6633",
+   "size": 91305,
+   "dialogs": 526,
+   "clean": 526,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd008_002.arc::n008_002.bf::msg3",
+   "sha256": "cd66dcedc69f5ff680db7fa6605e91b4",
+   "size": 113567,
+   "dialogs": 523,
+   "clean": 523,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd008_002.arc::n008_002_yoru.bf::msg3",
+   "sha256": "ea1438815e177d395d9c57f7115668c1",
+   "size": 15674,
+   "dialogs": 85,
+   "clean": 85,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd008_003.arc::f008.bf::msg3",
+   "sha256": "f78f7793350be24c0b115cdacd6e6633",
+   "size": 91305,
+   "dialogs": 526,
+   "clean": 526,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd008_003.arc::n008_003.bf::msg3",
+   "sha256": "68f2475c454935ede90f602a7eade626",
+   "size": 123,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd008_004.arc::f008.bf::msg3",
+   "sha256": "f78f7793350be24c0b115cdacd6e6633",
+   "size": 91305,
+   "dialogs": 526,
+   "clean": 526,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd008_005.arc::f008.bf::msg3",
+   "sha256": "f78f7793350be24c0b115cdacd6e6633",
+   "size": 91305,
+   "dialogs": 526,
+   "clean": 526,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd008_006.arc::f008.bf::msg3",
+   "sha256": "f78f7793350be24c0b115cdacd6e6633",
+   "size": 91305,
+   "dialogs": 526,
+   "clean": 526,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd008_007.arc::f008.bf::msg3",
+   "sha256": "f78f7793350be24c0b115cdacd6e6633",
+   "size": 91305,
+   "dialogs": 526,
+   "clean": 526,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd008_008.arc::f008.bf::msg3",
+   "sha256": "f78f7793350be24c0b115cdacd6e6633",
+   "size": 91305,
+   "dialogs": 526,
+   "clean": 526,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd008_009.arc::f008.bf::msg3",
+   "sha256": "f78f7793350be24c0b115cdacd6e6633",
+   "size": 91305,
+   "dialogs": 526,
+   "clean": 526,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd008_009.arc::n008_009.bf::msg3",
+   "sha256": "7a1a5a99184c5a58608ed476e1d2ebe1",
+   "size": 35085,
+   "dialogs": 194,
+   "clean": 139,
+   "neutralised": 0,
+   "refused": 55,
+   "reasons": {
+    "glyph>=504": 55
+   }
+  },
+  {
+   "path": "field/pack/fd008_009.arc::n008_009_yoru.bf::msg3",
+   "sha256": "be447896239e32a97d98806d3a098f2c",
+   "size": 20954,
+   "dialogs": 98,
+   "clean": 43,
+   "neutralised": 0,
+   "refused": 55,
+   "reasons": {
+    "glyph>=504": 55
+   }
+  },
+  {
+   "path": "field/pack/fd008_010.arc::f008.bf::msg3",
+   "sha256": "f78f7793350be24c0b115cdacd6e6633",
+   "size": 91305,
+   "dialogs": 526,
+   "clean": 526,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd008_011.arc::f008.bf::msg3",
+   "sha256": "f78f7793350be24c0b115cdacd6e6633",
+   "size": 91305,
+   "dialogs": 526,
+   "clean": 526,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd008_011.arc::n008_011_yoru.bf::msg3",
+   "sha256": "f6d6dd4b91d8ff01603605728604744c",
+   "size": 135,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd009_001.arc::f009.bf::msg3",
+   "sha256": "fb510887d30b97a6fe944c6bc37102a0",
+   "size": 10805,
+   "dialogs": 59,
+   "clean": 59,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd009_001.arc::n009_001.bf::msg3",
+   "sha256": "320751dabf080d99cced65c593040eda",
+   "size": 110,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd009_002.arc::f009.bf::msg3",
+   "sha256": "fb510887d30b97a6fe944c6bc37102a0",
+   "size": 10805,
+   "dialogs": 59,
+   "clean": 59,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd009_003.arc::f009.bf::msg3",
+   "sha256": "fb510887d30b97a6fe944c6bc37102a0",
+   "size": 10805,
+   "dialogs": 59,
+   "clean": 59,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd009_004.arc::f009.bf::msg3",
+   "sha256": "fb510887d30b97a6fe944c6bc37102a0",
+   "size": 10805,
+   "dialogs": 59,
+   "clean": 59,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd009_004.arc::n009_004.bf::msg3",
+   "sha256": "a8a2fd6e81cf59f3b57e0b0cd69ecd3e",
+   "size": 28919,
+   "dialogs": 127,
+   "clean": 127,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd010_001.arc::f010.bf::msg3",
+   "sha256": "906995e9e578b0a3ae529c01fd042a20",
+   "size": 19109,
+   "dialogs": 108,
+   "clean": 108,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd010_001.arc::n010_001.bf::msg3",
+   "sha256": "df46b21f0058991e7cd1a2a8f9da7651",
+   "size": 89458,
+   "dialogs": 398,
+   "clean": 389,
+   "neutralised": 9,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd010_002.arc::f010.bf::msg3",
+   "sha256": "906995e9e578b0a3ae529c01fd042a20",
+   "size": 19109,
+   "dialogs": 108,
+   "clean": 108,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd010_002.arc::n010_002.bf::msg3",
+   "sha256": "228562de5d0b4537cfefd241a37974ae",
+   "size": 34970,
+   "dialogs": 177,
+   "clean": 164,
+   "neutralised": 13,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd010_002.arc::n010_002_yoru.bf::msg3",
+   "sha256": "3dc88bdf8a4adbbb79791a6d53ad1bcf",
+   "size": 1252,
+   "dialogs": 9,
+   "clean": 9,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd010_003.arc::f010.bf::msg3",
+   "sha256": "906995e9e578b0a3ae529c01fd042a20",
+   "size": 19109,
+   "dialogs": 108,
+   "clean": 108,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd010_004.arc::f010.bf::msg3",
+   "sha256": "906995e9e578b0a3ae529c01fd042a20",
+   "size": 19109,
+   "dialogs": 108,
+   "clean": 108,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd011_001.arc::f011.bf::msg3",
+   "sha256": "45454005f602daf462a28b0d68dc3766",
+   "size": 22786,
+   "dialogs": 136,
+   "clean": 136,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd011_001.arc::n011_001.bf::msg3",
+   "sha256": "f192e6a4a140108a6eb71dffa7f56521",
+   "size": 109431,
+   "dialogs": 649,
+   "clean": 644,
+   "neutralised": 4,
+   "refused": 1,
+   "reasons": {
+    "F484:operand-domain": 1
+   }
+  },
+  {
+   "path": "field/pack/fd011_002.arc::f011.bf::msg3",
+   "sha256": "45454005f602daf462a28b0d68dc3766",
+   "size": 22786,
+   "dialogs": 136,
+   "clean": 136,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd012_002.arc::f012.bf::msg3",
+   "sha256": "7562cc2e55c33b40d866878e27a6eaf4",
+   "size": 123,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd012_003.arc::f012.bf::msg3",
+   "sha256": "7562cc2e55c33b40d866878e27a6eaf4",
+   "size": 123,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd012_004.arc::f012.bf::msg3",
+   "sha256": "7562cc2e55c33b40d866878e27a6eaf4",
+   "size": 123,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd013_001.arc::f013.bf::msg3",
+   "sha256": "7562cc2e55c33b40d866878e27a6eaf4",
+   "size": 123,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd013_006.arc::f013.bf::msg3",
+   "sha256": "7562cc2e55c33b40d866878e27a6eaf4",
+   "size": 123,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd013_008.arc::f013.bf::msg3",
+   "sha256": "7562cc2e55c33b40d866878e27a6eaf4",
+   "size": 123,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd017_001.arc::f017.bf::msg3",
+   "sha256": "f70d85fb9244ef34e471c07f1bb4b04c",
+   "size": 12592,
+   "dialogs": 72,
+   "clean": 72,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd017_001.arc::n017_001.bf::msg3",
+   "sha256": "ab8394b9d2d877fee057e14f09944727",
+   "size": 2024,
+   "dialogs": 10,
+   "clean": 10,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd017_002.arc::f017.bf::msg3",
+   "sha256": "f70d85fb9244ef34e471c07f1bb4b04c",
+   "size": 12592,
+   "dialogs": 72,
+   "clean": 72,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd017_003.arc::f017.bf::msg3",
+   "sha256": "f70d85fb9244ef34e471c07f1bb4b04c",
+   "size": 12592,
+   "dialogs": 72,
+   "clean": 72,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd017_004.arc::f017.bf::msg3",
+   "sha256": "f70d85fb9244ef34e471c07f1bb4b04c",
+   "size": 12592,
+   "dialogs": 72,
+   "clean": 72,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd017_004.arc::n017_004.bf::msg3",
+   "sha256": "24d9f57aabb641c6384440e439438bbd",
+   "size": 167,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd017_007.arc::f017.bf::msg3",
+   "sha256": "f70d85fb9244ef34e471c07f1bb4b04c",
+   "size": 12592,
+   "dialogs": 72,
+   "clean": 72,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd017_008.arc::f017.bf::msg3",
+   "sha256": "f70d85fb9244ef34e471c07f1bb4b04c",
+   "size": 12592,
+   "dialogs": 72,
+   "clean": 72,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd017_009.arc::f017.bf::msg3",
+   "sha256": "f70d85fb9244ef34e471c07f1bb4b04c",
+   "size": 12592,
+   "dialogs": 72,
+   "clean": 72,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd018_001.arc::f018.bf::msg3",
+   "sha256": "ed471528af8cbd49c15d9a9eb01802ad",
+   "size": 2285,
+   "dialogs": 19,
+   "clean": 19,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd018_001.arc::n018_001.bf::msg3",
+   "sha256": "dbcaa001f0bef1432bc63e0ad15030b8",
+   "size": 1587,
+   "dialogs": 11,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 9,
+   "reasons": {
+    "glyph>=504": 9
+   }
+  },
+  {
+   "path": "field/pack/fd018_002.arc::f018.bf::msg3",
+   "sha256": "ed471528af8cbd49c15d9a9eb01802ad",
+   "size": 2285,
+   "dialogs": 19,
+   "clean": 19,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd018_003.arc::f018.bf::msg3",
+   "sha256": "ed471528af8cbd49c15d9a9eb01802ad",
+   "size": 2285,
+   "dialogs": 19,
+   "clean": 19,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd018_003.arc::n018_003.bf::msg3",
+   "sha256": "6bf4f9c73274d6a68d63d092ef751420",
+   "size": 114,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd018_004.arc::f018.bf::msg3",
+   "sha256": "ed471528af8cbd49c15d9a9eb01802ad",
+   "size": 2285,
+   "dialogs": 19,
+   "clean": 19,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd020_001.arc::f020.bf::msg3",
+   "sha256": "6f0dfdb04b61a7de4781661cea1c5f54",
+   "size": 10999,
+   "dialogs": 68,
+   "clean": 68,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd020_001.arc::n020_001.bf::msg3",
+   "sha256": "cc2969965c9fbfcb76d65cfbed15708b",
+   "size": 27417,
+   "dialogs": 174,
+   "clean": 174,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd021_001.arc::f021.bf::msg3",
+   "sha256": "aa9582fa3f0b2f4760aa737abf6bb082",
+   "size": 1925,
+   "dialogs": 12,
+   "clean": 12,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd021_001.arc::n021_001.bf::msg3",
+   "sha256": "a105c7e7e6819fb003a1c3b076f1954c",
+   "size": 8234,
+   "dialogs": 70,
+   "clean": 70,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd021_002.arc::f021.bf::msg3",
+   "sha256": "aa9582fa3f0b2f4760aa737abf6bb082",
+   "size": 1925,
+   "dialogs": 12,
+   "clean": 12,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd022_001.arc::f022.bf::msg3",
+   "sha256": "fde1115595c060e66404de20696cc471",
+   "size": 1523,
+   "dialogs": 12,
+   "clean": 12,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd022_001.arc::n022_001.bf::msg3",
+   "sha256": "5cc015f918eebc557cf8d59deb60705c",
+   "size": 8982,
+   "dialogs": 72,
+   "clean": 72,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd022_002.arc::f022.bf::msg3",
+   "sha256": "fde1115595c060e66404de20696cc471",
+   "size": 1523,
+   "dialogs": 12,
+   "clean": 12,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd023_001.arc::f023.bf::msg3",
+   "sha256": "30ea6e82f7e54500cf5ec501eb6b5b7a",
+   "size": 7998,
+   "dialogs": 54,
+   "clean": 54,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd023_001.arc::n023_001.bf::msg3",
+   "sha256": "b19e789dca9c6bf6478fbf1d9970d352",
+   "size": 19865,
+   "dialogs": 153,
+   "clean": 153,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd023_002.arc::f023.bf::msg3",
+   "sha256": "30ea6e82f7e54500cf5ec501eb6b5b7a",
+   "size": 7998,
+   "dialogs": 54,
+   "clean": 54,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd023_003.arc::f023.bf::msg3",
+   "sha256": "30ea6e82f7e54500cf5ec501eb6b5b7a",
+   "size": 7998,
+   "dialogs": 54,
+   "clean": 54,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd024_001.arc::f024.bf::msg3",
+   "sha256": "26785a22a41a09787d849feb90ac49cf",
+   "size": 3820,
+   "dialogs": 30,
+   "clean": 30,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd024_001.arc::n024_001.bf::msg3",
+   "sha256": "740645948679b5d7c435dd76e0cb7da0",
+   "size": 17643,
+   "dialogs": 142,
+   "clean": 142,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd024_002.arc::f024.bf::msg3",
+   "sha256": "26785a22a41a09787d849feb90ac49cf",
+   "size": 3820,
+   "dialogs": 30,
+   "clean": 30,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd025_001.arc::f025.bf::msg3",
+   "sha256": "6e929c8575c3a476002947e44243761f",
+   "size": 3503,
+   "dialogs": 28,
+   "clean": 28,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd025_001.arc::n025_001.bf::msg3",
+   "sha256": "62fc66ee7625e534979a353414a11ce4",
+   "size": 17497,
+   "dialogs": 140,
+   "clean": 140,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd025_002.arc::f025.bf::msg3",
+   "sha256": "6e929c8575c3a476002947e44243761f",
+   "size": 3503,
+   "dialogs": 28,
+   "clean": 28,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd026_001.arc::f026.bf::msg3",
+   "sha256": "948683b0e092ab6ddedd5f54a8040552",
+   "size": 3546,
+   "dialogs": 25,
+   "clean": 25,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd026_001.arc::n026_001.bf::msg3",
+   "sha256": "810b044765b78b4e02efb8664a597d05",
+   "size": 15707,
+   "dialogs": 130,
+   "clean": 130,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd026_002.arc::f026.bf::msg3",
+   "sha256": "948683b0e092ab6ddedd5f54a8040552",
+   "size": 3546,
+   "dialogs": 25,
+   "clean": 25,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd027_001.arc::f027.bf::msg3",
+   "sha256": "bc92c12aaca0073ac8a0c584477796c8",
+   "size": 2599,
+   "dialogs": 21,
+   "clean": 21,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd027_001.arc::n027_001.bf::msg3",
+   "sha256": "05933cafacb1b89b604502ab2c93fa56",
+   "size": 14578,
+   "dialogs": 121,
+   "clean": 121,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd027_002.arc::f027.bf::msg3",
+   "sha256": "bc92c12aaca0073ac8a0c584477796c8",
+   "size": 2599,
+   "dialogs": 21,
+   "clean": 21,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd028_001.arc::f028.bf::msg3",
+   "sha256": "7baf6fa59b5a8e42c2bd7e67823e8e90",
+   "size": 2866,
+   "dialogs": 22,
+   "clean": 22,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd028_001.arc::n028_001.bf::msg3",
+   "sha256": "bb7548af18285462000793bf7d22fb33",
+   "size": 12899,
+   "dialogs": 103,
+   "clean": 103,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd028_002.arc::f028.bf::msg3",
+   "sha256": "7baf6fa59b5a8e42c2bd7e67823e8e90",
+   "size": 2866,
+   "dialogs": 22,
+   "clean": 22,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd028_002.arc::n028_002.bf::msg3",
+   "sha256": "63442b07cb84cfd29be919478f2a10ed",
+   "size": 599,
+   "dialogs": 4,
+   "clean": 4,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd029_002.arc::f029.bf::msg3",
+   "sha256": "4d46ca9d180a3cddf920a2800b8c946e",
+   "size": 799,
+   "dialogs": 7,
+   "clean": 6,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/pack/fd030_001.arc::f030.bf::msg3",
+   "sha256": "78e9edbe91809c6cb1863eb517364edf",
+   "size": 2065,
+   "dialogs": 14,
+   "clean": 13,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/pack/fd030_002.arc::f030.bf::msg3",
+   "sha256": "78e9edbe91809c6cb1863eb517364edf",
+   "size": 2065,
+   "dialogs": 14,
+   "clean": 13,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/pack/fd030_002.arc::n030_002.bf::msg3",
+   "sha256": "6d5e36539d6fd8fc94183fa9d725fbd5",
+   "size": 4437,
+   "dialogs": 37,
+   "clean": 37,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd031_001.arc::f031.bf::msg3",
+   "sha256": "054548e4b3d7304ef596b340a994c8ae",
+   "size": 4094,
+   "dialogs": 29,
+   "clean": 29,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd031_001.arc::n031_001.bf::msg3",
+   "sha256": "2cc92ce8167189318f5bd21fae8981c8",
+   "size": 10986,
+   "dialogs": 83,
+   "clean": 83,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd031_002.arc::f031.bf::msg3",
+   "sha256": "054548e4b3d7304ef596b340a994c8ae",
+   "size": 4094,
+   "dialogs": 29,
+   "clean": 29,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd060_001.arc::f060.bf::msg3",
+   "sha256": "5f74024f6aee4a7b05a76769d3881a1b",
+   "size": 1089,
+   "dialogs": 9,
+   "clean": 9,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd061_001.arc::f061.bf::msg3",
+   "sha256": "8ff7a9b41b79d754c4683f3f0a4cc9e2",
+   "size": 513,
+   "dialogs": 4,
+   "clean": 4,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd061_002.arc::f061.bf::msg3",
+   "sha256": "8ff7a9b41b79d754c4683f3f0a4cc9e2",
+   "size": 513,
+   "dialogs": 4,
+   "clean": 4,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd061_003.arc::f061.bf::msg3",
+   "sha256": "8ff7a9b41b79d754c4683f3f0a4cc9e2",
+   "size": 513,
+   "dialogs": 4,
+   "clean": 4,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd062_001.arc::f062.bf::msg3",
+   "sha256": "48a7bcb0ba8ed8b773919942e26e1f71",
+   "size": 1041,
+   "dialogs": 7,
+   "clean": 5,
+   "neutralised": 0,
+   "refused": 2,
+   "reasons": {
+    "speaker-text": 2
+   }
+  },
+  {
+   "path": "field/pack/fd062_002.arc::f062.bf::msg3",
+   "sha256": "48a7bcb0ba8ed8b773919942e26e1f71",
+   "size": 1041,
+   "dialogs": 7,
+   "clean": 5,
+   "neutralised": 0,
+   "refused": 2,
+   "reasons": {
+    "speaker-text": 2
+   }
+  },
+  {
+   "path": "field/pack/fd062_003.arc::f062.bf::msg3",
+   "sha256": "48a7bcb0ba8ed8b773919942e26e1f71",
+   "size": 1041,
+   "dialogs": 7,
+   "clean": 5,
+   "neutralised": 0,
+   "refused": 2,
+   "reasons": {
+    "speaker-text": 2
+   }
+  },
+  {
+   "path": "field/pack/fd063_001.arc::f063.bf::msg3",
+   "sha256": "60eea29ded6e5a83aa0cfb1e79929b46",
+   "size": 1740,
+   "dialogs": 7,
+   "clean": 7,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd063_002.arc::f063.bf::msg3",
+   "sha256": "60eea29ded6e5a83aa0cfb1e79929b46",
+   "size": 1740,
+   "dialogs": 7,
+   "clean": 7,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd064_001.arc::f064.bf::msg3",
+   "sha256": "a0ccda86fc76d062a0549603aef372cf",
+   "size": 841,
+   "dialogs": 5,
+   "clean": 5,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd064_002.arc::f064.bf::msg3",
+   "sha256": "a0ccda86fc76d062a0549603aef372cf",
+   "size": 841,
+   "dialogs": 5,
+   "clean": 5,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd064_003.arc::f064.bf::msg3",
+   "sha256": "a0ccda86fc76d062a0549603aef372cf",
+   "size": 841,
+   "dialogs": 5,
+   "clean": 5,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd065_001.arc::f065.bf::msg3",
+   "sha256": "21fe4ced27925c257800dff9cae09034",
+   "size": 553,
+   "dialogs": 4,
+   "clean": 4,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd065_002.arc::f065.bf::msg3",
+   "sha256": "21fe4ced27925c257800dff9cae09034",
+   "size": 553,
+   "dialogs": 4,
+   "clean": 4,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd066_001.arc::f066.bf::msg3",
+   "sha256": "1cb97e6277306ee2e8c5f7e2409c7478",
+   "size": 2145,
+   "dialogs": 11,
+   "clean": 10,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/pack/fd066_002.arc::f066.bf::msg3",
+   "sha256": "1cb97e6277306ee2e8c5f7e2409c7478",
+   "size": 2145,
+   "dialogs": 11,
+   "clean": 10,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/pack/fd066_003.arc::f066.bf::msg3",
+   "sha256": "1cb97e6277306ee2e8c5f7e2409c7478",
+   "size": 2145,
+   "dialogs": 11,
+   "clean": 10,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/pack/fd067_001.arc::f067.bf::msg3",
+   "sha256": "a0095cde09df2c8505421b909cc22dac",
+   "size": 1809,
+   "dialogs": 9,
+   "clean": 9,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd067_002.arc::f067.bf::msg3",
+   "sha256": "a0095cde09df2c8505421b909cc22dac",
+   "size": 1809,
+   "dialogs": 9,
+   "clean": 9,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd068_001.arc::f068.bf::msg3",
+   "sha256": "ab56c1101993c6e3c2931251a8a5117b",
+   "size": 559,
+   "dialogs": 6,
+   "clean": 6,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd069_001.arc::f069.bf::msg3",
+   "sha256": "8c58d30eb1c858f5550ebb061365482c",
+   "size": 2520,
+   "dialogs": 9,
+   "clean": 9,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd069_002.arc::f069.bf::msg3",
+   "sha256": "8c58d30eb1c858f5550ebb061365482c",
+   "size": 2520,
+   "dialogs": 9,
+   "clean": 9,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd069_003.arc::f069.bf::msg3",
+   "sha256": "8c58d30eb1c858f5550ebb061365482c",
+   "size": 2520,
+   "dialogs": 9,
+   "clean": 9,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/pack/fd069_004.arc::f069.bf::msg3",
+   "sha256": "8c58d30eb1c858f5550ebb061365482c",
+   "size": 2520,
+   "dialogs": 9,
+   "clean": 9,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu00.bf::msg3",
+   "sha256": "3f50696dfb27915fe02139b7d3bb796a",
+   "size": 32783,
+   "dialogs": 185,
+   "clean": 157,
+   "neutralised": 0,
+   "refused": 28,
+   "reasons": {
+    "glyph>=504": 28
+   }
+  },
+  {
+   "path": "field/script/comu07.bf::msg3",
+   "sha256": "78dc1313942506bc86c8d6b1defe2431",
+   "size": 26265,
+   "dialogs": 152,
+   "clean": 140,
+   "neutralised": 0,
+   "refused": 12,
+   "reasons": {
+    "glyph>=504": 12
+   }
+  },
+  {
+   "path": "field/script/comu100.bf::msg3",
+   "sha256": "638aa39a7fe64418eb199d2ff4c1f8d0",
+   "size": 13391,
+   "dialogs": 45,
+   "clean": 45,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu101.bf::msg3",
+   "sha256": "7ec47d4958c505d7719b45b064453557",
+   "size": 3408,
+   "dialogs": 25,
+   "clean": 25,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu102.bf::msg3",
+   "sha256": "7ec47d4958c505d7719b45b064453557",
+   "size": 3408,
+   "dialogs": 25,
+   "clean": 25,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu103.bf::msg3",
+   "sha256": "7ec47d4958c505d7719b45b064453557",
+   "size": 3408,
+   "dialogs": 25,
+   "clean": 25,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu104.bf::msg3",
+   "sha256": "14d64b0b456f96c7cfd1c8c89c424983",
+   "size": 34606,
+   "dialogs": 138,
+   "clean": 84,
+   "neutralised": 53,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/script/comu105.bf::msg3",
+   "sha256": "14d64b0b456f96c7cfd1c8c89c424983",
+   "size": 34606,
+   "dialogs": 138,
+   "clean": 84,
+   "neutralised": 53,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/script/comu106.bf::msg3",
+   "sha256": "14d64b0b456f96c7cfd1c8c89c424983",
+   "size": 34606,
+   "dialogs": 138,
+   "clean": 84,
+   "neutralised": 53,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/script/comu107.bf::msg3",
+   "sha256": "14d64b0b456f96c7cfd1c8c89c424983",
+   "size": 34606,
+   "dialogs": 138,
+   "clean": 84,
+   "neutralised": 53,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/script/comu108.bf::msg3",
+   "sha256": "14d64b0b456f96c7cfd1c8c89c424983",
+   "size": 34606,
+   "dialogs": 138,
+   "clean": 84,
+   "neutralised": 53,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/script/comu109.bf::msg3",
+   "sha256": "14d64b0b456f96c7cfd1c8c89c424983",
+   "size": 34606,
+   "dialogs": 138,
+   "clean": 84,
+   "neutralised": 53,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/script/comu110.bf::msg3",
+   "sha256": "14d64b0b456f96c7cfd1c8c89c424983",
+   "size": 34606,
+   "dialogs": 138,
+   "clean": 84,
+   "neutralised": 53,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/script/comu111.bf::msg3",
+   "sha256": "14d64b0b456f96c7cfd1c8c89c424983",
+   "size": 34606,
+   "dialogs": 138,
+   "clean": 84,
+   "neutralised": 53,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/script/comu112.bf::msg3",
+   "sha256": "51e6fa5fa2f5a82113d492573123479a",
+   "size": 998,
+   "dialogs": 4,
+   "clean": 4,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu113.bf::msg3",
+   "sha256": "3ad80ba5e7765be18a046b9e85886b97",
+   "size": 493,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu114.bf::msg3",
+   "sha256": "19f52175e747c203df92224fd9fb63dd",
+   "size": 545,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu115.bf::msg3",
+   "sha256": "3d70e533ccc6dd6a08a406d3a686992c",
+   "size": 3817,
+   "dialogs": 19,
+   "clean": 19,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu116.bf::msg3",
+   "sha256": "b4756e787a27762b8bdc7df2f66069b5",
+   "size": 4277,
+   "dialogs": 20,
+   "clean": 20,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu117.bf::msg3",
+   "sha256": "0d788a6ba1151d045c71ef8440a86f0e",
+   "size": 3941,
+   "dialogs": 19,
+   "clean": 19,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu118.bf::msg3",
+   "sha256": "c6fd874f140a8eb8a2569bffd7ccff0b",
+   "size": 3893,
+   "dialogs": 19,
+   "clean": 19,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu119.bf::msg3",
+   "sha256": "cbbe7892e432152dd2cabd101ac097b6",
+   "size": 3633,
+   "dialogs": 19,
+   "clean": 19,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu120.bf::msg3",
+   "sha256": "f0171cecc4fb4bdc6d0442ca78758871",
+   "size": 3873,
+   "dialogs": 19,
+   "clean": 19,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu121.bf::msg3",
+   "sha256": "522b6ccc0ff67da91e42b42b54656004",
+   "size": 4340,
+   "dialogs": 20,
+   "clean": 20,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu122.bf::msg3",
+   "sha256": "179d76abfe1438af9ff5315602d08920",
+   "size": 4252,
+   "dialogs": 20,
+   "clean": 20,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu123.bf::msg3",
+   "sha256": "a0bae8d0bb532fa8c4d2ade1c91757fd",
+   "size": 4565,
+   "dialogs": 21,
+   "clean": 20,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "speaker-text": 1
+   }
+  },
+  {
+   "path": "field/script/comu124.bf::msg3",
+   "sha256": "ac4cc592baa07208c064d0f86ba172e8",
+   "size": 4296,
+   "dialogs": 20,
+   "clean": 20,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu125.bf::msg3",
+   "sha256": "ba02e61fc6fa9d51a04ffaca59082200",
+   "size": 3934,
+   "dialogs": 19,
+   "clean": 19,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu126.bf::msg3",
+   "sha256": "c642cf97143db7abd49cf1c67c975dee",
+   "size": 3877,
+   "dialogs": 19,
+   "clean": 19,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu127.bf::msg3",
+   "sha256": "ee6dcdd9e2b20fe20018300ea4135abb",
+   "size": 5051,
+   "dialogs": 21,
+   "clean": 21,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu128.bf::msg3",
+   "sha256": "29b8c5c6bc6684605c68dd90e8007381",
+   "size": 4456,
+   "dialogs": 20,
+   "clean": 20,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu129.bf::msg3",
+   "sha256": "bb1f3ba5ac3e3378857ee9b71c3a9703",
+   "size": 4578,
+   "dialogs": 22,
+   "clean": 22,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu130.bf::msg3",
+   "sha256": "b5d047386308d035aa884686ee9bcb4f",
+   "size": 3953,
+   "dialogs": 19,
+   "clean": 19,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu15.bf::msg3",
+   "sha256": "b6562cd86429e07ec7b85766e76f0cec",
+   "size": 37268,
+   "dialogs": 201,
+   "clean": 191,
+   "neutralised": 0,
+   "refused": 10,
+   "reasons": {
+    "glyph>=504": 10
+   }
+  },
+  {
+   "path": "field/script/comu16.bf::msg3",
+   "sha256": "a7e4ecc404c7a2521ceed5b605a3f1ef",
+   "size": 135,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu25.bf::msg3",
+   "sha256": "4345e035ecf3c8152c7e41465dba4d58",
+   "size": 30678,
+   "dialogs": 167,
+   "clean": 156,
+   "neutralised": 0,
+   "refused": 11,
+   "reasons": {
+    "glyph>=504": 11
+   }
+  },
+  {
+   "path": "field/script/comu35.bf::msg3",
+   "sha256": "7685a2811bea734fe83225f0b6a8d8c7",
+   "size": 36051,
+   "dialogs": 187,
+   "clean": 176,
+   "neutralised": 0,
+   "refused": 11,
+   "reasons": {
+    "glyph>=504": 11
+   }
+  },
+  {
+   "path": "field/script/comu45.bf::msg3",
+   "sha256": "ba5893c2ed13df82ca9562f010573ccc",
+   "size": 28103,
+   "dialogs": 154,
+   "clean": 140,
+   "neutralised": 0,
+   "refused": 14,
+   "reasons": {
+    "glyph>=504": 14
+   }
+  },
+  {
+   "path": "field/script/comu53.bf::msg3",
+   "sha256": "464ca38ad2045f692c25043fc9d57d9c",
+   "size": 12992,
+   "dialogs": 74,
+   "clean": 74,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu55.bf::msg3",
+   "sha256": "27c11e0ca90536a79f48febbda22fe19",
+   "size": 12666,
+   "dialogs": 76,
+   "clean": 76,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu56.bf::msg3",
+   "sha256": "27c11e0ca90536a79f48febbda22fe19",
+   "size": 12666,
+   "dialogs": 76,
+   "clean": 76,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu57.bf::msg3",
+   "sha256": "27c11e0ca90536a79f48febbda22fe19",
+   "size": 12666,
+   "dialogs": 76,
+   "clean": 76,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu60.bf::msg3",
+   "sha256": "7516fb8a870d0bbf647134f6313ef7e0",
+   "size": 27533,
+   "dialogs": 127,
+   "clean": 127,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu61.bf::msg3",
+   "sha256": "7516fb8a870d0bbf647134f6313ef7e0",
+   "size": 27533,
+   "dialogs": 127,
+   "clean": 127,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu62.bf::msg3",
+   "sha256": "7516fb8a870d0bbf647134f6313ef7e0",
+   "size": 27533,
+   "dialogs": 127,
+   "clean": 127,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu63.bf::msg3",
+   "sha256": "a92662962bc7af907cee12e894b83f97",
+   "size": 12493,
+   "dialogs": 66,
+   "clean": 66,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu64.bf::msg3",
+   "sha256": "a92662962bc7af907cee12e894b83f97",
+   "size": 12493,
+   "dialogs": 66,
+   "clean": 66,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu65.bf::msg3",
+   "sha256": "a92662962bc7af907cee12e894b83f97",
+   "size": 12493,
+   "dialogs": 66,
+   "clean": 66,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu66.bf::msg3",
+   "sha256": "4dbb282526fe4900ef8f7f7a76305db6",
+   "size": 18631,
+   "dialogs": 93,
+   "clean": 93,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu67.bf::msg3",
+   "sha256": "2aa8e19c94f5e0b218cf02b3e0698556",
+   "size": 18635,
+   "dialogs": 93,
+   "clean": 93,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu68.bf::msg3",
+   "sha256": "5d62ec0ef93cada16dfc34b1769fe115",
+   "size": 9812,
+   "dialogs": 51,
+   "clean": 51,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu73.bf::msg3",
+   "sha256": "c8624b84917accd6af625220176cd8a0",
+   "size": 32713,
+   "dialogs": 157,
+   "clean": 157,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu74.bf::msg3",
+   "sha256": "c8624b84917accd6af625220176cd8a0",
+   "size": 32713,
+   "dialogs": 157,
+   "clean": 157,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu75.bf::msg3",
+   "sha256": "bf18295d5d07aa8510a1423eb2a34348",
+   "size": 29090,
+   "dialogs": 128,
+   "clean": 128,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu76.bf::msg3",
+   "sha256": "d32ad7d45ec4603cb0b7b2b034e446f6",
+   "size": 29094,
+   "dialogs": 128,
+   "clean": 128,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu77.bf::msg3",
+   "sha256": "d32ad7d45ec4603cb0b7b2b034e446f6",
+   "size": 29094,
+   "dialogs": 128,
+   "clean": 128,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu78.bf::msg3",
+   "sha256": "d32ad7d45ec4603cb0b7b2b034e446f6",
+   "size": 29094,
+   "dialogs": 128,
+   "clean": 128,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu79.bf::msg3",
+   "sha256": "f08b4326d941479247573d243aa38523",
+   "size": 21558,
+   "dialogs": 134,
+   "clean": 134,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu80.bf::msg3",
+   "sha256": "243b63a31bdeb1fccb2d7755cb0fb58e",
+   "size": 11869,
+   "dialogs": 57,
+   "clean": 57,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu81.bf::msg3",
+   "sha256": "7af4431a523da02eb7d87a773e8083bc",
+   "size": 15224,
+   "dialogs": 73,
+   "clean": 73,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu82.bf::msg3",
+   "sha256": "7ac41c3c3eabb212038bd5f3982b0787",
+   "size": 13251,
+   "dialogs": 60,
+   "clean": 60,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu84.bf::msg3",
+   "sha256": "638aa39a7fe64418eb199d2ff4c1f8d0",
+   "size": 13391,
+   "dialogs": 45,
+   "clean": 45,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu85.bf::msg3",
+   "sha256": "6fe87cd3b3bfb7817c6351e2b29f05e5",
+   "size": 2404,
+   "dialogs": 12,
+   "clean": 12,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu86.bf::msg3",
+   "sha256": "8684fa650655967fb2c89ddb0592c11a",
+   "size": 6063,
+   "dialogs": 24,
+   "clean": 24,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu87.bf::msg3",
+   "sha256": "6fe87cd3b3bfb7817c6351e2b29f05e5",
+   "size": 2404,
+   "dialogs": 12,
+   "clean": 12,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu88.bf::msg3",
+   "sha256": "8684fa650655967fb2c89ddb0592c11a",
+   "size": 6063,
+   "dialogs": 24,
+   "clean": 24,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu89.bf::msg3",
+   "sha256": "8684fa650655967fb2c89ddb0592c11a",
+   "size": 6063,
+   "dialogs": 24,
+   "clean": 24,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu91.bf::msg3",
+   "sha256": "2aa8e19c94f5e0b218cf02b3e0698556",
+   "size": 18635,
+   "dialogs": 93,
+   "clean": 93,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu92.bf::msg3",
+   "sha256": "c8624b84917accd6af625220176cd8a0",
+   "size": 32713,
+   "dialogs": 157,
+   "clean": 157,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu93.bf::msg3",
+   "sha256": "2d8e3fc05a2e046c29f10e1db2bc8ca3",
+   "size": 6381,
+   "dialogs": 29,
+   "clean": 29,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu94.bf::msg3",
+   "sha256": "d32ad7d45ec4603cb0b7b2b034e446f6",
+   "size": 29094,
+   "dialogs": 128,
+   "clean": 128,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu95.bf::msg3",
+   "sha256": "ad1849d568c3c61fddde9c0a1ae48c85",
+   "size": 21562,
+   "dialogs": 134,
+   "clean": 134,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu96.bf::msg3",
+   "sha256": "502ffb12876b50c94a5de4940320001a",
+   "size": 143,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu97.bf::msg3",
+   "sha256": "7f73c67bdc979da8c4ae2ae3f276363f",
+   "size": 7508,
+   "dialogs": 32,
+   "clean": 32,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu98.bf::msg3",
+   "sha256": "7ec47d4958c505d7719b45b064453557",
+   "size": 3408,
+   "dialogs": 25,
+   "clean": 25,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/comu99.bf::msg3",
+   "sha256": "7ec47d4958c505d7719b45b064453557",
+   "size": 3408,
+   "dialogs": 25,
+   "clean": 25,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/costume.bf::msg3",
+   "sha256": "95921c7a0154892fe472619f5b4d16a3",
+   "size": 156602,
+   "dialogs": 802,
+   "clean": 802,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/dungeon.bf::msg3",
+   "sha256": "2b18c27e0ba5dd6e4c584772a19483e4",
+   "size": 27775,
+   "dialogs": 251,
+   "clean": 251,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/dungeon00.bf::msg3",
+   "sha256": "7562cc2e55c33b40d866878e27a6eaf4",
+   "size": 123,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/dungeon01.bf::msg3",
+   "sha256": "bd401a440ace1ea6a3a634f53ce58370",
+   "size": 5452,
+   "dialogs": 28,
+   "clean": 28,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/dungeon02.bf::msg3",
+   "sha256": "645deae23a63fe4618884dcd8086b861",
+   "size": 4448,
+   "dialogs": 24,
+   "clean": 24,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/dungeon03.bf::msg3",
+   "sha256": "033675c5bef6920fdb100cf95f88615f",
+   "size": 3593,
+   "dialogs": 20,
+   "clean": 20,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/dungeon04.bf::msg3",
+   "sha256": "ad7b85d4568c7d75af7eccfb96c36d7a",
+   "size": 4781,
+   "dialogs": 24,
+   "clean": 24,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/dungeon05.bf::msg3",
+   "sha256": "70ae88e6856f009b3ddb369e5d3466eb",
+   "size": 2445,
+   "dialogs": 13,
+   "clean": 13,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/dungeon06.bf::msg3",
+   "sha256": "6a8a168c5729bc94fabb4bbb9e7ad00c",
+   "size": 2911,
+   "dialogs": 15,
+   "clean": 15,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/dungeon07.bf::msg3",
+   "sha256": "83db56ee1b6ec7f2323b2cea847872cf",
+   "size": 3862,
+   "dialogs": 13,
+   "clean": 13,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/dungeon08.bf::msg3",
+   "sha256": "d81fafe7719f49ea8c7294c562c7256d",
+   "size": 3575,
+   "dialogs": 12,
+   "clean": 12,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/dungeon09.bf::msg3",
+   "sha256": "65b86de98ccc650a97fa8df50278f88a",
+   "size": 4483,
+   "dialogs": 16,
+   "clean": 16,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f006.bf::msg3",
+   "sha256": "be7f5511a9dbf3d89b399205ce4a9c5c",
+   "size": 117582,
+   "dialogs": 657,
+   "clean": 657,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f007.bf::msg3",
+   "sha256": "a3a0686f0963d705b5f9a15ecc8c2e5e",
+   "size": 165793,
+   "dialogs": 1000,
+   "clean": 1000,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f008.bf::msg3",
+   "sha256": "f78f7793350be24c0b115cdacd6e6633",
+   "size": 91305,
+   "dialogs": 526,
+   "clean": 526,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f009.bf::msg3",
+   "sha256": "fb510887d30b97a6fe944c6bc37102a0",
+   "size": 10805,
+   "dialogs": 59,
+   "clean": 59,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f010.bf::msg3",
+   "sha256": "906995e9e578b0a3ae529c01fd042a20",
+   "size": 19109,
+   "dialogs": 108,
+   "clean": 108,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f011.bf::msg3",
+   "sha256": "45454005f602daf462a28b0d68dc3766",
+   "size": 22786,
+   "dialogs": 136,
+   "clean": 136,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f012.bf::msg3",
+   "sha256": "7562cc2e55c33b40d866878e27a6eaf4",
+   "size": 123,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f013.bf::msg3",
+   "sha256": "7562cc2e55c33b40d866878e27a6eaf4",
+   "size": 123,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f017.bf::msg3",
+   "sha256": "f70d85fb9244ef34e471c07f1bb4b04c",
+   "size": 12592,
+   "dialogs": 72,
+   "clean": 72,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f018.bf::msg3",
+   "sha256": "ed471528af8cbd49c15d9a9eb01802ad",
+   "size": 2285,
+   "dialogs": 19,
+   "clean": 19,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f020.bf::msg3",
+   "sha256": "6f0dfdb04b61a7de4781661cea1c5f54",
+   "size": 10999,
+   "dialogs": 68,
+   "clean": 68,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f021.bf::msg3",
+   "sha256": "aa9582fa3f0b2f4760aa737abf6bb082",
+   "size": 1925,
+   "dialogs": 12,
+   "clean": 12,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f022.bf::msg3",
+   "sha256": "fde1115595c060e66404de20696cc471",
+   "size": 1523,
+   "dialogs": 12,
+   "clean": 12,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f023.bf::msg3",
+   "sha256": "30ea6e82f7e54500cf5ec501eb6b5b7a",
+   "size": 7998,
+   "dialogs": 54,
+   "clean": 54,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f024.bf::msg3",
+   "sha256": "26785a22a41a09787d849feb90ac49cf",
+   "size": 3820,
+   "dialogs": 30,
+   "clean": 30,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f025.bf::msg3",
+   "sha256": "6e929c8575c3a476002947e44243761f",
+   "size": 3503,
+   "dialogs": 28,
+   "clean": 28,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f026.bf::msg3",
+   "sha256": "948683b0e092ab6ddedd5f54a8040552",
+   "size": 3546,
+   "dialogs": 25,
+   "clean": 25,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f027.bf::msg3",
+   "sha256": "bc92c12aaca0073ac8a0c584477796c8",
+   "size": 2599,
+   "dialogs": 21,
+   "clean": 21,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f028.bf::msg3",
+   "sha256": "7baf6fa59b5a8e42c2bd7e67823e8e90",
+   "size": 2866,
+   "dialogs": 22,
+   "clean": 22,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f029.bf::msg3",
+   "sha256": "4d46ca9d180a3cddf920a2800b8c946e",
+   "size": 799,
+   "dialogs": 7,
+   "clean": 6,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/script/f030.bf::msg3",
+   "sha256": "78e9edbe91809c6cb1863eb517364edf",
+   "size": 2065,
+   "dialogs": 14,
+   "clean": 13,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/script/f031.bf::msg3",
+   "sha256": "054548e4b3d7304ef596b340a994c8ae",
+   "size": 4094,
+   "dialogs": 29,
+   "clean": 29,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f060.bf::msg3",
+   "sha256": "5f74024f6aee4a7b05a76769d3881a1b",
+   "size": 1089,
+   "dialogs": 9,
+   "clean": 9,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f061.bf::msg3",
+   "sha256": "8ff7a9b41b79d754c4683f3f0a4cc9e2",
+   "size": 513,
+   "dialogs": 4,
+   "clean": 4,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f062.bf::msg3",
+   "sha256": "48a7bcb0ba8ed8b773919942e26e1f71",
+   "size": 1041,
+   "dialogs": 7,
+   "clean": 5,
+   "neutralised": 0,
+   "refused": 2,
+   "reasons": {
+    "speaker-text": 2
+   }
+  },
+  {
+   "path": "field/script/f063.bf::msg3",
+   "sha256": "60eea29ded6e5a83aa0cfb1e79929b46",
+   "size": 1740,
+   "dialogs": 7,
+   "clean": 7,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f064.bf::msg3",
+   "sha256": "a0ccda86fc76d062a0549603aef372cf",
+   "size": 841,
+   "dialogs": 5,
+   "clean": 5,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f065.bf::msg3",
+   "sha256": "21fe4ced27925c257800dff9cae09034",
+   "size": 553,
+   "dialogs": 4,
+   "clean": 4,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f066.bf::msg3",
+   "sha256": "1cb97e6277306ee2e8c5f7e2409c7478",
+   "size": 2145,
+   "dialogs": 11,
+   "clean": 10,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/script/f067.bf::msg3",
+   "sha256": "a0095cde09df2c8505421b909cc22dac",
+   "size": 1809,
+   "dialogs": 9,
+   "clean": 9,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f068.bf::msg3",
+   "sha256": "ab56c1101993c6e3c2931251a8a5117b",
+   "size": 559,
+   "dialogs": 6,
+   "clean": 6,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/f069.bf::msg3",
+   "sha256": "8c58d30eb1c858f5550ebb061365482c",
+   "size": 2520,
+   "dialogs": 9,
+   "clean": 9,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/fc0.bf::msg3",
+   "sha256": "ddbada629be1c5a4a14956d60db0dc44",
+   "size": 30970,
+   "dialogs": 218,
+   "clean": 125,
+   "neutralised": 93,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/fc1.bf::msg3",
+   "sha256": "9f0fef0fcbd9be26107d25001ca235fc",
+   "size": 37829,
+   "dialogs": 248,
+   "clean": 127,
+   "neutralised": 121,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/fc2.bf::msg3",
+   "sha256": "4eee90b55005f3122f79807046aa5e73",
+   "size": 48911,
+   "dialogs": 300,
+   "clean": 138,
+   "neutralised": 152,
+   "refused": 10,
+   "reasons": {
+    "glyph>=504": 10
+   }
+  },
+  {
+   "path": "field/script/fc3.bf::msg3",
+   "sha256": "3c44bca77499e0c6272d07353cfce6b0",
+   "size": 16841,
+   "dialogs": 129,
+   "clean": 87,
+   "neutralised": 20,
+   "refused": 22,
+   "reasons": {
+    "glyph>=504": 22
+   }
+  },
+  {
+   "path": "field/script/kanji.bf::msg3",
+   "sha256": "a6d8078397a3f1c419286ae244a3c4a5",
+   "size": 26021,
+   "dialogs": 188,
+   "clean": 188,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/kitsune.bf::msg3",
+   "sha256": "6a93ccd918b6f5b6cfa6952f4b6cf64b",
+   "size": 6086,
+   "dialogs": 41,
+   "clean": 41,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/kuma.bf::msg3",
+   "sha256": "a16eb4c02f6e4307c0086df0e9739c38",
+   "size": 27469,
+   "dialogs": 197,
+   "clean": 197,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/lmap.bf::msg3",
+   "sha256": "56538e3f7ae0383fd8c970e18c466c28",
+   "size": 571,
+   "dialogs": 6,
+   "clean": 6,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n006_001.bf::msg3",
+   "sha256": "ca232bc894722c073811805c1f214b84",
+   "size": 77578,
+   "dialogs": 316,
+   "clean": 315,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/script/n006_002.bf::msg3",
+   "sha256": "320f52b4e34cc44cb913b21c2f577731",
+   "size": 57554,
+   "dialogs": 217,
+   "clean": 191,
+   "neutralised": 25,
+   "refused": 1,
+   "reasons": {
+    "speaker-text": 1
+   }
+  },
+  {
+   "path": "field/script/n006_003.bf::msg3",
+   "sha256": "94455ac673e16b3013b1c00ec8c0f442",
+   "size": 50666,
+   "dialogs": 210,
+   "clean": 209,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "field/script/n006_004.bf::msg3",
+   "sha256": "7efe9c7cdca43a90bfaf522b60e7f02f",
+   "size": 58546,
+   "dialogs": 155,
+   "clean": 155,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n006_005.bf::msg3",
+   "sha256": "aeb87b2df8dbd105fa91e79db3066cbc",
+   "size": 54406,
+   "dialogs": 225,
+   "clean": 225,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n006_006.bf::msg3",
+   "sha256": "f7e96ec4f4f1d36b4361f6da66a43486",
+   "size": 69595,
+   "dialogs": 277,
+   "clean": 277,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n006_007.bf::msg3",
+   "sha256": "75bb0d47f9037ffdebc8632760b17158",
+   "size": 951,
+   "dialogs": 5,
+   "clean": 5,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n006_011.bf::msg3",
+   "sha256": "302bd4c8a32d1101174bf0eb344b31dd",
+   "size": 4966,
+   "dialogs": 36,
+   "clean": 35,
+   "neutralised": 1,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n006_014.bf::msg3",
+   "sha256": "a9c9c7d8579bf87797d84ee4ef0d7952",
+   "size": 10441,
+   "dialogs": 42,
+   "clean": 41,
+   "neutralised": 1,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n006_016.bf::msg3",
+   "sha256": "b9ce53065f7181ea53452b64cd72634c",
+   "size": 3293,
+   "dialogs": 12,
+   "clean": 12,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n007_001.bf::msg3",
+   "sha256": "4e54bd05a474091195c5b67a51c96be9",
+   "size": 20082,
+   "dialogs": 84,
+   "clean": 81,
+   "neutralised": 0,
+   "refused": 3,
+   "reasons": {
+    "glyph>=504": 3
+   }
+  },
+  {
+   "path": "field/script/n007_001_yoru.bf::msg3",
+   "sha256": "dbea1194362a03231ed6bd97155be228",
+   "size": 267,
+   "dialogs": 2,
+   "clean": 2,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n007_002.bf::msg3",
+   "sha256": "e6ef72c0df92dc49d59c3e98e72da830",
+   "size": 155,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n008_001.bf::msg3",
+   "sha256": "e5999e7abcf14ee56eae2744de500a7e",
+   "size": 148389,
+   "dialogs": 577,
+   "clean": 552,
+   "neutralised": 0,
+   "refused": 25,
+   "reasons": {
+    "glyph>=504": 25
+   }
+  },
+  {
+   "path": "field/script/n008_001_yoru.bf::msg3",
+   "sha256": "3bf5bb09b462c1366423689325de856a",
+   "size": 9286,
+   "dialogs": 39,
+   "clean": 39,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n008_002.bf::msg3",
+   "sha256": "cd66dcedc69f5ff680db7fa6605e91b4",
+   "size": 113567,
+   "dialogs": 523,
+   "clean": 523,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n008_002_yoru.bf::msg3",
+   "sha256": "ea1438815e177d395d9c57f7115668c1",
+   "size": 15674,
+   "dialogs": 85,
+   "clean": 85,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n008_003.bf::msg3",
+   "sha256": "68f2475c454935ede90f602a7eade626",
+   "size": 123,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n008_009.bf::msg3",
+   "sha256": "7a1a5a99184c5a58608ed476e1d2ebe1",
+   "size": 35085,
+   "dialogs": 194,
+   "clean": 139,
+   "neutralised": 0,
+   "refused": 55,
+   "reasons": {
+    "glyph>=504": 55
+   }
+  },
+  {
+   "path": "field/script/n008_009_yoru.bf::msg3",
+   "sha256": "be447896239e32a97d98806d3a098f2c",
+   "size": 20954,
+   "dialogs": 98,
+   "clean": 43,
+   "neutralised": 0,
+   "refused": 55,
+   "reasons": {
+    "glyph>=504": 55
+   }
+  },
+  {
+   "path": "field/script/n008_011_yoru.bf::msg3",
+   "sha256": "f6d6dd4b91d8ff01603605728604744c",
+   "size": 135,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n009_004.bf::msg3",
+   "sha256": "a8a2fd6e81cf59f3b57e0b0cd69ecd3e",
+   "size": 28919,
+   "dialogs": 127,
+   "clean": 127,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n010_001.bf::msg3",
+   "sha256": "df46b21f0058991e7cd1a2a8f9da7651",
+   "size": 89458,
+   "dialogs": 398,
+   "clean": 389,
+   "neutralised": 9,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n010_002.bf::msg3",
+   "sha256": "228562de5d0b4537cfefd241a37974ae",
+   "size": 34970,
+   "dialogs": 177,
+   "clean": 164,
+   "neutralised": 13,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n010_002_yoru.bf::msg3",
+   "sha256": "3dc88bdf8a4adbbb79791a6d53ad1bcf",
+   "size": 1252,
+   "dialogs": 9,
+   "clean": 9,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n011_001.bf::msg3",
+   "sha256": "f192e6a4a140108a6eb71dffa7f56521",
+   "size": 109431,
+   "dialogs": 649,
+   "clean": 644,
+   "neutralised": 4,
+   "refused": 1,
+   "reasons": {
+    "F484:operand-domain": 1
+   }
+  },
+  {
+   "path": "field/script/n017_001.bf::msg3",
+   "sha256": "ab8394b9d2d877fee057e14f09944727",
+   "size": 2024,
+   "dialogs": 10,
+   "clean": 10,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n017_004.bf::msg3",
+   "sha256": "24d9f57aabb641c6384440e439438bbd",
+   "size": 167,
+   "dialogs": 1,
+   "clean": 1,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n020_001.bf::msg3",
+   "sha256": "cc2969965c9fbfcb76d65cfbed15708b",
+   "size": 27417,
+   "dialogs": 174,
+   "clean": 174,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n021_001.bf::msg3",
+   "sha256": "a105c7e7e6819fb003a1c3b076f1954c",
+   "size": 8234,
+   "dialogs": 70,
+   "clean": 70,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n022_001.bf::msg3",
+   "sha256": "5cc015f918eebc557cf8d59deb60705c",
+   "size": 8982,
+   "dialogs": 72,
+   "clean": 72,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n023_001.bf::msg3",
+   "sha256": "b19e789dca9c6bf6478fbf1d9970d352",
+   "size": 19865,
+   "dialogs": 153,
+   "clean": 153,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n024_001.bf::msg3",
+   "sha256": "740645948679b5d7c435dd76e0cb7da0",
+   "size": 17643,
+   "dialogs": 142,
+   "clean": 142,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n025_001.bf::msg3",
+   "sha256": "62fc66ee7625e534979a353414a11ce4",
+   "size": 17497,
+   "dialogs": 140,
+   "clean": 140,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n026_001.bf::msg3",
+   "sha256": "810b044765b78b4e02efb8664a597d05",
+   "size": 15707,
+   "dialogs": 130,
+   "clean": 130,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n027_001.bf::msg3",
+   "sha256": "05933cafacb1b89b604502ab2c93fa56",
+   "size": 14578,
+   "dialogs": 121,
+   "clean": 121,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n028_001.bf::msg3",
+   "sha256": "bb7548af18285462000793bf7d22fb33",
+   "size": 12899,
+   "dialogs": 103,
+   "clean": 103,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n028_002.bf::msg3",
+   "sha256": "63442b07cb84cfd29be919478f2a10ed",
+   "size": 599,
+   "dialogs": 4,
+   "clean": 4,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n030_002.bf::msg3",
+   "sha256": "6d5e36539d6fd8fc94183fa9d725fbd5",
+   "size": 4437,
+   "dialogs": 37,
+   "clean": 37,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/n031_001.bf::msg3",
+   "sha256": "2cc92ce8167189318f5bd21fae8981c8",
+   "size": 10986,
+   "dialogs": 83,
+   "clean": 83,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/naoto.bf::msg3",
+   "sha256": "faf94693c7057f5cf634e08b799a59e8",
+   "size": 34382,
+   "dialogs": 224,
+   "clean": 224,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/rise.bf::msg3",
+   "sha256": "e437a7fa5b04cc44b584771a091ec991",
+   "size": 297,
+   "dialogs": 3,
+   "clean": 3,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/tae.bf::msg3",
+   "sha256": "3f98f03cf8f627586df3b6350e1cdff3",
+   "size": 29206,
+   "dialogs": 195,
+   "clean": 195,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/yousuke.bf::msg3",
+   "sha256": "50a1f137e5436c4c1c96ae0899c21dc5",
+   "size": 24431,
+   "dialogs": 161,
+   "clean": 161,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  },
+  {
+   "path": "field/script/yukiko.bf::msg3",
+   "sha256": "4b857675b0d0612f9c2557fe27ce0623",
+   "size": 27908,
+   "dialogs": 199,
+   "clean": 198,
+   "neutralised": 0,
+   "refused": 1,
+   "reasons": {
+    "glyph>=504": 1
+   }
+  },
+  {
+   "path": "title/artch.arc::artCh.bmd",
+   "sha256": "7bd012c5d7aeb1cc3761214439c718e0",
+   "size": 5888,
+   "dialogs": 62,
+   "clean": 62,
+   "neutralised": 0,
+   "refused": 0,
+   "reasons": {}
+  }
+ ]
+}

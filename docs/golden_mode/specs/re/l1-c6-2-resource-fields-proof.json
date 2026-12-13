@@ -1,0 +1,3169 @@
+{
+  "proof_id": "L1-c6-2-resource-fields-20261113",
+  "scope": "Five exact A1R-owned resource literal fields; source-only, no binary or runtime match.",
+  "source_pins": {
+    "ps2_decomp_commit": "18016afe6",
+    "steam_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+    "switch_nso_sha256": "854c7a1e33de1619abf009fa7f32b8c012960d685c8bf1bf99a92a6a4d0bda1c",
+    "switch_mapped_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637",
+    "method": "Static ELF/data, ordinary Steam .shared/.sdata/.xpdata and decompressed NSO code/data only. No .arch decode, game execution or runtime binding."
+  },
+  "method": "Independent typed original producer graph plus actual bounded Golden NSO producer; unique complete NUL-terminated Steam span within exhaustively searched 16 PE sections excluding .arch. No protected decode, game, emulator, source-text tests or cosmetic retention.",
+  "admissions": [
+    {
+      "address": "0x0064ccf0",
+      "size": 32,
+      "class": "PROVEN",
+      "role": "community-card",
+      "ps2_sha256": "952f303fde86b349915f6b3c1983c1bd12b5f40379210399ee582a9adb0eff2a",
+      "ps2_live_bytes": 31,
+      "ps2_alignment_tail_bytes": 1,
+      "old_consumers": [
+        {
+          "function": "0x35bc10",
+          "name": "func_0035bc10",
+          "file": "src/nmCmdList_inferred_00353b50.c",
+          "body": "// FUN_0035BC10\nvoid datPortraitSetValue(u8 *task, s8 portraitId, s32 flags)\n{\n    CommunityPortrait *typedPortraitWork;\n    u8 *portraitWork;\n    s8 previousPortraitId;\n    u8 buf[0x100];\n\n    portraitWork = ((SdkTask *)task)->work;\n    typedPortraitWork = (CommunityPortrait *)portraitWork;\n    ((CommunityPortrait *)portraitWork)->transitionFrame = 0;\n    ((CommunityPortrait *)portraitWork)->position.x = 71.5f;\n    ((CommunityPortrait *)portraitWork)->position.y = 106.0f;\n    ((CommunityPortrait *)portraitWork)->targetScale.x = 1.0f;\n    *(s32 *)&((CommunityPortrait *)portraitWork)->startScale.x = 0;\n    ((CommunityPortrait *)portraitWork)->startScale.y = 1.0f;\n    ((CommunityPortrait *)portraitWork)->targetScale.y = 1.0f;\n    previousPortraitId = ((CommunityPortrait *)portraitWork)->portraitId;\n    if (previousPortraitId == portraitId) {\n        goto unchanged;\n    }\n    switch (portraitId) {\n    case -1:\n        goto minus_one_case;\n    case 0:\n        goto zero_case;\n    default:\n        goto other_case;\n    }\nminus_one_case:\n    sprintf(buf, D_0064CCF0);\n    datTextSlotSetString((s32 *)(portraitWork + 0x30), buf);\n    goto done;\nzero_case:\n    datTextSlotSetString((s32 *)(portraitWork + 0x30), NULL);\n    goto done;\nother_case:\n    sprintf(buf, D_0064CD10, (s32)portraitId - 1);\n    datTextSlotSetString((s32 *)(portraitWork + 0x30), buf);\ndone:\n    typedPortraitWork->portraitId = portraitId;\n    ((CommunityPortrait *)portraitWork)->flags = flags;\n    ((CommunityPortrait *)portraitWork)->loaded = 0;\nunchanged: ;\n}\n#pragma pop\n\n#pragma push\n#pragma optimization_level 2\n// Blend the direction of two portrait points against a fixed normal, returning the clamped weighted\n// projection.\n"
+        }
+      ],
+      "golden": {
+        "kind": "cstring-resource-field",
+        "value": "commu/card/c_card_ura.tmx",
+        "size": 26,
+        "sha256": "b1d2993905d858333d655c3e6b3b6fe8fd44eacfaabc86ca6988f5cde45063ad",
+        "switch_address": "0x71005ebd0d",
+        "steam": {
+          "section": ".sdata",
+          "rva": "0x91b998",
+          "raw_offset": 9545112,
+          "size": 26,
+          "sha256": "b1d2993905d858333d655c3e6b3b6fe8fd44eacfaabc86ca6988f5cde45063ad"
+        },
+        "steam_search_domain": {
+          "sections": [
+            ".shared",
+            ".sdata",
+            ".xpdata",
+            ".edata",
+            ".ecode",
+            ".sbss",
+            ".link",
+            ".debug",
+            ".xcode",
+            ".didata",
+            ".reloc",
+            ".rsrc",
+            ".text1",
+            ".udata",
+            ".text",
+            ".rdata"
+          ],
+          "complete_nul_span_occurrences": 1,
+          "exhaustive": true
+        },
+        "native_producer": "0x71000e1ca0"
+      },
+      "independent_anchor": "Old35bc10 and actual NSOe1ca0 reset transition and position/scale, check changed 8-bit card selector, distinguish -1 back / zero unload / numbered face, then submit a texture slot and clear loaded state. Native position is (54.5,73.5), NOT old (71.5,106). The -1 branch copies the complete named back before f7500.",
+      "required_seams": [
+        "golden-native-driver:community-card: Bind actual Golden community-card producer e1ca0 and texture-slot f7500 lifetime. Preserve zero unload, signed -1 back, unsigned changed-selector test and remapping helper2a7af0 for numbered faces. Native stores the remapped 8-bit value; do not reuse old raw ordinal or old coordinates. Include direct/inlined/callback aliases and loading/render consumers."
+      ],
+      "runtime_status": "pending-seam"
+    },
+    {
+      "address": "0x0064cd10",
+      "size": 32,
+      "class": "PROVEN",
+      "role": "community-card",
+      "ps2_sha256": "78cbfe97021267fa707f0533298607910d8f8ce50985442f43f86160aaa281ca",
+      "ps2_live_bytes": 31,
+      "ps2_alignment_tail_bytes": 1,
+      "old_consumers": [
+        {
+          "function": "0x35bc10",
+          "name": "func_0035bc10",
+          "file": "src/nmCmdList_inferred_00353b50.c",
+          "body": "// FUN_0035BC10\nvoid datPortraitSetValue(u8 *task, s8 portraitId, s32 flags)\n{\n    CommunityPortrait *typedPortraitWork;\n    u8 *portraitWork;\n    s8 previousPortraitId;\n    u8 buf[0x100];\n\n    portraitWork = ((SdkTask *)task)->work;\n    typedPortraitWork = (CommunityPortrait *)portraitWork;\n    ((CommunityPortrait *)portraitWork)->transitionFrame = 0;\n    ((CommunityPortrait *)portraitWork)->position.x = 71.5f;\n    ((CommunityPortrait *)portraitWork)->position.y = 106.0f;\n    ((CommunityPortrait *)portraitWork)->targetScale.x = 1.0f;\n    *(s32 *)&((CommunityPortrait *)portraitWork)->startScale.x = 0;\n    ((CommunityPortrait *)portraitWork)->startScale.y = 1.0f;\n    ((CommunityPortrait *)portraitWork)->targetScale.y = 1.0f;\n    previousPortraitId = ((CommunityPortrait *)portraitWork)->portraitId;\n    if (previousPortraitId == portraitId) {\n        goto unchanged;\n    }\n    switch (portraitId) {\n    case -1:\n        goto minus_one_case;\n    case 0:\n        goto zero_case;\n    default:\n        goto other_case;\n    }\nminus_one_case:\n    sprintf(buf, D_0064CCF0);\n    datTextSlotSetString((s32 *)(portraitWork + 0x30), buf);\n    goto done;\nzero_case:\n    datTextSlotSetString((s32 *)(portraitWork + 0x30), NULL);\n    goto done;\nother_case:\n    sprintf(buf, D_0064CD10, (s32)portraitId - 1);\n    datTextSlotSetString((s32 *)(portraitWork + 0x30), buf);\ndone:\n    typedPortraitWork->portraitId = portraitId;\n    ((CommunityPortrait *)portraitWork)->flags = flags;\n    ((CommunityPortrait *)portraitWork)->loaded = 0;\nunchanged: ;\n}\n#pragma pop\n\n#pragma push\n#pragma optimization_level 2\n// Blend the direction of two portrait points against a fixed normal, returning the clamped weighted\n// projection.\n"
+        }
+      ],
+      "golden": {
+        "kind": "cstring-resource-field",
+        "value": "commu/card/c_card%02x.tmx",
+        "size": 26,
+        "sha256": "1de1b25a7a2265eee66d873215eb2d3f325e58115a9656175f0353c0c6dd3a26",
+        "switch_address": "0x71005ddf5e",
+        "steam": {
+          "section": ".sdata",
+          "rva": "0x91b9b8",
+          "raw_offset": 9545144,
+          "size": 26,
+          "sha256": "1de1b25a7a2265eee66d873215eb2d3f325e58115a9656175f0353c0c6dd3a26"
+        },
+        "steam_search_domain": {
+          "sections": [
+            ".shared",
+            ".sdata",
+            ".xpdata",
+            ".edata",
+            ".ecode",
+            ".sbss",
+            ".link",
+            ".debug",
+            ".xcode",
+            ".didata",
+            ".reloc",
+            ".rsrc",
+            ".text1",
+            ".udata",
+            ".text",
+            ".rdata"
+          ],
+          "complete_nul_span_occurrences": 1,
+          "exhaustive": true
+        },
+        "native_producer": "0x71000e1ca0"
+      },
+      "independent_anchor": "Same independently paired35bc10/e1ca0 card producer as back field; the numbered branch calls actual2a7af0 then formats remapped ID minus1. Filename equality is corroboration, not card-ID compatibility.",
+      "required_seams": [
+        "golden-native-driver:community-card: Bind actual Golden community-card producer e1ca0, real2a7af0 selector remapping and texture-slot f7500. Preserve -1 back / zero unload / numbered face, native coordinates, updated work layout, loaded flag and every renderer/alias. Never use the old raw selector minus1."
+      ],
+      "runtime_status": "pending-seam"
+    },
+    {
+      "address": "0x0064cd60",
+      "size": 48,
+      "class": "PROVEN",
+      "role": "community-bustup",
+      "ps2_sha256": "f30a2287046734396ce47ffca33dab794a56c7c9f6cb2e617d30b10126415ad2",
+      "ps2_live_bytes": 41,
+      "ps2_alignment_tail_bytes": 7,
+      "old_consumers": [
+        {
+          "function": "0x35c480",
+          "name": "func_0035c480",
+          "file": "src/nmCmdList_inferred_00353b50.c",
+          "body": "// FUN_0035C480\nvoid datPortraitSetLabel(s32 taskAddress, u16 labelId, s32 flags)\n{\n    DatPortraitLabel *typedWork;\n    s8 daySuffix[8];\n    u8 labelPath[0x100];\n    f32 x;\n    f32 y;\n    s64 suffix;\n    u32 id;\n    u8 *work;\n    extern u8 iGpffffa968;\n    extern u8 iGpffffa96c;\n    extern u8 D_0064CD60[];\n\n    work = ((SdkTask *)taskAddress)->work;\n    typedWork = (DatPortraitLabel *)work;\n    ((DatPortraitLabel *)work)->transitionFrame = 0;\n    x = ((DatPortraitLabel *)work)->start.x;\n    y = ((DatPortraitLabel *)work)->start.y;\n    ((DatPortraitLabel *)work)->smoothed.x = x;\n    ((DatPortraitLabel *)work)->smoothed.y = y;\n    x = ((DatPortraitLabel *)work)->start.x;\n    y = ((DatPortraitLabel *)work)->start.y;\n    ((DatPortraitLabel *)work)->position.x = x;\n    ((DatPortraitLabel *)work)->position.y = y;\n    id = labelId & 0xFFFF;\n    if ((((DatPortraitLabel *)work)->id != id) ||\n        (((DatPortraitLabel *)work)->flags != flags)) {\n        switch (id) {\n        case 0:\n            goto zero_case;\n        default:\n            goto nonzero_case;\n        }\nzero_case:\n        datTextSlotSetString((s32 *)(work + 0x30), NULL);\n        goto done;\nnonzero_case:\n        if (flags & 1) {\n            ((DatPortraitLabel *)work)->color = 0xF6001600;\n            suffix = 0x62;\n        } else if (flags & 2) {\n            ((DatPortraitLabel *)work)->color = 0xF600B000;\n            suffix = 0x63;\n        } else {\n            ((DatPortraitLabel *)work)->color = 0xFFD13400;\n            suffix = 0x61;\n        }\n        switch (id) {\n        case 1:\n        case 2:\n        case 3:\n        case 4:\n        case 5:\n        case 6:\n        case 7:\n        case 19:\n        case 21:\n        case 24:\n        case 26:\n        case 27:\n        case 29:\n            if (calGetDayWindowFlags((s64)(s16)datGetDateIndex()) & 1) {\n                sprintf(daySuffix, &iGpffffa968);\n            } else {\n                sprintf(daySuffix, &iGpffffa96c);\n            }\n            break;\n        case 8:\n        case 16:\n        case 17:\n        case 18:\n        case 20:\n        case 22:\n        case 23:\n        case 25:\n        case 28:\n        case 30:\n            daySuffix[0] = 0;\n            break;\n        default:\n            kAssertFail(&D_0064CC98, 0xA05);\n            break;\n        }\n        sprintf(labelPath, D_0064CD60, id, (s8)suffix, daySuffix);\n        datTextSlotSetString((s32 *)(work + 0x30), labelPath);\n        goto done;\ndone:\n        typedWork->id = labelId;\n        ((DatPortraitLabel *)work)->flags = flags;\n        ((DatPortraitLabel *)work)->loaded = 0;\n    }\n}\n#pragma pop\n\n#pragma push\n#pragma optimization_level 2\n// Copies the portrait's stored position into the caller's vector; the Float2 field and Vec2f share\n// a packed two-float layout, so an aggregate copy is used.\n"
+        }
+      ],
+      "golden": {
+        "kind": "cstring-resource-field",
+        "value": "commu/bustup/com_kyara%02x_%c%s.tmx",
+        "size": 36,
+        "sha256": "3562c4f437089625b1aca8d31a7a5d2737da8ba14db0554e40302ef6aa5dc324",
+        "switch_address": "0x71005e6453",
+        "steam": {
+          "section": ".sdata",
+          "rva": "0x91b898",
+          "raw_offset": 9544856,
+          "size": 36,
+          "sha256": "3562c4f437089625b1aca8d31a7a5d2737da8ba14db0554e40302ef6aa5dc324"
+        },
+        "steam_search_domain": {
+          "sections": [
+            ".shared",
+            ".sdata",
+            ".xpdata",
+            ".edata",
+            ".ecode",
+            ".sbss",
+            ".link",
+            ".debug",
+            ".xcode",
+            ".didata",
+            ".reloc",
+            ".rsrc",
+            ".text1",
+            ".udata",
+            ".text",
+            ".rdata"
+          ],
+          "complete_nul_span_occurrences": 1,
+          "exhaustive": true
+        },
+        "native_producer": "0x71000e28a0"
+      },
+      "independent_anchor": "Old35c480 and nativee28a0 both synchronize stored positions, clear transition, test ID and flags, zero-unload, choose suffix a/b/c from flags, choose day suffix and format the complete bustup path into an owned texture slot. Native replaces old hardcoded ID membership with actualfc030/fc060 table/count and adds e9060(4) phase polarity plus caba0 day gate.",
+      "required_seams": [
+        "golden-native-driver:community-bustup: Bind actual Golden e28a0/f7500 producer/texture lifecycle, actual fc030/fc060 ID registry and e9060(4)/c9d40/caba0 suffix logic, e9110 color choice, ID/flag comparisons and work layout. Preserve new _s/_w selection order, all native/direct/inlined aliases; no old membership switch, source colors or ordinal compatibility."
+      ],
+      "runtime_status": "pending-seam"
+    },
+    {
+      "address": "0x005f13a0",
+      "size": 32,
+      "class": "PROVEN",
+      "role": "field-party-umbrella",
+      "ps2_sha256": "df89352ca293ee86802e8f3770ed976f232f8329cacf11fbd92aa8fa7a3ccfd5",
+      "ps2_live_bytes": 28,
+      "ps2_alignment_tail_bytes": 4,
+      "old_consumers": [
+        {
+          "function": "0x162680",
+          "name": "func_00162680",
+          "file": "src/unplaced/unplaced_inferred_00162120.c",
+          "body": "// FUN_00162680\n/* The id/model aliases retain their native symbol-relative loads and stores. */\nu8 *FldPartyModelGet(u16 field, u16 room, s32 member)\n{\n    s32 i;\n    u8 *obj;\n    s32 slot;\n    u16 type;\n    u32 modelKind;\n    u16 id;\n\n    slot = 0;\n    id = 0;\n    for (i = 0; i < 3; i++) {\n        if (member == datGetPartyId(i)) {\n            slot = i + 1;\n            break;\n        }\n    }\n    switch (member) {\n    case 1: {\n        u8 *entry;\n\n        if (FldRoomIsListed(field, room) == 1) {\n            modelKind = type = 9;\n            switch (calGetDayWindowFlags((s16)datGetDateIndex())) {\n            case 0:\n            case 2:\n                id = 0x103;\n                break;\n            case 1:\n            case 3:\n                id = 0x102;\n                break;\n            }\n        } else if (field == 0x44 && room == 1) {\n            modelKind = type = 9;\n            id = 0x100;\n        } else if (FldStepIndex() != 0) {\n            modelKind = type = 1;\n            id = member;\n        } else if ((field == 7 && room == 2) || (field == 7 && room == 3)) {\n            modelKind = type = 9;\n            switch (calGetDayWindowFlags((s16)datGetDateIndex())) {\n            case 0:\n                id = 0x10B;\n                break;\n            case 2:\n                id = 0x10D;\n                break;\n            case 1:\n                id = 0x10A;\n                break;\n            case 3:\n                id = 0x10C;\n                break;\n            }\n        } else {\n            modelKind = type = 9;\n            switch (calGetDayWindowFlags((s16)datGetDateIndex())) {\n            case 0:\n                id = 0x101;\n                break;\n            case 2:\n                id = 0x105;\n                break;\n            case 1:\n                id = 0x100;\n                break;\n            case 3:\n                id = 0x104;\n                break;\n            }\n        }\n        obj = fldPartyModelCached(slot, type, id);\n        entry = D_007F16F0 + slot * 8;\n        if (obj == NULL) {\n            obj = mdlFindOrCreateModelObject(modelKind, id, 0);\n            if (type == 1) {\n                mdlRunSetupCallback(obj);\n            } else {\n                mdlAttachSlotModelFromResource(obj, 0, 9, 0x163, D_005F13A0, 0);\n                mdlSetAttachedSlotValue(obj, 0, 0x1F4);\n            }\n            if (((FldPartyCacheModel *)((u8 *)D_007F16F4 + slot * 8))->model != NULL) {\n                s32 j;\n\n                for (j = 0; j < 5; j++) {\n                    ((FldPartyModelObject *)((FldPartyModelCache *)entry)->model)->attachments[j].flags |= 1;\n                }\n                mdlDestroyModelObject(((FldPartyCacheModel *)((u8 *)D_007F16F4 + slot * 8))->model);\n                ((FldPartyCacheModel *)((u8 *)D_007F16F4 + slot * 8))->model = NULL;\n            }\n            ((FldPartyCacheModel *)((u8 *)D_007F16F4 + slot * 8))->model = obj;\n            ((FldPartyModelCache *)entry)->type = ((FldPartyModelObject *)obj)->type;\n            ((FldPartyCacheIdentity *)((u8 *)D_007F16F2 + slot * 8))->id = ((FldPartyModelObject *)((FldPartyCacheModel *)((u8 *)D_007F16F4 + slot * 8))->model)->id;\n        } else {\n            mdlSetColor(obj, &iGpffff9f10);\n            mdlSetLookAtRequested(obj);\n        }\n        break;\n    }\n    default: {\n        u16 m = member;\n        u8 *entry;\n\n        obj = fldPartyModelCached(slot, 1, m);\n        entry = D_007F16F0 + slot * 8;\n        if (obj == NULL) {\n            obj = mdlFindOrCreateModelObject(1, m, 0);\n            mdlRunSetupCallback(obj);\n            if (((FldPartyCacheModel *)((u8 *)D_007F16F4 + slot * 8))->model != NULL) {\n                s32 j;\n\n                for (j = 0; j < 5; j++) {\n                    ((FldPartyModelObject *)((FldPartyModelCache *)entry)->model)->attachments[j].flags |= 1;\n                }\n                mdlDestroyModelObject(((FldPartyCacheModel *)((u8 *)D_007F16F4 + slot * 8))->model);\n                ((FldPartyCacheModel *)((u8 *)D_007F16F4 + slot * 8))->model = NULL;\n            }\n            ((FldPartyCacheModel *)((u8 *)D_007F16F4 + slot * 8))->model = obj;\n            ((FldPartyModelCache *)entry)->type = ((FldPartyModelObject *)obj)->type;\n            ((FldPartyCacheIdentity *)((u8 *)D_007F16F2 + slot * 8))->id = ((FldPartyModelObject *)((FldPartyCacheModel *)((u8 *)D_007F16F4 + slot * 8))->model)->id;\n        } else {\n            mdlSetColor(obj, &iGpffff9f10);\n            mdlSetLookAtRequested(obj);\n        }\n        break;\n    }\n    }\n    return obj;\n}\n#pragma pop\n"
+        }
+      ],
+      "golden": {
+        "kind": "cstring-resource-field",
+        "value": "model/field/kasa_toumei.AMD",
+        "size": 28,
+        "sha256": "ff5d6d9b4655ea544bc4d8d6f23e166ca18c67988718d91e1e45eca970cf2fa8",
+        "switch_address": "0x7100607a49",
+        "steam": {
+          "section": ".sdata",
+          "rva": "0x93d020",
+          "raw_offset": 9681952,
+          "size": 28,
+          "sha256": "ff5d6d9b4655ea544bc4d8d6f23e166ca18c67988718d91e1e45eca970cf2fa8"
+        },
+        "steam_search_domain": {
+          "sections": [
+            ".shared",
+            ".sdata",
+            ".xpdata",
+            ".edata",
+            ".ecode",
+            ".sbss",
+            ".link",
+            ".debug",
+            ".xcode",
+            ".didata",
+            ".reloc",
+            ".rsrc",
+            ".text1",
+            ".udata",
+            ".text",
+            ".rdata"
+          ],
+          "complete_nul_span_occurrences": 1,
+          "exhaustive": true
+        },
+        "native_producer": "0x71001f07b0"
+      },
+      "independent_anchor": "Old162680 and native1f07b0 search three party slots, special-case member1, room44/1 -> genus9/id100, room7/2..3 and date-weather choices10B/10D/10A/10C; cache genus/id, create missing model and attach umbrella at genus9/id163 with frame500. Native uses the complete AMD path in actual38adb0 attachment call. New native flagCAC/room substitutions and weather5/7 table are additional genuine logic, not reasons to retain old RMD.",
+      "required_seams": [
+        "golden-native-driver:field-party-umbrella: Bind actual Golden1f07b0 party/model cache, three-slot lookup, room/weather selectors, new CAC costume/room substitutions, model creation, attachment38adb0(genus9,id163,AMD) and frame500. Keep all five attachment teardown flags, resource lifetime and native16-byte cache entries; include aliases. Literal qualification does not authorize PS2 field logic or AMD parsing fallback."
+      ],
+      "runtime_status": "pending-seam"
+    },
+    {
+      "address": "0x00635a60",
+      "size": 24,
+      "class": "PROVEN",
+      "role": "fishing-sprite-member",
+      "ps2_sha256": "ff2ff75ab8ada8d10267f2b7667f593d0e9bd9b49044331405ece967912e1237",
+      "ps2_live_bytes": 22,
+      "ps2_alignment_tail_bytes": 2,
+      "old_consumers": [
+        {
+          "function": "0x24b870",
+          "name": "func_0024b870",
+          "file": "src/cmmScript.c",
+          "body": "// FUN_0024B870\ns32 cmmScriptLoadStep(u8 *task)\n{\n    CmmScriptTask *t;\n    s32 resourceSize;\n    s32 loadId;\n    s32 state;\n\n    t = (CmmScriptTask *)(s32)kwlnTaskGetWork(task);\n    state = t->state;\n    switch (state) {\n    case 0:\n        t->state = 1;\n    case 1:\n        t->state = 2;\n        func_00440b68(&iGpffffa658, D_006359F0, 0x35D);\n        t->cdvdHandle = (s32)H_Cdvd_AcquireDirectory(D_00635A40, 1);\n    case 2:\n        if (H_Cdvd_IsFileLoaded((u8*)t->cdvdHandle) != 0) {\n            t->state = 3;\n            t->flags |= 1;\n        }\n        break;\n    case 3:\n        t->state = 4;\n        loadId = H_Cdvd_LookupRequest(D_00635A60, (u32*)&resourceSize);\n        if (loadId != 0) {\n            t->data = (s32)sdkSpriteAdoptBlob((u32)loadId);\n        }\n    case 4:\n        if (hMaestroDecodeIsReady(t->data) != 0) {\n            t->state = 5;\n        }\n        break;\n    case 5:\n        break;\n    }\n    return 0;\n}\n// Script task destroy: tears down the five slot handles, the loaded blob, and the CDVD handle, then calls the task-destroy hook.\n"
+        }
+      ],
+      "golden": {
+        "kind": "cstring-resource-field",
+        "value": "fish_game01.spr",
+        "size": 16,
+        "sha256": "c3fe46f7a5535ea9835669f729fd85f647917af7a936e053f0bcd6885aeed64f",
+        "switch_address": "0x710061eef5",
+        "steam": {
+          "section": ".sdata",
+          "rva": "0x91cee8",
+          "raw_offset": 9550568,
+          "size": 16,
+          "sha256": "c3fe46f7a5535ea9835669f729fd85f647917af7a936e053f0bcd6885aeed64f"
+        },
+        "steam_search_domain": {
+          "sections": [
+            ".shared",
+            ".sdata",
+            ".xpdata",
+            ".edata",
+            ".ecode",
+            ".sbss",
+            ".link",
+            ".debug",
+            ".xcode",
+            ".didata",
+            ".reloc",
+            ".rsrc",
+            ".text1",
+            ".udata",
+            ".text",
+            ".rdata"
+          ],
+          "complete_nul_span_occurrences": 1,
+          "exhaustive": true
+        },
+        "native_producer": "0x710012ee20",
+        "qualified_archive": "event/fishing.bin"
+      },
+      "independent_anchor": "Old24b870 and native12ee20 are fishing task staged archive-load/readiness/adoption state machines: acquire fishing directory/archive, wait, select fish_game01 sprite, adopt blob then wait decode. Native explicitly selects fish_game01.spr as a member of event/fishing.bin, additionally loads fishing.spr and tutorial BMD; task then advances6->7.",
+      "required_seams": [
+        "golden-native-driver:fishing-sprite-member: Bind actual Golden12ee20 fishing archive/member lifecycle through2e4e30/2e4fc0/397040/34be60/34bac0 and owning destructor. Required source is event/fishing.bin::fish_game01.spr, plus real additional fishing.spr/tutorial dependencies; no flat event/fish_game01.spr lookup or old state5 terminal stub. Cover direct/native/inlined aliases and renderer ownership."
+      ],
+      "runtime_status": "pending-seam"
+    }
+  ],
+  "native_producers": {
+    "0x71000e1ca0": {
+      "start": "0x71000e1ca0",
+      "end_exclusive": "0x71000e1d80",
+      "sha256": "f9e2116e47840be70d298ac87440b8be34e5b6b823324d1bd0b6245d5844211c",
+      "bytes_hex": "ffc304d1fd7b10a9fd030491fc5711a9f44f12a9152440f9484ba8d26852e8f2a80200f9e81b09b209f0e7d2a82601a9a88240391f01216bbf2600b940040054f303022af403012a3f1c0072a0010054881e00131f050031a1010054482800d008353491090f8052e9330079092940a9080940f9e92b00a9e80b00f90d000014a0e20091e1031faa0c000014e003142a70170794081c0013f403002ae127009021783d9102050051e0030091353b1194a0e20091e1030091ea550094b4820039b3fe0529f44f52a9fc5751a9fd7b50a9ffc30491c0035fd60000000000000000",
+      "instructions": [
+        {
+          "pc": "0x71000e1ca0",
+          "asm": "sub sp, sp, #0x130"
+        },
+        {
+          "pc": "0x71000e1ca4",
+          "asm": "stp x29, x30, [sp, #0x100]"
+        },
+        {
+          "pc": "0x71000e1ca8",
+          "asm": "add x29, sp, #0x100"
+        },
+        {
+          "pc": "0x71000e1cac",
+          "asm": "stp x28, x21, [sp, #0x110]"
+        },
+        {
+          "pc": "0x71000e1cb0",
+          "asm": "stp x20, x19, [sp, #0x120]"
+        },
+        {
+          "pc": "0x71000e1cb4",
+          "asm": "ldr x21, [x0, #0x48]"
+        },
+        {
+          "pc": "0x71000e1cb8",
+          "asm": "mov x8, #0x425a0000"
+        },
+        {
+          "pc": "0x71000e1cbc",
+          "asm": "movk x8, #0x4293, lsl #48"
+        },
+        {
+          "pc": "0x71000e1cc0",
+          "asm": "str x8, [x21]"
+        },
+        {
+          "pc": "0x71000e1cc4",
+          "asm": "mov x8, #0x3f8000003f800000"
+        },
+        {
+          "pc": "0x71000e1cc8",
+          "asm": "mov x9, #0x3f80000000000000"
+        },
+        {
+          "pc": "0x71000e1ccc",
+          "asm": "stp x8, x9, [x21, #0x10]"
+        },
+        {
+          "pc": "0x71000e1cd0",
+          "asm": "ldrb w8, [x21, #0x20]"
+        },
+        {
+          "pc": "0x71000e1cd4",
+          "asm": "cmp w8, w1, uxtb"
+        },
+        {
+          "pc": "0x71000e1cd8",
+          "asm": "str wzr, [x21, #0x24]"
+        },
+        {
+          "pc": "0x71000e1cdc",
+          "asm": "b.eq #0xe1d64"
+        },
+        {
+          "pc": "0x71000e1ce0",
+          "asm": "mov w19, w2"
+        },
+        {
+          "pc": "0x71000e1ce4",
+          "asm": "mov w20, w1"
+        },
+        {
+          "pc": "0x71000e1ce8",
+          "asm": "tst w1, #0xff"
+        },
+        {
+          "pc": "0x71000e1cec",
+          "asm": "b.eq #0xe1d20"
+        },
+        {
+          "pc": "0x71000e1cf0",
+          "asm": "sxtb w8, w20"
+        },
+        {
+          "pc": "0x71000e1cf4",
+          "asm": "cmn w8, #1"
+        },
+        {
+          "pc": "0x71000e1cf8",
+          "asm": "b.ne #0xe1d2c"
+        },
+        {
+          "pc": "0x71000e1cfc",
+          "asm": "adrp x8, #0x5eb000"
+        },
+        {
+          "pc": "0x71000e1d00",
+          "asm": "add x8, x8, #0xd0d"
+        },
+        {
+          "pc": "0x71000e1d04",
+          "asm": "mov w9, #0x78"
+        },
+        {
+          "pc": "0x71000e1d08",
+          "asm": "strh w9, [sp, #0x18]"
+        },
+        {
+          "pc": "0x71000e1d0c",
+          "asm": "ldp x9, x10, [x8]"
+        },
+        {
+          "pc": "0x71000e1d10",
+          "asm": "ldr x8, [x8, #0x10]"
+        },
+        {
+          "pc": "0x71000e1d14",
+          "asm": "stp x9, x10, [sp]"
+        },
+        {
+          "pc": "0x71000e1d18",
+          "asm": "str x8, [sp, #0x10]"
+        },
+        {
+          "pc": "0x71000e1d1c",
+          "asm": "b #0xe1d50"
+        },
+        {
+          "pc": "0x71000e1d20",
+          "asm": "add x0, x21, #0x38"
+        },
+        {
+          "pc": "0x71000e1d24",
+          "asm": "mov x1, xzr"
+        },
+        {
+          "pc": "0x71000e1d28",
+          "asm": "b #0xe1d58"
+        },
+        {
+          "pc": "0x71000e1d2c",
+          "asm": "mov w0, w20"
+        },
+        {
+          "pc": "0x71000e1d30",
+          "asm": "bl #0x2a7af0"
+        },
+        {
+          "pc": "0x71000e1d34",
+          "asm": "sxtb w8, w0"
+        },
+        {
+          "pc": "0x71000e1d38",
+          "asm": "mov w20, w0"
+        },
+        {
+          "pc": "0x71000e1d3c",
+          "asm": "adrp x1, #0x5dd000"
+        },
+        {
+          "pc": "0x71000e1d40",
+          "asm": "add x1, x1, #0xf5e"
+        },
+        {
+          "pc": "0x71000e1d44",
+          "asm": "sub w2, w8, #1"
+        },
+        {
+          "pc": "0x71000e1d48",
+          "asm": "mov x0, sp"
+        },
+        {
+          "pc": "0x71000e1d4c",
+          "asm": "bl #0x530a20"
+        },
+        {
+          "pc": "0x71000e1d50",
+          "asm": "add x0, x21, #0x38"
+        },
+        {
+          "pc": "0x71000e1d54",
+          "asm": "mov x1, sp"
+        },
+        {
+          "pc": "0x71000e1d58",
+          "asm": "bl #0xf7500"
+        },
+        {
+          "pc": "0x71000e1d5c",
+          "asm": "strb w20, [x21, #0x20]"
+        },
+        {
+          "pc": "0x71000e1d60",
+          "asm": "stp w19, wzr, [x21, #0x2c]"
+        },
+        {
+          "pc": "0x71000e1d64",
+          "asm": "ldp x20, x19, [sp, #0x120]"
+        },
+        {
+          "pc": "0x71000e1d68",
+          "asm": "ldp x28, x21, [sp, #0x110]"
+        },
+        {
+          "pc": "0x71000e1d6c",
+          "asm": "ldp x29, x30, [sp, #0x100]"
+        },
+        {
+          "pc": "0x71000e1d70",
+          "asm": "add sp, sp, #0x130"
+        },
+        {
+          "pc": "0x71000e1d74",
+          "asm": "ret "
+        },
+        {
+          "pc": "0x71000e1d78",
+          "asm": "udf #0"
+        },
+        {
+          "pc": "0x71000e1d7c",
+          "asm": "udf #0"
+        }
+      ],
+      "decompiler_output": "\nvoid FUN_71000e1ca0(long param_1,unsigned int param_2,unsigned int param_3)\n\n{\n  char cVar1;\n  char *pcVar2;\n  unsigned long long *puVar3;\n  char acStack_130 [256];\n  \n  pcVar2 = acStack_130;\n  puVar3 = *(unsigned long long **)(param_1 + 0x48);\n  *puVar3 = 0x42930000425a0000;\n  puVar3[2] = 0x3f8000003f800000;\n  puVar3[3] = 0x3f80000000000000;\n  cVar1 = (char)param_2;\n  *(unsigned int *)((long)puVar3 + 0x24) = 0;\n  if ((unsigned int)*(unsigned char *)(puVar3 + 4) != (param_2 & 0xff)) {\n    if ((param_2 & 0xff) != 0) {\n      if (cVar1 == -1) {\n        builtin_strncpy(acStack_130,\"commu/card/c_card_ura.tmx\",0x1a);\n        pcVar2 = acStack_130;\n      }\n      else {\n        cVar1 = func_0x0071002a7af0(param_2);\n        func_0x007100530a20(acStack_130,\"commu/card/c_card%02x.tmx\",cVar1 - 1);\n      }\n    }\n    else {\n      pcVar2 = (unsigned char *)0x0;\n    }\n    func_0x0071000f7500(puVar3 + 7,pcVar2);\n    *(char *)(puVar3 + 4) = cVar1;\n    *(unsigned int *)((long)puVar3 + 0x2c) = param_3;\n    *(unsigned int *)(puVar3 + 6) = 0;\n  }\n  return;\n}\n\n"
+    },
+    "0x71000e28a0": {
+      "start": "0x71000e28a0",
+      "end_exclusive": "0x71000e2a10",
+      "sha256": "9409c6681d7d12f0f15553416a07ed758a99bcec510b8842e25021280cbfd1f2",
+      "bytes_hex": "ff4305d1fd7b10a9fd030491fc8b00f9f85f12a9f65713a9f44f14a9182440f9353c0012f303022af403012a080740f9080f00f9080300f9084340791f01156b1f2700b981000054082b40b91f01136bc00500549f3e0072c004005468021f72890580522a0480524901891a2a0c805208010a2a7f0200726a05805221018a1a490c8052e0031f2a1601891af9190094002f00b9bf650094f70300aac96500941f0400710b010054e803002ae902c079bf02096b80030054080500f1f70a009161ffff54bf63003921280090214c1191e0030091a4630091e203152ae303162a2838119400e30091e10300910300001400e30091e1031faada52009414430079132b00b91f3300b9f44f54a9fc8b40f9f65753a9f85f52a9fd7b50a9ff430591c0035fd680008052a6190094f703002adc9cff97003c001372a0ff97d7000034c0000037e8eb8e52bf6b0039a8330079deffff1780ff0737e86b8e52bf6b0039a8330079d9ffff170000000000000000",
+      "instructions": [
+        {
+          "pc": "0x71000e28a0",
+          "asm": "sub sp, sp, #0x150"
+        },
+        {
+          "pc": "0x71000e28a4",
+          "asm": "stp x29, x30, [sp, #0x100]"
+        },
+        {
+          "pc": "0x71000e28a8",
+          "asm": "add x29, sp, #0x100"
+        },
+        {
+          "pc": "0x71000e28ac",
+          "asm": "str x28, [sp, #0x110]"
+        },
+        {
+          "pc": "0x71000e28b0",
+          "asm": "stp x24, x23, [sp, #0x120]"
+        },
+        {
+          "pc": "0x71000e28b4",
+          "asm": "stp x22, x21, [sp, #0x130]"
+        },
+        {
+          "pc": "0x71000e28b8",
+          "asm": "stp x20, x19, [sp, #0x140]"
+        },
+        {
+          "pc": "0x71000e28bc",
+          "asm": "ldr x24, [x0, #0x48]"
+        },
+        {
+          "pc": "0x71000e28c0",
+          "asm": "and w21, w1, #0xffff"
+        },
+        {
+          "pc": "0x71000e28c4",
+          "asm": "mov w19, w2"
+        },
+        {
+          "pc": "0x71000e28c8",
+          "asm": "mov w20, w1"
+        },
+        {
+          "pc": "0x71000e28cc",
+          "asm": "ldr x8, [x24, #8]"
+        },
+        {
+          "pc": "0x71000e28d0",
+          "asm": "str x8, [x24, #0x18]"
+        },
+        {
+          "pc": "0x71000e28d4",
+          "asm": "str x8, [x24]"
+        },
+        {
+          "pc": "0x71000e28d8",
+          "asm": "ldrh w8, [x24, #0x20]"
+        },
+        {
+          "pc": "0x71000e28dc",
+          "asm": "cmp w8, w21"
+        },
+        {
+          "pc": "0x71000e28e0",
+          "asm": "str wzr, [x24, #0x24]"
+        },
+        {
+          "pc": "0x71000e28e4",
+          "asm": "b.ne #0xe28f4"
+        },
+        {
+          "pc": "0x71000e28e8",
+          "asm": "ldr w8, [x24, #0x28]"
+        },
+        {
+          "pc": "0x71000e28ec",
+          "asm": "cmp w8, w19"
+        },
+        {
+          "pc": "0x71000e28f0",
+          "asm": "b.eq #0xe29a8"
+        },
+        {
+          "pc": "0x71000e28f4",
+          "asm": "tst w20, #0xffff"
+        },
+        {
+          "pc": "0x71000e28f8",
+          "asm": "b.eq #0xe2990"
+        },
+        {
+          "pc": "0x71000e28fc",
+          "asm": "ands w8, w19, #2"
+        },
+        {
+          "pc": "0x71000e2900",
+          "asm": "mov w9, #0x2c"
+        },
+        {
+          "pc": "0x71000e2904",
+          "asm": "mov w10, #0x21"
+        },
+        {
+          "pc": "0x71000e2908",
+          "asm": "csel w9, w10, w9, eq"
+        },
+        {
+          "pc": "0x71000e290c",
+          "asm": "mov w10, #0x61"
+        },
+        {
+          "pc": "0x71000e2910",
+          "asm": "orr w8, w8, w10"
+        },
+        {
+          "pc": "0x71000e2914",
+          "asm": "tst w19, #1"
+        },
+        {
+          "pc": "0x71000e2918",
+          "asm": "mov w10, #0x2b"
+        },
+        {
+          "pc": "0x71000e291c",
+          "asm": "csel w1, w9, w10, eq"
+        },
+        {
+          "pc": "0x71000e2920",
+          "asm": "mov w9, #0x62"
+        },
+        {
+          "pc": "0x71000e2924",
+          "asm": "mov w0, wzr"
+        },
+        {
+          "pc": "0x71000e2928",
+          "asm": "csel w22, w8, w9, eq"
+        },
+        {
+          "pc": "0x71000e292c",
+          "asm": "bl #0xe9110"
+        },
+        {
+          "pc": "0x71000e2930",
+          "asm": "str w0, [x24, #0x2c]"
+        },
+        {
+          "pc": "0x71000e2934",
+          "asm": "bl #0xfc030"
+        },
+        {
+          "pc": "0x71000e2938",
+          "asm": "mov x23, x0"
+        },
+        {
+          "pc": "0x71000e293c",
+          "asm": "bl #0xfc060"
+        },
+        {
+          "pc": "0x71000e2940",
+          "asm": "cmp w0, #1"
+        },
+        {
+          "pc": "0x71000e2944",
+          "asm": "b.lt #0xe2964"
+        },
+        {
+          "pc": "0x71000e2948",
+          "asm": "mov w8, w0"
+        },
+        {
+          "pc": "0x71000e294c",
+          "asm": "ldrsh w9, [x23]"
+        },
+        {
+          "pc": "0x71000e2950",
+          "asm": "cmp w21, w9"
+        },
+        {
+          "pc": "0x71000e2954",
+          "asm": "b.eq #0xe29c4"
+        },
+        {
+          "pc": "0x71000e2958",
+          "asm": "subs x8, x8, #1"
+        },
+        {
+          "pc": "0x71000e295c",
+          "asm": "add x23, x23, #2"
+        },
+        {
+          "pc": "0x71000e2960",
+          "asm": "b.ne #0xe294c"
+        },
+        {
+          "pc": "0x71000e2964",
+          "asm": "strb wzr, [x29, #0x18]"
+        },
+        {
+          "pc": "0x71000e2968",
+          "asm": "adrp x1, #0x5e6000"
+        },
+        {
+          "pc": "0x71000e296c",
+          "asm": "add x1, x1, #0x453"
+        },
+        {
+          "pc": "0x71000e2970",
+          "asm": "mov x0, sp"
+        },
+        {
+          "pc": "0x71000e2974",
+          "asm": "add x4, x29, #0x18"
+        },
+        {
+          "pc": "0x71000e2978",
+          "asm": "mov w2, w21"
+        },
+        {
+          "pc": "0x71000e297c",
+          "asm": "mov w3, w22"
+        },
+        {
+          "pc": "0x71000e2980",
+          "asm": "bl #0x530a20"
+        },
+        {
+          "pc": "0x71000e2984",
+          "asm": "add x0, x24, #0x38"
+        },
+        {
+          "pc": "0x71000e2988",
+          "asm": "mov x1, sp"
+        },
+        {
+          "pc": "0x71000e298c",
+          "asm": "b #0xe2998"
+        },
+        {
+          "pc": "0x71000e2990",
+          "asm": "add x0, x24, #0x38"
+        },
+        {
+          "pc": "0x71000e2994",
+          "asm": "mov x1, xzr"
+        },
+        {
+          "pc": "0x71000e2998",
+          "asm": "bl #0xf7500"
+        },
+        {
+          "pc": "0x71000e299c",
+          "asm": "strh w20, [x24, #0x20]"
+        },
+        {
+          "pc": "0x71000e29a0",
+          "asm": "str w19, [x24, #0x28]"
+        },
+        {
+          "pc": "0x71000e29a4",
+          "asm": "str wzr, [x24, #0x30]"
+        },
+        {
+          "pc": "0x71000e29a8",
+          "asm": "ldp x20, x19, [sp, #0x140]"
+        },
+        {
+          "pc": "0x71000e29ac",
+          "asm": "ldr x28, [sp, #0x110]"
+        },
+        {
+          "pc": "0x71000e29b0",
+          "asm": "ldp x22, x21, [sp, #0x130]"
+        },
+        {
+          "pc": "0x71000e29b4",
+          "asm": "ldp x24, x23, [sp, #0x120]"
+        },
+        {
+          "pc": "0x71000e29b8",
+          "asm": "ldp x29, x30, [sp, #0x100]"
+        },
+        {
+          "pc": "0x71000e29bc",
+          "asm": "add sp, sp, #0x150"
+        },
+        {
+          "pc": "0x71000e29c0",
+          "asm": "ret "
+        },
+        {
+          "pc": "0x71000e29c4",
+          "asm": "mov w0, #4"
+        },
+        {
+          "pc": "0x71000e29c8",
+          "asm": "bl #0xe9060"
+        },
+        {
+          "pc": "0x71000e29cc",
+          "asm": "mov w23, w0"
+        },
+        {
+          "pc": "0x71000e29d0",
+          "asm": "bl #0xc9d40"
+        },
+        {
+          "pc": "0x71000e29d4",
+          "asm": "sxth w0, w0"
+        },
+        {
+          "pc": "0x71000e29d8",
+          "asm": "bl #0xcaba0"
+        },
+        {
+          "pc": "0x71000e29dc",
+          "asm": "cbz w23, #0xe29f4"
+        },
+        {
+          "pc": "0x71000e29e0",
+          "asm": "tbnz w0, #0, #0xe29f8"
+        },
+        {
+          "pc": "0x71000e29e4",
+          "asm": "mov w8, #0x775f"
+        },
+        {
+          "pc": "0x71000e29e8",
+          "asm": "strb wzr, [x29, #0x1a]"
+        },
+        {
+          "pc": "0x71000e29ec",
+          "asm": "strh w8, [x29, #0x18]"
+        },
+        {
+          "pc": "0x71000e29f0",
+          "asm": "b #0xe2968"
+        },
+        {
+          "pc": "0x71000e29f4",
+          "asm": "tbnz w0, #0, #0xe29e4"
+        },
+        {
+          "pc": "0x71000e29f8",
+          "asm": "mov w8, #0x735f"
+        },
+        {
+          "pc": "0x71000e29fc",
+          "asm": "strb wzr, [x29, #0x1a]"
+        },
+        {
+          "pc": "0x71000e2a00",
+          "asm": "strh w8, [x29, #0x18]"
+        },
+        {
+          "pc": "0x71000e2a04",
+          "asm": "b #0xe2968"
+        },
+        {
+          "pc": "0x71000e2a08",
+          "asm": "udf #0"
+        },
+        {
+          "pc": "0x71000e2a0c",
+          "asm": "udf #0"
+        }
+      ],
+      "decompiler_output": "\nvoid FUN_71000e28a0(long param_1,unsigned short param_2,unsigned int param_3)\n\n{\n  unsigned int uVar1;\n  unsigned int uVar2;\n  short sVar3;\n  unsigned int uVar4;\n  unsigned int uVar5;\n  int iVar6;\n  short *psVar7;\n  unsigned char *puVar8;\n  unsigned long long uVar9;\n  unsigned long long *puVar10;\n  unsigned char auStack_150 [256];\n  short uStack_38;\n  unsigned char uStack_36;\n  \n  puVar8 = auStack_150;\n  puVar10 = *(unsigned long long **)(param_1 + 0x48);\n  uVar1 = (unsigned int)param_2;\n  puVar10[3] = puVar10[1];\n  *puVar10 = puVar10[1];\n  *(unsigned int *)((long)puVar10 + 0x24) = 0;\n  if ((*(unsigned short *)(puVar10 + 4) != uVar1) || (*(unsigned int *)(puVar10 + 5) != param_3)) {\n    if (param_2 != 0) {\n      uVar4 = 0x21;\n      if ((param_3 & 2) != 0) {\n        uVar4 = 0x2c;\n      }\n      uVar5 = (param_3 & 2) | 0x61;\n      uVar2 = uVar5;\n      if ((param_3 & 1) != 0) {\n        uVar4 = 0x2b;\n        uVar2 = 0x62;\n      }\n      uVar4 = func_0x0071000e9110(uVar5,0,uVar4);\n      *(unsigned int *)((long)puVar10 + 0x2c) = uVar4;\n      psVar7 = (short *)func_0x0071000fc030();\n      uVar5 = func_0x0071000fc060();\n      if (0 < (int)uVar5) {\n        uVar9 = (unsigned long long)uVar5;\n        do {\n          if (uVar1 == (int)*psVar7) {\n            iVar6 = func_0x0071000e9060(4);\n            sVar3 = FUN_71000c9d40();\n            uVar9 = func_0x0071000caba0((int)sVar3);\n            if (iVar6 != 0) {\n              if ((uVar9 & 1) != 0) {\nLAB_71000e29f8:\n                uStack_36 = 0;\n                uStack_38 = 0x735f;\n                func_0x007100530a20(auStack_150,\"commu/bustup/com_kyara%02x_%c%s.tmx\",uVar1,uVar2,\n                                    &uStack_38);\n                func_0x0071000f7500(puVar10 + 7,puVar8);\n                *(unsigned short *)(puVar10 + 4) = param_2;\n                *(unsigned int *)(puVar10 + 5) = param_3;\n                *(unsigned int *)(puVar10 + 6) = 0;\n                return;\n              }\n            }\n            else if ((uVar9 & 1) == 0) goto LAB_71000e29f8;\n            uStack_36 = 0;\n            uStack_38 = 0x775f;\n            func_0x007100530a20(auStack_150,\"commu/bustup/com_kyara%02x_%c%s.tmx\",uVar1,uVar2,\n                                &uStack_38);\n            func_0x0071000f7500(puVar10 + 7,puVar8);\n            *(unsigned short *)(puVar10 + 4) = param_2;\n            *(unsigned int *)(puVar10 + 5) = param_3;\n            *(unsigned int *)(puVar10 + 6) = 0;\n            return;\n          }\n          uVar9 = uVar9 - 1;\n          psVar7 = psVar7 + 1;\n        } while (uVar9 != 0);\n      }\n      uStack_38 = (unsigned short)uStack_38._1_1_ << 8;\n      func_0x007100530a20(auStack_150,\"commu/bustup/com_kyara%02x_%c%s.tmx\",uVar1,uVar2,&uStack_38);\n    }\n    else {\n      puVar8 = (unsigned char *)0x0;\n    }\n    func_0x0071000f7500(puVar10 + 7,puVar8);\n    *(unsigned short *)(puVar10 + 4) = param_2;\n    *(unsigned int *)(puVar10 + 5) = param_3;\n    *(unsigned int *)(puVar10 + 6) = 0;\n  }\n  return;\n}\n\n"
+    },
+    "0x71001f07b0": {
+      "start": "0x71001f07b0",
+      "end_exclusive": "0x71001f0ef0",
+      "sha256": "7af37286544bf88e0b32387443a7d7fd66c2e973925ea7f907a95e622d2a1b79",
+      "bytes_hex": "fd7bbaa9fb0b00f9fd030091fa6702a9f85f03a9f65704a9f44f05a9f603022af303012af403002a5a65fb97003c0013a1730091a2630091f265fb97f5031f2abf0e007140090054e003152add84fc97b5060011dfa2206b41ffff54df060071c1080054883a1f121f51007181000054683e00121f050071600e00546a3e00125f050071813e0012e9179f1a3f580071e8179f1a5f0900716a0600514a3d0012ef179f1a5f090071ea279f1a3f5c0071eb179f1a3f600071ec179f1a3f640071ed179f1a3f680071ee179f1a3f6c0071f0179f1a3f700071f1179f1a3f740071f2179f1a3f780071e0179f1a3f7c0071e1179f1a2100090a610a00370f000f0a2f0a00374f02090aef0900372f02090aaf0900370f02090a6f090037ce01090a2e090037ad01090aed0800378c01090aac0800376901090a6908003708010a0a28080035883e00121f110171610b0054683e00121f050071010b0054f8031f2a192080523601805285000014f5031f2adf06007180f7ff5497340090f71a46f9f352358b68024079f403152a1f050071e1000054e812148b090540793f21366b61000054150540f9d51500b520008052e103162ae2031f2afa5c0694f50300aa7c550694f412148bf60314aac88e40f8e80200b409817b392901003209813b39c80240f909e17b392901003209e13b39c80240f909417c392901003209413c39c80240f909a17c392901003209a13c39c80240f909017d392901003209013d39c00240f93f5f0694df0200f9d50200f9a80a487968020079a80e487988060079d7000014d364fb97003c00136968fb97f8031f2a360180521f1c0071e8080054280080520821c01aa90080521f01096ac1010054490180521f01096ae1000054280080520821c01a091480521f01096af903182a40070054f8031f2a592080523601805236000014f8031f2a7920805236018052320000144270ff97a00000343800805236008052390080522c000014963e0012af64fb97003c00134568fb97df1e0071a1020054687a1f12083d00121f09007121020054f8031f2a360180521f1c0071a80300542822009008793391e903002aaa0000100b6969384a090b8bf903182a40011fd6f8031f2a592180523601805212000014f8031f2a360180521f1c0071a80100542822009008393391e903002a4af0ff100b7969784a090b8bf903182a40011fd6f8031f2a392080523601805202000014f903182a6981ff978095815227c9039400050034883e0012081900511f2d00718804005429220090299933918a0000102b6968384a090b8b40011fd668021e32083d00121f150071a002005419000014683e00121f3d00712002005415000014683e0012970c80521f050071400200541f110071000200540e000014683e00121f35007168010054290080522821c81ac90086521f01096ac0000054970c805205000014683e00121f05007180ffff54f703192a9b3400907b1b46f979d3358b28034079ba7e40931f01166bc101005468131a8b090540793f01176b41010054150540f9150100b4e12b00d021600b91e00315aa31640694e00315aa23680694490000142981ff9780958152e7c80394000a0034883e0012081900511f2d0071880900542922009029c933918a0000102b6968384a090b8b40011fd668021e32083d00121f1500718002005441000014683e00121f3d0071000200543d000014683e00121f050071800100541f1100714001005437000014683e00121f35007188060054290080522821c81ac90086521f01096ae0050054e003162ae103172a8a000094f50300aa73131a8bf40313aa888e40f8e80200b409817b392901003209813b39880240f909e17b392901003209e13b39880240f909417c392901003209413c39880240f909a17c392901003209a13c39880240f909017d392901003209013d39800240f9685e06949f0200f9950200f9a80a487928030079a80e487968060079e00315aaf44f45a9f65744a9fb0b40f9f85f43a9fa6742a9fd7bc6a8c0035fd6683e00121f05007160faff54e003162ae103172ae2031f2af35b0694f50300aa18010034e00315aa7354069473131a8bf40313aa888e40f8e8f9ffb5e4ffff17a42000f08424299122018052632c8052e00315aae1031f2ae5031f2afa670694823e8052e00315aae1031f2a5268069473131a8bf40313aa888e40f8c8f7ffb5d3ffff17f8031f2a99218052360180524cffff17f8031f2a792180523601805248ffff17f8031f2ab92180523601805244ffff17f8031f2ab92080523601805240ffff17f8031f2a99208052360180523cffff17e9031faa6a3e00128b3e001288228052360180522c2200908c813491192080520500001429210091f8031f2a3f4105f1e0e5ff548d6969b8bf010b6b41ffff548d01098bad0540b9bf010a6bc1feff5415000014e9031faa6a3e00128b3e0012c822805236018052992080522c2200908c8134910500001429210091f8031f2a3f4105f140e3ff548d6969b8bf010b6b41ffff548d01098bad0540b9bf010a6bc1feff54f8031f2af903082a10ffff17",
+      "instructions": [
+        {
+          "pc": "0x71001f07b0",
+          "asm": "stp x29, x30, [sp, #-0x60]!"
+        },
+        {
+          "pc": "0x71001f07b4",
+          "asm": "str x27, [sp, #0x10]"
+        },
+        {
+          "pc": "0x71001f07b8",
+          "asm": "mov x29, sp"
+        },
+        {
+          "pc": "0x71001f07bc",
+          "asm": "stp x26, x25, [sp, #0x20]"
+        },
+        {
+          "pc": "0x71001f07c0",
+          "asm": "stp x24, x23, [sp, #0x30]"
+        },
+        {
+          "pc": "0x71001f07c4",
+          "asm": "stp x22, x21, [sp, #0x40]"
+        },
+        {
+          "pc": "0x71001f07c8",
+          "asm": "stp x20, x19, [sp, #0x50]"
+        },
+        {
+          "pc": "0x71001f07cc",
+          "asm": "mov w22, w2"
+        },
+        {
+          "pc": "0x71001f07d0",
+          "asm": "mov w19, w1"
+        },
+        {
+          "pc": "0x71001f07d4",
+          "asm": "mov w20, w0"
+        },
+        {
+          "pc": "0x71001f07d8",
+          "asm": "bl #0xc9d40"
+        },
+        {
+          "pc": "0x71001f07dc",
+          "asm": "sxth w0, w0"
+        },
+        {
+          "pc": "0x71001f07e0",
+          "asm": "add x1, x29, #0x1c"
+        },
+        {
+          "pc": "0x71001f07e4",
+          "asm": "add x2, x29, #0x18"
+        },
+        {
+          "pc": "0x71001f07e8",
+          "asm": "bl #0xc9fb0"
+        },
+        {
+          "pc": "0x71001f07ec",
+          "asm": "mov w21, wzr"
+        },
+        {
+          "pc": "0x71001f07f0",
+          "asm": "cmp w21, #3"
+        },
+        {
+          "pc": "0x71001f07f4",
+          "asm": "b.eq #0x1f091c"
+        },
+        {
+          "pc": "0x71001f07f8",
+          "asm": "mov w0, w21"
+        },
+        {
+          "pc": "0x71001f07fc",
+          "asm": "bl #0x111b70"
+        },
+        {
+          "pc": "0x71001f0800",
+          "asm": "add w21, w21, #1"
+        },
+        {
+          "pc": "0x71001f0804",
+          "asm": "cmp w22, w0, sxth"
+        },
+        {
+          "pc": "0x71001f0808",
+          "asm": "b.ne #0x1f07f0"
+        },
+        {
+          "pc": "0x71001f080c",
+          "asm": "cmp w22, #1"
+        },
+        {
+          "pc": "0x71001f0810",
+          "asm": "b.ne #0x1f0928"
+        },
+        {
+          "pc": "0x71001f0814",
+          "asm": "and w8, w20, #0xfffe"
+        },
+        {
+          "pc": "0x71001f0818",
+          "asm": "cmp w8, #0x14"
+        },
+        {
+          "pc": "0x71001f081c",
+          "asm": "b.ne #0x1f082c"
+        },
+        {
+          "pc": "0x71001f0820",
+          "asm": "and w8, w19, #0xffff"
+        },
+        {
+          "pc": "0x71001f0824",
+          "asm": "cmp w8, #1"
+        },
+        {
+          "pc": "0x71001f0828",
+          "asm": "b.eq #0x1f09f4"
+        },
+        {
+          "pc": "0x71001f082c",
+          "asm": "and w10, w19, #0xffff"
+        },
+        {
+          "pc": "0x71001f0830",
+          "asm": "cmp w10, #1"
+        },
+        {
+          "pc": "0x71001f0834",
+          "asm": "and w1, w20, #0xffff"
+        },
+        {
+          "pc": "0x71001f0838",
+          "asm": "cset w9, eq"
+        },
+        {
+          "pc": "0x71001f083c",
+          "asm": "cmp w1, #0x16"
+        },
+        {
+          "pc": "0x71001f0840",
+          "asm": "cset w8, eq"
+        },
+        {
+          "pc": "0x71001f0844",
+          "asm": "cmp w10, #2"
+        },
+        {
+          "pc": "0x71001f0848",
+          "asm": "sub w10, w19, #1"
+        },
+        {
+          "pc": "0x71001f084c",
+          "asm": "and w10, w10, #0xffff"
+        },
+        {
+          "pc": "0x71001f0850",
+          "asm": "cset w15, eq"
+        },
+        {
+          "pc": "0x71001f0854",
+          "asm": "cmp w10, #2"
+        },
+        {
+          "pc": "0x71001f0858",
+          "asm": "cset w10, lo"
+        },
+        {
+          "pc": "0x71001f085c",
+          "asm": "cmp w1, #0x17"
+        },
+        {
+          "pc": "0x71001f0860",
+          "asm": "cset w11, eq"
+        },
+        {
+          "pc": "0x71001f0864",
+          "asm": "cmp w1, #0x18"
+        },
+        {
+          "pc": "0x71001f0868",
+          "asm": "cset w12, eq"
+        },
+        {
+          "pc": "0x71001f086c",
+          "asm": "cmp w1, #0x19"
+        },
+        {
+          "pc": "0x71001f0870",
+          "asm": "cset w13, eq"
+        },
+        {
+          "pc": "0x71001f0874",
+          "asm": "cmp w1, #0x1a"
+        },
+        {
+          "pc": "0x71001f0878",
+          "asm": "cset w14, eq"
+        },
+        {
+          "pc": "0x71001f087c",
+          "asm": "cmp w1, #0x1b"
+        },
+        {
+          "pc": "0x71001f0880",
+          "asm": "cset w16, eq"
+        },
+        {
+          "pc": "0x71001f0884",
+          "asm": "cmp w1, #0x1c"
+        },
+        {
+          "pc": "0x71001f0888",
+          "asm": "cset w17, eq"
+        },
+        {
+          "pc": "0x71001f088c",
+          "asm": "cmp w1, #0x1d"
+        },
+        {
+          "pc": "0x71001f0890",
+          "asm": "cset w18, eq"
+        },
+        {
+          "pc": "0x71001f0894",
+          "asm": "cmp w1, #0x1e"
+        },
+        {
+          "pc": "0x71001f0898",
+          "asm": "cset w0, eq"
+        },
+        {
+          "pc": "0x71001f089c",
+          "asm": "cmp w1, #0x1f"
+        },
+        {
+          "pc": "0x71001f08a0",
+          "asm": "cset w1, eq"
+        },
+        {
+          "pc": "0x71001f08a4",
+          "asm": "and w1, w1, w9"
+        },
+        {
+          "pc": "0x71001f08a8",
+          "asm": "tbnz w1, #0, #0x1f09f4"
+        },
+        {
+          "pc": "0x71001f08ac",
+          "asm": "and w15, w0, w15"
+        },
+        {
+          "pc": "0x71001f08b0",
+          "asm": "tbnz w15, #0, #0x1f09f4"
+        },
+        {
+          "pc": "0x71001f08b4",
+          "asm": "and w15, w18, w9"
+        },
+        {
+          "pc": "0x71001f08b8",
+          "asm": "tbnz w15, #0, #0x1f09f4"
+        },
+        {
+          "pc": "0x71001f08bc",
+          "asm": "and w15, w17, w9"
+        },
+        {
+          "pc": "0x71001f08c0",
+          "asm": "tbnz w15, #0, #0x1f09f4"
+        },
+        {
+          "pc": "0x71001f08c4",
+          "asm": "and w15, w16, w9"
+        },
+        {
+          "pc": "0x71001f08c8",
+          "asm": "tbnz w15, #0, #0x1f09f4"
+        },
+        {
+          "pc": "0x71001f08cc",
+          "asm": "and w14, w14, w9"
+        },
+        {
+          "pc": "0x71001f08d0",
+          "asm": "tbnz w14, #0, #0x1f09f4"
+        },
+        {
+          "pc": "0x71001f08d4",
+          "asm": "and w13, w13, w9"
+        },
+        {
+          "pc": "0x71001f08d8",
+          "asm": "tbnz w13, #0, #0x1f09f4"
+        },
+        {
+          "pc": "0x71001f08dc",
+          "asm": "and w12, w12, w9"
+        },
+        {
+          "pc": "0x71001f08e0",
+          "asm": "tbnz w12, #0, #0x1f09f4"
+        },
+        {
+          "pc": "0x71001f08e4",
+          "asm": "and w9, w11, w9"
+        },
+        {
+          "pc": "0x71001f08e8",
+          "asm": "tbnz w9, #0, #0x1f09f4"
+        },
+        {
+          "pc": "0x71001f08ec",
+          "asm": "and w8, w8, w10"
+        },
+        {
+          "pc": "0x71001f08f0",
+          "asm": "cbnz w8, #0x1f09f4"
+        },
+        {
+          "pc": "0x71001f08f4",
+          "asm": "and w8, w20, #0xffff"
+        },
+        {
+          "pc": "0x71001f08f8",
+          "asm": "cmp w8, #0x44"
+        },
+        {
+          "pc": "0x71001f08fc",
+          "asm": "b.ne #0x1f0a68"
+        },
+        {
+          "pc": "0x71001f0900",
+          "asm": "and w8, w19, #0xffff"
+        },
+        {
+          "pc": "0x71001f0904",
+          "asm": "cmp w8, #1"
+        },
+        {
+          "pc": "0x71001f0908",
+          "asm": "b.ne #0x1f0a68"
+        },
+        {
+          "pc": "0x71001f090c",
+          "asm": "mov w24, wzr"
+        },
+        {
+          "pc": "0x71001f0910",
+          "asm": "mov w25, #0x100"
+        },
+        {
+          "pc": "0x71001f0914",
+          "asm": "mov w22, #9"
+        },
+        {
+          "pc": "0x71001f0918",
+          "asm": "b #0x1f0b2c"
+        },
+        {
+          "pc": "0x71001f091c",
+          "asm": "mov w21, wzr"
+        },
+        {
+          "pc": "0x71001f0920",
+          "asm": "cmp w22, #1"
+        },
+        {
+          "pc": "0x71001f0924",
+          "asm": "b.eq #0x1f0814"
+        },
+        {
+          "pc": "0x71001f0928",
+          "asm": "adrp x23, #0x880000"
+        },
+        {
+          "pc": "0x71001f092c",
+          "asm": "ldr x23, [x23, #0xc30]"
+        },
+        {
+          "pc": "0x71001f0930",
+          "asm": "add x19, x23, w21, uxtw #4"
+        },
+        {
+          "pc": "0x71001f0934",
+          "asm": "ldrh w8, [x19]"
+        },
+        {
+          "pc": "0x71001f0938",
+          "asm": "mov w20, w21"
+        },
+        {
+          "pc": "0x71001f093c",
+          "asm": "cmp w8, #1"
+        },
+        {
+          "pc": "0x71001f0940",
+          "asm": "b.ne #0x1f095c"
+        },
+        {
+          "pc": "0x71001f0944",
+          "asm": "add x8, x23, x20, lsl #4"
+        },
+        {
+          "pc": "0x71001f0948",
+          "asm": "ldrh w9, [x8, #2]"
+        },
+        {
+          "pc": "0x71001f094c",
+          "asm": "cmp w9, w22, uxth"
+        },
+        {
+          "pc": "0x71001f0950",
+          "asm": "b.ne #0x1f095c"
+        },
+        {
+          "pc": "0x71001f0954",
+          "asm": "ldr x21, [x8, #8]"
+        },
+        {
+          "pc": "0x71001f0958",
+          "asm": "cbnz x21, #0x1f0c10"
+        },
+        {
+          "pc": "0x71001f095c",
+          "asm": "mov w0, #1"
+        },
+        {
+          "pc": "0x71001f0960",
+          "asm": "mov w1, w22"
+        },
+        {
+          "pc": "0x71001f0964",
+          "asm": "mov w2, wzr"
+        },
+        {
+          "pc": "0x71001f0968",
+          "asm": "bl #0x387d50"
+        },
+        {
+          "pc": "0x71001f096c",
+          "asm": "mov x21, x0"
+        },
+        {
+          "pc": "0x71001f0970",
+          "asm": "bl #0x385f60"
+        },
+        {
+          "pc": "0x71001f0974",
+          "asm": "add x20, x23, x20, lsl #4"
+        },
+        {
+          "pc": "0x71001f0978",
+          "asm": "mov x22, x20"
+        },
+        {
+          "pc": "0x71001f097c",
+          "asm": "ldr x8, [x22, #8]!"
+        },
+        {
+          "pc": "0x71001f0980",
+          "asm": "cbz x8, #0x1f09dc"
+        },
+        {
+          "pc": "0x71001f0984",
+          "asm": "ldrb w9, [x8, #0xee0]"
+        },
+        {
+          "pc": "0x71001f0988",
+          "asm": "orr w9, w9, #1"
+        },
+        {
+          "pc": "0x71001f098c",
+          "asm": "strb w9, [x8, #0xee0]"
+        },
+        {
+          "pc": "0x71001f0990",
+          "asm": "ldr x8, [x22]"
+        },
+        {
+          "pc": "0x71001f0994",
+          "asm": "ldrb w9, [x8, #0xef8]"
+        },
+        {
+          "pc": "0x71001f0998",
+          "asm": "orr w9, w9, #1"
+        },
+        {
+          "pc": "0x71001f099c",
+          "asm": "strb w9, [x8, #0xef8]"
+        },
+        {
+          "pc": "0x71001f09a0",
+          "asm": "ldr x8, [x22]"
+        },
+        {
+          "pc": "0x71001f09a4",
+          "asm": "ldrb w9, [x8, #0xf10]"
+        },
+        {
+          "pc": "0x71001f09a8",
+          "asm": "orr w9, w9, #1"
+        },
+        {
+          "pc": "0x71001f09ac",
+          "asm": "strb w9, [x8, #0xf10]"
+        },
+        {
+          "pc": "0x71001f09b0",
+          "asm": "ldr x8, [x22]"
+        },
+        {
+          "pc": "0x71001f09b4",
+          "asm": "ldrb w9, [x8, #0xf28]"
+        },
+        {
+          "pc": "0x71001f09b8",
+          "asm": "orr w9, w9, #1"
+        },
+        {
+          "pc": "0x71001f09bc",
+          "asm": "strb w9, [x8, #0xf28]"
+        },
+        {
+          "pc": "0x71001f09c0",
+          "asm": "ldr x8, [x22]"
+        },
+        {
+          "pc": "0x71001f09c4",
+          "asm": "ldrb w9, [x8, #0xf40]"
+        },
+        {
+          "pc": "0x71001f09c8",
+          "asm": "orr w9, w9, #1"
+        },
+        {
+          "pc": "0x71001f09cc",
+          "asm": "strb w9, [x8, #0xf40]"
+        },
+        {
+          "pc": "0x71001f09d0",
+          "asm": "ldr x0, [x22]"
+        },
+        {
+          "pc": "0x71001f09d4",
+          "asm": "bl #0x3886d0"
+        },
+        {
+          "pc": "0x71001f09d8",
+          "asm": "str xzr, [x22]"
+        },
+        {
+          "pc": "0x71001f09dc",
+          "asm": "str x21, [x22]"
+        },
+        {
+          "pc": "0x71001f09e0",
+          "asm": "ldrh w8, [x21, #0x404]"
+        },
+        {
+          "pc": "0x71001f09e4",
+          "asm": "strh w8, [x19]"
+        },
+        {
+          "pc": "0x71001f09e8",
+          "asm": "ldrh w8, [x21, #0x406]"
+        },
+        {
+          "pc": "0x71001f09ec",
+          "asm": "strh w8, [x20, #2]"
+        },
+        {
+          "pc": "0x71001f09f0",
+          "asm": "b #0x1f0d4c"
+        },
+        {
+          "pc": "0x71001f09f4",
+          "asm": "bl #0xc9d40"
+        },
+        {
+          "pc": "0x71001f09f8",
+          "asm": "sxth w0, w0"
+        },
+        {
+          "pc": "0x71001f09fc",
+          "asm": "bl #0xcaba0"
+        },
+        {
+          "pc": "0x71001f0a00",
+          "asm": "mov w24, wzr"
+        },
+        {
+          "pc": "0x71001f0a04",
+          "asm": "mov w22, #9"
+        },
+        {
+          "pc": "0x71001f0a08",
+          "asm": "cmp w0, #7"
+        },
+        {
+          "pc": "0x71001f0a0c",
+          "asm": "b.hi #0x1f0b28"
+        },
+        {
+          "pc": "0x71001f0a10",
+          "asm": "mov w8, #1"
+        },
+        {
+          "pc": "0x71001f0a14",
+          "asm": "lsl w8, w8, w0"
+        },
+        {
+          "pc": "0x71001f0a18",
+          "asm": "mov w9, #5"
+        },
+        {
+          "pc": "0x71001f0a1c",
+          "asm": "tst w8, w9"
+        },
+        {
+          "pc": "0x71001f0a20",
+          "asm": "b.ne #0x1f0a58"
+        },
+        {
+          "pc": "0x71001f0a24",
+          "asm": "mov w9, #0xa"
+        },
+        {
+          "pc": "0x71001f0a28",
+          "asm": "tst w8, w9"
+        },
+        {
+          "pc": "0x71001f0a2c",
+          "asm": "b.ne #0x1f0a48"
+        },
+        {
+          "pc": "0x71001f0a30",
+          "asm": "mov w8, #1"
+        },
+        {
+          "pc": "0x71001f0a34",
+          "asm": "lsl w8, w8, w0"
+        },
+        {
+          "pc": "0x71001f0a38",
+          "asm": "mov w9, #0xa0"
+        },
+        {
+          "pc": "0x71001f0a3c",
+          "asm": "tst w8, w9"
+        },
+        {
+          "pc": "0x71001f0a40",
+          "asm": "mov w25, w24"
+        },
+        {
+          "pc": "0x71001f0a44",
+          "asm": "b.eq #0x1f0b2c"
+        },
+        {
+          "pc": "0x71001f0a48",
+          "asm": "mov w24, wzr"
+        },
+        {
+          "pc": "0x71001f0a4c",
+          "asm": "mov w25, #0x102"
+        },
+        {
+          "pc": "0x71001f0a50",
+          "asm": "mov w22, #9"
+        },
+        {
+          "pc": "0x71001f0a54",
+          "asm": "b #0x1f0b2c"
+        },
+        {
+          "pc": "0x71001f0a58",
+          "asm": "mov w24, wzr"
+        },
+        {
+          "pc": "0x71001f0a5c",
+          "asm": "mov w25, #0x103"
+        },
+        {
+          "pc": "0x71001f0a60",
+          "asm": "mov w22, #9"
+        },
+        {
+          "pc": "0x71001f0a64",
+          "asm": "b #0x1f0b2c"
+        },
+        {
+          "pc": "0x71001f0a68",
+          "asm": "bl #0x1ccb70"
+        },
+        {
+          "pc": "0x71001f0a6c",
+          "asm": "cbz w0, #0x1f0a80"
+        },
+        {
+          "pc": "0x71001f0a70",
+          "asm": "mov w24, #1"
+        },
+        {
+          "pc": "0x71001f0a74",
+          "asm": "mov w22, #1"
+        },
+        {
+          "pc": "0x71001f0a78",
+          "asm": "mov w25, #1"
+        },
+        {
+          "pc": "0x71001f0a7c",
+          "asm": "b #0x1f0b2c"
+        },
+        {
+          "pc": "0x71001f0a80",
+          "asm": "and w22, w20, #0xffff"
+        },
+        {
+          "pc": "0x71001f0a84",
+          "asm": "bl #0xc9d40"
+        },
+        {
+          "pc": "0x71001f0a88",
+          "asm": "sxth w0, w0"
+        },
+        {
+          "pc": "0x71001f0a8c",
+          "asm": "bl #0xcaba0"
+        },
+        {
+          "pc": "0x71001f0a90",
+          "asm": "cmp w22, #7"
+        },
+        {
+          "pc": "0x71001f0a94",
+          "asm": "b.ne #0x1f0ae8"
+        },
+        {
+          "pc": "0x71001f0a98",
+          "asm": "and w8, w19, #0xfffffffe"
+        },
+        {
+          "pc": "0x71001f0a9c",
+          "asm": "and w8, w8, #0xffff"
+        },
+        {
+          "pc": "0x71001f0aa0",
+          "asm": "cmp w8, #2"
+        },
+        {
+          "pc": "0x71001f0aa4",
+          "asm": "b.ne #0x1f0ae8"
+        },
+        {
+          "pc": "0x71001f0aa8",
+          "asm": "mov w24, wzr"
+        },
+        {
+          "pc": "0x71001f0aac",
+          "asm": "mov w22, #9"
+        },
+        {
+          "pc": "0x71001f0ab0",
+          "asm": "cmp w0, #7"
+        },
+        {
+          "pc": "0x71001f0ab4",
+          "asm": "b.hi #0x1f0b28"
+        },
+        {
+          "pc": "0x71001f0ab8",
+          "asm": "adrp x8, #0x634000"
+        },
+        {
+          "pc": "0x71001f0abc",
+          "asm": "add x8, x8, #0xcde"
+        },
+        {
+          "pc": "0x71001f0ac0",
+          "asm": "mov w9, w0"
+        },
+        {
+          "pc": "0x71001f0ac4",
+          "asm": "adr x10, #0x1f0ad8"
+        },
+        {
+          "pc": "0x71001f0ac8",
+          "asm": "ldrb w11, [x8, x9]"
+        },
+        {
+          "pc": "0x71001f0acc",
+          "asm": "add x10, x10, x11, lsl #2"
+        },
+        {
+          "pc": "0x71001f0ad0",
+          "asm": "mov w25, w24"
+        },
+        {
+          "pc": "0x71001f0ad4",
+          "asm": "br x10"
+        },
+        {
+          "pc": "0x71001f0ad8",
+          "asm": "mov w24, wzr"
+        },
+        {
+          "pc": "0x71001f0adc",
+          "asm": "mov w25, #0x10a"
+        },
+        {
+          "pc": "0x71001f0ae0",
+          "asm": "mov w22, #9"
+        },
+        {
+          "pc": "0x71001f0ae4",
+          "asm": "b #0x1f0b2c"
+        },
+        {
+          "pc": "0x71001f0ae8",
+          "asm": "mov w24, wzr"
+        },
+        {
+          "pc": "0x71001f0aec",
+          "asm": "mov w22, #9"
+        },
+        {
+          "pc": "0x71001f0af0",
+          "asm": "cmp w0, #7"
+        },
+        {
+          "pc": "0x71001f0af4",
+          "asm": "b.hi #0x1f0b28"
+        },
+        {
+          "pc": "0x71001f0af8",
+          "asm": "adrp x8, #0x634000"
+        },
+        {
+          "pc": "0x71001f0afc",
+          "asm": "add x8, x8, #0xcce"
+        },
+        {
+          "pc": "0x71001f0b00",
+          "asm": "mov w9, w0"
+        },
+        {
+          "pc": "0x71001f0b04",
+          "asm": "adr x10, #0x1f090c"
+        },
+        {
+          "pc": "0x71001f0b08",
+          "asm": "ldrh w11, [x8, x9, lsl #1]"
+        },
+        {
+          "pc": "0x71001f0b0c",
+          "asm": "add x10, x10, x11, lsl #2"
+        },
+        {
+          "pc": "0x71001f0b10",
+          "asm": "mov w25, w24"
+        },
+        {
+          "pc": "0x71001f0b14",
+          "asm": "br x10"
+        },
+        {
+          "pc": "0x71001f0b18",
+          "asm": "mov w24, wzr"
+        },
+        {
+          "pc": "0x71001f0b1c",
+          "asm": "mov w25, #0x101"
+        },
+        {
+          "pc": "0x71001f0b20",
+          "asm": "mov w22, #9"
+        },
+        {
+          "pc": "0x71001f0b24",
+          "asm": "b #0x1f0b2c"
+        },
+        {
+          "pc": "0x71001f0b28",
+          "asm": "mov w25, w24"
+        },
+        {
+          "pc": "0x71001f0b2c",
+          "asm": "bl #0x1d10d0"
+        },
+        {
+          "pc": "0x71001f0b30",
+          "asm": "mov w0, #0xcac"
+        },
+        {
+          "pc": "0x71001f0b34",
+          "asm": "bl #0x2e2fd0"
+        },
+        {
+          "pc": "0x71001f0b38",
+          "asm": "cbz w0, #0x1f0bd8"
+        },
+        {
+          "pc": "0x71001f0b3c",
+          "asm": "and w8, w20, #0xffff"
+        },
+        {
+          "pc": "0x71001f0b40",
+          "asm": "sub w8, w8, #6"
+        },
+        {
+          "pc": "0x71001f0b44",
+          "asm": "cmp w8, #0xb"
+        },
+        {
+          "pc": "0x71001f0b48",
+          "asm": "b.hi #0x1f0bd8"
+        },
+        {
+          "pc": "0x71001f0b4c",
+          "asm": "adrp x9, #0x634000"
+        },
+        {
+          "pc": "0x71001f0b50",
+          "asm": "add x9, x9, #0xce6"
+        },
+        {
+          "pc": "0x71001f0b54",
+          "asm": "adr x10, #0x1f0b64"
+        },
+        {
+          "pc": "0x71001f0b58",
+          "asm": "ldrb w11, [x9, x8]"
+        },
+        {
+          "pc": "0x71001f0b5c",
+          "asm": "add x10, x10, x11, lsl #2"
+        },
+        {
+          "pc": "0x71001f0b60",
+          "asm": "br x10"
+        },
+        {
+          "pc": "0x71001f0b64",
+          "asm": "orr w8, w19, #4"
+        },
+        {
+          "pc": "0x71001f0b68",
+          "asm": "and w8, w8, #0xffff"
+        },
+        {
+          "pc": "0x71001f0b6c",
+          "asm": "cmp w8, #5"
+        },
+        {
+          "pc": "0x71001f0b70",
+          "asm": "b.eq #0x1f0bc4"
+        },
+        {
+          "pc": "0x71001f0b74",
+          "asm": "b #0x1f0bd8"
+        },
+        {
+          "pc": "0x71001f0b78",
+          "asm": "and w8, w19, #0xffff"
+        },
+        {
+          "pc": "0x71001f0b7c",
+          "asm": "cmp w8, #0xf"
+        },
+        {
+          "pc": "0x71001f0b80",
+          "asm": "b.eq #0x1f0bc4"
+        },
+        {
+          "pc": "0x71001f0b84",
+          "asm": "b #0x1f0bd8"
+        },
+        {
+          "pc": "0x71001f0b88",
+          "asm": "and w8, w19, #0xffff"
+        },
+        {
+          "pc": "0x71001f0b8c",
+          "asm": "mov w23, #0x64"
+        },
+        {
+          "pc": "0x71001f0b90",
+          "asm": "cmp w8, #1"
+        },
+        {
+          "pc": "0x71001f0b94",
+          "asm": "b.eq #0x1f0bdc"
+        },
+        {
+          "pc": "0x71001f0b98",
+          "asm": "cmp w8, #4"
+        },
+        {
+          "pc": "0x71001f0b9c",
+          "asm": "b.eq #0x1f0bdc"
+        },
+        {
+          "pc": "0x71001f0ba0",
+          "asm": "b #0x1f0bd8"
+        },
+        {
+          "pc": "0x71001f0ba4",
+          "asm": "and w8, w19, #0xffff"
+        },
+        {
+          "pc": "0x71001f0ba8",
+          "asm": "cmp w8, #0xd"
+        },
+        {
+          "pc": "0x71001f0bac",
+          "asm": "b.hi #0x1f0bd8"
+        },
+        {
+          "pc": "0x71001f0bb0",
+          "asm": "mov w9, #1"
+        },
+        {
+          "pc": "0x71001f0bb4",
+          "asm": "lsl w8, w9, w8"
+        },
+        {
+          "pc": "0x71001f0bb8",
+          "asm": "mov w9, #0x3006"
+        },
+        {
+          "pc": "0x71001f0bbc",
+          "asm": "tst w8, w9"
+        },
+        {
+          "pc": "0x71001f0bc0",
+          "asm": "b.eq #0x1f0bd8"
+        },
+        {
+          "pc": "0x71001f0bc4",
+          "asm": "mov w23, #0x64"
+        },
+        {
+          "pc": "0x71001f0bc8",
+          "asm": "b #0x1f0bdc"
+        },
+        {
+          "pc": "0x71001f0bcc",
+          "asm": "and w8, w19, #0xffff"
+        },
+        {
+          "pc": "0x71001f0bd0",
+          "asm": "cmp w8, #1"
+        },
+        {
+          "pc": "0x71001f0bd4",
+          "asm": "b.eq #0x1f0bc4"
+        },
+        {
+          "pc": "0x71001f0bd8",
+          "asm": "mov w23, w25"
+        },
+        {
+          "pc": "0x71001f0bdc",
+          "asm": "adrp x27, #0x880000"
+        },
+        {
+          "pc": "0x71001f0be0",
+          "asm": "ldr x27, [x27, #0xc30]"
+        },
+        {
+          "pc": "0x71001f0be4",
+          "asm": "add x25, x27, w21, sxtw #4"
+        },
+        {
+          "pc": "0x71001f0be8",
+          "asm": "ldrh w8, [x25]"
+        },
+        {
+          "pc": "0x71001f0bec",
+          "asm": "sxtw x26, w21"
+        },
+        {
+          "pc": "0x71001f0bf0",
+          "asm": "cmp w8, w22"
+        },
+        {
+          "pc": "0x71001f0bf4",
+          "asm": "b.ne #0x1f0c2c"
+        },
+        {
+          "pc": "0x71001f0bf8",
+          "asm": "add x8, x27, x26, lsl #4"
+        },
+        {
+          "pc": "0x71001f0bfc",
+          "asm": "ldrh w9, [x8, #2]"
+        },
+        {
+          "pc": "0x71001f0c00",
+          "asm": "cmp w9, w23"
+        },
+        {
+          "pc": "0x71001f0c04",
+          "asm": "b.ne #0x1f0c2c"
+        },
+        {
+          "pc": "0x71001f0c08",
+          "asm": "ldr x21, [x8, #8]"
+        },
+        {
+          "pc": "0x71001f0c0c",
+          "asm": "cbz x21, #0x1f0c2c"
+        },
+        {
+          "pc": "0x71001f0c10",
+          "asm": "adrp x1, #0x76e000"
+        },
+        {
+          "pc": "0x71001f0c14",
+          "asm": "add x1, x1, #0x2d8"
+        },
+        {
+          "pc": "0x71001f0c18",
+          "asm": "mov x0, x21"
+        },
+        {
+          "pc": "0x71001f0c1c",
+          "asm": "bl #0x389ce0"
+        },
+        {
+          "pc": "0x71001f0c20",
+          "asm": "mov x0, x21"
+        },
+        {
+          "pc": "0x71001f0c24",
+          "asm": "bl #0x38acb0"
+        },
+        {
+          "pc": "0x71001f0c28",
+          "asm": "b #0x1f0d4c"
+        },
+        {
+          "pc": "0x71001f0c2c",
+          "asm": "bl #0x1d10d0"
+        },
+        {
+          "pc": "0x71001f0c30",
+          "asm": "mov w0, #0xcac"
+        },
+        {
+          "pc": "0x71001f0c34",
+          "asm": "bl #0x2e2fd0"
+        },
+        {
+          "pc": "0x71001f0c38",
+          "asm": "cbz w0, #0x1f0d78"
+        },
+        {
+          "pc": "0x71001f0c3c",
+          "asm": "and w8, w20, #0xffff"
+        },
+        {
+          "pc": "0x71001f0c40",
+          "asm": "sub w8, w8, #6"
+        },
+        {
+          "pc": "0x71001f0c44",
+          "asm": "cmp w8, #0xb"
+        },
+        {
+          "pc": "0x71001f0c48",
+          "asm": "b.hi #0x1f0d78"
+        },
+        {
+          "pc": "0x71001f0c4c",
+          "asm": "adrp x9, #0x634000"
+        },
+        {
+          "pc": "0x71001f0c50",
+          "asm": "add x9, x9, #0xcf2"
+        },
+        {
+          "pc": "0x71001f0c54",
+          "asm": "adr x10, #0x1f0c64"
+        },
+        {
+          "pc": "0x71001f0c58",
+          "asm": "ldrb w11, [x9, x8]"
+        },
+        {
+          "pc": "0x71001f0c5c",
+          "asm": "add x10, x10, x11, lsl #2"
+        },
+        {
+          "pc": "0x71001f0c60",
+          "asm": "br x10"
+        },
+        {
+          "pc": "0x71001f0c64",
+          "asm": "orr w8, w19, #4"
+        },
+        {
+          "pc": "0x71001f0c68",
+          "asm": "and w8, w8, #0xffff"
+        },
+        {
+          "pc": "0x71001f0c6c",
+          "asm": "cmp w8, #5"
+        },
+        {
+          "pc": "0x71001f0c70",
+          "asm": "b.eq #0x1f0cc0"
+        },
+        {
+          "pc": "0x71001f0c74",
+          "asm": "b #0x1f0d78"
+        },
+        {
+          "pc": "0x71001f0c78",
+          "asm": "and w8, w19, #0xffff"
+        },
+        {
+          "pc": "0x71001f0c7c",
+          "asm": "cmp w8, #0xf"
+        },
+        {
+          "pc": "0x71001f0c80",
+          "asm": "b.eq #0x1f0cc0"
+        },
+        {
+          "pc": "0x71001f0c84",
+          "asm": "b #0x1f0d78"
+        },
+        {
+          "pc": "0x71001f0c88",
+          "asm": "and w8, w19, #0xffff"
+        },
+        {
+          "pc": "0x71001f0c8c",
+          "asm": "cmp w8, #1"
+        },
+        {
+          "pc": "0x71001f0c90",
+          "asm": "b.eq #0x1f0cc0"
+        },
+        {
+          "pc": "0x71001f0c94",
+          "asm": "cmp w8, #4"
+        },
+        {
+          "pc": "0x71001f0c98",
+          "asm": "b.eq #0x1f0cc0"
+        },
+        {
+          "pc": "0x71001f0c9c",
+          "asm": "b #0x1f0d78"
+        },
+        {
+          "pc": "0x71001f0ca0",
+          "asm": "and w8, w19, #0xffff"
+        },
+        {
+          "pc": "0x71001f0ca4",
+          "asm": "cmp w8, #0xd"
+        },
+        {
+          "pc": "0x71001f0ca8",
+          "asm": "b.hi #0x1f0d78"
+        },
+        {
+          "pc": "0x71001f0cac",
+          "asm": "mov w9, #1"
+        },
+        {
+          "pc": "0x71001f0cb0",
+          "asm": "lsl w8, w9, w8"
+        },
+        {
+          "pc": "0x71001f0cb4",
+          "asm": "mov w9, #0x3006"
+        },
+        {
+          "pc": "0x71001f0cb8",
+          "asm": "tst w8, w9"
+        },
+        {
+          "pc": "0x71001f0cbc",
+          "asm": "b.eq #0x1f0d78"
+        },
+        {
+          "pc": "0x71001f0cc0",
+          "asm": "mov w0, w22"
+        },
+        {
+          "pc": "0x71001f0cc4",
+          "asm": "mov w1, w23"
+        },
+        {
+          "pc": "0x71001f0cc8",
+          "asm": "bl #0x1f0ef0"
+        },
+        {
+          "pc": "0x71001f0ccc",
+          "asm": "mov x21, x0"
+        },
+        {
+          "pc": "0x71001f0cd0",
+          "asm": "add x19, x27, x26, lsl #4"
+        },
+        {
+          "pc": "0x71001f0cd4",
+          "asm": "mov x20, x19"
+        },
+        {
+          "pc": "0x71001f0cd8",
+          "asm": "ldr x8, [x20, #8]!"
+        },
+        {
+          "pc": "0x71001f0cdc",
+          "asm": "cbz x8, #0x1f0d38"
+        },
+        {
+          "pc": "0x71001f0ce0",
+          "asm": "ldrb w9, [x8, #0xee0]"
+        },
+        {
+          "pc": "0x71001f0ce4",
+          "asm": "orr w9, w9, #1"
+        },
+        {
+          "pc": "0x71001f0ce8",
+          "asm": "strb w9, [x8, #0xee0]"
+        },
+        {
+          "pc": "0x71001f0cec",
+          "asm": "ldr x8, [x20]"
+        },
+        {
+          "pc": "0x71001f0cf0",
+          "asm": "ldrb w9, [x8, #0xef8]"
+        },
+        {
+          "pc": "0x71001f0cf4",
+          "asm": "orr w9, w9, #1"
+        },
+        {
+          "pc": "0x71001f0cf8",
+          "asm": "strb w9, [x8, #0xef8]"
+        },
+        {
+          "pc": "0x71001f0cfc",
+          "asm": "ldr x8, [x20]"
+        },
+        {
+          "pc": "0x71001f0d00",
+          "asm": "ldrb w9, [x8, #0xf10]"
+        },
+        {
+          "pc": "0x71001f0d04",
+          "asm": "orr w9, w9, #1"
+        },
+        {
+          "pc": "0x71001f0d08",
+          "asm": "strb w9, [x8, #0xf10]"
+        },
+        {
+          "pc": "0x71001f0d0c",
+          "asm": "ldr x8, [x20]"
+        },
+        {
+          "pc": "0x71001f0d10",
+          "asm": "ldrb w9, [x8, #0xf28]"
+        },
+        {
+          "pc": "0x71001f0d14",
+          "asm": "orr w9, w9, #1"
+        },
+        {
+          "pc": "0x71001f0d18",
+          "asm": "strb w9, [x8, #0xf28]"
+        },
+        {
+          "pc": "0x71001f0d1c",
+          "asm": "ldr x8, [x20]"
+        },
+        {
+          "pc": "0x71001f0d20",
+          "asm": "ldrb w9, [x8, #0xf40]"
+        },
+        {
+          "pc": "0x71001f0d24",
+          "asm": "orr w9, w9, #1"
+        },
+        {
+          "pc": "0x71001f0d28",
+          "asm": "strb w9, [x8, #0xf40]"
+        },
+        {
+          "pc": "0x71001f0d2c",
+          "asm": "ldr x0, [x20]"
+        },
+        {
+          "pc": "0x71001f0d30",
+          "asm": "bl #0x3886d0"
+        },
+        {
+          "pc": "0x71001f0d34",
+          "asm": "str xzr, [x20]"
+        },
+        {
+          "pc": "0x71001f0d38",
+          "asm": "str x21, [x20]"
+        },
+        {
+          "pc": "0x71001f0d3c",
+          "asm": "ldrh w8, [x21, #0x404]"
+        },
+        {
+          "pc": "0x71001f0d40",
+          "asm": "strh w8, [x25]"
+        },
+        {
+          "pc": "0x71001f0d44",
+          "asm": "ldrh w8, [x21, #0x406]"
+        },
+        {
+          "pc": "0x71001f0d48",
+          "asm": "strh w8, [x19, #2]"
+        },
+        {
+          "pc": "0x71001f0d4c",
+          "asm": "mov x0, x21"
+        },
+        {
+          "pc": "0x71001f0d50",
+          "asm": "ldp x20, x19, [sp, #0x50]"
+        },
+        {
+          "pc": "0x71001f0d54",
+          "asm": "ldp x22, x21, [sp, #0x40]"
+        },
+        {
+          "pc": "0x71001f0d58",
+          "asm": "ldr x27, [sp, #0x10]"
+        },
+        {
+          "pc": "0x71001f0d5c",
+          "asm": "ldp x24, x23, [sp, #0x30]"
+        },
+        {
+          "pc": "0x71001f0d60",
+          "asm": "ldp x26, x25, [sp, #0x20]"
+        },
+        {
+          "pc": "0x71001f0d64",
+          "asm": "ldp x29, x30, [sp], #0x60"
+        },
+        {
+          "pc": "0x71001f0d68",
+          "asm": "ret "
+        },
+        {
+          "pc": "0x71001f0d6c",
+          "asm": "and w8, w19, #0xffff"
+        },
+        {
+          "pc": "0x71001f0d70",
+          "asm": "cmp w8, #1"
+        },
+        {
+          "pc": "0x71001f0d74",
+          "asm": "b.eq #0x1f0cc0"
+        },
+        {
+          "pc": "0x71001f0d78",
+          "asm": "mov w0, w22"
+        },
+        {
+          "pc": "0x71001f0d7c",
+          "asm": "mov w1, w23"
+        },
+        {
+          "pc": "0x71001f0d80",
+          "asm": "mov w2, wzr"
+        },
+        {
+          "pc": "0x71001f0d84",
+          "asm": "bl #0x387d50"
+        },
+        {
+          "pc": "0x71001f0d88",
+          "asm": "mov x21, x0"
+        },
+        {
+          "pc": "0x71001f0d8c",
+          "asm": "cbz w24, #0x1f0dac"
+        },
+        {
+          "pc": "0x71001f0d90",
+          "asm": "mov x0, x21"
+        },
+        {
+          "pc": "0x71001f0d94",
+          "asm": "bl #0x385f60"
+        },
+        {
+          "pc": "0x71001f0d98",
+          "asm": "add x19, x27, x26, lsl #4"
+        },
+        {
+          "pc": "0x71001f0d9c",
+          "asm": "mov x20, x19"
+        },
+        {
+          "pc": "0x71001f0da0",
+          "asm": "ldr x8, [x20, #8]!"
+        },
+        {
+          "pc": "0x71001f0da4",
+          "asm": "cbnz x8, #0x1f0ce0"
+        },
+        {
+          "pc": "0x71001f0da8",
+          "asm": "b #0x1f0d38"
+        },
+        {
+          "pc": "0x71001f0dac",
+          "asm": "adrp x4, #0x607000"
+        },
+        {
+          "pc": "0x71001f0db0",
+          "asm": "add x4, x4, #0xa49"
+        },
+        {
+          "pc": "0x71001f0db4",
+          "asm": "mov w2, #9"
+        },
+        {
+          "pc": "0x71001f0db8",
+          "asm": "mov w3, #0x163"
+        },
+        {
+          "pc": "0x71001f0dbc",
+          "asm": "mov x0, x21"
+        },
+        {
+          "pc": "0x71001f0dc0",
+          "asm": "mov w1, wzr"
+        },
+        {
+          "pc": "0x71001f0dc4",
+          "asm": "mov w5, wzr"
+        },
+        {
+          "pc": "0x71001f0dc8",
+          "asm": "bl #0x38adb0"
+        },
+        {
+          "pc": "0x71001f0dcc",
+          "asm": "mov w2, #0x1f4"
+        },
+        {
+          "pc": "0x71001f0dd0",
+          "asm": "mov x0, x21"
+        },
+        {
+          "pc": "0x71001f0dd4",
+          "asm": "mov w1, wzr"
+        },
+        {
+          "pc": "0x71001f0dd8",
+          "asm": "bl #0x38af20"
+        },
+        {
+          "pc": "0x71001f0ddc",
+          "asm": "add x19, x27, x26, lsl #4"
+        },
+        {
+          "pc": "0x71001f0de0",
+          "asm": "mov x20, x19"
+        },
+        {
+          "pc": "0x71001f0de4",
+          "asm": "ldr x8, [x20, #8]!"
+        },
+        {
+          "pc": "0x71001f0de8",
+          "asm": "cbnz x8, #0x1f0ce0"
+        },
+        {
+          "pc": "0x71001f0dec",
+          "asm": "b #0x1f0d38"
+        },
+        {
+          "pc": "0x71001f0df0",
+          "asm": "mov w24, wzr"
+        },
+        {
+          "pc": "0x71001f0df4",
+          "asm": "mov w25, #0x10c"
+        },
+        {
+          "pc": "0x71001f0df8",
+          "asm": "mov w22, #9"
+        },
+        {
+          "pc": "0x71001f0dfc",
+          "asm": "b #0x1f0b2c"
+        },
+        {
+          "pc": "0x71001f0e00",
+          "asm": "mov w24, wzr"
+        },
+        {
+          "pc": "0x71001f0e04",
+          "asm": "mov w25, #0x10b"
+        },
+        {
+          "pc": "0x71001f0e08",
+          "asm": "mov w22, #9"
+        },
+        {
+          "pc": "0x71001f0e0c",
+          "asm": "b #0x1f0b2c"
+        },
+        {
+          "pc": "0x71001f0e10",
+          "asm": "mov w24, wzr"
+        },
+        {
+          "pc": "0x71001f0e14",
+          "asm": "mov w25, #0x10d"
+        },
+        {
+          "pc": "0x71001f0e18",
+          "asm": "mov w22, #9"
+        },
+        {
+          "pc": "0x71001f0e1c",
+          "asm": "b #0x1f0b2c"
+        },
+        {
+          "pc": "0x71001f0e20",
+          "asm": "mov w24, wzr"
+        },
+        {
+          "pc": "0x71001f0e24",
+          "asm": "mov w25, #0x105"
+        },
+        {
+          "pc": "0x71001f0e28",
+          "asm": "mov w22, #9"
+        },
+        {
+          "pc": "0x71001f0e2c",
+          "asm": "b #0x1f0b2c"
+        },
+        {
+          "pc": "0x71001f0e30",
+          "asm": "mov w24, wzr"
+        },
+        {
+          "pc": "0x71001f0e34",
+          "asm": "mov w25, #0x104"
+        },
+        {
+          "pc": "0x71001f0e38",
+          "asm": "mov w22, #9"
+        },
+        {
+          "pc": "0x71001f0e3c",
+          "asm": "b #0x1f0b2c"
+        },
+        {
+          "pc": "0x71001f0e40",
+          "asm": "mov x9, xzr"
+        },
+        {
+          "pc": "0x71001f0e44",
+          "asm": "and w10, w19, #0xffff"
+        },
+        {
+          "pc": "0x71001f0e48",
+          "asm": "and w11, w20, #0xffff"
+        },
+        {
+          "pc": "0x71001f0e4c",
+          "asm": "mov w8, #0x114"
+        },
+        {
+          "pc": "0x71001f0e50",
+          "asm": "mov w22, #9"
+        },
+        {
+          "pc": "0x71001f0e54",
+          "asm": "adrp x12, #0x634000"
+        },
+        {
+          "pc": "0x71001f0e58",
+          "asm": "add x12, x12, #0xd20"
+        },
+        {
+          "pc": "0x71001f0e5c",
+          "asm": "mov w25, #0x100"
+        },
+        {
+          "pc": "0x71001f0e60",
+          "asm": "b #0x1f0e74"
+        },
+        {
+          "pc": "0x71001f0e64",
+          "asm": "add x9, x9, #8"
+        },
+        {
+          "pc": "0x71001f0e68",
+          "asm": "mov w24, wzr"
+        },
+        {
+          "pc": "0x71001f0e6c",
+          "asm": "cmp x9, #0x150"
+        },
+        {
+          "pc": "0x71001f0e70",
+          "asm": "b.eq #0x1f0b2c"
+        },
+        {
+          "pc": "0x71001f0e74",
+          "asm": "ldr w13, [x12, x9]"
+        },
+        {
+          "pc": "0x71001f0e78",
+          "asm": "cmp w13, w11"
+        },
+        {
+          "pc": "0x71001f0e7c",
+          "asm": "b.ne #0x1f0e64"
+        },
+        {
+          "pc": "0x71001f0e80",
+          "asm": "add x13, x12, x9"
+        },
+        {
+          "pc": "0x71001f0e84",
+          "asm": "ldr w13, [x13, #4]"
+        },
+        {
+          "pc": "0x71001f0e88",
+          "asm": "cmp w13, w10"
+        },
+        {
+          "pc": "0x71001f0e8c",
+          "asm": "b.ne #0x1f0e64"
+        },
+        {
+          "pc": "0x71001f0e90",
+          "asm": "b #0x1f0ee4"
+        },
+        {
+          "pc": "0x71001f0e94",
+          "asm": "mov x9, xzr"
+        },
+        {
+          "pc": "0x71001f0e98",
+          "asm": "and w10, w19, #0xffff"
+        },
+        {
+          "pc": "0x71001f0e9c",
+          "asm": "and w11, w20, #0xffff"
+        },
+        {
+          "pc": "0x71001f0ea0",
+          "asm": "mov w8, #0x116"
+        },
+        {
+          "pc": "0x71001f0ea4",
+          "asm": "mov w22, #9"
+        },
+        {
+          "pc": "0x71001f0ea8",
+          "asm": "mov w25, #0x104"
+        },
+        {
+          "pc": "0x71001f0eac",
+          "asm": "adrp x12, #0x634000"
+        },
+        {
+          "pc": "0x71001f0eb0",
+          "asm": "add x12, x12, #0xd20"
+        },
+        {
+          "pc": "0x71001f0eb4",
+          "asm": "b #0x1f0ec8"
+        },
+        {
+          "pc": "0x71001f0eb8",
+          "asm": "add x9, x9, #8"
+        },
+        {
+          "pc": "0x71001f0ebc",
+          "asm": "mov w24, wzr"
+        },
+        {
+          "pc": "0x71001f0ec0",
+          "asm": "cmp x9, #0x150"
+        },
+        {
+          "pc": "0x71001f0ec4",
+          "asm": "b.eq #0x1f0b2c"
+        },
+        {
+          "pc": "0x71001f0ec8",
+          "asm": "ldr w13, [x12, x9]"
+        },
+        {
+          "pc": "0x71001f0ecc",
+          "asm": "cmp w13, w11"
+        },
+        {
+          "pc": "0x71001f0ed0",
+          "asm": "b.ne #0x1f0eb8"
+        },
+        {
+          "pc": "0x71001f0ed4",
+          "asm": "add x13, x12, x9"
+        },
+        {
+          "pc": "0x71001f0ed8",
+          "asm": "ldr w13, [x13, #4]"
+        },
+        {
+          "pc": "0x71001f0edc",
+          "asm": "cmp w13, w10"
+        },
+        {
+          "pc": "0x71001f0ee0",
+          "asm": "b.ne #0x1f0eb8"
+        },
+        {
+          "pc": "0x71001f0ee4",
+          "asm": "mov w24, wzr"
+        },
+        {
+          "pc": "0x71001f0ee8",
+          "asm": "mov w25, w8"
+        },
+        {
+          "pc": "0x71001f0eec",
+          "asm": "b #0x1f0b2c"
+        }
+      ],
+      "decompiler_output": "\n/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */\n\nlong FUN_71001f07b0(unsigned short param_1,unsigned int param_2,unsigned int param_3)\n\n{\n  short *psVar1;\n  unsigned int uVar2;\n  unsigned char bVar3;\n  short sVar4;\n  unsigned int uVar5;\n  unsigned int uVar6;\n  int iVar7;\n  long lVar8;\n  long *plVar9;\n  unsigned int uVar10;\n  long lVar11;\n  short sVar12;\n  short sVar13;\n  long lVar14;\n  unsigned char auStack_48 [4];\n  unsigned char auStack_44 [4];\n  \n  sVar4 = FUN_71000c9d40();\n  func_0x0071000c9fb0((int)sVar4,auStack_44,auStack_48);\n  uVar10 = 0;\n  do {\n    if (uVar10 == 3) {\n      uVar10 = 0;\n      lVar8 = _DAT_7100880c30;\n      break;\n    }\n    sVar4 = func_0x007100111b70(uVar10);\n    uVar10 = uVar10 + 1;\n    lVar8 = _DAT_7100880c30;\n  } while (param_3 != (int)sVar4);\n  _DAT_7100880c30 = lVar8;\n  if (param_3 != 1) {\n    psVar1 = (short *)(lVar8 + (unsigned long long)uVar10 * 0x10);\n    if (((*psVar1 != 1) ||\n        (lVar11 = lVar8 + (unsigned long long)uVar10 * 0x10, (unsigned int)*(unsigned short *)(lVar11 + 2) != (param_3 & 0xffff))\n        ) || (lVar11 = *(long *)(lVar11 + 8), lVar11 == 0)) {\n      lVar11 = FUN_7100387d50(1,param_3,0);\n      func_0x007100385f60();\n      lVar8 = lVar8 + (unsigned long long)uVar10 * 0x10;\n      plVar9 = (long *)(lVar8 + 8);\n      lVar14 = *plVar9;\n      if (lVar14 != 0) {\n        *(unsigned char *)(lVar14 + 0xee0) = *(unsigned char *)(lVar14 + 0xee0) | 1;\n        *(unsigned char *)(*plVar9 + 0xef8) = *(unsigned char *)(*plVar9 + 0xef8) | 1;\n        *(unsigned char *)(*plVar9 + 0xf10) = *(unsigned char *)(*plVar9 + 0xf10) | 1;\n        *(unsigned char *)(*plVar9 + 0xf28) = *(unsigned char *)(*plVar9 + 0xf28) | 1;\n        *(unsigned char *)(*plVar9 + 0xf40) = *(unsigned char *)(*plVar9 + 0xf40) | 1;\n        func_0x0071003886d0(*plVar9);\n        *plVar9 = 0;\n      }\n      *plVar9 = lVar11;\n      *psVar1 = *(short *)(lVar11 + 0x404);\n      *(unsigned short *)(lVar8 + 2) = *(unsigned short *)(lVar11 + 0x406);\n      return lVar11;\n    }\n    func_0x007100389ce0(lVar11,&DAT_710076e2d8);\n    func_0x00710038acb0(lVar11);\n    return lVar11;\n  }\n  if (((param_1 & 0xfffe) != 0x14) || ((param_2 & 0xffff) != 1)) {\n    bVar3 = (param_2 & 0xffff) == 1;\n    if (((param_1 == 0x1f && bVar3) ||\n        ((param_1 == 0x1e && (param_2 & 0xffff) == 2 || (param_1 == 0x1d && bVar3)))) ||\n       ((param_1 == 0x1c && bVar3 ||\n        (((((param_1 == 0x1b && bVar3 || (param_1 == 0x1a && bVar3)) || (param_1 == 0x19 && bVar3))\n          || ((param_1 == 0x18 && bVar3 || (param_1 == 0x17 && bVar3)))) ||\n         (param_1 == 0x16 && ((param_2 - 1) & 0xffff) < 2)))))) goto LAB_71001f09f4;\n    if ((param_1 == 0x44) && ((param_2 & 0xffff) == 1)) {\n      bVar3 = 0;\n      sVar4 = 0x100;\n      sVar12 = 9;\n    }\n    else {\n      iVar7 = func_0x0071001ccb70();\n      if (iVar7 != 0) {\n        bVar3 = 1;\n        sVar12 = 1;\n        sVar4 = 1;\n      }\n      else {\n        sVar4 = FUN_71000c9d40();\n        uVar6 = func_0x0071000caba0((int)sVar4);\n        if ((param_1 == 7) && ((param_2 & 0xfffe) == 2)) {\n          bVar3 = 0;\n          sVar12 = 9;\n          sVar4 = 0;\n          switch(uVar6) {\n          case 0:\n            bVar3 = 0;\n            sVar4 = 0x10b;\n            sVar12 = 9;\n            break;\n          case 1:\n          case 5:\n            bVar3 = 0;\n            sVar4 = 0x10a;\n            sVar12 = 9;\n            break;\n          case 2:\n            bVar3 = 0;\n            sVar4 = 0x10d;\n            sVar12 = 9;\n            break;\n          case 3:\n          case 7:\n            bVar3 = 0;\n            sVar4 = 0x10c;\n            sVar12 = 9;\n            break;\n          case 4:\n          case 6:\n            break;\n          default:\n            bVar3 = 0;\n            sVar12 = 9;\n            sVar4 = 0;\n          }\n        }\n        else {\n          bVar3 = 0;\n          sVar12 = 9;\n          sVar4 = 0;\n          switch(uVar6) {\n          case 0:\n            bVar3 = 0;\n            sVar4 = 0x101;\n            sVar12 = 9;\n            break;\n          case 1:\n            bVar3 = 0;\n            sVar4 = 0x100;\n            sVar12 = 9;\n            break;\n          case 2:\n            bVar3 = 0;\n            sVar4 = 0x105;\n            sVar12 = 9;\n            break;\n          case 3:\n            bVar3 = 0;\n            sVar4 = 0x104;\n            sVar12 = 9;\n            break;\n          case 4:\n          case 6:\n            break;\n          case 5:\n            lVar8 = 0;\n            sVar12 = 9;\n            sVar4 = 0x100;\n            do {\n              if ((*(unsigned int *)(lVar8 + 0x7100634d20) == (unsigned int)param_1) &&\n                 (sVar13 = 0x114, *(unsigned int *)(lVar8 + 0x7100634d24) == (param_2 & 0xffff))) {\n                sVar4 = sVar13;\n                sVar12 = 9;\n                bVar3 = 0;\n                break;\n              }\n              lVar8 = lVar8 + 8;\n              bVar3 = 0;\n            } while (lVar8 != 0x150);\n            break;\n          case 7:\n            lVar8 = 0;\n            sVar12 = 9;\n            sVar4 = 0x104;\n            do {\n              if ((*(unsigned int *)(lVar8 + 0x7100634d20) == (unsigned int)param_1) &&\n                 (sVar13 = 0x116, *(unsigned int *)(lVar8 + 0x7100634d24) == (param_2 & 0xffff))) {\n                sVar4 = sVar13;\n                sVar12 = 9;\n                bVar3 = 0;\n                break;\n              }\n              lVar8 = lVar8 + 8;\n              bVar3 = 0;\n            } while (lVar8 != 0x150);\n            break;\n          default:\n            bVar3 = 0;\n            sVar12 = 9;\n            sVar4 = 0;\n          }\n        }\n      }\n    }\n  }\n  else {\nLAB_71001f09f4:\n    sVar4 = FUN_71000c9d40();\n    uVar5 = func_0x0071000caba0((int)sVar4);\n    bVar3 = 0;\n    sVar12 = 9;\n    if (uVar5 < 8) {\n      uVar2 = 1 << (unsigned long long)(uVar5 & 0x1f);\n      if ((uVar2 & 5) == 0) {\n        if (((uVar2 & 10) != 0) || (sVar4 = 0, ((1 << (unsigned long long)(uVar5 & 0x1f)) & 0xa0U) != 0)) {\n          bVar3 = 0;\n          sVar4 = 0x102;\n          sVar12 = 9;\n        }\n      }\n      else {\n        bVar3 = 0;\n        sVar4 = 0x103;\n        sVar12 = 9;\n      }\n    }\n    else {\n      bVar3 = 0;\n      sVar12 = 9;\n      sVar4 = 0;\n    }\n  }\n  FUN_71001d10d0();\n  iVar7 = FUN_71002e2fd0(0xcac);\n  lVar8 = _DAT_7100880c30;\n  if (iVar7 != 0) {\n    switch(param_1) {\n    case 6:\n      if ((param_2 & 0xffff) != 0xf) break;\nLAB_71001f0bc4:\n      sVar13 = 100;\n      goto LAB_71001f0bdc;\n    case 7:\n      sVar13 = 100;\n      if (((param_2 & 0xffff) == 1) || ((param_2 & 0xffff) == 4)) goto LAB_71001f0bdc;\n      break;\n    case 8:\n      if (((param_2 & 0xffff) < 0xe) && (((1 << (unsigned long long)(param_2 & 0x1f)) & 0x3006U) != 0))\n      goto LAB_71001f0bc4;\n      break;\n    case 10:\n    case 0x11:\n      if (((param_2 & 0xffff) | 4) == 5) goto LAB_71001f0bc4;\n      break;\n    case 0xb:\n      if ((param_2 & 0xffff) == 1) goto LAB_71001f0bc4;\n    }\n  }\n  sVar13 = sVar4;\nLAB_71001f0bdc:\n  psVar1 = (short *)(_DAT_7100880c30 + (long)(int)uVar10 * 0x10);\n  lVar14 = (long)(int)uVar10;\n  if (((*psVar1 == sVar12) &&\n      (lVar11 = _DAT_7100880c30 + lVar14 * 0x10, *(short *)(lVar11 + 2) == sVar13)) &&\n     (lVar11 = *(long *)(lVar11 + 8), lVar11 != 0)) {\n    func_0x007100389ce0(lVar11,&DAT_710076e2d8);\n    func_0x00710038acb0(lVar11);\n    return lVar11;\n  }\n  FUN_71001d10d0();\n  iVar7 = FUN_71002e2fd0(0xcac);\n  if (iVar7 != 0) {\n    switch(param_1) {\n    case 6:\n      if ((param_2 & 0xffff) == 0xf) {\nLAB_71001f0cc0:\n        lVar11 = func_0x0071001f0ef0(sVar12,sVar13);\n        lVar8 = lVar8 + lVar14 * 0x10;\n        plVar9 = (long *)(lVar8 + 8);\n        lVar14 = *plVar9;\n        goto joined_r0x0071001f0de8;\n      }\n      break;\n    case 7:\n      if (((param_2 & 0xffff) == 1) || ((param_2 & 0xffff) == 4)) goto LAB_71001f0cc0;\n      break;\n    case 8:\n      if (((param_2 & 0xffff) < 0xe) && (((1 << (unsigned long long)(param_2 & 0x1f)) & 0x3006U) != 0))\n      goto LAB_71001f0cc0;\n      break;\n    case 10:\n    case 0x11:\n      if (((param_2 & 0xffff) | 4) == 5) goto LAB_71001f0cc0;\n      break;\n    case 0xb:\n      if ((param_2 & 0xffff) == 1) goto LAB_71001f0cc0;\n    }\n  }\n  lVar11 = FUN_7100387d50(sVar12,sVar13,0);\n  if (bVar3) {\n    func_0x007100385f60(lVar11);\n    lVar8 = lVar8 + lVar14 * 0x10;\n    plVar9 = (long *)(lVar8 + 8);\n    lVar14 = *plVar9;\n  }\n  else {\n    func_0x00710038adb0(lVar11,0,9,0x163,\"model/field/kasa_toumei.AMD\",0);\n    func_0x00710038af20(lVar11,0,500);\n    lVar8 = lVar8 + lVar14 * 0x10;\n    plVar9 = (long *)(lVar8 + 8);\n    lVar14 = *plVar9;\n  }\njoined_r0x0071001f0de8:\n  if (lVar14 != 0) {\n    *(unsigned char *)(lVar14 + 0xee0) = *(unsigned char *)(lVar14 + 0xee0) | 1;\n    *(unsigned char *)(*plVar9 + 0xef8) = *(unsigned char *)(*plVar9 + 0xef8) | 1;\n    *(unsigned char *)(*plVar9 + 0xf10) = *(unsigned char *)(*plVar9 + 0xf10) | 1;\n    *(unsigned char *)(*plVar9 + 0xf28) = *(unsigned char *)(*plVar9 + 0xf28) | 1;\n    *(unsigned char *)(*plVar9 + 0xf40) = *(unsigned char *)(*plVar9 + 0xf40) | 1;\n    func_0x0071003886d0(*plVar9);\n    *plVar9 = 0;\n  }\n  *plVar9 = lVar11;\n  *psVar1 = *(short *)(lVar11 + 0x404);\n  *(unsigned short *)(lVar8 + 2) = *(unsigned short *)(lVar11 + 0x406);\n  return lVar11;\n}\n\n"
+    },
+    "0x710012ee20": {
+      "start": "0x710012ee20",
+      "end_exclusive": "0x710012ef90",
+      "sha256": "1f48fb7fee05acfd32d492c11d664aaf1a1ca81c57cd1e9be7832aa003e48b39",
+      "bytes_hex": "ffc300d1fd7b01a9fd430091f44f02a960c30994080440b91f190071e80900542928009029490f91aa0000102b6968384a090b8bf30300aa40011fd628008052680600b9480080520027009000041e91e1031faa680600b9e2031faaedd70694600600f94fd80694a00000353b000014600640f94bd8069400070034680240b96900805208010032682600293300001488008052680600b9680640f9000540f98127009021d43b91e2031faa5da00994e4730894680640f9604600f9612600b021443491e2031faa000540f955a00994dc730894604a00f9604640f9f1720894c0030034604a40f9ee72089460030034a800805218000014680640f9412700f021880291000540f9a21300d145a00994c00100b4f40300aa402700900024179121c3805237b90994680640f98100a052001180b9ffb90994604e00f9a2c35fb8e10314aa43260894c800805202000014e8008052680600b9f44f42a9e0031faafd7b41a9ffc30091c0035fd600000000",
+      "instructions": [
+        {
+          "pc": "0x710012ee20",
+          "asm": "sub sp, sp, #0x30"
+        },
+        {
+          "pc": "0x710012ee24",
+          "asm": "stp x29, x30, [sp, #0x10]"
+        },
+        {
+          "pc": "0x710012ee28",
+          "asm": "add x29, sp, #0x10"
+        },
+        {
+          "pc": "0x710012ee2c",
+          "asm": "stp x20, x19, [sp, #0x20]"
+        },
+        {
+          "pc": "0x710012ee30",
+          "asm": "bl #0x39fbb0"
+        },
+        {
+          "pc": "0x710012ee34",
+          "asm": "ldr w8, [x0, #4]"
+        },
+        {
+          "pc": "0x710012ee38",
+          "asm": "cmp w8, #6"
+        },
+        {
+          "pc": "0x710012ee3c",
+          "asm": "b.hi #0x12ef78"
+        },
+        {
+          "pc": "0x710012ee40",
+          "asm": "adrp x9, #0x632000"
+        },
+        {
+          "pc": "0x710012ee44",
+          "asm": "add x9, x9, #0x3d2"
+        },
+        {
+          "pc": "0x710012ee48",
+          "asm": "adr x10, #0x12ee5c"
+        },
+        {
+          "pc": "0x710012ee4c",
+          "asm": "ldrb w11, [x9, x8]"
+        },
+        {
+          "pc": "0x710012ee50",
+          "asm": "add x10, x10, x11, lsl #2"
+        },
+        {
+          "pc": "0x710012ee54",
+          "asm": "mov x19, x0"
+        },
+        {
+          "pc": "0x710012ee58",
+          "asm": "br x10"
+        },
+        {
+          "pc": "0x710012ee5c",
+          "asm": "mov w8, #1"
+        },
+        {
+          "pc": "0x710012ee60",
+          "asm": "str w8, [x19, #4]"
+        },
+        {
+          "pc": "0x710012ee64",
+          "asm": "mov w8, #2"
+        },
+        {
+          "pc": "0x710012ee68",
+          "asm": "adrp x0, #0x60e000"
+        },
+        {
+          "pc": "0x710012ee6c",
+          "asm": "add x0, x0, #0x781"
+        },
+        {
+          "pc": "0x710012ee70",
+          "asm": "mov x1, xzr"
+        },
+        {
+          "pc": "0x710012ee74",
+          "asm": "str w8, [x19, #4]"
+        },
+        {
+          "pc": "0x710012ee78",
+          "asm": "mov x2, xzr"
+        },
+        {
+          "pc": "0x710012ee7c",
+          "asm": "bl #0x2e4e30"
+        },
+        {
+          "pc": "0x710012ee80",
+          "asm": "str x0, [x19, #8]"
+        },
+        {
+          "pc": "0x710012ee84",
+          "asm": "bl #0x2e4fc0"
+        },
+        {
+          "pc": "0x710012ee88",
+          "asm": "cbnz w0, #0x12ee9c"
+        },
+        {
+          "pc": "0x710012ee8c",
+          "asm": "b #0x12ef78"
+        },
+        {
+          "pc": "0x710012ee90",
+          "asm": "ldr x0, [x19, #8]"
+        },
+        {
+          "pc": "0x710012ee94",
+          "asm": "bl #0x2e4fc0"
+        },
+        {
+          "pc": "0x710012ee98",
+          "asm": "cbz w0, #0x12ef78"
+        },
+        {
+          "pc": "0x710012ee9c",
+          "asm": "ldr w8, [x19]"
+        },
+        {
+          "pc": "0x710012eea0",
+          "asm": "mov w9, #3"
+        },
+        {
+          "pc": "0x710012eea4",
+          "asm": "orr w8, w8, #1"
+        },
+        {
+          "pc": "0x710012eea8",
+          "asm": "stp w8, w9, [x19]"
+        },
+        {
+          "pc": "0x710012eeac",
+          "asm": "b #0x12ef78"
+        },
+        {
+          "pc": "0x710012eeb0",
+          "asm": "mov w8, #4"
+        },
+        {
+          "pc": "0x710012eeb4",
+          "asm": "str w8, [x19, #4]"
+        },
+        {
+          "pc": "0x710012eeb8",
+          "asm": "ldr x8, [x19, #8]"
+        },
+        {
+          "pc": "0x710012eebc",
+          "asm": "ldr x0, [x8, #8]"
+        },
+        {
+          "pc": "0x710012eec0",
+          "asm": "adrp x1, #0x61e000"
+        },
+        {
+          "pc": "0x710012eec4",
+          "asm": "add x1, x1, #0xef5"
+        },
+        {
+          "pc": "0x710012eec8",
+          "asm": "mov x2, xzr"
+        },
+        {
+          "pc": "0x710012eecc",
+          "asm": "bl #0x397040"
+        },
+        {
+          "pc": "0x710012eed0",
+          "asm": "bl #0x34be60"
+        },
+        {
+          "pc": "0x710012eed4",
+          "asm": "ldr x8, [x19, #8]"
+        },
+        {
+          "pc": "0x710012eed8",
+          "asm": "str x0, [x19, #0x88]"
+        },
+        {
+          "pc": "0x710012eedc",
+          "asm": "adrp x1, #0x5fb000"
+        },
+        {
+          "pc": "0x710012eee0",
+          "asm": "add x1, x1, #0xd11"
+        },
+        {
+          "pc": "0x710012eee4",
+          "asm": "mov x2, xzr"
+        },
+        {
+          "pc": "0x710012eee8",
+          "asm": "ldr x0, [x8, #8]"
+        },
+        {
+          "pc": "0x710012eeec",
+          "asm": "bl #0x397040"
+        },
+        {
+          "pc": "0x710012eef0",
+          "asm": "bl #0x34be60"
+        },
+        {
+          "pc": "0x710012eef4",
+          "asm": "str x0, [x19, #0x90]"
+        },
+        {
+          "pc": "0x710012eef8",
+          "asm": "ldr x0, [x19, #0x88]"
+        },
+        {
+          "pc": "0x710012eefc",
+          "asm": "bl #0x34bac0"
+        },
+        {
+          "pc": "0x710012ef00",
+          "asm": "cbz w0, #0x12ef78"
+        },
+        {
+          "pc": "0x710012ef04",
+          "asm": "ldr x0, [x19, #0x90]"
+        },
+        {
+          "pc": "0x710012ef08",
+          "asm": "bl #0x34bac0"
+        },
+        {
+          "pc": "0x710012ef0c",
+          "asm": "cbz w0, #0x12ef78"
+        },
+        {
+          "pc": "0x710012ef10",
+          "asm": "mov w8, #5"
+        },
+        {
+          "pc": "0x710012ef14",
+          "asm": "b #0x12ef74"
+        },
+        {
+          "pc": "0x710012ef18",
+          "asm": "ldr x8, [x19, #8]"
+        },
+        {
+          "pc": "0x710012ef1c",
+          "asm": "adrp x1, #0x619000"
+        },
+        {
+          "pc": "0x710012ef20",
+          "asm": "add x1, x1, #0xa2"
+        },
+        {
+          "pc": "0x710012ef24",
+          "asm": "ldr x0, [x8, #8]"
+        },
+        {
+          "pc": "0x710012ef28",
+          "asm": "sub x2, x29, #4"
+        },
+        {
+          "pc": "0x710012ef2c",
+          "asm": "bl #0x397040"
+        },
+        {
+          "pc": "0x710012ef30",
+          "asm": "cbz x0, #0x12ef68"
+        },
+        {
+          "pc": "0x710012ef34",
+          "asm": "mov x20, x0"
+        },
+        {
+          "pc": "0x710012ef38",
+          "asm": "adrp x0, #0x616000"
+        },
+        {
+          "pc": "0x710012ef3c",
+          "asm": "add x0, x0, #0x5c9"
+        },
+        {
+          "pc": "0x710012ef40",
+          "asm": "mov w1, #0x619"
+        },
+        {
+          "pc": "0x710012ef44",
+          "asm": "bl #0x39d420"
+        },
+        {
+          "pc": "0x710012ef48",
+          "asm": "ldr x8, [x19, #8]"
+        },
+        {
+          "pc": "0x710012ef4c",
+          "asm": "mov w1, #0x40000"
+        },
+        {
+          "pc": "0x710012ef50",
+          "asm": "ldrsw x0, [x8, #0x10]"
+        },
+        {
+          "pc": "0x710012ef54",
+          "asm": "bl #0x39d750"
+        },
+        {
+          "pc": "0x710012ef58",
+          "asm": "str x0, [x19, #0x98]"
+        },
+        {
+          "pc": "0x710012ef5c",
+          "asm": "ldur w2, [x29, #-4]"
+        },
+        {
+          "pc": "0x710012ef60",
+          "asm": "mov x1, x20"
+        },
+        {
+          "pc": "0x710012ef64",
+          "asm": "bl #0x338870"
+        },
+        {
+          "pc": "0x710012ef68",
+          "asm": "mov w8, #6"
+        },
+        {
+          "pc": "0x710012ef6c",
+          "asm": "b #0x12ef74"
+        },
+        {
+          "pc": "0x710012ef70",
+          "asm": "mov w8, #7"
+        },
+        {
+          "pc": "0x710012ef74",
+          "asm": "str w8, [x19, #4]"
+        },
+        {
+          "pc": "0x710012ef78",
+          "asm": "ldp x20, x19, [sp, #0x20]"
+        },
+        {
+          "pc": "0x710012ef7c",
+          "asm": "mov x0, xzr"
+        },
+        {
+          "pc": "0x710012ef80",
+          "asm": "ldp x29, x30, [sp, #0x10]"
+        },
+        {
+          "pc": "0x710012ef84",
+          "asm": "add sp, sp, #0x30"
+        },
+        {
+          "pc": "0x710012ef88",
+          "asm": "ret "
+        },
+        {
+          "pc": "0x710012ef8c",
+          "asm": "udf #0"
+        }
+      ],
+      "decompiler_output": "\nunsigned long long FUN_710012ee20(void)\n\n{\n  int iVar1;\n  unsigned int *puVar2;\n  long lVar3;\n  unsigned long long uVar4;\n  unsigned int uVar5;\n  unsigned int uStack_24;\n  \n  puVar2 = (unsigned int *)FUN_710039fbb0();\n  switch(puVar2[1]) {\n  case 0:\n    puVar2[1] = 1;\n  case 1:\n    puVar2[1] = 2;\n    uVar4 = FUN_71002e4e30(\"event/fishing.bin\",0,0);\n    *(unsigned long long *)(puVar2 + 2) = uVar4;\n    iVar1 = func_0x0071002e4fc0();\n    if (iVar1 == 0) {\n      return 0;\n    }\n    *puVar2 = *puVar2 | 1;\n    puVar2[1] = 3;\n    return 0;\n  case 2:\n    iVar1 = func_0x0071002e4fc0(*(unsigned long long *)(puVar2 + 2));\n    if (iVar1 == 0) {\n      return 0;\n    }\n    *puVar2 = *puVar2 | 1;\n    puVar2[1] = 3;\n    return 0;\n  case 3:\n    puVar2[1] = 4;\n    func_0x007100397040(*(unsigned long long *)(*(long *)(puVar2 + 2) + 8),\"fish_game01.spr\",0);\n    uVar4 = func_0x00710034be60();\n    *(unsigned long long *)(puVar2 + 0x22) = uVar4;\n    func_0x007100397040(*(unsigned long long *)(*(long *)(puVar2 + 2) + 8),\"fishing.spr\",0);\n    uVar4 = func_0x00710034be60();\n    *(unsigned long long *)(puVar2 + 0x24) = uVar4;\n  case 4:\n    iVar1 = func_0x00710034bac0(*(unsigned long long *)(puVar2 + 0x22));\n    if (iVar1 == 0) {\n      return 0;\n    }\n    iVar1 = func_0x00710034bac0(*(unsigned long long *)(puVar2 + 0x24));\n    if (iVar1 == 0) {\n      return 0;\n    }\n    uVar5 = 5;\n    break;\n  case 5:\n    lVar3 = func_0x007100397040(*(unsigned long long *)(*(long *)(puVar2 + 2) + 8),\"msg_FishingTutorial.bmd\"\n                                ,&uStack_24);\n    if (lVar3 != 0) {\n      FUN_710039d420(\"D:/Projects/P4G-NSW/xrd654v/skeleton/src/community/cmmScript.c\",0x619);\n      uVar4 = FUN_710039d750((long)*(int *)(*(long *)(puVar2 + 2) + 0x10),0x40000);\n      *(unsigned long long *)(puVar2 + 0x26) = uVar4;\n      func_0x007100338870(uVar4,lVar3,uStack_24);\n    }\n    uVar5 = 6;\n    break;\n  case 6:\n    uVar5 = 7;\n    break;\n  default:\n    return 0;\n  }\n  puVar2[1] = uVar5;\n  return 0;\n}\n\n"
+    }
+  },
+  "runtime_status": "pending-seam",
+  "counts": {
+    "PROVEN": 5,
+    "PS2_bytes": 168
+  }
+}

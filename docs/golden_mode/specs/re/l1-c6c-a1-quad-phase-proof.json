@@ -1,0 +1,104 @@
+{
+  "proof_id": "L1-c6C-A1-live-quad-blur-phase-code-20261114",
+  "scope": "Only007611e4/4B exact A1C; indexed topology7134368 remains separately undecided.",
+  "runtime_status": "pending-seam",
+  "source_pins": {
+    "steam_build": 10836033,
+    "steam_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+    "switch_mapped_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637",
+    "switch_nso_sha256": "854c7a1e33de1619abf009fa7f32b8c012960d685c8bf1bf99a92a6a4d0bda1c",
+    "ps2_elf_sha256": "f90675b8a38138ddb5dc5cdf641550f41800fcb86bb499c586073e964fb41836",
+    "ps2_decomp_revision": "18016afe6"
+  },
+  "method": "Actual positive corresponding live reset/spawn data/control flow, exact native immediate definitions and explicit constructor override. Static only, no.arch or game execution.",
+  "rows": [
+    {
+      "address": "0x007611e4",
+      "size": 4,
+      "decision": "PROVEN-code",
+      "runtime_status": "pending-seam",
+      "ps2": {
+        "sha256": "85552af8a6135cf71f7059eae5fcace95c1ac333fb8d0d862b59ead80eeaa35a",
+        "readers": [
+          {
+            "function": "0x4a8a50",
+            "name": "mdlEffectInitRandomQuad",
+            "file": "src/Graphics/Model/mdlEffect.c"
+          },
+          {
+            "function": "0x4a8da0",
+            "name": "func_004a8da0",
+            "file": "src/Graphics/Effect/effBlurFilter.c"
+          }
+        ]
+      },
+      "source": {
+        "kind": "authored-Golden-code-constant",
+        "logical_u32": "0xc0490fdb",
+        "logical_f32": -3.1415927410125732,
+        "native_live_rect_reset_definition": {
+          "container": "Switch 1.2 mapped NSO",
+          "address": "0x710035109c",
+          "size": 8,
+          "sha256": "65956eab30033233d315586e062c562d30fabcf53f7597253748a989a291effc",
+          "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+        },
+        "native_polar_spawn_definition": {
+          "container": "Switch 1.2 mapped NSO",
+          "address": "0x7100351434",
+          "size": 8,
+          "sha256": "00f5db67b7e0355d8df9e4ca7d52cf0f372fb878079f26e0be3cdb713a515306",
+          "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+        },
+        "native_constructor_definition": {
+          "container": "Switch 1.2 mapped NSO",
+          "address": "0x7100350f2c",
+          "size": 8,
+          "sha256": "65956eab30033233d315586e062c562d30fabcf53f7597253748a989a291effc",
+          "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+        }
+      },
+      "structural_correspondence": "Old4a8a50 initializes the random rectangular quad with RNG%(frameRange+1), selected negativePI progress, header fields, half-size and two independent spread-centered XY samples. Old4a8da0 initializes the polar blur slot with the same selected negativePI, random delay, random PI-centered polar angle and half-size bounds. Actual Native350ea0 constructs count*38-hex-byte slots with the corresponding delay/phase/header/spread/half-size fields. Its transient negativePI store is later overwritten by4.141593 on construction; do not mistake that dead intermediate for the final constructor phase. The live counterpart is actual Native351020: after a slot delay expires and phase exceeds positivePI, it explicitly resets phase+8 to negativePI, chooses RNG delay, rebuilds the corresponding axis-aligned random rectangle, computes its sine/absolute-angle opacity and advances phase by actual dt*.5. Its MOV/MOVK35109c/3510a0 constructs exactc0490fdb. Actual Native3513f0 independently initializes the positively corresponding polar slot: random delay, phase+8=-PI at351434/351438, native random angle and XY bounds, then exact current clamping to0..959/0..539 before writing half-size rectangle corners. That native polar formula uses1030/610 bounds rather than old810/650. This seals both live old reader roles and the constructor alias, not a matching stray-PI occurrence or a module label. Cached function3508e0 is the preceding ellipse mesh builder, not the actual slot constructor350ea0.",
+      "required_seams": [
+        "quad-blur-phase:author exact Golden negativePIc0490fdb for actual rect-reset and polar-spawn roles; preserve the separate actual constructor final phase4.141593 instead of freezing its transient negativePI dead store; never read NSO at runtime",
+        "quad-blur-phase:replace all old4a8a50/4a8da0, their constructors/tickers/inlined/computed aliases with actual native38-byte slot layout, float delay/phase dt*.5, RNG call order/modulo/header/spread/polar/clamp/half-size/alpha geometry and complete mesh/filter/native render/lifetime contract; no old PS2 slot ABI or cosmetic fallback"
+      ],
+      "native_constructor": {
+        "container": "Switch 1.2 mapped NSO",
+        "address": "0x7100350ea0",
+        "size": 384,
+        "sha256": "69d1a12736d9adb9a0e41aa1cdd54a8ab4fd2e34308c0a48f2a3887e51b93ea1",
+        "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+      },
+      "native_rect_tick": {
+        "container": "Switch 1.2 mapped NSO",
+        "address": "0x7100351020",
+        "size": 976,
+        "sha256": "2f47262c25535451f43e3bc227fb101d417840a3d3517869ccada2f9186af8a6",
+        "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+      },
+      "native_polar_spawn": {
+        "container": "Switch 1.2 mapped NSO",
+        "address": "0x71003513f0",
+        "size": 400,
+        "sha256": "7c3b460773f608601b859da64a8049adb479ff36a7be96e9fcb98d9c191f74ec",
+        "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+      },
+      "actual_polar_bounds": [
+        1030,
+        610
+      ],
+      "actual_output_xy_clamps": [
+        [
+          0,
+          959
+        ],
+        [
+          0,
+          539
+        ]
+      ],
+      "native_slot_bytes": 56
+    }
+  ]
+}

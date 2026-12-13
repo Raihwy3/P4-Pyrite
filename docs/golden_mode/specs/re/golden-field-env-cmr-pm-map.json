@@ -1,0 +1,1412 @@
+{
+ "note": "Measured on the owner install (ps2 = retail US ISO, golden = Steam data/data_e cpk); no data, only names, sizes and counts. Reference converters: tests/golden_field_convert.py.",
+ "ps2_loader": {
+  "env_loader": "FldEnvironmentLoad 0x153D60 (+ FldEnvOpenFile 0x153C00, FldEnvResolveState 0x154720)",
+  "cmr_loader": "FldCamReadRecord 0x154BE0 (+ FldCamOpenFile 0x154B10)",
+  "pack_view_names": {
+   "env": "field/pack/f%03d_%03d.ENV (major, state)",
+   "cmr": "field/pack/f%03d_%03d.CMR (major, minor)",
+   "fbn": "field/pack/f%03d_%03d_%03d.FBN",
+   "hbn": "field/pack/f%03d_%03d.HBN",
+   "hit_table": "field/pack/h%03d_%03d.bin",
+   "npc_table": "field/pack/n%03d_%03d.bin",
+   "npc_script": "field/pack/n%03d_%03d.bf",
+   "floor_script": "field/pack/f%03d.bf",
+   "p00": "field/pack/f%03d_%03d.p00 (AcquireDirectory mode 1)",
+   "p01": "field/pack/f%03d_%03d.p01 (AcquireDirectory mode 1)",
+   "rmd_member": "field/pack/m%03d%03d.RMD",
+   "rmd_file": "field/rmd/m%03d%03d.RMD",
+   "epl_member": "field/pack/%03d%03d.EPL"
+  },
+  "env_state_offsets_added_by_FldEnvResolveState": [
+   0,
+   100,
+   200,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "missing_member_behaviour": "H_Cdvd_LookupRequest returns 0: FldEnvironmentLoad/FldCamReadRecord return 1 without applying anything (the environment/camera stay as they were)"
+ },
+ "env_fields": [
+  {
+   "offset": 8,
+   "length": 4,
+   "first_version": "0x10000",
+   "meaning": "env_state_bytes (primary, secondary, tertiary, intensity)"
+  },
+  {
+   "offset": 12,
+   "length": 4,
+   "first_version": "0x10000",
+   "meaning": "colour rgb + flag byte at +0x0F (==1)"
+  },
+  {
+   "offset": 16,
+   "length": 8,
+   "first_version": "0x10000",
+   "meaning": "floats +0x10 (camera far-ish), +0x14 (fov-ish)"
+  },
+  {
+   "offset": 24,
+   "length": 4,
+   "first_version": "0x10004",
+   "meaning": "float: camera scale, >1 or ==50 adjusts the camera"
+  },
+  {
+   "offset": 28,
+   "length": 20,
+   "first_version": "0x10000",
+   "meaning": "colour value vec4 +0x1C, colour target vec4 +0x2C"
+  },
+  {
+   "offset": 64,
+   "length": 64,
+   "first_version": "0x10000",
+   "meaning": "transform (8 qwords)"
+  },
+  {
+   "offset": 128,
+   "length": 112,
+   "first_version": "0x10000",
+   "meaning": "resource list 5 block: vec4, vec4, 8 qwords, vec4 (+0xE0), 8 qwords (+0xF0)"
+  },
+  {
+   "offset": 304,
+   "length": 12,
+   "first_version": "0x10001",
+   "meaning": "vec3 stored in every field frame"
+  },
+  {
+   "offset": 316,
+   "length": 132,
+   "first_version": "0x10002",
+   "meaning": "resource list 4 block (same shape as 0x80..0xFF)"
+  },
+  {
+   "offset": 496,
+   "length": 12,
+   "first_version": "0x10003",
+   "meaning": "vec3 for the clump lights / list 1,3 clumps and list 4,5 +0x1F0"
+  },
+  {
+   "offset": 508,
+   "length": 4,
+   "first_version": "0x10004",
+   "meaning": "rgb at +0x1FC..0x1FE, valid when byte +0x1FF == 0xFF"
+  },
+  {
+   "offset": 512,
+   "length": 4,
+   "first_version": "0x10005",
+   "meaning": "float (defaults to +0x14 below 0x10005)"
+  },
+  {
+   "offset": 516,
+   "length": 144,
+   "first_version": "0x10006",
+   "meaning": "rain: 4 entries x 0x24 {flag, s32, f32 x4, s32 x3} (task FldRainTaskCreate)"
+  },
+  {
+   "offset": 660,
+   "length": 224,
+   "first_version": "0x10007",
+   "meaning": "fog: 4 entries x 0x38 (task FldFogTaskCreate), PS2-only: Golden zeroes it"
+  },
+  {
+   "offset": 884,
+   "length": 8,
+   "first_version": "0x10008",
+   "meaning": "mipmap floats (float param, fixed param)"
+  }
+ ],
+ "env_version_gates": {
+  "ps2_max_gate": "0x10008",
+  "golden_version": "0x10014",
+  "ps2_files_version_range": "0x10005..0x10008",
+  "golden_files": {
+   "0x10014": 568,
+   "0x10009": 3,
+   "0x10008": 1
+  }
+ },
+ "env_golden_changes": {
+  "fog_moved_to": "0x39C (4 x 0x28, read from version 0x10009 only when a mode query returns 3); Golden fog entries used by the 261 twin ENVs: 0",
+  "ps2_fog_audit": {
+   "ps2_env_members": 444,
+   "with_version_ge_0x10007": 431,
+   "with_version_ge_0x10007_and_nonzero_fog_block": 0,
+   "nonzero_fog_block_members": 13,
+   "nonzero_members_versions": [
+    "0x10005",
+    "0x10006"
+   ],
+   "nonzero_content": "editor/tool memory (ASCII fragments, pointers, denormals), never read: the PS2 fog gate is version > 0x10006",
+   "fog_task_callers": 1,
+   "shipped_fog_table_entries": 0
+  },
+  "rain_used_both": 18,
+  "golden_only_regions": "0x380..0x398 (new floats), 0x39C..0x43B fog, 0x43C..0x460, 0x5C0..0x5DC: none read by the PS2 loader",
+  "ps2_tail_0x37C_nonzero": 11
+ },
+ "env_state_alias": {
+  "rule": "exact; else same base state (state mod 100) with the next lower hundreds; else numerically nearest (lower first)",
+  "ps2_names_absent_from_golden_pack": 58,
+  "content_close_choices": 45,
+  "offsets_missing": "+900 (28 packs: Golden has no 9xx variants, content nearest +800), others one or two packs each"
+ },
+ "cmr_golden_changes": {
+  "layout": "identical through 0x24F (version 0x10001/0x10002 gates); 608 B files are 0x260 long: the last 16 B repeat the file header",
+  "ps2_reads_to": "0x250",
+  "diff_is_content_only": true
+ },
+ "env": {
+  "golden_fd_arcs": 161,
+  "golden_env_by_version_size": {
+   "0x10014:1504": 568,
+   "0x10008:1024": 1,
+   "0x10009:928": 3
+  },
+  "ps2_env_by_version_size": {
+   "0x10008:1024": 428,
+   "0x10006:1024": 12,
+   "0x10007:1024": 3,
+   "0x10005:1024": 1
+  },
+  "golden_cmr_by_version_size": {
+   "0x10002:1024": 11,
+   "0x10001:1024": 82,
+   "0x10002:608": 43
+  },
+  "ps2_cmr_by_version_size": {
+   "0x10002:1024": 15,
+   "0x10001:1024": 101
+  },
+  "validation_problems": 0
+ },
+ "p01": {
+  "ps2_p01_files": 142,
+  "members_by_extension": {
+   "rws": 451,
+   "rmd": 435,
+   "epl": 66
+  },
+  "rws_top_chunk_shapes": {
+   "0x16|0x10": 102,
+   "0x16|0x10|0x29|0x2a|0xc": 16,
+   "0x10|0x10": 309,
+   "0x29|0x10|0x29|0x2a": 1,
+   "0x16|0x10|0xb": 23
+  },
+  "rw_lib_stamps": {
+   "0x1c020037": 1554
+  },
+  "rws_walk_exact": 451
+ },
+ "pm": {
+  "PM1": {
+   "counts": {
+    "ps2_files": 873,
+    "compared": 861,
+    "identical": 164,
+    "same_size": 390,
+    "absent_in_golden": 12,
+    "golden_header_size_differs_from_file": 1,
+    "golden_with_problems": 1
+   },
+   "golden_problem_kinds": {
+    "code N block ends N beyond the file N": 9
+   },
+   "golden_problem_files": [
+    "event/e550/e550_080.pm1: code 7 block ends 6384 beyond the file 6368"
+   ]
+  },
+  "PM2": {
+   "counts": {
+    "ps2_files": 866,
+    "compared": 861,
+    "identical": 114,
+    "same_size": 152,
+    "absent_in_golden": 5,
+    "golden_header_size_differs_from_file": 393
+   },
+   "golden_problem_kinds": {},
+   "golden_problem_files": []
+  },
+  "PM3": {
+   "counts": {
+    "ps2_files": 865,
+    "compared": 861,
+    "identical": 779,
+    "same_size": 831,
+    "absent_in_golden": 4,
+    "golden_header_size_differs_from_file": 8
+   },
+   "golden_problem_kinds": {},
+   "golden_problem_files": []
+  }
+ },
+ "p01_route": {
+  "crash_cause": "H_Cdvd_ParseArchive walks a kind-1 archive (0x100 header {name[0xFC], u32 size}); a raw Golden AMD has no such headers",
+  "consumer": "FldResource_ParseChunks 0x150CE0 walks the member f%03d_%03d.rws as a RenderWare 3.7.0.2 stream: 0x0B world, 0x10 clump, 0x16 native texture dictionary, 0x23 platform-independent texture dictionary, 0x0C spline; each handed to the RW stream loader; PollLoads 0x1510C0 sorts clumps by material user data per3ShadowCollis / per4CameraCollis",
+  "rmd_members": "mNNN_kkk.RMD = {u32 0xF0F000F0, u32 2, u32 0x40000000, u16 count, then RW clump chunks}",
+  "stand_in": "tests/golden_field_convert.py minimal_rws()/p01_stand_in(): an empty valid stream (native TexDictionary with 0 textures + one empty Clump); UNWITNESSED"
+ },
+ "rmd_relocation": {
+  "method": "for each of the 51 PS2 field RMD names with no same-name member in any Golden *_rmd.arc: the RW texture names of the PS2 model were searched in the Golden tex2 texture folders (named after the Golden model id), in the strings of every AMD of fNNN/*_rmd arcs, object.arc and field/*.amd, and the candidate AMD was measured (vertices summed over the GMO array blocks, mesh/material/bone counts). NOT done: byte/geometry comparison of vertex positions; a full decompress-and-scan of every other archive of the install.",
+  "counts": {
+   "empty-placeholder": 2,
+   "renumbered-or-merged-candidate": 10,
+   "texture-folder-kept": 3,
+   "renumbered-1to1": 5,
+   "no-trace": 20,
+   "sky-dome-generic": 6,
+   "partial-texture-match": 5
+  },
+  "ps2_models_in_a_P01_pack": 19,
+  "ps2_models_only_in_field_rmd_dir": 32,
+  "generic_sky_models": "field/pack/object.arc holds sky_sphere_A/B/C.AMD (+ field/sky_sphere_a/b/c.amd): the six PS2 sky-dome RMDs keep their texture folders tex2/field/rmd/<ps2 name> in Golden and have no own AMD",
+  "models": [
+   {
+    "ps2_model": "m004_032",
+    "ps2_bytes": 486,
+    "ps2_vertices": 0,
+    "ps2_textures": [],
+    "in_ps2_p01_of": [
+     "f004_003"
+    ],
+    "klass": "empty-placeholder",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "",
+    "resolution": "empty-placeholder",
+    "golden_target": "none needed",
+    "evidence": "PS2 file has no geometry"
+   },
+   {
+    "ps2_model": "m006_008",
+    "ps2_bytes": 73984,
+    "ps2_vertices": 73,
+    "ps2_textures": [
+     "class_room005"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "renumbered-or-merged-candidate",
+    "golden_candidate": {
+     "golden_model": "m006_123",
+     "golden_arcs": [
+      "f006_012_rmd.arc"
+     ],
+     "textures_matched": "1/1"
+    },
+    "golden_stats": {
+     "vertices": 89,
+     "meshes": 5,
+     "materials": 3,
+     "bones": 4
+    },
+    "note": "",
+    "resolution": "merged-into-field-model",
+    "golden_target": "field models f006_006/f006_008 (and m006_123)",
+    "evidence": "texture class_room005 exists only under tex2/field/model/f006_006, f006_008 and rmd/m006_123"
+   },
+   {
+    "ps2_model": "m006_081",
+    "ps2_bytes": 31749,
+    "ps2_vertices": 78,
+    "ps2_textures": [
+     "f006_008_floor_light02",
+     "f006_008_jimen_hikari"
+    ],
+    "in_ps2_p01_of": [
+     "f006_008"
+    ],
+    "klass": "texture-folder-kept",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "tex2/field/rmd/m006_081 exists (1 textures); no AMD of that name in any *_rmd.arc",
+    "resolution": "texture-folder-kept",
+    "golden_target": "tex2/field/rmd/m006_081/ (effect plane; geometry not found as an AMD)",
+    "evidence": "folder with the model id exists"
+   },
+   {
+    "ps2_model": "m006_091",
+    "ps2_bytes": 39442,
+    "ps2_vertices": 44,
+    "ps2_textures": [
+     "f006_009_sky"
+    ],
+    "in_ps2_p01_of": [
+     "f006_009"
+    ],
+    "klass": "renumbered-1to1",
+    "golden_candidate": {
+     "golden_model": "m006_141",
+     "golden_arcs": [
+      "f006_014_rmd.arc"
+     ],
+     "textures_matched": "1/1"
+    },
+    "golden_stats": {
+     "vertices": 40,
+     "meshes": 1,
+     "materials": 1,
+     "bones": 2
+    },
+    "note": "",
+    "resolution": "probable",
+    "golden_target": "tex2/field/rmd/m006_091 kept + m006_141 (f006_014_rmd.arc)",
+    "evidence": "sky texture f006_009_sky in both folders; vertices 44/40: a sky dome re-filed"
+   },
+   {
+    "ps2_model": "m006_101",
+    "ps2_bytes": 2476,
+    "ps2_vertices": 16,
+    "ps2_textures": [],
+    "in_ps2_p01_of": [],
+    "klass": "no-trace",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "",
+    "resolution": "not-in-golden",
+    "golden_target": "none",
+    "evidence": "no texture of this name, no tex2 folder of this id, and no AMD carrying it in any container of data.cpk/data_e.cpk (full content scan)"
+   },
+   {
+    "ps2_model": "m006_133",
+    "ps2_bytes": 4402,
+    "ps2_vertices": 68,
+    "ps2_textures": [],
+    "in_ps2_p01_of": [],
+    "klass": "no-trace",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "",
+    "resolution": "not-in-golden",
+    "golden_target": "none",
+    "evidence": "no texture of this name, no tex2 folder of this id, and no AMD carrying it in any container of data.cpk/data_e.cpk (full content scan)"
+   },
+   {
+    "ps2_model": "m007_017",
+    "ps2_bytes": 37126,
+    "ps2_vertices": 12,
+    "ps2_textures": [
+     "f007_001_enkei_jumoku"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "no-trace",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "",
+    "resolution": "merged-into-field-model",
+    "golden_target": "field model f007_001",
+    "evidence": "texture f007_001_enkei_jumoku only under tex2/field/model/f007_001"
+   },
+   {
+    "ps2_model": "m007_034",
+    "ps2_bytes": 59387,
+    "ps2_vertices": 576,
+    "ps2_textures": [
+     "m007_034_mocoi01",
+     "m007_034_mocoi02"
+    ],
+    "in_ps2_p01_of": [
+     "f007_003"
+    ],
+    "klass": "renumbered-or-merged-candidate",
+    "golden_candidate": {
+     "golden_model": "m007_412",
+     "golden_arcs": [
+      "f007_003_rmd.arc"
+     ],
+     "textures_matched": "2/2"
+    },
+    "golden_stats": {
+     "vertices": 927,
+     "meshes": 15,
+     "materials": 4,
+     "bones": 9
+    },
+    "note": "",
+    "resolution": "confirmed",
+    "golden_target": "m007_412 (f007_003_rmd.arc)",
+    "evidence": "both exact textures (m007_034_mocoi01/02 keep the PS2 name); same field pack f007_003"
+   },
+   {
+    "ps2_model": "m007_037",
+    "ps2_bytes": 135650,
+    "ps2_vertices": 24,
+    "ps2_textures": [
+     "f007_003_sky"
+    ],
+    "in_ps2_p01_of": [
+     "f007_003"
+    ],
+    "klass": "no-trace",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "",
+    "resolution": "sky-dome-generic",
+    "golden_target": "generic sky_sphere_A/B/C.AMD (object.arc); texture f007_003_sky not present (sky textures of other fields are)",
+    "evidence": "single sky texture; Golden keeps per-field sky textures under other names"
+   },
+   {
+    "ps2_model": "m007_310",
+    "ps2_bytes": 85829,
+    "ps2_vertices": 1759,
+    "ps2_textures": [
+     "f007_003_pramo_002"
+    ],
+    "in_ps2_p01_of": [
+     "f007_003"
+    ],
+    "klass": "renumbered-1to1",
+    "golden_candidate": {
+     "golden_model": "m007_401",
+     "golden_arcs": [
+      "f007_003_rmd.arc"
+     ],
+     "textures_matched": "1/1"
+    },
+    "golden_stats": {
+     "vertices": 1664,
+     "meshes": 3,
+     "materials": 3,
+     "bones": 3
+    },
+    "note": "",
+    "resolution": "confirmed",
+    "golden_target": "m007_401 (f007_003_rmd.arc)",
+    "evidence": "exact texture f007_003_pramo_002; same field pack f007_003"
+   },
+   {
+    "ps2_model": "m007_311",
+    "ps2_bytes": 65571,
+    "ps2_vertices": 1306,
+    "ps2_textures": [
+     "f007_003_pramo_B002"
+    ],
+    "in_ps2_p01_of": [
+     "f007_003"
+    ],
+    "klass": "no-trace",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "",
+    "resolution": "not-in-golden",
+    "golden_target": "none",
+    "evidence": "no texture of this name, no tex2 folder of this id, and no AMD carrying it in any container of data.cpk/data_e.cpk (full content scan)"
+   },
+   {
+    "ps2_model": "m008_011",
+    "ps2_bytes": 71912,
+    "ps2_vertices": 57,
+    "ps2_textures": [
+     "f008_001_sky"
+    ],
+    "in_ps2_p01_of": [
+     "f008_001",
+     "f008_010"
+    ],
+    "klass": "sky-dome-generic",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "texture folder tex2/field/rmd/m008_011 kept; geometry = a generic sky_sphere_A/B/C.AMD (field/pack/object.arc)",
+    "resolution": "sky-dome-generic",
+    "golden_target": "generic sky_sphere_A/B/C.AMD (object.arc) + tex2/field/rmd/m008_011/",
+    "evidence": "texture folder kept under the PS2 model id; no AMD of that name"
+   },
+   {
+    "ps2_model": "m008_021",
+    "ps2_bytes": 71720,
+    "ps2_vertices": 57,
+    "ps2_textures": [
+     "f008_001_sky"
+    ],
+    "in_ps2_p01_of": [
+     "f008_002"
+    ],
+    "klass": "sky-dome-generic",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "texture folder tex2/field/rmd/m008_021 kept; geometry = a generic sky_sphere_A/B/C.AMD (field/pack/object.arc)",
+    "resolution": "sky-dome-generic",
+    "golden_target": "generic sky_sphere_A/B/C.AMD (object.arc) + tex2/field/rmd/m008_021/",
+    "evidence": "texture folder kept under the PS2 model id; no AMD of that name"
+   },
+   {
+    "ps2_model": "m008_026",
+    "ps2_bytes": 33507,
+    "ps2_vertices": 573,
+    "ps2_textures": [
+     "f008_001_03"
+    ],
+    "in_ps2_p01_of": [
+     "f008_002"
+    ],
+    "klass": "texture-folder-kept",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "tex2/field/rmd/m008_026 exists (5 textures); no AMD of that name in any *_rmd.arc",
+    "resolution": "merged-into-field-model",
+    "golden_target": "field models f008_001/002/010 (+ tex2/field/rmd/m008_026 kept)",
+    "evidence": "texture f008_001_03 under tex2/field/model/f008_00x and rmd/m008_026"
+   },
+   {
+    "ps2_model": "m008_032",
+    "ps2_bytes": 29278,
+    "ps2_vertices": 195,
+    "ps2_textures": [
+     "f008_003_black"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "no-trace",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "",
+    "resolution": "moved-to-event-model",
+    "golden_target": "tex2/event/e090/e090_00x/v_room_black (event room backdrop models)",
+    "evidence": "its texture f008_003_black exists in the Golden event texture folders e090_001/002/003/006 (v_room_black), not in any field folder"
+   },
+   {
+    "ps2_model": "m008_092",
+    "ps2_bytes": 37021,
+    "ps2_vertices": 26,
+    "ps2_textures": [
+     "f008_009_sky"
+    ],
+    "in_ps2_p01_of": [
+     "f008_009"
+    ],
+    "klass": "sky-dome-generic",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "texture folder tex2/field/rmd/m008_092 kept; geometry = a generic sky_sphere_A/B/C.AMD (field/pack/object.arc)",
+    "resolution": "sky-dome-generic",
+    "golden_target": "generic sky_sphere_A/B/C.AMD (object.arc) + tex2/field/rmd/m008_092/",
+    "evidence": "texture folder kept under the PS2 model id; no AMD of that name"
+   },
+   {
+    "ps2_model": "m010_001",
+    "ps2_bytes": 135310,
+    "ps2_vertices": 28,
+    "ps2_textures": [
+     "f010_001_sky"
+    ],
+    "in_ps2_p01_of": [
+     "f010_001",
+     "f010_003",
+     "f010_004"
+    ],
+    "klass": "renumbered-or-merged-candidate",
+    "golden_candidate": {
+     "golden_model": "m012_001",
+     "golden_arcs": [
+      "f012_002_rmd.arc"
+     ],
+     "textures_matched": "1/1"
+    },
+    "golden_stats": {
+     "vertices": 96,
+     "meshes": 1,
+     "materials": 1,
+     "bones": 2
+    },
+    "note": "",
+    "resolution": "probable",
+    "golden_target": "sky dome; texture f010_001_sky lives in tex2/field/rmd/m012_001",
+    "evidence": "only the sky texture matches: generic sky sphere + that texture"
+   },
+   {
+    "ps2_model": "m010_022",
+    "ps2_bytes": 356504,
+    "ps2_vertices": 124,
+    "ps2_textures": [
+     "f010_002_grass",
+     "f010_002_natur_02"
+    ],
+    "in_ps2_p01_of": [
+     "f010_002"
+    ],
+    "klass": "partial-texture-match",
+    "golden_candidate": {
+     "golden_model": "m010_025",
+     "golden_arcs": [
+      "f010_002_rmd.arc"
+     ],
+     "textures_matched": "1/2"
+    },
+    "golden_stats": {
+     "vertices": 4058,
+     "meshes": 54,
+     "materials": 8,
+     "bones": 54
+    },
+    "note": "",
+    "resolution": "merged-into-field-model",
+    "golden_target": "field model f010_002 (+ m010_025)",
+    "evidence": "textures in tex2/field/model/f010_002; 1/2 in m010_025"
+   },
+   {
+    "ps2_model": "m011_001",
+    "ps2_bytes": 71840,
+    "ps2_vertices": 54,
+    "ps2_textures": [
+     "f007_001_sky"
+    ],
+    "in_ps2_p01_of": [
+     "f011_001"
+    ],
+    "klass": "sky-dome-generic",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "texture folder tex2/field/rmd/m011_001 kept; geometry = a generic sky_sphere_A/B/C.AMD (field/pack/object.arc)",
+    "resolution": "sky-dome-generic",
+    "golden_target": "generic sky_sphere_A/B/C.AMD (object.arc) + tex2/field/rmd/m011_001/",
+    "evidence": "texture folder kept under the PS2 model id; no AMD of that name"
+   },
+   {
+    "ps2_model": "m016_002",
+    "ps2_bytes": 38669,
+    "ps2_vertices": 300,
+    "ps2_textures": [
+     "f008_018light"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "renumbered-or-merged-candidate",
+    "golden_candidate": {
+     "golden_model": "m016_031",
+     "golden_arcs": [
+      "f016_003_rmd.arc"
+     ],
+     "textures_matched": "1/1"
+    },
+    "golden_stats": {
+     "vertices": 200,
+     "meshes": 12,
+     "materials": 4,
+     "bones": 4
+    },
+    "note": "",
+    "resolution": "probable",
+    "golden_target": "m016_031 (f016_003_rmd.arc)",
+    "evidence": "exact texture f008_018light; same major"
+   },
+   {
+    "ps2_model": "m016_046",
+    "ps2_bytes": 22841,
+    "ps2_vertices": 235,
+    "ps2_textures": [
+     "ramen_donburi"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "renumbered-or-merged-candidate",
+    "golden_candidate": {
+     "golden_model": "m016_040",
+     "golden_arcs": [
+      "f016_004_rmd.arc"
+     ],
+     "textures_matched": "1/1"
+    },
+    "golden_stats": {
+     "vertices": 662,
+     "meshes": 6,
+     "materials": 4,
+     "bones": 6
+    },
+    "note": "",
+    "resolution": "confirmed",
+    "golden_target": "m016_040 (f016_004_rmd.arc)",
+    "evidence": "exact texture ramen_donburi; 2 PS2 bowl variants -> 1 Golden model"
+   },
+   {
+    "ps2_model": "m016_047",
+    "ps2_bytes": 25133,
+    "ps2_vertices": 235,
+    "ps2_textures": [
+     "ramen_donburi"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "renumbered-or-merged-candidate",
+    "golden_candidate": {
+     "golden_model": "m016_040",
+     "golden_arcs": [
+      "f016_004_rmd.arc"
+     ],
+     "textures_matched": "1/1"
+    },
+    "golden_stats": {
+     "vertices": 662,
+     "meshes": 6,
+     "materials": 4,
+     "bones": 6
+    },
+    "note": "",
+    "resolution": "confirmed",
+    "golden_target": "m016_040 (f016_004_rmd.arc)",
+    "evidence": "exact texture ramen_donburi; 2 PS2 bowl variants -> 1 Golden model"
+   },
+   {
+    "ps2_model": "m016_048",
+    "ps2_bytes": 20995,
+    "ps2_vertices": 0,
+    "ps2_textures": [],
+    "in_ps2_p01_of": [],
+    "klass": "empty-placeholder",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "",
+    "resolution": "empty-placeholder",
+    "golden_target": "none needed",
+    "evidence": "PS2 file has no geometry"
+   },
+   {
+    "ps2_model": "m017_001",
+    "ps2_bytes": 281298,
+    "ps2_vertices": 3980,
+    "ps2_textures": [
+     "f010_code",
+     "f010_tower",
+     "f017_001_sky"
+    ],
+    "in_ps2_p01_of": [
+     "f017_001"
+    ],
+    "klass": "sky-dome-generic",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "texture folder tex2/field/rmd/m017_001 kept; geometry = a generic sky_sphere_A/B/C.AMD (field/pack/object.arc)",
+    "resolution": "sky-dome-generic",
+    "golden_target": "generic sky_sphere_A/B/C.AMD (object.arc) + tex2/field/rmd/m017_001/",
+    "evidence": "texture folder kept under the PS2 model id; no AMD of that name"
+   },
+   {
+    "ps2_model": "m017_031",
+    "ps2_bytes": 338413,
+    "ps2_vertices": 106,
+    "ps2_textures": [
+     "f017_003_haikei",
+     "f017_003_sky"
+    ],
+    "in_ps2_p01_of": [
+     "f017_003"
+    ],
+    "klass": "sky-dome-generic",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "texture folder tex2/field/rmd/m017_031 kept; geometry = a generic sky_sphere_A/B/C.AMD (field/pack/object.arc)",
+    "resolution": "sky-dome-generic",
+    "golden_target": "generic sky_sphere_A/B/C.AMD (object.arc) + tex2/field/rmd/m017_031/",
+    "evidence": "texture folder kept under the PS2 model id; no AMD of that name"
+   },
+   {
+    "ps2_model": "m017_032",
+    "ps2_bytes": 135624,
+    "ps2_vertices": 530,
+    "ps2_textures": [
+     "f017_003_car02_big",
+     "f017_003_kuro_gurade"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "no-trace",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "",
+    "resolution": "not-in-golden",
+    "golden_target": "none",
+    "evidence": "no texture of this name, no tex2 folder of this id, and no AMD carrying it in any container of data.cpk/data_e.cpk (full content scan)"
+   },
+   {
+    "ps2_model": "m017_077",
+    "ps2_bytes": 37543,
+    "ps2_vertices": 44,
+    "ps2_textures": [
+     "f017_002_futon"
+    ],
+    "in_ps2_p01_of": [
+     "f017_002"
+    ],
+    "klass": "renumbered-or-merged-candidate",
+    "golden_candidate": {
+     "golden_model": "m017_013",
+     "golden_arcs": [
+      "f017_002_rmd.arc"
+     ],
+     "textures_matched": "1/1"
+    },
+    "golden_stats": {
+     "vertices": 336,
+     "meshes": 2,
+     "materials": 2,
+     "bones": 3
+    },
+    "note": "",
+    "resolution": "merged-into-field-model",
+    "golden_target": "field model f017_002 / m017_013",
+    "evidence": "texture f017_002_futon in tex2/field/model/f017_002, rmd/m017_013 and rmd/m017_077"
+   },
+   {
+    "ps2_model": "m021_021",
+    "ps2_bytes": 72590,
+    "ps2_vertices": 148,
+    "ps2_textures": [
+     "f021-002-closet01",
+     "f021-002-door01",
+     "f021-002-mirror",
+     "f021-002-poster01"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "partial-texture-match",
+    "golden_candidate": {
+     "golden_model": "m021_014",
+     "golden_arcs": [
+      "f021_001_rmd.arc",
+      "f021_002_rmd.arc"
+     ],
+     "textures_matched": "3/4"
+    },
+    "golden_stats": {
+     "vertices": 350,
+     "meshes": 6,
+     "materials": 5,
+     "bones": 3
+    },
+    "note": "",
+    "resolution": "probable",
+    "golden_target": "m021_014 (f021_001/002_rmd.arc)",
+    "evidence": "3/4 textures (closet, door, mirror)"
+   },
+   {
+    "ps2_model": "m023_001",
+    "ps2_bytes": 74274,
+    "ps2_vertices": 76,
+    "ps2_textures": [
+     "f040_001_door"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "no-trace",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "",
+    "resolution": "not-in-golden",
+    "golden_target": "none",
+    "evidence": "no texture of this name, no tex2 folder of this id, and no AMD carrying it in any container of data.cpk/data_e.cpk (full content scan)"
+   },
+   {
+    "ps2_model": "m026_022",
+    "ps2_bytes": 13078,
+    "ps2_vertices": 16,
+    "ps2_textures": [
+     "f026_002_fire"
+    ],
+    "in_ps2_p01_of": [
+     "f026_002"
+    ],
+    "klass": "texture-folder-kept",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "tex2/field/rmd/m026_022 exists (1 textures); no AMD of that name in any *_rmd.arc",
+    "resolution": "texture-folder-kept",
+    "golden_target": "tex2/field/rmd/m026_022/ (effect plane; geometry not found as an AMD)",
+    "evidence": "folder with the model id exists"
+   },
+   {
+    "ps2_model": "m027_002",
+    "ps2_bytes": 25764,
+    "ps2_vertices": 295,
+    "ps2_textures": [
+     "f027_light_pass_anim"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "no-trace",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "",
+    "resolution": "not-in-golden",
+    "golden_target": "none",
+    "evidence": "no texture of this name, no tex2 folder of this id, and no AMD carrying it in any container of data.cpk/data_e.cpk (full content scan)"
+   },
+   {
+    "ps2_model": "m027_003",
+    "ps2_bytes": 73538,
+    "ps2_vertices": 1011,
+    "ps2_textures": [
+     "f027_002_effect"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "no-trace",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "",
+    "resolution": "not-in-golden",
+    "golden_target": "none",
+    "evidence": "no texture of this name, no tex2 folder of this id, and no AMD carrying it in any container of data.cpk/data_e.cpk (full content scan)"
+   },
+   {
+    "ps2_model": "m028_012",
+    "ps2_bytes": 78956,
+    "ps2_vertices": 737,
+    "ps2_textures": [
+     "f028_001_back_effect"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "no-trace",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "",
+    "resolution": "not-in-golden",
+    "golden_target": "none",
+    "evidence": "no texture of this name, no tex2 folder of this id, and no AMD carrying it in any container of data.cpk/data_e.cpk (full content scan)"
+   },
+   {
+    "ps2_model": "m040_001",
+    "ps2_bytes": 38234,
+    "ps2_vertices": 260,
+    "ps2_textures": [
+     "f040_001_door_01"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "renumbered-1to1",
+    "golden_candidate": {
+     "golden_model": "m023_021",
+     "golden_arcs": [
+      "f023_001_rmd.arc",
+      "f023_002_rmd.arc",
+      "f023_003_rmd.arc"
+     ],
+     "textures_matched": "1/1"
+    },
+    "golden_stats": {
+     "vertices": 263,
+     "meshes": 2,
+     "materials": 1,
+     "bones": 3
+    },
+    "note": "",
+    "resolution": "confirmed",
+    "golden_target": "m040_003 (f040_000_rmd.arc); Golden also shares m023_021",
+    "evidence": "exact texture f040_001_door_01 in tex2/field/rmd/m040_003 and m023_021; same major"
+   },
+   {
+    "ps2_model": "m041_001",
+    "ps2_bytes": 20370,
+    "ps2_vertices": 142,
+    "ps2_textures": [
+     "f041-001-door01"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "renumbered-1to1",
+    "golden_candidate": {
+     "golden_model": "m041_002",
+     "golden_arcs": [
+      "f041_000_rmd.arc"
+     ],
+     "textures_matched": "1/1"
+    },
+    "golden_stats": {
+     "vertices": 132,
+     "meshes": 2,
+     "materials": 2,
+     "bones": 2
+    },
+    "note": "",
+    "resolution": "confirmed",
+    "golden_target": "m041_002 (f041_000_rmd.arc)",
+    "evidence": "exact texture f041-001-door01; same major; vertices 142/132"
+   },
+   {
+    "ps2_model": "m045_002",
+    "ps2_bytes": 15788,
+    "ps2_vertices": 181,
+    "ps2_textures": [
+     "f045_light_pass_anim"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "no-trace",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "",
+    "resolution": "not-in-golden",
+    "golden_target": "none",
+    "evidence": "no texture of this name, no tex2 folder of this id, and no AMD carrying it in any container of data.cpk/data_e.cpk (full content scan)"
+   },
+   {
+    "ps2_model": "m045_004",
+    "ps2_bytes": 12976,
+    "ps2_vertices": 116,
+    "ps2_textures": [
+     "f045_light_pass_anim"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "no-trace",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "",
+    "resolution": "not-in-golden",
+    "golden_target": "none",
+    "evidence": "no texture of this name, no tex2 folder of this id, and no AMD carrying it in any container of data.cpk/data_e.cpk (full content scan)"
+   },
+   {
+    "ps2_model": "m046_013",
+    "ps2_bytes": 46821,
+    "ps2_vertices": 295,
+    "ps2_textures": [
+     "f046_001_01",
+     "f046_001_02",
+     "f046_sky"
+    ],
+    "in_ps2_p01_of": [
+     "f046_000",
+     "f066_001",
+     "f066_002",
+     "f066_003"
+    ],
+    "klass": "renumbered-1to1",
+    "golden_candidate": {
+     "golden_model": "m046_012",
+     "golden_arcs": [
+      "f046_000_rmd.arc"
+     ],
+     "textures_matched": "3/3"
+    },
+    "golden_stats": {
+     "vertices": 336,
+     "meshes": 3,
+     "materials": 3,
+     "bones": 3
+    },
+    "note": "",
+    "resolution": "confirmed",
+    "golden_target": "m046_012 (f046_000_rmd.arc)",
+    "evidence": "3/3 textures; same floor pack f046_000"
+   },
+   {
+    "ps2_model": "m221_001",
+    "ps2_bytes": 125501,
+    "ps2_vertices": 1513,
+    "ps2_textures": [
+     "f240_001_grow",
+     "f240_001_light",
+     "f240_001_noiz",
+     "f240_001_parts_02",
+     "f240_001_parts_03"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "partial-texture-match",
+    "golden_candidate": {
+     "golden_model": "m240_001",
+     "golden_arcs": [
+      "f240_001_rmd.arc"
+     ],
+     "textures_matched": "3/5"
+    },
+    "golden_stats": {
+     "vertices": 4880,
+     "meshes": 40,
+     "materials": 7,
+     "bones": 16
+    },
+    "note": "",
+    "resolution": "probable",
+    "golden_target": "m240_001 (f240_001_rmd.arc) / m241_001",
+    "evidence": "3/5 textures; an f240 object filed under 221"
+   },
+   {
+    "ps2_model": "m221_002",
+    "ps2_bytes": 39773,
+    "ps2_vertices": 83,
+    "ps2_textures": [
+     "f240_001_bg_01"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "renumbered-or-merged-candidate",
+    "golden_candidate": {
+     "golden_model": "m240_002",
+     "golden_arcs": [
+      "f240_001_rmd.arc"
+     ],
+     "textures_matched": "1/1"
+    },
+    "golden_stats": {
+     "vertices": 853,
+     "meshes": 1,
+     "materials": 1,
+     "bones": 2
+    },
+    "note": "",
+    "resolution": "probable",
+    "golden_target": "m240_002 (f240_001_rmd.arc)",
+    "evidence": "its only texture f240_001_bg_01 is an f240 texture: the PS2 model is an f240 object filed under 221; Golden m240_002 has it"
+   },
+   {
+    "ps2_model": "m221_003",
+    "ps2_bytes": 27619,
+    "ps2_vertices": 169,
+    "ps2_textures": [
+     "f221_light01",
+     "f221_wall01",
+     "f221_wall02"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "no-trace",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "",
+    "resolution": "not-in-golden",
+    "golden_target": "none",
+    "evidence": "no texture of this name, no tex2 folder of this id, and no AMD carrying it in any container of data.cpk/data_e.cpk (full content scan)"
+   },
+   {
+    "ps2_model": "m221_004",
+    "ps2_bytes": 11847,
+    "ps2_vertices": 136,
+    "ps2_textures": [
+     "f221_check01"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "no-trace",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "",
+    "resolution": "not-in-golden",
+    "golden_target": "none",
+    "evidence": "no texture of this name, no tex2 folder of this id, and no AMD carrying it in any container of data.cpk/data_e.cpk (full content scan)"
+   },
+   {
+    "ps2_model": "m221_005",
+    "ps2_bytes": 96646,
+    "ps2_vertices": 1350,
+    "ps2_textures": [
+     "f221_light01",
+     "f221_wall01",
+     "f221_wall02",
+     "f221_wall05",
+     "f221_wall07"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "no-trace",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "",
+    "resolution": "not-in-golden",
+    "golden_target": "none",
+    "evidence": "no texture of this name, no tex2 folder of this id, and no AMD carrying it in any container of data.cpk/data_e.cpk (full content scan)"
+   },
+   {
+    "ps2_model": "m221_013",
+    "ps2_bytes": 10120,
+    "ps2_vertices": 88,
+    "ps2_textures": [
+     "f221_red01"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "no-trace",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "",
+    "resolution": "not-in-golden",
+    "golden_target": "none",
+    "evidence": "no texture of this name, no tex2 folder of this id, and no AMD carrying it in any container of data.cpk/data_e.cpk (full content scan)"
+   },
+   {
+    "ps2_model": "m221_031",
+    "ps2_bytes": 102040,
+    "ps2_vertices": 635,
+    "ps2_textures": [
+     "f021_floor01",
+     "f021_floor02",
+     "f021_floor03",
+     "f021_floor04",
+     "f021_wall01",
+     "f021_wall02"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "no-trace",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "",
+    "resolution": "not-in-golden",
+    "golden_target": "none",
+    "evidence": "no texture of this name, no tex2 folder of this id, and no AMD carrying it in any container of data.cpk/data_e.cpk (full content scan)"
+   },
+   {
+    "ps2_model": "m221_033",
+    "ps2_bytes": 51267,
+    "ps2_vertices": 342,
+    "ps2_textures": [
+     "f221_floor01",
+     "f221_floor02",
+     "f221_floor03",
+     "f221_floor04",
+     "f221_wall01"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "no-trace",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "",
+    "resolution": "not-in-golden",
+    "golden_target": "none",
+    "evidence": "no texture of this name, no tex2 folder of this id, and no AMD carrying it in any container of data.cpk/data_e.cpk (full content scan)"
+   },
+   {
+    "ps2_model": "m240_003",
+    "ps2_bytes": 74668,
+    "ps2_vertices": 935,
+    "ps2_textures": [
+     "f240_003_cage"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "no-trace",
+    "golden_candidate": null,
+    "golden_stats": null,
+    "note": "",
+    "resolution": "not-in-golden",
+    "golden_target": "none",
+    "evidence": "no texture of this name, no tex2 folder of this id, and no AMD carrying it in any container of data.cpk/data_e.cpk (full content scan)"
+   },
+   {
+    "ps2_model": "m242_004",
+    "ps2_bytes": 215852,
+    "ps2_vertices": 2997,
+    "ps2_textures": [
+     "f240_001_light",
+     "f240_001_parts_02",
+     "f242_001_bg_01",
+     "f242_001_light_01",
+     "f242_001_light_02"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "partial-texture-match",
+    "golden_candidate": {
+     "golden_model": "m242_002",
+     "golden_arcs": [
+      "f242_001_rmd.arc"
+     ],
+     "textures_matched": "3/5"
+    },
+    "golden_stats": {
+     "vertices": 4384,
+     "meshes": 38,
+     "materials": 7,
+     "bones": 16
+    },
+    "note": "",
+    "resolution": "probable",
+    "golden_target": "m242_002 (f242_001_rmd.arc)",
+    "evidence": "3/5 textures"
+   },
+   {
+    "ps2_model": "m242_005",
+    "ps2_bytes": 111212,
+    "ps2_vertices": 683,
+    "ps2_textures": [
+     "f242_001_yuka_01",
+     "f242_001_yuka_02"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "renumbered-or-merged-candidate",
+    "golden_candidate": {
+     "golden_model": "m242_003",
+     "golden_arcs": [
+      "f242_001_rmd.arc"
+     ],
+     "textures_matched": "2/2"
+    },
+    "golden_stats": {
+     "vertices": 1430,
+     "meshes": 9,
+     "materials": 8,
+     "bones": 6
+    },
+    "note": "",
+    "resolution": "confirmed",
+    "golden_target": "m242_003 (f242_001_rmd.arc)",
+    "evidence": "2/2 textures f242_001_yuka_01/02"
+   },
+   {
+    "ps2_model": "m242_007",
+    "ps2_bytes": 283315,
+    "ps2_vertices": 3317,
+    "ps2_textures": [
+     "f240_001_light",
+     "f240_001_parts_02",
+     "f242_001_effect_04",
+     "f242_001_kemuri_01",
+     "f242_001_light_02",
+     "f242_003_bg_01"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "partial-texture-match",
+    "golden_candidate": {
+     "golden_model": "m242_032",
+     "golden_arcs": [
+      "f242_003_rmd.arc"
+     ],
+     "textures_matched": "3/6"
+    },
+    "golden_stats": {
+     "vertices": 5729,
+     "meshes": 36,
+     "materials": 10,
+     "bones": 17
+    },
+    "note": "",
+    "resolution": "probable",
+    "golden_target": "m242_032 (f242_003_rmd.arc)",
+    "evidence": "3/6 textures"
+   },
+   {
+    "ps2_model": "m242_008",
+    "ps2_bytes": 98579,
+    "ps2_vertices": 454,
+    "ps2_textures": [
+     "f242_001_yuka_01",
+     "f242_001_yuka_02"
+    ],
+    "in_ps2_p01_of": [],
+    "klass": "renumbered-or-merged-candidate",
+    "golden_candidate": {
+     "golden_model": "m242_003",
+     "golden_arcs": [
+      "f242_001_rmd.arc"
+     ],
+     "textures_matched": "2/2"
+    },
+    "golden_stats": {
+     "vertices": 1430,
+     "meshes": 9,
+     "materials": 8,
+     "bones": 6
+    },
+    "note": "",
+    "resolution": "confirmed",
+    "golden_target": "m242_003 (f242_001_rmd.arc)",
+    "evidence": "2/2 textures f242_001_yuka_01/02"
+   }
+  ],
+  "resolution_counts": {
+   "empty-placeholder": 2,
+   "merged-into-field-model": 5,
+   "texture-folder-kept": 2,
+   "probable": 8,
+   "not-in-golden": 17,
+   "confirmed": 9,
+   "sky-dome-generic": 7,
+   "moved-to-event-model": 1
+  },
+  "geometry_comparison": "calibration on 120 same-name model pairs (PS2 RMD vs Golden AMD): union bounding-box extents agree within 10 % for 5 of 120 and only 6.6 % of m008_034 PS2 vertices have a Golden vertex within 0.5 units (Golden re-authored the models: 11,325 vertices against 2,334): geometry cannot identify a model here, so identity rests on exact texture names, the tex2 folder per model id, field-pack co-location and the full-install content scan",
+  "full_scan": "every .arc/.pac/.pack/.amd/.bin/.gmo/.epl/.pak/.dat/.tmx/.spr entry of data.cpk and data_e.cpk (decompressed, nested members located) scanned for the 66 RW texture names of the 51 models; plus the names of all 7,413 tex2 textures of every cpk"
+ },
+ "p00_relocation": {
+  "rule": "golden_arc_for_ps2_p00 in tests/golden_field_convert.py",
+  "dungeon_floors_40_49": "Golden fd040_000..fd049_000.arc each = the UNION of the PS2 f04N_000/001/002 P00 packs (same member names: 41..48 exactly equal name sets, 40 differs by the PS2-only second camera f040_001.CMR); the PS2 ids f040_001..f048_002 (18) are therefore served from fd04N_000.arc; HBN members are byte-identical to the PS2; ENV/CMR are newer versions",
+  "band_b": "fd060..fd069 carry the same layout as the PS2 (members named after the floor they mirror: fd061_001.arc holds f041_* ENV/HBN)",
+  "f067_003": "Golden has fd067_001/002 only: their f047_* HBN members are byte-identical to the PS2 f067_003 ones (f047_003.HBN differs); serve f067_003 from fd067_002.arc",
+  "f013_007": "the one genuinely absent pack: PS2 f013_007.P00 = f013.bf (1,391 B) + f013_007.CMR + one 512 B FBN; no Golden member by name or content (hash search over all 161 fd arcs), no f013_007 anywhere in the cpk names",
+  "golden_only_floors": "fd049_000 and fd069_001..004 (floor 49/69) have no PS2 pack: Golden-only content"
+ }
+}

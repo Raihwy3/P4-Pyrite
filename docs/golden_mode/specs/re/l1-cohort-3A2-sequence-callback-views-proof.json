@@ -1,0 +1,1842 @@
+{
+  "proof_id": "L1-C3A2-sequence-start-query-complete-registry-views-20261114",
+  "owner": "GoldenRE-L1-c6b",
+  "source_images": {
+    "steam": {
+      "build": 10836033,
+      "file": "P4G.exe",
+      "sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+      "data_section_bounds": {
+        "section": ".sdata",
+        "rva_start": "0x887000",
+        "size": 1674240,
+        "raw_start": 8936448
+      },
+      "code_witness_bounds": {
+        "section": ".shared",
+        "rva_start": "0x1000",
+        "size": 8934912,
+        "raw_start": 1536
+      },
+      "runtime_input": "Owned Steam install only; never require NSO or private research cache."
+    },
+    "switch": {
+      "version": "1.2",
+      "nso_sha256": "854c7a1e33de1619abf009fa7f32b8c012960d685c8bf1bf99a92a6a4d0bda1c",
+      "mapped_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637",
+      "base": "0x7100000000",
+      "segments": [
+        {
+          "name": "text",
+          "file_offset": 257,
+          "mapped_offset": 0,
+          "decompressed_size": 5448752,
+          "compressed_size": 3719998,
+          "lz4_compressed": true
+        },
+        {
+          "name": "rodata",
+          "file_offset": 3720255,
+          "mapped_offset": 5451776,
+          "decompressed_size": 1870824,
+          "compressed_size": 990563,
+          "lz4_compressed": true
+        },
+        {
+          "name": "data",
+          "file_offset": 4710818,
+          "mapped_offset": 7323648,
+          "decompressed_size": 1606720,
+          "compressed_size": 439860,
+          "lz4_compressed": true
+        }
+      ],
+      "purpose": "Independent static structural witness, not runtime dependency."
+    }
+  },
+  "upstream_proof_dependency": {
+    "path": "l1-sequence-presentation-proof.json",
+    "sha256": "028d7dc37f5720184e1107e084e2fb61da8e76b675519fab91cc1330162ccb74",
+    "scope": "Existing positive complete registry provider/getter/request/pending update and cross-image proof, including independent debug-menu callback anchor. This file does not edit/reprove foreign admission005dcc6c."
+  },
+  "qualified_complete_steam_registry": {
+    "container": "P4G.exe",
+    "section": ".xpdata",
+    "rva": "0xb15ca0",
+    "raw_offset": 11617440,
+    "size": 2112,
+    "sha256": "5f4f8f9cbd7a83d6b4467af43ed49cac01b890c42319d9a56736ee0bc747ad32",
+    "record_count": 22,
+    "record_stride": 96
+  },
+  "existing_registry_schema": {
+    "ps2_record_count": 31,
+    "ps2_record_stride": 80,
+    "ps2_fields": {
+      "name": [
+        0,
+        64
+      ],
+      "flags": [
+        64,
+        4
+      ],
+      "start_callback": [
+        68,
+        4
+      ],
+      "query_callback": [
+        72,
+        4
+      ],
+      "destroy_callback": [
+        76,
+        4
+      ]
+    },
+    "golden_record_count": 22,
+    "golden_record_stride": 96,
+    "golden_fields": {
+      "name": [
+        0,
+        64
+      ],
+      "flags": [
+        64,
+        4
+      ],
+      "padding": [
+        68,
+        4
+      ],
+      "start_callback": [
+        72,
+        8
+      ],
+      "query_callback": [
+        80,
+        8
+      ],
+      "destroy_callback": [
+        88,
+        8
+      ]
+    }
+  },
+  "golden_steam_records": [
+    {
+      "index": 0,
+      "name": "DEBUG MENU",
+      "flags": 0,
+      "callbacks": [
+        "0x3db350",
+        "0x3db3b0",
+        "0x3db3e0"
+      ]
+    },
+    {
+      "index": 1,
+      "name": "initread",
+      "flags": 0,
+      "callbacks": [
+        "0x3db410",
+        "0x3db470",
+        "0x3db4a0"
+      ]
+    },
+    {
+      "index": 2,
+      "name": "startread",
+      "flags": 0,
+      "callbacks": [
+        "0x3db4d0",
+        "0x3db550",
+        "0x3db580"
+      ]
+    },
+    {
+      "index": 3,
+      "name": "BATTLE",
+      "flags": 0,
+      "callbacks": [
+        "0x3db5b0",
+        "0x3db5f0",
+        "0x3db630"
+      ]
+    },
+    {
+      "index": 4,
+      "name": "SCRIPT VIEWER",
+      "flags": 1,
+      "callbacks": [
+        "0x3db670",
+        "0x3db6e0",
+        "0x3db710"
+      ]
+    },
+    {
+      "index": 5,
+      "name": "EVENT",
+      "flags": 1,
+      "callbacks": [
+        "0x3db740",
+        "0x3db760",
+        "0x3db790"
+      ]
+    },
+    {
+      "index": 6,
+      "name": "FIELD",
+      "flags": 0,
+      "callbacks": [
+        "0x31ed20",
+        "0x31ede0",
+        "0x31eda0"
+      ]
+    },
+    {
+      "index": 7,
+      "name": "TOOL EVENT",
+      "flags": 0,
+      "callbacks": [
+        "0x31ee10",
+        "0x31ef20",
+        "0x31eee0"
+      ]
+    },
+    {
+      "index": 8,
+      "name": "DUNGEON",
+      "flags": 0,
+      "callbacks": [
+        "0x31ef60",
+        "0x31f050",
+        "0x31f010"
+      ]
+    },
+    {
+      "index": 9,
+      "name": "FOODCOAT",
+      "flags": 1,
+      "callbacks": [
+        "0x31f120",
+        "0x31f180",
+        "0x31f1b0"
+      ]
+    },
+    {
+      "index": 10,
+      "name": "calendar",
+      "flags": 0,
+      "callbacks": [
+        "0x13aed0",
+        "0x13af00",
+        "0x13af30"
+      ]
+    },
+    {
+      "index": 11,
+      "name": "calendar_restert",
+      "flags": 0,
+      "callbacks": [
+        "0x13b7a0",
+        "0x13af00",
+        "0x13af30"
+      ]
+    },
+    {
+      "index": 12,
+      "name": "TITLE",
+      "flags": 1,
+      "callbacks": [
+        "0x3bb2f0",
+        "0x3bb430",
+        "0x3bb460"
+      ]
+    },
+    {
+      "index": 13,
+      "name": "NAME ENTRY",
+      "flags": 0,
+      "callbacks": [
+        "0x3db7c0",
+        "0x3db7e0",
+        "0x3db810"
+      ]
+    },
+    {
+      "index": 14,
+      "name": "WEAPON SHOP",
+      "flags": 0,
+      "callbacks": [
+        "0x3db870",
+        "0x3db900",
+        "0x3db930"
+      ]
+    },
+    {
+      "index": 15,
+      "name": "ITEM SHOP",
+      "flags": 0,
+      "callbacks": [
+        "0x3db970",
+        "0x3dba00",
+        "0x3dba30"
+      ]
+    },
+    {
+      "index": 16,
+      "name": "COMBINE",
+      "flags": 0,
+      "callbacks": [
+        "0x3dba70",
+        "0x3dba90",
+        "0x3dbae0"
+      ]
+    },
+    {
+      "index": 17,
+      "name": "LMAP",
+      "flags": 0,
+      "callbacks": [
+        "0x31f090",
+        "0x31f0c0",
+        "0x31f0f0"
+      ]
+    },
+    {
+      "index": 18,
+      "name": "MOVIE",
+      "flags": 0,
+      "callbacks": [
+        "0x3dbb20",
+        "0x3dbb60",
+        "0x3dbb90"
+      ]
+    },
+    {
+      "index": 19,
+      "name": "TRADE SHOP",
+      "flags": 0,
+      "callbacks": [
+        "0x3dbbb0",
+        "0x3dbc40",
+        "0x3dbc70"
+      ]
+    },
+    {
+      "index": 20,
+      "name": "COSTUME SHOP",
+      "flags": 0,
+      "callbacks": [
+        "0x3dbcb0",
+        "0x3dbd40",
+        "0x3dbd70"
+      ]
+    },
+    {
+      "index": 21,
+      "name": "SNOW HUT",
+      "flags": 0,
+      "callbacks": [
+        "0x31f1e0",
+        "0x31f240",
+        "0x31f270"
+      ]
+    }
+  ],
+  "route_contracts": {
+    "sequence_callback_views": {
+      "kind": "complete-sequence-registry-semantic-callback-view",
+      "runtime_status": "pending-seam",
+      "required_seams": [
+        {
+          "owners": [
+            "sequenceRequest",
+            "sequence pending update"
+          ],
+          "action": "Bind one complete Golden sequence registry semantic resource, not a2112-byte overwrite at old2404-byte partition or raw pointers copied into guest memory. Route every registry getter, request, count consumer, pending updater and cached/native copy.",
+          "source_proof": "l1-sequence-presentation-proof.json"
+        },
+        {
+          "owners": [
+            "sequenceRequest",
+            "sequence pending update"
+          ],
+          "action": "Migrate sequence IDs by proved caller/controller identity with explicit input namespace. No positional table mapping, label-only translation, absent-index fallback or silent PS2 callback retention. Qualify every new Golden entry implementation and its start/query/destroy contract before binding.",
+          "source_proof": "l1-sequence-presentation-proof.json"
+        },
+        {
+          "owners": [
+            "sequenceRequest",
+            "sequence pending update"
+          ],
+          "action": "Normalize function pointers to mode-selected callable adapters with the existing query==1 and lifecycle contracts; no cross-ISA address casts.",
+          "source_proof": "l1-sequence-presentation-proof.json"
+        },
+        {
+          "owners": [
+            "sequenceRequest",
+            "sequence pending update"
+          ],
+          "action": "Port Golden work layout, payload lifetime, request allocation/copy behavior and floating delay/update semantics together; bind the actual0x7100277bb0 timing source rather than a guessed constant.",
+          "source_proof": "l1-sequence-presentation-proof.json"
+        },
+        {
+          "owners": [
+            "sequenceRequest",
+            "sequence pending update"
+          ],
+          "action": "GoldenM6b runtime witnesses must demonstrate Golden selection, PS2 unchanged, all consumers/inlines/native copies, bounds, no host-pointer guest overwrite, and whole-module lifecycle. Source proof is not runtime qualification.",
+          "source_proof": "l1-sequence-presentation-proof.json"
+        }
+      ],
+      "upstream_complete_registry": "l1-sequence-presentation-proof.json#/registry",
+      "existing_decided_destroy_view": "0x005dcc6c in l1-directory-migration-proof.json already proves same complete logical31x80 ->22x96 bank. These two admissions close only our4B start/query interior views; no change to other owners proof/rows.",
+      "old_views": {
+        "start": "0x005dcc64 =complete base5dcc20+68;4-byte PS2 start callback view indexed by80-byte descriptor stride",
+        "query": "0x005dcc68 =complete base5dcc20+72;4-byte PS2 query callback view indexed by80-byte descriptor stride"
+      },
+      "golden_views": {
+        "source": {
+          "container": "P4G.exe",
+          "section": ".xpdata",
+          "rva": "0xb15ca0",
+          "raw_offset": 11617440,
+          "size": 2112,
+          "sha256": "5f4f8f9cbd7a83d6b4467af43ed49cac01b890c42319d9a56736ee0bc747ad32",
+          "record_count": 22,
+          "record_stride": 96
+        },
+        "start_callback": {
+          "record_offset": 72,
+          "field_width": 8,
+          "record_stride": 96
+        },
+        "query_callback": {
+          "record_offset": 80,
+          "field_width": 8,
+          "record_stride": 96
+        },
+        "destroy_callback": {
+          "record_offset": 88,
+          "field_width": 8,
+          "record_stride": 96
+        },
+        "meaning": "Mode-selected callable adapters keyed by qualified registry entry identity and start/query/destroy phase, NOT raw pointer values or PS2-to-Golden ordinal equivalence."
+      },
+      "positive_reader_correspondence": {
+        "ps2_request": "0x001029a0 in src/Main/sequence.c: same nonnegative-ID/pending guards, previous=current transition, query result==1 before destroy, current=-1 reset, immediate start vs pending allocated payload. Callback offsets+68/+72/+76 with stride80 directly identify the selected partition as the sequence registry, not a code-address list by appearance.",
+        "golden_request": "0x71002de840 repeats that higher-order control flow against the registered96-byte descriptors and callback offsets+72/+80/+88. The provider fixes base and count; getter and pending updater independently corroborate stride and phase roles.",
+        "independent_task_anchor": "Record0 is the debug-menu start/query/destroy triple. Its name-keyed query and destroy pair is independently qualified above in PS2 and Golden. Names alone are not the correspondence proof.",
+        "extent": "22*96=2112 from actual registered count. The next bytes belong to mc_panel and are not sequence records. PS2 selection starts at row0 destroy field, not at a guessed structure boundary."
+      },
+      "source_provider": {
+        "steam": "ordinary .shared0x464bc0 materializes base0xb15ca0 and count22; stores at globals0x49da9a0/0x49da990.",
+        "nso": "0x7100277ef0 tailcalls0x71002dea10 with base0x7100790260 and count22. Setter stores table at0x7104a89298 and count at0x7104a89288.",
+        "nso_readers": [
+          "0x71002de7f0 table+index*96 getter",
+          "0x71002dea00 count getter",
+          "0x71002de840 sequence request: query+80==1 before destroy+88, then immediate start+72 or pending payload/delay",
+          "0x71002de6c0 pending update: dispatch start+72, free payload, clear pending flag"
+        ]
+      },
+      "lifecycle_deltas": [
+        "31 PS2 records become22 Golden records with reordered/renamed/added entries. No positional or label-only old-to-Golden ID map is proven here; a PS2 ordinal must not index this Golden table.",
+        "Normalized callable identity must be registry entry plus start/query/destroy phase, resolved to a ported implementation. Neither preferred Steam VAs nor NSO code pointers are executable guest values.",
+        "Golden sequence work grows24->32 bytes: flags+0, current+4, previous+8, float delay+12, auxiliary+16, native payload pointer+24. PS2 delay is integer and payload pointer+20.",
+        "Golden request converts incoming integer delay to float and, for delayed requests, allocates/copies even when parameter size is zero. PS2 allocation is conditional on nonzero size.",
+        "Golden pending updater subtracts the0x7100277bb0 float-result getter scaled by0.5; do not retain PS2 integer countdown or invent frame/second units."
+      ],
+      "installation": "Bind all three descriptor callback views to ONE complete Golden registry semantic resource across every getter/count/request/query/destroy/pending-updater/native/inlined copy. Do not separately map old4B pointer slots, retain PS2callbacks for unmapped entries, alias old80B/new96B strides, use positional/name-only ID mapping, overwrite guest pointers with64-bit host values or depend on runtime NSO/code pointers. All callback implementations/ID namespace/work layout/floating delay/payload-lifetime seams from the existing complete-registry proof remain mandatory. No new broad source claim or runtime acceptance is added."
+    }
+  },
+  "code_witnesses": [
+    {
+      "platform": "steam",
+      "start": "0x464bc0",
+      "end": "0x464bed",
+      "size": 45,
+      "sha256": "8ad99b6ef78d426d934dd9d4cf7381e1a3c316525d98c26b33ba5304a09592e9",
+      "section": ".shared",
+      "raw_offset": 4604352,
+      "instructions": [
+        {
+          "pc": "0x464bc0",
+          "mnemonic": "sub",
+          "operands": "rsp, 0x28"
+        },
+        {
+          "pc": "0x464bc4",
+          "mnemonic": "lea",
+          "operands": "rcx, [rip + 0x1e04af03]"
+        },
+        {
+          "pc": "0x464bcb",
+          "mnemonic": "call",
+          "operands": "0x881a04"
+        },
+        {
+          "pc": "0x464bd0",
+          "mnemonic": "lea",
+          "operands": "rax, [rip + 0x6b10c9]"
+        },
+        {
+          "pc": "0x464bd7",
+          "mnemonic": "mov",
+          "operands": "dword ptr [rip + 0x4d9aab7], 0x16"
+        },
+        {
+          "pc": "0x464be1",
+          "mnemonic": "mov",
+          "operands": "qword ptr [rip + 0x4d9aaa0], rax"
+        },
+        {
+          "pc": "0x464be8",
+          "mnemonic": "add",
+          "operands": "rsp, 0x28"
+        },
+        {
+          "pc": "0x464bec",
+          "mnemonic": "ret",
+          "operands": ""
+        }
+      ]
+    },
+    {
+      "platform": "switch",
+      "start": "0x7100277ef0",
+      "end": "0x7100277f10",
+      "size": 32,
+      "sha256": "a58ba4d0bcf26f7e2c106bc6ddc74e1b5183b17700eecb09c32e3afb1c4266f1",
+      "instructions": [
+        {
+          "pc": "0x7100277ef0",
+          "mnemonic": "adrp",
+          "operands": "x0, #0x7100790000"
+        },
+        {
+          "pc": "0x7100277ef4",
+          "mnemonic": "add",
+          "operands": "x0, x0, #0x260"
+        },
+        {
+          "pc": "0x7100277ef8",
+          "mnemonic": "mov",
+          "operands": "w1, #0x16"
+        },
+        {
+          "pc": "0x7100277efc",
+          "mnemonic": "b",
+          "operands": "#0x71002dea10"
+        },
+        {
+          "pc": "0x7100277f00",
+          "mnemonic": "b",
+          "operands": "#0x71002c4c80"
+        },
+        {
+          "pc": "0x7100277f04",
+          "mnemonic": "udf",
+          "operands": "#0"
+        },
+        {
+          "pc": "0x7100277f08",
+          "mnemonic": "udf",
+          "operands": "#0"
+        },
+        {
+          "pc": "0x7100277f0c",
+          "mnemonic": "udf",
+          "operands": "#0"
+        }
+      ]
+    },
+    {
+      "platform": "switch",
+      "start": "0x71002de6c0",
+      "end": "0x71002de7d0",
+      "size": 272,
+      "sha256": "044a49142e397cbb974c64953784a47571b63d8197bc03ba07fbd14f42c4e8c4",
+      "instructions": [
+        {
+          "pc": "0x71002de6c0",
+          "mnemonic": "stp",
+          "operands": "x29, x30, [sp, #-0x30]!"
+        },
+        {
+          "pc": "0x71002de6c4",
+          "mnemonic": "str",
+          "operands": "x21, [sp, #0x10]"
+        },
+        {
+          "pc": "0x71002de6c8",
+          "mnemonic": "mov",
+          "operands": "x29, sp"
+        },
+        {
+          "pc": "0x71002de6cc",
+          "mnemonic": "stp",
+          "operands": "x20, x19, [sp, #0x20]"
+        },
+        {
+          "pc": "0x71002de6d0",
+          "mnemonic": "ldr",
+          "operands": "x19, [x0, #0x48]"
+        },
+        {
+          "pc": "0x71002de6d4",
+          "mnemonic": "ldr",
+          "operands": "w20, [x19, #4]"
+        },
+        {
+          "pc": "0x71002de6d8",
+          "mnemonic": "tbnz",
+          "operands": "w20, #0x1f, #0x71002de7a0"
+        },
+        {
+          "pc": "0x71002de6dc",
+          "mnemonic": "ldrb",
+          "operands": "w8, [x19]"
+        },
+        {
+          "pc": "0x71002de6e0",
+          "mnemonic": "tbnz",
+          "operands": "w8, #0, #0x71002de72c"
+        },
+        {
+          "pc": "0x71002de6e4",
+          "mnemonic": "adrp",
+          "operands": "x21, #0x7104a89000"
+        },
+        {
+          "pc": "0x71002de6e8",
+          "mnemonic": "ldr",
+          "operands": "x8, [x21, #0x298]"
+        },
+        {
+          "pc": "0x71002de6ec",
+          "mnemonic": "cbnz",
+          "operands": "x8, #0x71002de704"
+        },
+        {
+          "pc": "0x71002de6f0",
+          "mnemonic": "adrp",
+          "operands": "x0, #0x71005f4000"
+        },
+        {
+          "pc": "0x71002de6f4",
+          "mnemonic": "add",
+          "operands": "x0, x0, #0xfb9"
+        },
+        {
+          "pc": "0x71002de6f8",
+          "mnemonic": "mov",
+          "operands": "w1, #0x118"
+        },
+        {
+          "pc": "0x71002de6fc",
+          "mnemonic": "bl",
+          "operands": "#0x7100349960"
+        },
+        {
+          "pc": "0x71002de700",
+          "mnemonic": "ldr",
+          "operands": "x8, [x21, #0x298]"
+        },
+        {
+          "pc": "0x71002de704",
+          "mnemonic": "mov",
+          "operands": "w9, #0x60"
+        },
+        {
+          "pc": "0x71002de708",
+          "mnemonic": "madd",
+          "operands": "x8, x20, x9, x8"
+        },
+        {
+          "pc": "0x71002de70c",
+          "mnemonic": "ldr",
+          "operands": "x8, [x8, #0x50]"
+        },
+        {
+          "pc": "0x71002de710",
+          "mnemonic": "blr",
+          "operands": "x8"
+        },
+        {
+          "pc": "0x71002de714",
+          "mnemonic": "cmp",
+          "operands": "w0, #1"
+        },
+        {
+          "pc": "0x71002de718",
+          "mnemonic": "b.eq",
+          "operands": "#0x71002de7a0"
+        },
+        {
+          "pc": "0x71002de71c",
+          "mnemonic": "mov",
+          "operands": "w8, #-1"
+        },
+        {
+          "pc": "0x71002de720",
+          "mnemonic": "str",
+          "operands": "w8, [x19, #4]"
+        },
+        {
+          "pc": "0x71002de724",
+          "mnemonic": "str",
+          "operands": "wzr, [x19, #0x10]"
+        },
+        {
+          "pc": "0x71002de728",
+          "mnemonic": "b",
+          "operands": "#0x71002de7a0"
+        },
+        {
+          "pc": "0x71002de72c",
+          "mnemonic": "ldr",
+          "operands": "s0, [x19, #0xc]"
+        },
+        {
+          "pc": "0x71002de730",
+          "mnemonic": "fcmp",
+          "operands": "s0, #0.0"
+        },
+        {
+          "pc": "0x71002de734",
+          "mnemonic": "b.ls",
+          "operands": "#0x71002de754"
+        },
+        {
+          "pc": "0x71002de738",
+          "mnemonic": "bl",
+          "operands": "#0x7100277bb0"
+        },
+        {
+          "pc": "0x71002de73c",
+          "mnemonic": "fmov",
+          "operands": "s1, #-0.50000000"
+        },
+        {
+          "pc": "0x71002de740",
+          "mnemonic": "fmul",
+          "operands": "s0, s0, s1"
+        },
+        {
+          "pc": "0x71002de744",
+          "mnemonic": "ldr",
+          "operands": "s1, [x19, #0xc]"
+        },
+        {
+          "pc": "0x71002de748",
+          "mnemonic": "fadd",
+          "operands": "s0, s1, s0"
+        },
+        {
+          "pc": "0x71002de74c",
+          "mnemonic": "str",
+          "operands": "s0, [x19, #0xc]"
+        },
+        {
+          "pc": "0x71002de750",
+          "mnemonic": "b",
+          "operands": "#0x71002de7a0"
+        },
+        {
+          "pc": "0x71002de754",
+          "mnemonic": "adrp",
+          "operands": "x21, #0x7104a89000"
+        },
+        {
+          "pc": "0x71002de758",
+          "mnemonic": "ldr",
+          "operands": "x8, [x21, #0x298]"
+        },
+        {
+          "pc": "0x71002de75c",
+          "mnemonic": "cbnz",
+          "operands": "x8, #0x71002de774"
+        },
+        {
+          "pc": "0x71002de760",
+          "mnemonic": "adrp",
+          "operands": "x0, #0x71005f4000"
+        },
+        {
+          "pc": "0x71002de764",
+          "mnemonic": "add",
+          "operands": "x0, x0, #0xfb9"
+        },
+        {
+          "pc": "0x71002de768",
+          "mnemonic": "mov",
+          "operands": "w1, #0x118"
+        },
+        {
+          "pc": "0x71002de76c",
+          "mnemonic": "bl",
+          "operands": "#0x7100349960"
+        },
+        {
+          "pc": "0x71002de770",
+          "mnemonic": "ldr",
+          "operands": "x8, [x21, #0x298]"
+        },
+        {
+          "pc": "0x71002de774",
+          "mnemonic": "mov",
+          "operands": "w9, #0x60"
+        },
+        {
+          "pc": "0x71002de778",
+          "mnemonic": "madd",
+          "operands": "x8, x20, x9, x8"
+        },
+        {
+          "pc": "0x71002de77c",
+          "mnemonic": "ldr",
+          "operands": "x8, [x8, #0x48]"
+        },
+        {
+          "pc": "0x71002de780",
+          "mnemonic": "ldr",
+          "operands": "x0, [x19, #0x18]"
+        },
+        {
+          "pc": "0x71002de784",
+          "mnemonic": "blr",
+          "operands": "x8"
+        },
+        {
+          "pc": "0x71002de788",
+          "mnemonic": "ldr",
+          "operands": "x0, [x19, #0x18]"
+        },
+        {
+          "pc": "0x71002de78c",
+          "mnemonic": "bl",
+          "operands": "#0x710039d890"
+        },
+        {
+          "pc": "0x71002de790",
+          "mnemonic": "ldr",
+          "operands": "w8, [x19]"
+        },
+        {
+          "pc": "0x71002de794",
+          "mnemonic": "and",
+          "operands": "w8, w8, #0xfffffffe"
+        },
+        {
+          "pc": "0x71002de798",
+          "mnemonic": "str",
+          "operands": "xzr, [x19, #0x18]"
+        },
+        {
+          "pc": "0x71002de79c",
+          "mnemonic": "str",
+          "operands": "w8, [x19]"
+        },
+        {
+          "pc": "0x71002de7a0",
+          "mnemonic": "ldp",
+          "operands": "x20, x19, [sp, #0x20]"
+        },
+        {
+          "pc": "0x71002de7a4",
+          "mnemonic": "mov",
+          "operands": "x0, xzr"
+        },
+        {
+          "pc": "0x71002de7a8",
+          "mnemonic": "ldr",
+          "operands": "x21, [sp, #0x10]"
+        },
+        {
+          "pc": "0x71002de7ac",
+          "mnemonic": "ldp",
+          "operands": "x29, x30, [sp], #0x30"
+        },
+        {
+          "pc": "0x71002de7b0",
+          "mnemonic": "ret",
+          "operands": ""
+        },
+        {
+          "pc": "0x71002de7b4",
+          "mnemonic": "udf",
+          "operands": "#0"
+        },
+        {
+          "pc": "0x71002de7b8",
+          "mnemonic": "udf",
+          "operands": "#0"
+        },
+        {
+          "pc": "0x71002de7bc",
+          "mnemonic": "udf",
+          "operands": "#0"
+        },
+        {
+          "pc": "0x71002de7c0",
+          "mnemonic": "adrp",
+          "operands": "x8, #0x7104a89000"
+        },
+        {
+          "pc": "0x71002de7c4",
+          "mnemonic": "str",
+          "operands": "xzr, [x8, #0x290]"
+        },
+        {
+          "pc": "0x71002de7c8",
+          "mnemonic": "ldr",
+          "operands": "x0, [x0, #0x48]"
+        },
+        {
+          "pc": "0x71002de7cc",
+          "mnemonic": "b",
+          "operands": "#0x710039d890"
+        }
+      ]
+    },
+    {
+      "platform": "switch",
+      "start": "0x71002de7f0",
+      "end": "0x71002de840",
+      "size": 80,
+      "sha256": "31355aa1880d60c6a0fbd653e86f82d70568d958b1c6fdc8f5b054126c48c8b0",
+      "instructions": [
+        {
+          "pc": "0x71002de7f0",
+          "mnemonic": "stp",
+          "operands": "x29, x30, [sp, #-0x20]!"
+        },
+        {
+          "pc": "0x71002de7f4",
+          "mnemonic": "stp",
+          "operands": "x20, x19, [sp, #0x10]"
+        },
+        {
+          "pc": "0x71002de7f8",
+          "mnemonic": "mov",
+          "operands": "x29, sp"
+        },
+        {
+          "pc": "0x71002de7fc",
+          "mnemonic": "adrp",
+          "operands": "x20, #0x7104a89000"
+        },
+        {
+          "pc": "0x71002de800",
+          "mnemonic": "ldr",
+          "operands": "x8, [x20, #0x298]"
+        },
+        {
+          "pc": "0x71002de804",
+          "mnemonic": "mov",
+          "operands": "w19, w0"
+        },
+        {
+          "pc": "0x71002de808",
+          "mnemonic": "cbnz",
+          "operands": "x8, #0x71002de820"
+        },
+        {
+          "pc": "0x71002de80c",
+          "mnemonic": "adrp",
+          "operands": "x0, #0x71005f4000"
+        },
+        {
+          "pc": "0x71002de810",
+          "mnemonic": "add",
+          "operands": "x0, x0, #0xfb9"
+        },
+        {
+          "pc": "0x71002de814",
+          "mnemonic": "mov",
+          "operands": "w1, #0x118"
+        },
+        {
+          "pc": "0x71002de818",
+          "mnemonic": "bl",
+          "operands": "#0x7100349960"
+        },
+        {
+          "pc": "0x71002de81c",
+          "mnemonic": "ldr",
+          "operands": "x8, [x20, #0x298]"
+        },
+        {
+          "pc": "0x71002de820",
+          "mnemonic": "mov",
+          "operands": "w9, #0x60"
+        },
+        {
+          "pc": "0x71002de824",
+          "mnemonic": "smaddl",
+          "operands": "x0, w19, w9, x8"
+        },
+        {
+          "pc": "0x71002de828",
+          "mnemonic": "ldp",
+          "operands": "x20, x19, [sp, #0x10]"
+        },
+        {
+          "pc": "0x71002de82c",
+          "mnemonic": "ldp",
+          "operands": "x29, x30, [sp], #0x20"
+        },
+        {
+          "pc": "0x71002de830",
+          "mnemonic": "ret",
+          "operands": ""
+        },
+        {
+          "pc": "0x71002de834",
+          "mnemonic": "udf",
+          "operands": "#0"
+        },
+        {
+          "pc": "0x71002de838",
+          "mnemonic": "udf",
+          "operands": "#0"
+        },
+        {
+          "pc": "0x71002de83c",
+          "mnemonic": "udf",
+          "operands": "#0"
+        }
+      ]
+    },
+    {
+      "platform": "switch",
+      "start": "0x71002de840",
+      "end": "0x71002dea00",
+      "size": 448,
+      "sha256": "639059e3bc2c005d85a69315cae90c3ae5bbd1ecc94f58f409bcfe3c1eed9065",
+      "instructions": [
+        {
+          "pc": "0x71002de840",
+          "mnemonic": "stp",
+          "operands": "x29, x30, [sp, #-0x50]!"
+        },
+        {
+          "pc": "0x71002de844",
+          "mnemonic": "stp",
+          "operands": "x26, x25, [sp, #0x10]"
+        },
+        {
+          "pc": "0x71002de848",
+          "mnemonic": "mov",
+          "operands": "x29, sp"
+        },
+        {
+          "pc": "0x71002de84c",
+          "mnemonic": "stp",
+          "operands": "x24, x23, [sp, #0x20]"
+        },
+        {
+          "pc": "0x71002de850",
+          "mnemonic": "stp",
+          "operands": "x22, x21, [sp, #0x30]"
+        },
+        {
+          "pc": "0x71002de854",
+          "mnemonic": "stp",
+          "operands": "x20, x19, [sp, #0x40]"
+        },
+        {
+          "pc": "0x71002de858",
+          "mnemonic": "adrp",
+          "operands": "x24, #0x7104a89000"
+        },
+        {
+          "pc": "0x71002de85c",
+          "mnemonic": "ldr",
+          "operands": "x8, [x24, #0x290]"
+        },
+        {
+          "pc": "0x71002de860",
+          "mnemonic": "ldr",
+          "operands": "x23, [x8, #0x48]"
+        },
+        {
+          "pc": "0x71002de864",
+          "mnemonic": "mov",
+          "operands": "w20, w3"
+        },
+        {
+          "pc": "0x71002de868",
+          "mnemonic": "mov",
+          "operands": "w21, w2"
+        },
+        {
+          "pc": "0x71002de86c",
+          "mnemonic": "mov",
+          "operands": "x19, x1"
+        },
+        {
+          "pc": "0x71002de870",
+          "mnemonic": "mov",
+          "operands": "w22, w0"
+        },
+        {
+          "pc": "0x71002de874",
+          "mnemonic": "tbnz",
+          "operands": "w0, #0x1f, #0x71002de980"
+        },
+        {
+          "pc": "0x71002de878",
+          "mnemonic": "ldrb",
+          "operands": "w8, [x23]"
+        },
+        {
+          "pc": "0x71002de87c",
+          "mnemonic": "tbz",
+          "operands": "w8, #0, #0x71002de890"
+        },
+        {
+          "pc": "0x71002de880",
+          "mnemonic": "adrp",
+          "operands": "x0, #0x71005f4000"
+        },
+        {
+          "pc": "0x71002de884",
+          "mnemonic": "add",
+          "operands": "x0, x0, #0xfb9"
+        },
+        {
+          "pc": "0x71002de888",
+          "mnemonic": "mov",
+          "operands": "w1, #0xf7"
+        },
+        {
+          "pc": "0x71002de88c",
+          "mnemonic": "bl",
+          "operands": "#0x7100349960"
+        },
+        {
+          "pc": "0x71002de890",
+          "mnemonic": "ldr",
+          "operands": "w8, [x23, #4]"
+        },
+        {
+          "pc": "0x71002de894",
+          "mnemonic": "str",
+          "operands": "w8, [x23, #8]"
+        },
+        {
+          "pc": "0x71002de898",
+          "mnemonic": "ldr",
+          "operands": "x8, [x24, #0x290]"
+        },
+        {
+          "pc": "0x71002de89c",
+          "mnemonic": "ldr",
+          "operands": "x24, [x8, #0x48]"
+        },
+        {
+          "pc": "0x71002de8a0",
+          "mnemonic": "ldr",
+          "operands": "w26, [x24, #4]"
+        },
+        {
+          "pc": "0x71002de8a4",
+          "mnemonic": "tbnz",
+          "operands": "w26, #0x1f, #0x71002de91c"
+        },
+        {
+          "pc": "0x71002de8a8",
+          "mnemonic": "adrp",
+          "operands": "x25, #0x7104a89000"
+        },
+        {
+          "pc": "0x71002de8ac",
+          "mnemonic": "ldr",
+          "operands": "x8, [x25, #0x298]"
+        },
+        {
+          "pc": "0x71002de8b0",
+          "mnemonic": "cbnz",
+          "operands": "x8, #0x71002de8c8"
+        },
+        {
+          "pc": "0x71002de8b4",
+          "mnemonic": "adrp",
+          "operands": "x0, #0x71005f4000"
+        },
+        {
+          "pc": "0x71002de8b8",
+          "mnemonic": "add",
+          "operands": "x0, x0, #0xfb9"
+        },
+        {
+          "pc": "0x71002de8bc",
+          "mnemonic": "mov",
+          "operands": "w1, #0x118"
+        },
+        {
+          "pc": "0x71002de8c0",
+          "mnemonic": "bl",
+          "operands": "#0x7100349960"
+        },
+        {
+          "pc": "0x71002de8c4",
+          "mnemonic": "ldr",
+          "operands": "x8, [x25, #0x298]"
+        },
+        {
+          "pc": "0x71002de8c8",
+          "mnemonic": "mov",
+          "operands": "w9, #0x60"
+        },
+        {
+          "pc": "0x71002de8cc",
+          "mnemonic": "madd",
+          "operands": "x8, x26, x9, x8"
+        },
+        {
+          "pc": "0x71002de8d0",
+          "mnemonic": "ldr",
+          "operands": "x8, [x8, #0x50]"
+        },
+        {
+          "pc": "0x71002de8d4",
+          "mnemonic": "blr",
+          "operands": "x8"
+        },
+        {
+          "pc": "0x71002de8d8",
+          "mnemonic": "cmp",
+          "operands": "w0, #1"
+        },
+        {
+          "pc": "0x71002de8dc",
+          "mnemonic": "b.ne",
+          "operands": "#0x71002de910"
+        },
+        {
+          "pc": "0x71002de8e0",
+          "mnemonic": "ldrsw",
+          "operands": "x26, [x24, #4]"
+        },
+        {
+          "pc": "0x71002de8e4",
+          "mnemonic": "ldr",
+          "operands": "x8, [x25, #0x298]"
+        },
+        {
+          "pc": "0x71002de8e8",
+          "mnemonic": "cbnz",
+          "operands": "x8, #0x71002de900"
+        },
+        {
+          "pc": "0x71002de8ec",
+          "mnemonic": "adrp",
+          "operands": "x0, #0x71005f4000"
+        },
+        {
+          "pc": "0x71002de8f0",
+          "mnemonic": "add",
+          "operands": "x0, x0, #0xfb9"
+        },
+        {
+          "pc": "0x71002de8f4",
+          "mnemonic": "mov",
+          "operands": "w1, #0x118"
+        },
+        {
+          "pc": "0x71002de8f8",
+          "mnemonic": "bl",
+          "operands": "#0x7100349960"
+        },
+        {
+          "pc": "0x71002de8fc",
+          "mnemonic": "ldr",
+          "operands": "x8, [x25, #0x298]"
+        },
+        {
+          "pc": "0x71002de900",
+          "mnemonic": "mov",
+          "operands": "w9, #0x60"
+        },
+        {
+          "pc": "0x71002de904",
+          "mnemonic": "madd",
+          "operands": "x8, x26, x9, x8"
+        },
+        {
+          "pc": "0x71002de908",
+          "mnemonic": "ldr",
+          "operands": "x8, [x8, #0x58]"
+        },
+        {
+          "pc": "0x71002de90c",
+          "mnemonic": "blr",
+          "operands": "x8"
+        },
+        {
+          "pc": "0x71002de910",
+          "mnemonic": "mov",
+          "operands": "w8, #-1"
+        },
+        {
+          "pc": "0x71002de914",
+          "mnemonic": "str",
+          "operands": "w8, [x24, #4]"
+        },
+        {
+          "pc": "0x71002de918",
+          "mnemonic": "str",
+          "operands": "wzr, [x24, #0x10]"
+        },
+        {
+          "pc": "0x71002de91c",
+          "mnemonic": "ldr",
+          "operands": "w8, [x23]"
+        },
+        {
+          "pc": "0x71002de920",
+          "mnemonic": "str",
+          "operands": "w22, [x23, #4]"
+        },
+        {
+          "pc": "0x71002de924",
+          "mnemonic": "cbz",
+          "operands": "w20, #0x71002de99c"
+        },
+        {
+          "pc": "0x71002de928",
+          "mnemonic": "orr",
+          "operands": "w8, w8, #1"
+        },
+        {
+          "pc": "0x71002de92c",
+          "mnemonic": "adrp",
+          "operands": "x0, #0x71005f4000"
+        },
+        {
+          "pc": "0x71002de930",
+          "mnemonic": "add",
+          "operands": "x0, x0, #0xfb9"
+        },
+        {
+          "pc": "0x71002de934",
+          "mnemonic": "mov",
+          "operands": "w1, #0x101"
+        },
+        {
+          "pc": "0x71002de938",
+          "mnemonic": "str",
+          "operands": "w8, [x23]"
+        },
+        {
+          "pc": "0x71002de93c",
+          "mnemonic": "bl",
+          "operands": "#0x710039d420"
+        },
+        {
+          "pc": "0x71002de940",
+          "mnemonic": "sxtw",
+          "operands": "x1, w21"
+        },
+        {
+          "pc": "0x71002de944",
+          "mnemonic": "mov",
+          "operands": "w0, #1"
+        },
+        {
+          "pc": "0x71002de948",
+          "mnemonic": "mov",
+          "operands": "w2, #0x40000"
+        },
+        {
+          "pc": "0x71002de94c",
+          "mnemonic": "bl",
+          "operands": "#0x710039dbd0"
+        },
+        {
+          "pc": "0x71002de950",
+          "mnemonic": "mov",
+          "operands": "x1, x19"
+        },
+        {
+          "pc": "0x71002de954",
+          "mnemonic": "mov",
+          "operands": "w2, w21"
+        },
+        {
+          "pc": "0x71002de958",
+          "mnemonic": "str",
+          "operands": "x0, [x23, #0x18]"
+        },
+        {
+          "pc": "0x71002de95c",
+          "mnemonic": "bl",
+          "operands": "#0x7100338870"
+        },
+        {
+          "pc": "0x71002de960",
+          "mnemonic": "scvtf",
+          "operands": "s0, w20"
+        },
+        {
+          "pc": "0x71002de964",
+          "mnemonic": "str",
+          "operands": "s0, [x23, #0xc]"
+        },
+        {
+          "pc": "0x71002de968",
+          "mnemonic": "ldp",
+          "operands": "x20, x19, [sp, #0x40]"
+        },
+        {
+          "pc": "0x71002de96c",
+          "mnemonic": "ldp",
+          "operands": "x22, x21, [sp, #0x30]"
+        },
+        {
+          "pc": "0x71002de970",
+          "mnemonic": "ldp",
+          "operands": "x24, x23, [sp, #0x20]"
+        },
+        {
+          "pc": "0x71002de974",
+          "mnemonic": "ldp",
+          "operands": "x26, x25, [sp, #0x10]"
+        },
+        {
+          "pc": "0x71002de978",
+          "mnemonic": "ldp",
+          "operands": "x29, x30, [sp], #0x50"
+        },
+        {
+          "pc": "0x71002de97c",
+          "mnemonic": "ret",
+          "operands": ""
+        },
+        {
+          "pc": "0x71002de980",
+          "mnemonic": "adrp",
+          "operands": "x0, #0x71005f4000"
+        },
+        {
+          "pc": "0x71002de984",
+          "mnemonic": "add",
+          "operands": "x0, x0, #0xfb9"
+        },
+        {
+          "pc": "0x71002de988",
+          "mnemonic": "mov",
+          "operands": "w1, #0xf6"
+        },
+        {
+          "pc": "0x71002de98c",
+          "mnemonic": "bl",
+          "operands": "#0x7100349960"
+        },
+        {
+          "pc": "0x71002de990",
+          "mnemonic": "ldrb",
+          "operands": "w8, [x23]"
+        },
+        {
+          "pc": "0x71002de994",
+          "mnemonic": "tbnz",
+          "operands": "w8, #0, #0x71002de880"
+        },
+        {
+          "pc": "0x71002de998",
+          "mnemonic": "b",
+          "operands": "#0x71002de890"
+        },
+        {
+          "pc": "0x71002de99c",
+          "mnemonic": "and",
+          "operands": "w8, w8, #0xfffffffe"
+        },
+        {
+          "pc": "0x71002de9a0",
+          "mnemonic": "str",
+          "operands": "w8, [x23]"
+        },
+        {
+          "pc": "0x71002de9a4",
+          "mnemonic": "str",
+          "operands": "wzr, [x23, #0xc]"
+        },
+        {
+          "pc": "0x71002de9a8",
+          "mnemonic": "adrp",
+          "operands": "x20, #0x7104a89000"
+        },
+        {
+          "pc": "0x71002de9ac",
+          "mnemonic": "str",
+          "operands": "xzr, [x23, #0x18]"
+        },
+        {
+          "pc": "0x71002de9b0",
+          "mnemonic": "ldr",
+          "operands": "x8, [x20, #0x298]"
+        },
+        {
+          "pc": "0x71002de9b4",
+          "mnemonic": "cbnz",
+          "operands": "x8, #0x71002de9cc"
+        },
+        {
+          "pc": "0x71002de9b8",
+          "mnemonic": "adrp",
+          "operands": "x0, #0x71005f4000"
+        },
+        {
+          "pc": "0x71002de9bc",
+          "mnemonic": "add",
+          "operands": "x0, x0, #0xfb9"
+        },
+        {
+          "pc": "0x71002de9c0",
+          "mnemonic": "mov",
+          "operands": "w1, #0x118"
+        },
+        {
+          "pc": "0x71002de9c4",
+          "mnemonic": "bl",
+          "operands": "#0x7100349960"
+        },
+        {
+          "pc": "0x71002de9c8",
+          "mnemonic": "ldr",
+          "operands": "x8, [x20, #0x298]"
+        },
+        {
+          "pc": "0x71002de9cc",
+          "mnemonic": "mov",
+          "operands": "w9, #0x60"
+        },
+        {
+          "pc": "0x71002de9d0",
+          "mnemonic": "smaddl",
+          "operands": "x8, w22, w9, x8"
+        },
+        {
+          "pc": "0x71002de9d4",
+          "mnemonic": "mov",
+          "operands": "x0, x19"
+        },
+        {
+          "pc": "0x71002de9d8",
+          "mnemonic": "ldp",
+          "operands": "x20, x19, [sp, #0x40]"
+        },
+        {
+          "pc": "0x71002de9dc",
+          "mnemonic": "ldr",
+          "operands": "x1, [x8, #0x48]"
+        },
+        {
+          "pc": "0x71002de9e0",
+          "mnemonic": "ldp",
+          "operands": "x22, x21, [sp, #0x30]"
+        },
+        {
+          "pc": "0x71002de9e4",
+          "mnemonic": "ldp",
+          "operands": "x24, x23, [sp, #0x20]"
+        },
+        {
+          "pc": "0x71002de9e8",
+          "mnemonic": "ldp",
+          "operands": "x26, x25, [sp, #0x10]"
+        },
+        {
+          "pc": "0x71002de9ec",
+          "mnemonic": "ldp",
+          "operands": "x29, x30, [sp], #0x50"
+        },
+        {
+          "pc": "0x71002de9f0",
+          "mnemonic": "br",
+          "operands": "x1"
+        },
+        {
+          "pc": "0x71002de9f4",
+          "mnemonic": "udf",
+          "operands": "#0"
+        },
+        {
+          "pc": "0x71002de9f8",
+          "mnemonic": "udf",
+          "operands": "#0"
+        },
+        {
+          "pc": "0x71002de9fc",
+          "mnemonic": "udf",
+          "operands": "#0"
+        }
+      ]
+    },
+    {
+      "platform": "switch",
+      "start": "0x71002dea00",
+      "end": "0x71002dea30",
+      "size": 48,
+      "sha256": "7149252f664deb6958dfc3ef8751666231dae509c4d207b929b9ca413cceedab",
+      "instructions": [
+        {
+          "pc": "0x71002dea00",
+          "mnemonic": "adrp",
+          "operands": "x8, #0x7104a89000"
+        },
+        {
+          "pc": "0x71002dea04",
+          "mnemonic": "ldr",
+          "operands": "w0, [x8, #0x288]"
+        },
+        {
+          "pc": "0x71002dea08",
+          "mnemonic": "ret",
+          "operands": ""
+        },
+        {
+          "pc": "0x71002dea0c",
+          "mnemonic": "udf",
+          "operands": "#0"
+        },
+        {
+          "pc": "0x71002dea10",
+          "mnemonic": "adrp",
+          "operands": "x8, #0x7104a89000"
+        },
+        {
+          "pc": "0x71002dea14",
+          "mnemonic": "add",
+          "operands": "x8, x8, #0x288"
+        },
+        {
+          "pc": "0x71002dea18",
+          "mnemonic": "str",
+          "operands": "x0, [x8, #0x10]"
+        },
+        {
+          "pc": "0x71002dea1c",
+          "mnemonic": "str",
+          "operands": "w1, [x8]"
+        },
+        {
+          "pc": "0x71002dea20",
+          "mnemonic": "ret",
+          "operands": ""
+        },
+        {
+          "pc": "0x71002dea24",
+          "mnemonic": "udf",
+          "operands": "#0"
+        },
+        {
+          "pc": "0x71002dea28",
+          "mnemonic": "udf",
+          "operands": "#0"
+        },
+        {
+          "pc": "0x71002dea2c",
+          "mnemonic": "udf",
+          "operands": "#0"
+        }
+      ]
+    }
+  ],
+  "admissions": [
+    {
+      "address": "0x005dcc64",
+      "size": 4,
+      "class": "PROVEN",
+      "role": "complete logical sequence registry start callable-field view",
+      "ps2_live_bytes": 4,
+      "retained_ps2_tail_bytes": 0,
+      "ps2_bytes_hex": "102d1000",
+      "ps2_consumers": [
+        {
+          "function": "0x102780",
+          "name": "func_00102780",
+          "file": "src/Kosaka/Field/k_shadow_inferred_00102780.c",
+          "line": 142
+        },
+        {
+          "function": "0x1029a0",
+          "name": "sequenceRequest",
+          "file": "src/Main/sequence.c",
+          "line": 63
+        }
+      ],
+      "structural_proof": "This is an interior start field view of the same complete logical sequence registry already qualified for neighboring005dcc6c, not an independent4B code pointer. Actual old1029a0 request and102780 pending update use80B descriptor phases; registered Golden22x96 bank/field getter/request/pending update independently establish start at record+72. Full Steam2112B sourceb15ca0 is size/hash-qualified against the existing registry proof; its names/flags/callback roles are cross-image qualified. One complete registry with semantic callable/ordinal/work-lifetime normalization must replace all views; no pointer casts, ordinal/name-only mapping or PS2 callback fallback is authorized.",
+      "golden": {
+        "container": "Steam-complete-sequence-registry-view",
+        "source_build": 10836033,
+        "components": [
+          {
+            "class": "PROVEN",
+            "container": "P4G.exe",
+            "section": ".xpdata",
+            "rva": "0xb15ca0",
+            "raw_offset": 11617440,
+            "size": 2112,
+            "sha256": "5f4f8f9cbd7a83d6b4467af43ed49cac01b890c42319d9a56736ee0bc747ad32",
+            "record_count": 22,
+            "record_stride": 96,
+            "mapping_proven": true,
+            "view": {
+              "kind": "mode-selected-native-callable-field",
+              "phase": "start",
+              "record_offset": 72,
+              "field_width": 8,
+              "record_stride": 96,
+              "normalization": "Qualified registry entry identity plus callable phase; not a cross-ISA address or ordinal cast."
+            }
+          }
+        ],
+        "runtime_input": "Qualified Steam registry/source callbacks normalized to authored/ported native callable adapters; never runtime NSO/private-cache inputs or raw guest pointer copies."
+      },
+      "required_seams": [
+        {
+          "owners": [
+            "sequenceRequest",
+            "sequence pending update"
+          ],
+          "action": "Bind one complete Golden sequence registry semantic resource, not a2112-byte overwrite at old2404-byte partition or raw pointers copied into guest memory. Route every registry getter, request, count consumer, pending updater and cached/native copy.",
+          "source_proof": "l1-sequence-presentation-proof.json"
+        },
+        {
+          "owners": [
+            "sequenceRequest",
+            "sequence pending update"
+          ],
+          "action": "Migrate sequence IDs by proved caller/controller identity with explicit input namespace. No positional table mapping, label-only translation, absent-index fallback or silent PS2 callback retention. Qualify every new Golden entry implementation and its start/query/destroy contract before binding.",
+          "source_proof": "l1-sequence-presentation-proof.json"
+        },
+        {
+          "owners": [
+            "sequenceRequest",
+            "sequence pending update"
+          ],
+          "action": "Normalize function pointers to mode-selected callable adapters with the existing query==1 and lifecycle contracts; no cross-ISA address casts.",
+          "source_proof": "l1-sequence-presentation-proof.json"
+        },
+        {
+          "owners": [
+            "sequenceRequest",
+            "sequence pending update"
+          ],
+          "action": "Port Golden work layout, payload lifetime, request allocation/copy behavior and floating delay/update semantics together; bind the actual0x7100277bb0 timing source rather than a guessed constant.",
+          "source_proof": "l1-sequence-presentation-proof.json"
+        },
+        {
+          "owners": [
+            "sequenceRequest",
+            "sequence pending update"
+          ],
+          "action": "GoldenM6b runtime witnesses must demonstrate Golden selection, PS2 unchanged, all consumers/inlines/native copies, bounds, no host-pointer guest overwrite, and whole-module lifecycle. Source proof is not runtime qualification.",
+          "source_proof": "l1-sequence-presentation-proof.json"
+        }
+      ],
+      "route_contract": "sequence_callback_views"
+    },
+    {
+      "address": "0x005dcc68",
+      "size": 4,
+      "class": "PROVEN",
+      "role": "complete logical sequence registry query callable-field view",
+      "ps2_live_bytes": 4,
+      "retained_ps2_tail_bytes": 0,
+      "ps2_bytes_hex": "302d1000",
+      "ps2_consumers": [
+        {
+          "function": "0x102780",
+          "name": "func_00102780",
+          "file": "src/Kosaka/Field/k_shadow_inferred_00102780.c",
+          "line": 142
+        },
+        {
+          "function": "0x1029a0",
+          "name": "sequenceRequest",
+          "file": "src/Main/sequence.c",
+          "line": 63
+        }
+      ],
+      "structural_proof": "This is an interior query field view of the same complete logical sequence registry already qualified for neighboring005dcc6c, not an independent4B code pointer. Actual old1029a0 request and102780 pending update use80B descriptor phases; registered Golden22x96 bank/field getter/request/pending update independently establish query at record+80. Full Steam2112B sourceb15ca0 is size/hash-qualified against the existing registry proof; its names/flags/callback roles are cross-image qualified. One complete registry with semantic callable/ordinal/work-lifetime normalization must replace all views; no pointer casts, ordinal/name-only mapping or PS2 callback fallback is authorized.",
+      "golden": {
+        "container": "Steam-complete-sequence-registry-view",
+        "source_build": 10836033,
+        "components": [
+          {
+            "class": "PROVEN",
+            "container": "P4G.exe",
+            "section": ".xpdata",
+            "rva": "0xb15ca0",
+            "raw_offset": 11617440,
+            "size": 2112,
+            "sha256": "5f4f8f9cbd7a83d6b4467af43ed49cac01b890c42319d9a56736ee0bc747ad32",
+            "record_count": 22,
+            "record_stride": 96,
+            "mapping_proven": true,
+            "view": {
+              "kind": "mode-selected-native-callable-field",
+              "phase": "query",
+              "record_offset": 80,
+              "field_width": 8,
+              "record_stride": 96,
+              "normalization": "Qualified registry entry identity plus callable phase; not a cross-ISA address or ordinal cast."
+            }
+          }
+        ],
+        "runtime_input": "Qualified Steam registry/source callbacks normalized to authored/ported native callable adapters; never runtime NSO/private-cache inputs or raw guest pointer copies."
+      },
+      "required_seams": [
+        {
+          "owners": [
+            "sequenceRequest",
+            "sequence pending update"
+          ],
+          "action": "Bind one complete Golden sequence registry semantic resource, not a2112-byte overwrite at old2404-byte partition or raw pointers copied into guest memory. Route every registry getter, request, count consumer, pending updater and cached/native copy.",
+          "source_proof": "l1-sequence-presentation-proof.json"
+        },
+        {
+          "owners": [
+            "sequenceRequest",
+            "sequence pending update"
+          ],
+          "action": "Migrate sequence IDs by proved caller/controller identity with explicit input namespace. No positional table mapping, label-only translation, absent-index fallback or silent PS2 callback retention. Qualify every new Golden entry implementation and its start/query/destroy contract before binding.",
+          "source_proof": "l1-sequence-presentation-proof.json"
+        },
+        {
+          "owners": [
+            "sequenceRequest",
+            "sequence pending update"
+          ],
+          "action": "Normalize function pointers to mode-selected callable adapters with the existing query==1 and lifecycle contracts; no cross-ISA address casts.",
+          "source_proof": "l1-sequence-presentation-proof.json"
+        },
+        {
+          "owners": [
+            "sequenceRequest",
+            "sequence pending update"
+          ],
+          "action": "Port Golden work layout, payload lifetime, request allocation/copy behavior and floating delay/update semantics together; bind the actual0x7100277bb0 timing source rather than a guessed constant.",
+          "source_proof": "l1-sequence-presentation-proof.json"
+        },
+        {
+          "owners": [
+            "sequenceRequest",
+            "sequence pending update"
+          ],
+          "action": "GoldenM6b runtime witnesses must demonstrate Golden selection, PS2 unchanged, all consumers/inlines/native copies, bounds, no host-pointer guest overwrite, and whole-module lifecycle. Source proof is not runtime qualification.",
+          "source_proof": "l1-sequence-presentation-proof.json"
+        }
+      ],
+      "route_contract": "sequence_callback_views"
+    }
+  ]
+}

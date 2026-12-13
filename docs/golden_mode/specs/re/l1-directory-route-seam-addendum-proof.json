@@ -1,0 +1,662 @@
+{
+  "schema": 1,
+  "cohort": 4,
+  "kind": "source-derived-seam-specification",
+  "scope": "Exact addendum to model-npc and audio-battle; no ledger rows or decisions touched. Runtime status remains pending-seam.",
+  "contract": "docs/golden_mode/specs/re/l1-directory-resource-routes.md#exact-seam-addendum-npc-variants-and-boss-end-cues",
+  "source_boundary": "Ordinary NSO code/data and Steam ordinary .shared code, .sdata/.xpdata data and named CPK assets only; no protector .arch decoding or game execution.",
+  "sources": {
+    "steam_build": 10836033,
+    "steam_exe_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+    "nso_sha256": "854c7a1e33de1619abf009fa7f32b8c012960d685c8bf1bf99a92a6a4d0bda1c",
+    "mapped_nso_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637",
+    "nso_base": "0x7100000000"
+  },
+  "paired_evidence": {
+    "npc_definition": {
+      "source": "data.cpk::init.bin::event/npc_def.dat",
+      "size": 1508,
+      "sha256": "9a139fed1aa3e584e812654023df937eaf5bcc562fef64a6a4042f5be38a7885",
+      "count": 375,
+      "records_offset": 8,
+      "stride": 4,
+      "field_types": [
+        "u16 npc_id",
+        "s16 mask"
+      ],
+      "observed_masks": [
+        5,
+        10,
+        15,
+        20,
+        21,
+        42,
+        48,
+        53,
+        63
+      ],
+      "examples": [
+        [
+          1,
+          63
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          15,
+          21
+        ],
+        [
+          16,
+          63
+        ],
+        [
+          17,
+          5
+        ],
+        [
+          18,
+          15
+        ],
+        [
+          19,
+          63
+        ],
+        [
+          39,
+          15
+        ],
+        [
+          46,
+          63
+        ],
+        [
+          47,
+          63
+        ],
+        [
+          49,
+          5
+        ],
+        [
+          50,
+          21
+        ]
+      ]
+    },
+    "steam_npc_cache_readers": [
+      {
+        "entry_rva": "0x3d9f21",
+        "name_reference_rva": "0x3da355",
+        "load_call_rva": "0x3da35c",
+        "loader_rva": "0x46fd20",
+        "section": ".shared"
+      },
+      {
+        "entry_rva": "0x3eb040",
+        "name_reference_rva": "0x3eb053",
+        "load_call_rva": "0x3eb05a",
+        "loader_rva": "0x46fd20",
+        "section": ".shared"
+      }
+    ],
+    "context_pair_table": {
+      "address": "0x634d20",
+      "count": 42,
+      "size": 336,
+      "sha256": "f38b1e71c673a0880e2cd1d774ff4a1605bdce33fd8eb1cba9f926fa7a45db8c",
+      "pairs": [
+        [
+          6,
+          15
+        ],
+        [
+          6,
+          18
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          14,
+          2
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          17,
+          2
+        ],
+        [
+          17,
+          3
+        ],
+        [
+          17,
+          4
+        ],
+        [
+          17,
+          5
+        ],
+        [
+          17,
+          6
+        ],
+        [
+          18,
+          1
+        ],
+        [
+          18,
+          2
+        ],
+        [
+          18,
+          3
+        ]
+      ],
+      "steam_rva": "0x910980",
+      "steam_section": ".sdata",
+      "steam_raw_offset": "0x90f580",
+      "steam_and_nso_bytes_equal": true
+    },
+    "calendar_first_366_row_view": {
+      "steam_rva": "0xa4f7e0",
+      "steam_section": ".xpdata",
+      "nso_offset": "0x73f0d8",
+      "size": 2196,
+      "stride": 6,
+      "sha256": "360a0088a46bd9c5ac97107ffae8f192bf5d969e7b985f36a7da8581a10581b0",
+      "steam_and_nso_bytes_equal": true,
+      "scope": "Equal bounded view, not independent proof of the full object extent or an admission of the OPEN calendar row."
+    },
+    "boss_cue_banks": [
+      {
+        "source": "data.cpk::sound/adx2/bgm/snd00_bgm.acb",
+        "size": 821664,
+        "sha256": "55dc9632f03e8f4724d786d038bd5387c5e24087601574a5a65fac8e6cda0485"
+      },
+      {
+        "source": "data.cpk::sound/adx2/bgm_en/snd00_bgm.acb",
+        "size": 423456,
+        "sha256": "fffe2b854470d4194f9d23800e5ebcc6ade421cfd1188e02cc1cd618de5bdfcd"
+      }
+    ],
+    "qualification": "NPC selection instructions and boss dispatch/table are proved from NSO. Steam independently supplies the actual NPC id/mask asset, cache-name consumers, equal field-context/calendar views and exact boss CueIds in both ACB catalogs. No ordinary Steam variant or boss-end dispatch implementation was established; do not claim those Steam code bodies or full dispatch/table equivalence."
+  },
+  "nso_instruction_ranges": [
+    {
+      "start": "0x281430",
+      "end_exclusive": "0x2815a8",
+      "sha256": "4c42cac8187b369e7da9486d1ffa7f7971639066030567c906641fdc3de3c761"
+    },
+    {
+      "start": "0xc9d40",
+      "end_exclusive": "0xc9d50",
+      "sha256": "e6f1608ee0423ddc38434b6bbb7f73a69c61d45a8e72ed98c586058cdf06df3e"
+    },
+    {
+      "start": "0xcaba0",
+      "end_exclusive": "0xcacb0",
+      "sha256": "afb01ba57d716a5eb7c480ec9165a453de91d7bd06a6945dbf9fe5971eaae5eb"
+    },
+    {
+      "start": "0x1f0520",
+      "end_exclusive": "0x1f057c",
+      "sha256": "8bac23d0c4b76657df53d3b6f0b24b37a5b5b9c2c57aa35a7d5023f3ea8d5063"
+    },
+    {
+      "start": "0x60a0",
+      "end_exclusive": "0x60e8",
+      "sha256": "4fc29100fa26a5995db1e8d024d97fa90db2a28a3bee948b9eaad7536e8885f5"
+    },
+    {
+      "start": "0x46d80",
+      "end_exclusive": "0x46d98",
+      "sha256": "ac1e4200b1c86ffffe4b55a6f8399460f4759b8b05f296d6fe2699ffbcdeb7fa"
+    }
+  ],
+  "npc": {
+    "entry": "0x281430",
+    "arguments": [
+      "output pathname buffer",
+      "u16 NPC id"
+    ],
+    "definition_layout": {
+      "signed_count_offset": 4,
+      "record_start": 8,
+      "record_stride": 4,
+      "id_offset": 0,
+      "signed_mask_offset": 2,
+      "selection": "first matching id; signed mask <=0 or no match -> variant0; no later duplicate search"
+    },
+    "mask_groups": [
+      {
+        "mask": "0x03",
+        "shift": 0,
+        "variants": [
+          1,
+          2
+        ]
+      },
+      {
+        "mask": "0x0c",
+        "shift": 2,
+        "variants": [
+          3,
+          4
+        ]
+      },
+      {
+        "mask": "0x30",
+        "shift": 4,
+        "variants": [
+          5,
+          6
+        ]
+      }
+    ],
+    "selector_inputs": {
+      "first_flags": "F0 = caba0(sign_extend_s16(c9d40()))",
+      "second_flags": "Only if F0&1: F1 = caba0(sign_extend_s16(c9d40()))",
+      "field_membership": "Only if (F0&1) and (F1&4): K=1f0520(); exact42 pairs above",
+      "final_pair_side": "F0&2, never the second read",
+      "coherence": "Bind all reads to actual Golden day/calendar/current-field state; coherent captured route state can supply both reads but must not substitute PS2 data."
+    },
+    "group_selection": {
+      "if_F0_bit0_clear": "s=0 if M&3 else (2 if M&12 else 4)",
+      "else_if_F1_bit2_clear": "s=2 if M&12 else (0 if M&3 else 4)",
+      "else_if_K_nonzero": "s=4 if M&48 else (2 if M&12 else 0)",
+      "else": "s=2 if M&12 else (4 if M&48 else 0)"
+    },
+    "variant_formula": "P=(M>>s)&3; variant=s+1+((P>>1)&1) if F0&2 else s+1+int((P&1)==0)",
+    "format": "model/npc/n%u_%u for id<0xc50, otherwise model/npc2/n%u_%u; callback280d60 subsequently appends .AMD",
+    "flags_producer": {
+      "entry": "0xcaba0",
+      "argument": "signed16 day passed as signed32",
+      "actual_day_pointer_global": "0x9b8950",
+      "calendar_table_pointer_relocation": "0x73f0d8",
+      "row_read": "calendar[s16(*day_pointer)*6+0]; not the day argument for this load",
+      "bit0": "1 if uint32(argument)<0x49 OR uint32(argument-0xc0)<0x16d, otherwise0",
+      "bit1": "1 if the actual Golden calendar row byte+0 is nonzero, otherwise0",
+      "bit2": "1 if signed_remainder(s16(*day_pointer),366) is in[275,335), otherwise0",
+      "other_bits": 0,
+      "signed_remainder": "truncation toward zero, not floor modulo; all65536 signed16 days checked against the actual multiply/shift quotient and branch reduction"
+    },
+    "field_membership_producer": {
+      "entry": "0x1f0520",
+      "pointer_relocation": "0x792ab8",
+      "reads": "pointer stored at792ab8 -> current field work; u16 at+0 and+4; compare both to42 ordered pairs at634d20",
+      "return": "1 on exact pair match, otherwise0"
+    }
+  },
+  "boss_end": {
+    "entry": "0x60a0",
+    "current_boss_getter": "0x46d80",
+    "getter_inputs": {
+      "relocation_slot": "0x880528",
+      "global_pointer": "0x885638",
+      "chain": "*885638 -> battle root; pointer at+1230 -> boss work; u16 at+10 -> boss id"
+    },
+    "index": "i=uint32(boss_id)-0x200; require i<=0x15 before shifting or indexing",
+    "mask": "0x00200def",
+    "selection": "Submit only if mask bit i is set; channel2, CueId=table[i], through3a27d0. Skipped cases submit nothing. Return1 in every case.",
+    "table": {
+      "nso_offset": "0x629fcc",
+      "stride": 4,
+      "type": "u32 little-endian",
+      "count": 22,
+      "size": 88,
+      "sha256": "badc0e0a624d5b84aff80573ddd12cebd48bb11eff567065334357399547c079",
+      "values": [
+        1903,
+        1904,
+        1905,
+        1906,
+        1903,
+        1908,
+        1909,
+        1910,
+        1911,
+        1903,
+        1913,
+        1914,
+        1903,
+        1903,
+        1903,
+        1903,
+        1903,
+        1903,
+        1903,
+        1903,
+        1903,
+        1916
+      ]
+    },
+    "rows": [
+      {
+        "index": 0,
+        "boss_id": "0x200",
+        "cue_id": 1903,
+        "selected": true,
+        "steam_base_cue_name": "EM100_END",
+        "steam_english_cue_name": "EM100_END"
+      },
+      {
+        "index": 1,
+        "boss_id": "0x201",
+        "cue_id": 1904,
+        "selected": true,
+        "steam_base_cue_name": "EM101_END",
+        "steam_english_cue_name": "EM101_END"
+      },
+      {
+        "index": 2,
+        "boss_id": "0x202",
+        "cue_id": 1905,
+        "selected": true,
+        "steam_base_cue_name": "EM102_END",
+        "steam_english_cue_name": "EM102_END"
+      },
+      {
+        "index": 3,
+        "boss_id": "0x203",
+        "cue_id": 1906,
+        "selected": true,
+        "steam_base_cue_name": "EM103_END",
+        "steam_english_cue_name": "EM103_END"
+      },
+      {
+        "index": 4,
+        "boss_id": "0x204",
+        "cue_id": 1903,
+        "selected": false,
+        "steam_base_cue_name": "EM100_END",
+        "steam_english_cue_name": "EM100_END"
+      },
+      {
+        "index": 5,
+        "boss_id": "0x205",
+        "cue_id": 1908,
+        "selected": true,
+        "steam_base_cue_name": "EM105_END",
+        "steam_english_cue_name": "EM105_END"
+      },
+      {
+        "index": 6,
+        "boss_id": "0x206",
+        "cue_id": 1909,
+        "selected": true,
+        "steam_base_cue_name": "EM106_END",
+        "steam_english_cue_name": "EM106_END"
+      },
+      {
+        "index": 7,
+        "boss_id": "0x207",
+        "cue_id": 1910,
+        "selected": true,
+        "steam_base_cue_name": "EM107_END",
+        "steam_english_cue_name": "EM107_END"
+      },
+      {
+        "index": 8,
+        "boss_id": "0x208",
+        "cue_id": 1911,
+        "selected": true,
+        "steam_base_cue_name": "EM108_END",
+        "steam_english_cue_name": "EM108_END"
+      },
+      {
+        "index": 9,
+        "boss_id": "0x209",
+        "cue_id": 1903,
+        "selected": false,
+        "steam_base_cue_name": "EM100_END",
+        "steam_english_cue_name": "EM100_END"
+      },
+      {
+        "index": 10,
+        "boss_id": "0x20a",
+        "cue_id": 1913,
+        "selected": true,
+        "steam_base_cue_name": "EM10A_END",
+        "steam_english_cue_name": "EM10A_END"
+      },
+      {
+        "index": 11,
+        "boss_id": "0x20b",
+        "cue_id": 1914,
+        "selected": true,
+        "steam_base_cue_name": "EM10B_END",
+        "steam_english_cue_name": "EM10B_END"
+      },
+      {
+        "index": 12,
+        "boss_id": "0x20c",
+        "cue_id": 1903,
+        "selected": false,
+        "steam_base_cue_name": "EM100_END",
+        "steam_english_cue_name": "EM100_END"
+      },
+      {
+        "index": 13,
+        "boss_id": "0x20d",
+        "cue_id": 1903,
+        "selected": false,
+        "steam_base_cue_name": "EM100_END",
+        "steam_english_cue_name": "EM100_END"
+      },
+      {
+        "index": 14,
+        "boss_id": "0x20e",
+        "cue_id": 1903,
+        "selected": false,
+        "steam_base_cue_name": "EM100_END",
+        "steam_english_cue_name": "EM100_END"
+      },
+      {
+        "index": 15,
+        "boss_id": "0x20f",
+        "cue_id": 1903,
+        "selected": false,
+        "steam_base_cue_name": "EM100_END",
+        "steam_english_cue_name": "EM100_END"
+      },
+      {
+        "index": 16,
+        "boss_id": "0x210",
+        "cue_id": 1903,
+        "selected": false,
+        "steam_base_cue_name": "EM100_END",
+        "steam_english_cue_name": "EM100_END"
+      },
+      {
+        "index": 17,
+        "boss_id": "0x211",
+        "cue_id": 1903,
+        "selected": false,
+        "steam_base_cue_name": "EM100_END",
+        "steam_english_cue_name": "EM100_END"
+      },
+      {
+        "index": 18,
+        "boss_id": "0x212",
+        "cue_id": 1903,
+        "selected": false,
+        "steam_base_cue_name": "EM100_END",
+        "steam_english_cue_name": "EM100_END"
+      },
+      {
+        "index": 19,
+        "boss_id": "0x213",
+        "cue_id": 1903,
+        "selected": false,
+        "steam_base_cue_name": "EM100_END",
+        "steam_english_cue_name": "EM100_END"
+      },
+      {
+        "index": 20,
+        "boss_id": "0x214",
+        "cue_id": 1903,
+        "selected": false,
+        "steam_base_cue_name": "EM100_END",
+        "steam_english_cue_name": "EM100_END"
+      },
+      {
+        "index": 21,
+        "boss_id": "0x215",
+        "cue_id": 1916,
+        "selected": true,
+        "steam_base_cue_name": "EM10E_END",
+        "steam_english_cue_name": "EM10E_END"
+      }
+    ],
+    "runtime_constants": "Author these as Golden constants in the port. Never read NSO at runtime, infer CueId from label, index AWB with CueId or use1903 as a fallback for mask-excluded bosses."
+  },
+  "research_assertions": {
+    "source_image_hashes": true,
+    "field_pair_bytes_equal_336": true,
+    "calendar_view_bytes_equal_2196": true,
+    "signed16_division_and_bit2_reduction_cases": 65536,
+    "boss_table_entries_present_in_both_steam_cue_catalogs": 22
+  },
+  "reproduction": {
+    "private_root": "<scratch>/GoldenRE-notes\\l1",
+    "scripts": {
+      "c4_route_addendum_research.py": "8bfff7b329a491ff595117d1646780679760ad96bd9dc510c9658770745e6529",
+      "c4_route_addendum_steam.py": "a1cd6bda59fd31c287d516c38778774dacb1eb477da536665ef9990b298eafdc",
+      "c4_route_addendum_inputs.py": "5b35c4475f24ea2aacee52679d21edfbaddd6b4e0c32d341007821af5090c1c7",
+      "c4_route_addendum_receipt.py": "a5cac8edc436854bebbff182aa8ba9a02ee64fb22bf4f1b0f357ba0435b97fd3"
+    },
+    "instructions": "c4-route-addendum-instructions.txt",
+    "not_claimed": [
+      "runtime binding",
+      "build/test/CI",
+      "ordinary Steam NPC/boss dispatch code proof",
+      "calendar object extent/row admission",
+      "binary table-byte runtime supplier"
+    ]
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "proof_id": "L0-C04-message-font-resource-graphs",
+  "runtime_status": "pending-seam",
+  "sources": ["P4G.exe: ordinary Steam typed descriptor, name arrays and state-machine consumers; exact image and span hashes below", "Pinned L1 message help/weather resource graph dependency below"],
+  "reader_correspondence": "PS2 selection task27f560 and weather task2831c0 register resource descriptors. Steam338950 consumes exact B0E370 descriptor and its one-name array; Steam33d0dc requests the ordered weather/noise names through910eb0. Existing source proof supplies full request/readiness/hold/release correspondence, not filename matching.",
+  "admissions": [
+    {"address": "0x0063c120", "size": 16, "class": "PROVEN"},
+    {"address": "0x0063c170", "size": 16, "class": "PROVEN"},
+    {"address": "0x00763860", "size": 8, "class": "PROVEN"},
+    {"address": "0x00763878", "size": 4, "class": "PROVEN"}
+  ],
+  "dependencies": [
+    {
+      "path": "l1-c6b-a2-text-voice-proof.json",
+      "sha256": "83f0a0220daecd04d799d808b95c614e328e0495718bdc1472bf97ea9608052d"
+    }
+  ],
+  "rows": [
+    {
+      "address": "0x0063c120",
+      "size": 16,
+      "role": "selection-sprite descriptor",
+      "golden_source": {
+        "kind": "loose-file",
+        "path": "P4G.exe",
+        "chain": [],
+        "section": ".xpdata",
+        "offset": 11586416,
+        "length": 32,
+        "sha256": "8825a2140b3079edc6e1488d3b4d26cea0a963a275ad0875b704da6b0caa7e5c",
+        "container_size": 436027328,
+        "container_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e"
+      },
+      "representation": "Normalize pointer64/count32/padding/pointer64/count32 into a typed resource descriptor; never memcpy host pointers into guest storage."
+    },
+    {
+      "address": "0x00763860",
+      "size": 8,
+      "role": "selection one-name pointer array plus zero tail",
+      "golden_source": {
+        "kind": "loose-file",
+        "path": "P4G.exe",
+        "chain": [],
+        "section": ".xpdata",
+        "offset": 11018416,
+        "length": 8,
+        "sha256": "05044e7a8b06b7bc54efc74653150cbad4b6b94caac6ae18dd369933845c9677",
+        "container_size": 436027328,
+        "container_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e"
+      },
+      "representation": "One qualified Steam name reference, resolved from the typed descriptor; store a guest-address or native-driver reference, never the Steam VA."
+    },
+    {
+      "address": "0x0063c170",
+      "size": 16,
+      "role": "weather resource descriptor replaced by actual Golden two-resource producer",
+      "golden_source": {
+        "kind": "loose-file",
+        "path": "P4G.exe",
+        "chain": [],
+        "section": ".sdata",
+        "offset": 9501360,
+        "length": 16,
+        "sha256": "49487315954337e55cab688bd289bf55977a0b9739f3f9c8874cd316dea080fd",
+        "container_size": 436027328,
+        "container_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e"
+      },
+      "representation": "Two ordered name references and explicit font/weather_news.arc producer. Use native resource lifecycle rather than synthesizing old single-descriptor behavior."
+    },
+    {
+      "address": "0x00763878",
+      "size": 4,
+      "role": "weather main-resource one-name pointer array",
+      "golden_source": {
+        "kind": "loose-file",
+        "path": "P4G.exe",
+        "chain": [],
+        "section": ".sdata",
+        "offset": 9501360,
+        "length": 16,
+        "sha256": "49487315954337e55cab688bd289bf55977a0b9739f3f9c8874cd316dea080fd",
+        "container_size": 436027328,
+        "container_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e"
+      },
+      "representation": "Old main weather name maps to Golden weather_newsx2 resource, with separate mandatory noise resource. No old filename fallback."
+    }
+  ],
+  "steam_reader_spans": [
+    {
+      "start": "0x338950",
+      "end": "0x3389e9",
+      "source": {
+        "kind": "loose-file",
+        "path": "P4G.exe",
+        "chain": [],
+        "section": ".shared",
+        "offset": 3374928,
+        "length": 153,
+        "sha256": "d57560b48099fcb353db30dfbe62ec3e5d47b94dc37942b4637f0bf88f96e70a",
+        "container_size": 436027328,
+        "container_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e"
+      }
+    },
+    {
+      "start": "0x33d0dc",
+      "end": "0x33d11f",
+      "source": {
+        "kind": "loose-file",
+        "path": "P4G.exe",
+        "chain": [],
+        "section": ".shared",
+        "offset": 3393244,
+        "length": 67,
+        "sha256": "9bfd09830811982a69041e2116d8dab25929ef8a20da4a22236031fe8440a4a2",
+        "container_size": 436027328,
+        "container_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e"
+      }
+    }
+  ],
+  "source_objects": [
+    {
+      "role": "selection-name",
+      "source": {
+        "kind": "loose-file",
+        "path": "P4G.exe",
+        "chain": [],
+        "section": ".sdata",
+        "offset": 9683248,
+        "length": 21,
+        "sha256": "7b6be0d4ab9d31aee67d11a33f8626b27036a7286c5506fd47758446cd6abaf1",
+        "container_size": 436027328,
+        "container_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e"
+      }
+    },
+    {
+      "role": "weather-main-name",
+      "source": {
+        "kind": "loose-file",
+        "path": "P4G.exe",
+        "chain": [],
+        "section": ".sdata",
+        "offset": 9683288,
+        "length": 24,
+        "sha256": "5b0a6304be30f2ec5730bc86eddcc137b4184172866fb318c78a19a2ba237ab0",
+        "container_size": 436027328,
+        "container_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e"
+      }
+    },
+    {
+      "role": "weather-noise-name",
+      "source": {
+        "kind": "loose-file",
+        "path": "P4G.exe",
+        "chain": [],
+        "section": ".sdata",
+        "offset": 9683272,
+        "length": 15,
+        "sha256": "8d5d381963005df4ba9ab0e2b2fbd0cd328f6844ae413325fbaa35279c66ec8f",
+        "container_size": 436027328,
+        "container_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e"
+      }
+    }
+  ],
+  "positive_proof": "PS2 descriptors63c120={763860,1,0,0} and63c170={763878,1,0,0} each contain a pointer to a ONE-name pointer array.25ef20 sdkSpritePackCreate reads names/count, copies16-byte descriptor and strings, allocates slots and optional remaps. Thus descriptor arguments are not cstring addresses.27f560 selection update creates63c120, waits, holds until flag1;27f630 asserts ready then destroys. Golden20d600 has the same state/flag lifetime through2e74f0 and2e7660, descriptor76f240 points to76f260 -> font/game_helpx2.spr. Old2831c0 calendar update creates descriptor63c170 plus the shared scene sprite pack, waits both and holds flag1;2832b0 destroys both after readiness. Golden20dcf0 requests weather_newsx2.spr and noise.spr from font/weather_news.arc, waits both, adopts SPR objects, waits texture readiness and releases requests before the same flag lifetime. The actual main weather resource field, not a filename similarity, is paired. Steam338950 state0 passes typed32-byte descriptorB0E370 to473230, waits473400, holds flag1 and returns-1 in state3. Its one-name arrayA838B0 resolves93D530. Steam33D0DC materializes array910EB0,33D0F0 loads its two u64 name fields,33D0F4 passes archive93D580, calls46FD20, increments index by8 and bounds it below10 hex: the ordered fields are93D558 weather_newsx2 and93D548 noise. This independently qualifies the actual Steam resource inputs, not just matching filename bytes.",
+  "required_seams": [
+    "golden-a2-message-help-sprite: replace old selection descriptor/name-pointer aliases with the Golden descriptor, filename font/game_helpx2.spr and actual request/create/ready/hold/release path. The old scalar pointer at763860 is reached through63c120; GP no-reference results do not make it dead. Bind every source/native/translated/computed descriptor alias and actual x2 draw/handle interpretation.",
+    "golden-a2-message-weather-sprites: bind old main weather resource to font/weather_newsx2.spr in font/weather_news.arc and the actual two-resource Golden request/adoption/readiness/release graph including noise.spr. Do not keep the old single-descriptor plus shared-scene handle organization or merely rename the file. Preserve flag-controlled task lifetime and destructor readiness."
+  ],
+  "ps2_consumer": {
+    "file": "src/itfMsgProcedure_Window.c",
+    "selection": "msgWinSelectionUpdate0027f560/Destroy0027f630",
+    "weather": "msgCalResourceUpdate002831c0/Destroy002832b0",
+    "lines": [
+      "1019-1058",
+      "2296-2343"
+    ]
+  },
+  "exclusions": [
+    ".arch excluded and never decoded.",
+    "Only four C04 rows are decided; no L1 canonical rows edited.",
+    "No PS2 data literals are supplied or committed.",
+    "Runtime driver/resource publication and live readiness/destruction qualification remain pending-seam."
+  ],
+  "class": "PROVEN"
+}

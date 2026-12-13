@@ -1,0 +1,189 @@
+{
+  "proof_id": "L1-c6C-A1-shake-mutable-envelope-and-code-thresholds-20261114",
+  "scope": "Only7641fc/764200/764204 exact A1C rows.",
+  "runtime_status": "pending-seam",
+  "source_pins": {
+    "steam_build": 10836033,
+    "steam_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+    "switch_mapped_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637",
+    "switch_nso_sha256": "854c7a1e33de1619abf009fa7f32b8c012960d685c8bf1bf99a92a6a4d0bda1c",
+    "ps2_elf_sha256": "f90675b8a38138ddb5dc5cdf641550f41800fcb86bb499c586073e964fb41836",
+    "ps2_decomp_revision": "18016afe6"
+  },
+  "method": "Positive paired stochastic recurrence, exact two Steam immediate stores and actual shared mutable initializer/writer/reader flow, independently corroborated by NSO. Static.shared only; no game or.arch decoding.",
+  "rows": [
+    {
+      "address": "0x007641fc",
+      "size": 4,
+      "decision": "PROVEN",
+      "runtime_status": "pending-seam",
+      "ps2": {
+        "sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
+        "readers": [
+          {
+            "function": "0x4a7830",
+            "name": "mdlEffectUpdateShakeFrame",
+            "file": "src/Graphics/Model/mdlEffect_inferred_004a77b0.c"
+          },
+          {
+            "function": "0x4a7c00",
+            "name": "mdlEffectApplyShakeEnvelope",
+            "file": "src/Graphics/Model/mdlEffect_inferred_004a7b70.c"
+          }
+        ]
+      },
+      "source": {
+        "container": "P4G.exe",
+        "source_build": 10836033,
+        "section": ".xpdata",
+        "rva": "0xb2c504",
+        "raw_offset": 11709700,
+        "size": 4,
+        "sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
+        "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+        "mapping_proven": true
+      },
+      "structural_correspondence": "Old4a7830 updates two normalized shake amplitudes using half-amplitude plus half-amplitude*RNG, threshold-dependent inward/random movement, per-axis clamp, camera up-vector plus vertical displacement and a mutable final envelope multiplier. Old4a7c00 computes that multiplier from duration/fade-in/fade-out and publishes amplitude*10 and horizontal4/10. Actual Native35d9c0 preserves the two typed stochastic axis operations and final camera translation, with native1->FF->0 pending/reset protocol; Native35def0 publishes the actual fade and amplitudes, then advances native float elapsed time by277bb0()*0.5. Actual Steam55b3b0..55b66b independently implements that recurrence/reset/camera operation; its actual envelope writer55b8c0 is called by parts-kind21 update55b9f0. Frozen complete parts dispatch independently seals kind21 callbacks and real lifecycle. The selected row is mutable persistent state, not a read-only one. Steam writer55b94c stores the computed fade to B2C504 and actual frame55b5bb reads that same object; its file initializer is IEEE7541.0. Native35df90 stores its computed fade into86f964, and the35d9c0 frame uses that same mutable multiplier in all XYZ output coordinates. Its initial1.0 is independently sealed Native data. Therefore both default and every subsequent write/read are Golden-bound, not cosmetic retention of an old default.",
+      "required_seams": [
+        "shake-envelope:initialize actual Golden persistent multiplier once to1.0, route every old7641fc/4a7c00 writer and4a7830 reader plus native/inlined aliases through same mutable source; never reset it on read or treat it as immutable",
+        "shake-envelope:bind complete native kind21 record/callback lifecycle, float elapsed/dt*.5 fade computation, amplitude10-and4/10 relationship, stochastic displacement, camera transform and1/FF/0 neutral-restoration protocol; no old PS2 shake backend"
+      ],
+      "switch": {
+        "container": "Switch 1.2 mapped NSO",
+        "address": "0x710086f964",
+        "size": 4,
+        "sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
+        "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+      },
+      "steam_writer": {
+        "container": "P4G.exe",
+        "source_build": 10836033,
+        "section": ".shared",
+        "rva": "0x55b8c0",
+        "raw_offset": 5615296,
+        "size": 213,
+        "sha256": "3e325d212b06c7403b7ca10b69f9a857d79109da63dda85a71c07d824a9e84fa",
+        "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+        "mapping_proven": true
+      },
+      "steam_frame": {
+        "container": "P4G.exe",
+        "source_build": 10836033,
+        "section": ".shared",
+        "rva": "0x55b3b0",
+        "raw_offset": 5614000,
+        "size": 699,
+        "sha256": "c604e12087254e0284e619f2889327762a7a9b1d7c6b1c79475ef873a6c64fa4",
+        "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+        "mapping_proven": true
+      },
+      "native_writer": {
+        "container": "Switch 1.2 mapped NSO",
+        "address": "0x710035def0",
+        "size": 208,
+        "sha256": "3b4b326bc94bd471344fe11ff3724e860efcdc443f4f8b9f730ede3c4eae7c0e",
+        "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+      },
+      "native_frame": {
+        "container": "Switch 1.2 mapped NSO",
+        "address": "0x710035d9c0",
+        "size": 576,
+        "sha256": "52e00c779d9141a3aaad49235615a4626b637fbfdbc8597b30e10a76d910d56c",
+        "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+      },
+      "mutable": true
+    },
+    {
+      "address": "0x00764200",
+      "size": 4,
+      "decision": "PROVEN-code",
+      "runtime_status": "pending-seam",
+      "ps2": {
+        "sha256": "8e215ece122cf70ebe3556a0318fa6c395d1766375c3edc080967e4a09592401",
+        "readers": [
+          {
+            "function": "0x4a7830",
+            "name": "mdlEffectUpdateShakeFrame",
+            "file": "src/Graphics/Model/mdlEffect_inferred_004a77b0.c"
+          }
+        ]
+      },
+      "source": {
+        "kind": "authored-Golden-code-constant",
+        "logical_u32": "0x3f19999a",
+        "logical_f32": 0.6000000238418579,
+        "steam_immediate_pair": {
+          "container": "P4G.exe",
+          "source_build": 10836033,
+          "section": ".shared",
+          "rva": "0x55b3cc",
+          "raw_offset": 5614028,
+          "size": 22,
+          "sha256": "c7991d3eec87f11e91570c7b666f85683e41c0673cfcc32ceaaf969ce624a78b",
+          "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+          "mapping_proven": true
+        },
+        "selected_definition_pc": "0x55b3cc",
+        "native_recurrence": {
+          "container": "Switch 1.2 mapped NSO",
+          "address": "0x710035d9c0",
+          "size": 576,
+          "sha256": "52e00c779d9141a3aaad49235615a4626b637fbfdbc8597b30e10a76d910d56c",
+          "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+        }
+      },
+      "structural_correspondence": "Old4a7830 updates two normalized shake amplitudes using half-amplitude plus half-amplitude*RNG, threshold-dependent inward/random movement, per-axis clamp, camera up-vector plus vertical displacement and a mutable final envelope multiplier. Old4a7c00 computes that multiplier from duration/fade-in/fade-out and publishes amplitude*10 and horizontal4/10. Actual Native35d9c0 preserves the two typed stochastic axis operations and final camera translation, with native1->FF->0 pending/reset protocol; Native35def0 publishes the actual fade and amplitudes, then advances native float elapsed time by277bb0()*0.5. Actual Steam55b3b0..55b66b independently implements that recurrence/reset/camera operation; its actual envelope writer55b8c0 is called by parts-kind21 update55b9f0. Frozen complete parts dispatch independently seals kind21 callbacks and real lifecycle. Actual Steam55b3cc and55b3d7 explicitly store immediate3f19999a into two separate threshold locals at rsp+B8/rsp+BC. Those code-authored thresholds feed the corresponding two-axis threshold tests; actual Native35d9c0 independently tests abs(displacement) against amplitude*0.6 in each axis before choosing the inward/random branch. These are authored Golden0.6 values, not two arbitrary shared float-pool occurrences. Steam968b20 is a sign-mask negative-zero constant in the same frame, not the threshold, and is rejected.",
+      "required_seams": [
+        "shake-threshold:author exact two Golden0.6 thresholds3f19999a for their actual horizontal/vertical roles and branch/operator order, including clamp/nonfinite behavior; never read NSO at runtime",
+        "shake-threshold:replace all old4a7830 and computed aliases with complete native two-axis recurrence/RNG-call order, envelope mutable state, current camera geometry and neutral-restoration lifecycle; do not combine Golden values with old PS2 frame timing"
+      ],
+      "axis": "horizontal"
+    },
+    {
+      "address": "0x00764204",
+      "size": 4,
+      "decision": "PROVEN-code",
+      "runtime_status": "pending-seam",
+      "ps2": {
+        "sha256": "8e215ece122cf70ebe3556a0318fa6c395d1766375c3edc080967e4a09592401",
+        "readers": [
+          {
+            "function": "0x4a7830",
+            "name": "mdlEffectUpdateShakeFrame",
+            "file": "src/Graphics/Model/mdlEffect_inferred_004a77b0.c"
+          }
+        ]
+      },
+      "source": {
+        "kind": "authored-Golden-code-constant",
+        "logical_u32": "0x3f19999a",
+        "logical_f32": 0.6000000238418579,
+        "steam_immediate_pair": {
+          "container": "P4G.exe",
+          "source_build": 10836033,
+          "section": ".shared",
+          "rva": "0x55b3cc",
+          "raw_offset": 5614028,
+          "size": 22,
+          "sha256": "c7991d3eec87f11e91570c7b666f85683e41c0673cfcc32ceaaf969ce624a78b",
+          "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+          "mapping_proven": true
+        },
+        "selected_definition_pc": "0x55b3d7",
+        "native_recurrence": {
+          "container": "Switch 1.2 mapped NSO",
+          "address": "0x710035d9c0",
+          "size": 576,
+          "sha256": "52e00c779d9141a3aaad49235615a4626b637fbfdbc8597b30e10a76d910d56c",
+          "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+        }
+      },
+      "structural_correspondence": "Old4a7830 updates two normalized shake amplitudes using half-amplitude plus half-amplitude*RNG, threshold-dependent inward/random movement, per-axis clamp, camera up-vector plus vertical displacement and a mutable final envelope multiplier. Old4a7c00 computes that multiplier from duration/fade-in/fade-out and publishes amplitude*10 and horizontal4/10. Actual Native35d9c0 preserves the two typed stochastic axis operations and final camera translation, with native1->FF->0 pending/reset protocol; Native35def0 publishes the actual fade and amplitudes, then advances native float elapsed time by277bb0()*0.5. Actual Steam55b3b0..55b66b independently implements that recurrence/reset/camera operation; its actual envelope writer55b8c0 is called by parts-kind21 update55b9f0. Frozen complete parts dispatch independently seals kind21 callbacks and real lifecycle. Actual Steam55b3cc and55b3d7 explicitly store immediate3f19999a into two separate threshold locals at rsp+B8/rsp+BC. Those code-authored thresholds feed the corresponding two-axis threshold tests; actual Native35d9c0 independently tests abs(displacement) against amplitude*0.6 in each axis before choosing the inward/random branch. These are authored Golden0.6 values, not two arbitrary shared float-pool occurrences. Steam968b20 is a sign-mask negative-zero constant in the same frame, not the threshold, and is rejected.",
+      "required_seams": [
+        "shake-threshold:author exact two Golden0.6 thresholds3f19999a for their actual horizontal/vertical roles and branch/operator order, including clamp/nonfinite behavior; never read NSO at runtime",
+        "shake-threshold:replace all old4a7830 and computed aliases with complete native two-axis recurrence/RNG-call order, envelope mutable state, current camera geometry and neutral-restoration lifecycle; do not combine Golden values with old PS2 frame timing"
+      ],
+      "axis": "vertical"
+    }
+  ]
+}

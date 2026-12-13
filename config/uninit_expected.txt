@@ -1,0 +1,12 @@
+# Reads of uninitialised locals and missing return values that tools/uninit_guard.py accepts (cmake p4_ub_guard fails the build on any other).
+# Format: unit<TAB>variable<TAB>warning<TAB>sites<TAB>reason (variable is - for -Wreturn-type). A read of an uninitialised local is fixed with a
+# `[host UB]` row in config/mirror_fixes.txt (or in the override), not listed here; list a site only when it is proven harmless and say why.
+# `tools/uninit_guard.py --units-dir <gen>/obj64/units --gen <gen> --expected /dev/null --list` prints the current sites as rows to review.
+src/Battle/btlBoss.c	-	-Wreturn-type	1	btlBossLoadPakInit is a packet init callback (btlBoss.c:457); the packet dispatcher never tests an init result
+src/Battle/btlUnit_functions.c	-	-Wreturn-type	2	btlUnitHoldPendingLookAtDeactivate / btlUnitReleasePendingLookAtDeactivate are the packet init and destroy callbacks of the look-at deactivate packet; only an update callback result is tested (btlUnit_inferred_00193840.c:720, and btlUnitLookAtDeactivatePacketUpdate does return 1)
+src/Event/evtMain.c	-	-Wreturn-type	1	evtDispatchNode: both callers (evtMain.c:2538, 2546) discard the result
+src/Main/sequence.c	-	-Wreturn-type	1	sequenceCreate: its only caller (kwln_inferred_00100e30.c:309) discards the result
+src/cri/re4/sfd_aoap.c	-	-Wreturn-type	2	SFD_SetOutVol / SFD_SetOutPan end after the pointer-call without return when SFSET_GetCond is 0; their only callers (mwsfdrna.c:24, 36) discard the result
+src/cri/re4/sfd_mem.c	-	-Wreturn-type	2	SFMEM_AddRead / SFMEM_GetRead (stream-memory vtable slots) call SFLIB_SetErr and fall off the end; Sofdec memory streams are not used by the port (movies decode through FFmpeg), so no caller exists to read the result
+src/evtMisc.c	-	-Wreturn-type	2	evtCreateBlurFilterTask / evtCreateBlurFilterTaskSet fall off the end of the switch on the blur type only for a type the script op never passes (evtMain.c:2015-2030 call them with types 1, 2 and 1, 2, 3, 5)
+src/itfMesManager.c	-	-Wreturn-type	1	itfMesListSetColor has a bare `return;` in a non-void function: clang 23 reports it as -Wreturn-mismatch (the mirror build turns that off), the NDK clang as -Wreturn-type; its only caller (itfMesManager_inferred_0027a400.c:82) discards the result

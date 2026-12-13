@@ -1,0 +1,2661 @@
+{
+  "proof_id": "L1-C5-localized-battle-caption-fields-20261114",
+  "owner": "GoldenRE-L1-c5",
+  "decision": "PROVEN",
+  "runtime_status": "pending-seam",
+  "scope": {
+    "objects": 2,
+    "bytes": 32,
+    "addresses": [
+      "0x00626520",
+      "0x00626530"
+    ],
+    "not_admitted": "The rest of the caption table, selector event meanings and every other L1 row remain independently owned/qualified. This is not a proof of a global old-to-new ordinal bijection."
+  },
+  "images": {
+    "steam": {
+      "build": 10836033,
+      "sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+      "code_section_policy": "Only ordinary .shared code; no .arch decoding."
+    },
+    "switch": {
+      "version": "1.2",
+      "mapped_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637",
+      "usage": "Static independent reader and relocated-pointer evidence only; never read the NSO at runtime."
+    },
+    "ps2": {
+      "elf_sha256": "f90675b8a38138ddb5dc5cdf641550f41800fcb86bb499c586073e964fb41836",
+      "decomp_pin": "18016afe6"
+    }
+  },
+  "ps2": {
+    "source_refs": [
+      "src/Battle/btlEffect.c:688-701",
+      "src/Battle/btlEffect_inferred_00202180.c:88-125",
+      "include/btl_ui_task_internal.h:110-116"
+    ],
+    "constructor": {
+      "address": "0x002022e0",
+      "packet_type": "0x507",
+      "work_bytes": 12,
+      "fields": {
+        "unit_pointer": 0,
+        "selector_u16": 4,
+        "elapsed_u32": 8
+      },
+      "initial_elapsed": 0,
+      "callback": "0x00202180"
+    },
+    "pointer_table": {
+      "address": "0x0062656c",
+      "size": 64,
+      "entries": 16,
+      "sha256": "80c4bb636cf9eac83be77dd47d93edc37d01bed62c32d4740ae5d5813fbf94c8",
+      "hex": "00000000283676003036760038367600403676001065620048367600503676002065620058367600306562002065620048367600406562005065620060656200",
+      "pointers": [
+        "0x0",
+        "0x763628",
+        "0x763630",
+        "0x763638",
+        "0x763640",
+        "0x626510",
+        "0x763648",
+        "0x763650",
+        "0x626520",
+        "0x763658",
+        "0x626530",
+        "0x626520",
+        "0x763648",
+        "0x626540",
+        "0x626550",
+        "0x626560"
+      ],
+      "next_four_bytes_alignment": "00000000",
+      "next_object": "0x006265b0"
+    },
+    "consumer": "On elapsed==0 selector0 returns1; otherwise loads table[selector] and starts the actual battle UI caption. Selector7 with real unit.flags3&0x4000 and datCalcUnitClass(unit.datUnit)==4 uses16ticks, other states32ticks; mark-started, increment elapsed, finish at duration. Old Stand By aliases8/11; Analysis selector10."
+  },
+  "golden": {
+    "steam_pointer_table": "0x90b310",
+    "switch_pointer_table": "0x7100733d98",
+    "locale_slots": 9,
+    "nonnull_selectors": 17,
+    "selector_policy": "Actual native one-based selector; selected locale root is indexed by selector*8-8. Selector0 completes before dereference. Do not reuse old fifteen-nonnull-entry ordinals or invent meanings for newly inserted selectors. Stand By has aliases8/9/13 and Analyze has aliases11/12 in every actual locale; alias identity is checked independently in all nine tables.",
+    "locale_policy": "Steam mutable locale at RVA0xfd01e4; NSO same actual language producer through GOT880540. Valid positional slots0..8; this reader has no fallback guard. Only slot1 is identified as English, other locale names are not inferred.",
+    "constructor": {
+      "address": "0x71000845c0",
+      "packet_allocator": "0x710005add0",
+      "packet_type": "0x507",
+      "work_bytes": 16,
+      "callback": "0x7100084610",
+      "packet_callback_offset": "0xb0",
+      "packet_work_pointer_offset": "0xc8",
+      "fields": {
+        "unit_pointer": 0,
+        "selector_u16": 8,
+        "elapsed_f32": 12
+      },
+      "initial_elapsed": 0,
+      "producer": "Real unit pointer and native selector arguments are copied into the actual packet-owned work; elapsed is initialized0."
+    },
+    "consumer_correspondence": [
+      "The same packet type0x507, actual unit/selector/initial elapsed producer and installed callback distinguish this bank from neighbouring battle-panel MSG1/name tables.",
+      "Both native readers use selector7 plus the same actual unit.flags&0x4000 and data-unit class4 predicate, first-frame selector0 early completion, actual battle UI task, duration16/32 and mark-started operation.",
+      "The actual ordinary Steam reader loads nine-pointer table90b310 with mutable localeFD01E4, then qword[root+selector*8-8], and stores the resulting text pointer into the actual UI work+5588. No numeric pointer candidate or free-standing string search selects the bank.",
+      "NSO84610 independently uses locale table733d98, identical biased indexed qword load, actual UI-task functions9abb0/9aca0/9add0, and real clock277bb0*0.5. Steam uses actual clockB2B310*0.5. Native elapsed is float at+C, not the old integer tick counter.",
+      "The complete seventeen-entry ordered context includes Attack/Skill/Item/Tactics/Change Personas/Escape/Guard, inserted Stand By alias, Summon, inserted Analyze alias, Stand By/Escape/All-Out Attack/Help Recover/Wake-Up Hit. Analysis is actually Analyze in Steam English; no old spelling is retained. Bytes/equality are seals, not the correspondence proof."
+    ],
+    "steam_ui_state": {
+      "battle_state_pointer_rva": "0xec08f0",
+      "battle_ui_task_offset": "0x14e8",
+      "task_work_pointer_offset": "0x48",
+      "caption_pointer_offset": "0x5588",
+      "countdown_offset": "0x5560",
+      "flags_offset": "0x556c",
+      "started_flag": 8,
+      "clock_rva": "0xb2b310",
+      "clock_factor_rva": "0x964c38",
+      "clock_factor": 0.5
+    },
+    "all_locale_tables": [
+      {
+        "locale": 0,
+        "table_rva": "0xa42710",
+        "table_size": 136,
+        "table_sha256": "4a264c9a0ed15c616c72e217b7a9d9125639aaef24990e28ee85bba5ada1e8de",
+        "rows": [
+          {
+            "selector": 1,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918ba0",
+            "raw_offset": 9533344,
+            "size": 9,
+            "sha256": "7c609d959fffdaf8d9840c66161d3150359adb1bfec54d62e1c717c20d283cbe",
+            "hex": "81b381d081d481c000",
+            "nso_address": "0x7100606ca4",
+            "nso_equal": true
+          },
+          {
+            "selector": 2,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918bac",
+            "raw_offset": 9533356,
+            "size": 7,
+            "sha256": "4670f9d7dcb0134da011b0553bbc7f6d14ec3db077c5b5d8c81dc9a74da93246",
+            "hex": "81ca81be81fc00",
+            "nso_address": "0x7100621fba",
+            "nso_equal": true
+          },
+          {
+            "selector": 3,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918bb8",
+            "raw_offset": 9533368,
+            "size": 9,
+            "sha256": "37030ba642add4fd379b1611eb52a37417abe7d6ec615d052fcf2fbbb0612460",
+            "hex": "81b381b581d781f100",
+            "nso_address": "0x71005fedbb",
+            "nso_equal": true
+          },
+          {
+            "selector": 4,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918bc4",
+            "raw_offset": 9533380,
+            "size": 5,
+            "sha256": "ee6b412ab8aeff78f2c0fd824fbffb06b892fa06e70bf11fde49d4256c1fa676",
+            "hex": "8bbf8ff400",
+            "nso_address": "0x71005e37ef",
+            "nso_equal": true
+          },
+          {
+            "selector": 5,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918bd0",
+            "raw_offset": 9533392,
+            "size": 17,
+            "sha256": "b12ec117107df979618e568a0c8f01c6d2a7c49a472e275ec68cf435df70950b",
+            "hex": "81eb81fc81ce81db81d281b8828481c900",
+            "nso_address": "0x710062476e",
+            "nso_equal": true
+          },
+          {
+            "selector": 6,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918be4",
+            "raw_offset": 9533412,
+            "size": 5,
+            "sha256": "4c2ffffe3e1cdcb3e72a0dd6e070fce2273f44c876328c8e468aacbbb97f2c44",
+            "hex": "93e190d900",
+            "nso_address": "0x71005f6846",
+            "nso_equal": true
+          },
+          {
+            "selector": 7,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918bec",
+            "raw_offset": 9533420,
+            "size": 5,
+            "sha256": "b081a5f3e802aa82171209189c300cef3fef1913af4aaf321689c205b0b46b8a",
+            "hex": "97d889fb00",
+            "nso_address": "0x7100621fc1",
+            "nso_equal": true
+          },
+          {
+            "selector": 8,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918bf4",
+            "raw_offset": 9533428,
+            "size": 5,
+            "sha256": "f2b38ffeebee020e98d1a2c590f9fa061c7d7a700ae4e4bcc7040497bf41e3d0",
+            "hex": "9195879c00",
+            "nso_address": "0x71005e93bc",
+            "nso_equal": true
+          },
+          {
+            "selector": 9,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918bf4",
+            "raw_offset": 9533428,
+            "size": 5,
+            "sha256": "f2b38ffeebee020e98d1a2c590f9fa061c7d7a700ae4e4bcc7040497bf41e3d0",
+            "hex": "9195879c00",
+            "nso_address": "0x71005e93bc",
+            "nso_equal": true
+          },
+          {
+            "selector": 10,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918bfc",
+            "raw_offset": 9533436,
+            "size": 5,
+            "sha256": "c63f610198ca915cfe6063f8b1ce12cdd66114f02731b47e99cce8f00b526eb6",
+            "hex": "8ded86f100",
+            "nso_address": "0x710061eda7",
+            "nso_equal": true
+          },
+          {
+            "selector": 11,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918c08",
+            "raw_offset": 9533448,
+            "size": 11,
+            "sha256": "9062c58a18551703345062d9752edc50aa99f8f5583f1c2686858ee2a8f79247",
+            "hex": "81b381db81fa81b581cb00",
+            "nso_address": "0x7100627246",
+            "nso_equal": true
+          },
+          {
+            "selector": 12,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918c08",
+            "raw_offset": 9533448,
+            "size": 11,
+            "sha256": "9062c58a18551703345062d9752edc50aa99f8f5583f1c2686858ee2a8f79247",
+            "hex": "81b381db81fa81b581cb00",
+            "nso_address": "0x7100627246",
+            "nso_equal": true
+          },
+          {
+            "selector": 13,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918bf4",
+            "raw_offset": 9533428,
+            "size": 5,
+            "sha256": "f2b38ffeebee020e98d1a2c590f9fa061c7d7a700ae4e4bcc7040497bf41e3d0",
+            "hex": "9195879c00",
+            "nso_address": "0x71005e93bc",
+            "nso_equal": true
+          },
+          {
+            "selector": 14,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918be4",
+            "raw_offset": 9533412,
+            "size": 5,
+            "sha256": "4c2ffffe3e1cdcb3e72a0dd6e070fce2273f44c876328c8e468aacbbb97f2c44",
+            "hex": "93e190d900",
+            "nso_address": "0x71005f6846",
+            "nso_equal": true
+          },
+          {
+            "selector": 15,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918c18",
+            "raw_offset": 9533464,
+            "size": 9,
+            "sha256": "4e9f66749c571b34c66b27a529ca7a5b99234829cb1ec0843f30bc35b18b6d52",
+            "hex": "81fa81d481c881f600",
+            "nso_address": "0x71005d2dc5",
+            "nso_equal": true
+          },
+          {
+            "selector": 16,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918c28",
+            "raw_offset": 9533480,
+            "size": 11,
+            "sha256": "d7218d518885d6ce86039ac39c2be8c5950f16c2f270c44760072d0a1793e338",
+            "hex": "8de080ef87aa80f180f500",
+            "nso_address": "0x710062477f",
+            "nso_equal": true
+          },
+          {
+            "selector": 17,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918c38",
+            "raw_offset": 9533496,
+            "size": 13,
+            "sha256": "c49a08d68b79ec694d6212185bcc2cc2c3e6c1260a34173c468af7e7fc0513e5",
+            "hex": "98c9868f819f818c849195a400",
+            "nso_address": "0x71005d2dce",
+            "nso_equal": true
+          }
+        ]
+      },
+      {
+        "locale": 1,
+        "table_rva": "0xa44660",
+        "table_size": 136,
+        "table_sha256": "541a6b0177ce15c55c9fe3feeaa02e81047957d98e09aa935e86cd2b101378ca",
+        "rows": [
+          {
+            "selector": 1,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918c48",
+            "raw_offset": 9533512,
+            "size": 7,
+            "sha256": "f6dea0cff1ff0fced804970998e07cd640f48b3f5e419eb060abe67ccf9bfc73",
+            "hex": "41747461636b00",
+            "nso_address": "0x71005ebb60",
+            "nso_equal": true
+          },
+          {
+            "selector": 2,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918c50",
+            "raw_offset": 9533520,
+            "size": 6,
+            "sha256": "310a13cb51c0ba189a8e3069eec1eebf3848688e7549081c593547e530937934",
+            "hex": "536b696c6c00",
+            "nso_address": "0x71005ee586",
+            "nso_equal": true
+          },
+          {
+            "selector": 3,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918c58",
+            "raw_offset": 9533528,
+            "size": 5,
+            "sha256": "66166391faefe92860f6f53629810d4de0a8893d590f5c45c249365149e86b46",
+            "hex": "4974656d00",
+            "nso_address": "0x7100618f31",
+            "nso_equal": true
+          },
+          {
+            "selector": 4,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918c60",
+            "raw_offset": 9533536,
+            "size": 8,
+            "sha256": "8ed3d7f6475e1ee0e2b137b2c078450e4d194f98dc7dda66b7a39e373f9b4164",
+            "hex": "5461637469637300",
+            "nso_address": "0x7100621fc6",
+            "nso_equal": true
+          },
+          {
+            "selector": 5,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918c68",
+            "raw_offset": 9533544,
+            "size": 16,
+            "sha256": "d4391c53b3b2b2116d8de2451c7e3a5cc8262001790e58cadfa4caaae1502a48",
+            "hex": "4368616e676520506572736f6e617300",
+            "nso_address": "0x71005f684b",
+            "nso_equal": true
+          },
+          {
+            "selector": 6,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918c78",
+            "raw_offset": 9533560,
+            "size": 7,
+            "sha256": "3b838a4e035a1d29805bcfe8935b290338ea0bac285aa5bb48484a17ded867f6",
+            "hex": "45736361706500",
+            "nso_address": "0x71005ee58c",
+            "nso_equal": true
+          },
+          {
+            "selector": 7,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918c80",
+            "raw_offset": 9533568,
+            "size": 6,
+            "sha256": "e30479c3e5d879590815241cc80ebfff14594af64d3eb25e94de6a4f650e9c7f",
+            "hex": "477561726400",
+            "nso_address": "0x71005fbb74",
+            "nso_equal": true
+          },
+          {
+            "selector": 8,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918c88",
+            "raw_offset": 9533576,
+            "size": 9,
+            "sha256": "8180cf6fb13d14b8018fba11e10b872699cec4ce421d5405141b3a86ee01daa6",
+            "hex": "5374616e6420427900",
+            "nso_address": "0x7100627251",
+            "nso_equal": true
+          },
+          {
+            "selector": 9,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918c88",
+            "raw_offset": 9533576,
+            "size": 9,
+            "sha256": "8180cf6fb13d14b8018fba11e10b872699cec4ce421d5405141b3a86ee01daa6",
+            "hex": "5374616e6420427900",
+            "nso_address": "0x7100627251",
+            "nso_equal": true
+          },
+          {
+            "selector": 10,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918c94",
+            "raw_offset": 9533588,
+            "size": 7,
+            "sha256": "33ac744210fb4149037763e957303b1805e2a9ace84363f7968b098c03f793b6",
+            "hex": "53756d6d6f6e00",
+            "nso_address": "0x7100621fce",
+            "nso_equal": true
+          },
+          {
+            "selector": 11,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918ca0",
+            "raw_offset": 9533600,
+            "size": 8,
+            "sha256": "2f520c23ee6b1532b3fc1960859a8e6bdbdb5cbe09085aa1213c83ee5b3d912e",
+            "hex": "416e616c797a6500",
+            "nso_address": "0x7100610e94",
+            "nso_equal": true
+          },
+          {
+            "selector": 12,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918ca0",
+            "raw_offset": 9533600,
+            "size": 8,
+            "sha256": "2f520c23ee6b1532b3fc1960859a8e6bdbdb5cbe09085aa1213c83ee5b3d912e",
+            "hex": "416e616c797a6500",
+            "nso_address": "0x7100610e94",
+            "nso_equal": true
+          },
+          {
+            "selector": 13,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918c88",
+            "raw_offset": 9533576,
+            "size": 9,
+            "sha256": "8180cf6fb13d14b8018fba11e10b872699cec4ce421d5405141b3a86ee01daa6",
+            "hex": "5374616e6420427900",
+            "nso_address": "0x7100627251",
+            "nso_equal": true
+          },
+          {
+            "selector": 14,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918c78",
+            "raw_offset": 9533560,
+            "size": 7,
+            "sha256": "3b838a4e035a1d29805bcfe8935b290338ea0bac285aa5bb48484a17ded867f6",
+            "hex": "45736361706500",
+            "nso_address": "0x71005ee58c",
+            "nso_equal": true
+          },
+          {
+            "selector": 15,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918ca8",
+            "raw_offset": 9533608,
+            "size": 15,
+            "sha256": "a64552a91c75c1a3303d009bac936e95eadf3dc4ec7753dd125e183ab7e32c8f",
+            "hex": "416c6c2d4f75742041747461636b00",
+            "nso_address": "0x7100610e9c",
+            "nso_equal": true
+          },
+          {
+            "selector": 16,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918cb8",
+            "raw_offset": 9533624,
+            "size": 13,
+            "sha256": "0c86c9b65d02f979226a022ad05db94e5f17b08d883fe2f6fb2764fab3b07773",
+            "hex": "48656c70205265636f76657200",
+            "nso_address": "0x7100601384",
+            "nso_equal": true
+          },
+          {
+            "selector": 17,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918cc8",
+            "raw_offset": 9533640,
+            "size": 12,
+            "sha256": "6c71d999994fa26fff4231f4511c65eb3e0d5b3b507e80d63aed4e6d834a4b61",
+            "hex": "57616b652d55702048697400",
+            "nso_address": "0x710061634c",
+            "nso_equal": true
+          }
+        ]
+      },
+      {
+        "locale": 2,
+        "table_rva": "0xa382c0",
+        "table_size": 136,
+        "table_sha256": "ee3d2292176f490ef18b051bd7bfe335c0c6d81d215424cdd2ccfb1e6ce07a1c",
+        "rows": [
+          {
+            "selector": 1,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918cd4",
+            "raw_offset": 9533652,
+            "size": 5,
+            "sha256": "8d8afbbf66515b5428b12410b47504833f4914107c2ffdb46e2f421b9d2e5890",
+            "hex": "83db83c000",
+            "nso_address": "0x71005e0c3e",
+            "nso_equal": true
+          },
+          {
+            "selector": 2,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918cdc",
+            "raw_offset": 9533660,
+            "size": 5,
+            "sha256": "f8fabab02a0cae969a0cac891be074e2f25e4ed2362dbe7acb7cacd84da1527f",
+            "hex": "8ce392cc00",
+            "nso_address": "0x710062478a",
+            "nso_equal": true
+          },
+          {
+            "selector": 3,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918ce4",
+            "raw_offset": 9533668,
+            "size": 7,
+            "sha256": "8092ee656246b2967c6bb1fcc3bc0634bf9aa4a230d55232949b237454de94e9",
+            "hex": "8dcd8f8f92f400",
+            "nso_address": "0x7100613944",
+            "nso_equal": true
+          },
+          {
+            "selector": 4,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918cec",
+            "raw_offset": 9533676,
+            "size": 5,
+            "sha256": "123dae2ede2ace433994d74ff799a2bd0e13408519214301db4f65aa0990f150",
+            "hex": "8f9e8fbf00",
+            "nso_address": "0x710060be1f",
+            "nso_equal": true
+          },
+          {
+            "selector": 5,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918cf8",
+            "raw_offset": 9533688,
+            "size": 14,
+            "sha256": "1a10eae3dadc5c8230b3e875f411c332a0f6c3edffe6e6db7089788db753d553",
+            "hex": "93db88f68c9d85a72083f4919900",
+            "nso_address": "0x71005fedc4",
+            "nso_equal": true
+          },
+          {
+            "selector": 6,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918d08",
+            "raw_offset": 9533704,
+            "size": 5,
+            "sha256": "252714e55dfe4a98eab70d7f1f01257df90bcf1491665928e91affec488bd3e0",
+            "hex": "86ee8ff700",
+            "nso_address": "0x7100610eab",
+            "nso_equal": true
+          },
+          {
+            "selector": 7,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918d10",
+            "raw_offset": 9533712,
+            "size": 5,
+            "sha256": "02cfa706a6c60f7fa5cbaaf4623a2b330dd32f2e4dd7d0fb9b19671bd0ecad93",
+            "hex": "8a978df500",
+            "nso_address": "0x7100609806",
+            "nso_equal": true
+          },
+          {
+            "selector": 8,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918d18",
+            "raw_offset": 9533720,
+            "size": 5,
+            "sha256": "fdefc36fb185cc7856696e3ad293fa1b4fb5a66244bcd11da8fc57bcb28e13c9",
+            "hex": "86c684a300",
+            "nso_address": "0x71005f15e3",
+            "nso_equal": true
+          },
+          {
+            "selector": 9,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918d18",
+            "raw_offset": 9533720,
+            "size": 5,
+            "sha256": "fdefc36fb185cc7856696e3ad293fa1b4fb5a66244bcd11da8fc57bcb28e13c9",
+            "hex": "86c684a300",
+            "nso_address": "0x71005f15e3",
+            "nso_equal": true
+          },
+          {
+            "selector": 10,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918d20",
+            "raw_offset": 9533728,
+            "size": 5,
+            "sha256": "2f8460e7565713581c38bd0c2742e9a3dfba4eac866eb389fd08c022b640c4b7",
+            "hex": "8c9d94e200",
+            "nso_address": "0x710060407c",
+            "nso_equal": true
+          },
+          {
+            "selector": 11,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918d28",
+            "raw_offset": 9533736,
+            "size": 11,
+            "sha256": "8734e99bcab684b0a872c5cb9f2cb6203a67925914dc99115f79c0aa445d9eef",
+            "hex": "8ddd85cb888a8f8f908f00",
+            "nso_address": "0x71005e6395",
+            "nso_equal": true
+          },
+          {
+            "selector": 12,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918d28",
+            "raw_offset": 9533736,
+            "size": 11,
+            "sha256": "8734e99bcab684b0a872c5cb9f2cb6203a67925914dc99115f79c0aa445d9eef",
+            "hex": "8ddd85cb888a8f8f908f00",
+            "nso_address": "0x71005e6395",
+            "nso_equal": true
+          },
+          {
+            "selector": 13,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918d18",
+            "raw_offset": 9533720,
+            "size": 5,
+            "sha256": "fdefc36fb185cc7856696e3ad293fa1b4fb5a66244bcd11da8fc57bcb28e13c9",
+            "hex": "86c684a300",
+            "nso_address": "0x71005f15e3",
+            "nso_equal": true
+          },
+          {
+            "selector": 14,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918d08",
+            "raw_offset": 9533704,
+            "size": 5,
+            "sha256": "252714e55dfe4a98eab70d7f1f01257df90bcf1491665928e91affec488bd3e0",
+            "hex": "86ee8ff700",
+            "nso_address": "0x7100610eab",
+            "nso_equal": true
+          },
+          {
+            "selector": 15,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918d34",
+            "raw_offset": 9533748,
+            "size": 5,
+            "sha256": "3b1f9dac11d27821db8a2bef63519f576808113707c1d3368a096af29cc0caf7",
+            "hex": "88a48cec00",
+            "nso_address": "0x71005f15e8",
+            "nso_equal": true
+          },
+          {
+            "selector": 16,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918d3c",
+            "raw_offset": 9533756,
+            "size": 5,
+            "sha256": "ef77cf251515bfedb051c891c3cb453b89d023b49e99b39c2ace5e4ef20b90a8",
+            "hex": "8add91bd00",
+            "nso_address": "0x710062725a",
+            "nso_equal": true
+          },
+          {
+            "selector": 17,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918d48",
+            "raw_offset": 9533768,
+            "size": 18,
+            "sha256": "1bca40f15ae424290940e6670d18d9b27f4238bca3ef34d4cbdcf109edb85a59",
+            "hex": "8fc58cee8f8f20879e869d2094a6208a9700",
+            "nso_address": "0x71005d89fe",
+            "nso_equal": true
+          }
+        ]
+      },
+      {
+        "locale": 3,
+        "table_rva": "0xa38370",
+        "table_size": 136,
+        "table_sha256": "c944d85d21d05b344f34436296cfa6c4930b0401fe026a54b573a6ad2b1d7690",
+        "rows": [
+          {
+            "selector": 1,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918d5c",
+            "raw_offset": 9533788,
+            "size": 5,
+            "sha256": "ee29f8574cc5d093ba8095756baee64303aceee2af5410c9ca3ac63821496bb1",
+            "hex": "89e8a88800",
+            "nso_address": "0x71005dae58",
+            "nso_equal": true
+          },
+          {
+            "selector": 2,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918d64",
+            "raw_offset": 9533796,
+            "size": 5,
+            "sha256": "8072c601afa64a1906e0b17a846d3a46d2d034df7a53ac6c7a4ca0245d9c2cd5",
+            "hex": "89d693c000",
+            "nso_address": "0x71005f685b",
+            "nso_equal": true
+          },
+          {
+            "selector": 3,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918d6c",
+            "raw_offset": 9533804,
+            "size": 5,
+            "sha256": "63e0edf67f2ac622733c8d049a7c51c15197e3118092b2c7c89b0c5438796c4c",
+            "hex": "9ee88af800",
+            "nso_address": "0x7100616358",
+            "nso_equal": true
+          },
+          {
+            "selector": 4,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918d74",
+            "raw_offset": 9533812,
+            "size": 5,
+            "sha256": "4a133cefe3150948d35b02048e6778bd030111c06447ca818effb3e195577d47",
+            "hex": "88daa5e700",
+            "nso_address": "0x7100610eb0",
+            "nso_equal": true
+          },
+          {
+            "selector": 5,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918d80",
+            "raw_offset": 9533824,
+            "size": 13,
+            "sha256": "e9453074c4ceb02a00f5d065dbb67be7fb273d25de6dc09a14564e3bf4cd2a46",
+            "hex": "89eb999c858b92a990d78af800",
+            "nso_address": "0x7100604081",
+            "nso_equal": true
+          },
+          {
+            "selector": 6,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918d90",
+            "raw_offset": 9533840,
+            "size": 5,
+            "sha256": "75ddf976ec45921b2f95794ecd7e609861643e53cc61ea56346ae8955a565a74",
+            "hex": "948a8ac000",
+            "nso_address": "0x710060e58e",
+            "nso_equal": true
+          },
+          {
+            "selector": 7,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918d98",
+            "raw_offset": 9533848,
+            "size": 5,
+            "sha256": "394c6e40412e2600cf32e7b2618b39c5500896a8b644176000ae3420d2208856",
+            "hex": "8ad3a6bf00",
+            "nso_address": "0x710061635d",
+            "nso_equal": true
+          },
+          {
+            "selector": 8,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918da0",
+            "raw_offset": 9533856,
+            "size": 5,
+            "sha256": "8c1467db6bd57260ff285f8a8ac17021d33f24d4672ab290d7170534fa142c5c",
+            "hex": "8ec9a68a00",
+            "nso_address": "0x7100606cad",
+            "nso_equal": true
+          },
+          {
+            "selector": 9,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918da0",
+            "raw_offset": 9533856,
+            "size": 5,
+            "sha256": "8c1467db6bd57260ff285f8a8ac17021d33f24d4672ab290d7170534fa142c5c",
+            "hex": "8ec9a68a00",
+            "nso_address": "0x7100606cad",
+            "nso_equal": true
+          },
+          {
+            "selector": 10,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918da8",
+            "raw_offset": 9533864,
+            "size": 5,
+            "sha256": "d8912b5179ae8c0fecbaae2c80e736002ea209ae7d55d459c6f15dcfaabaf922",
+            "hex": "86cca9c300",
+            "nso_address": "0x71005ebb67",
+            "nso_equal": true
+          },
+          {
+            "selector": 11,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918db0",
+            "raw_offset": 9533872,
+            "size": 5,
+            "sha256": "35e103c01c9ff10339ac7bf8cb2ac2cabb774b6a214bd4dc1c9fe87ef26358c8",
+            "hex": "85e18cc300",
+            "nso_address": "0x710060e593",
+            "nso_equal": true
+          },
+          {
+            "selector": 12,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918db0",
+            "raw_offset": 9533872,
+            "size": 5,
+            "sha256": "35e103c01c9ff10339ac7bf8cb2ac2cabb774b6a214bd4dc1c9fe87ef26358c8",
+            "hex": "85e18cc300",
+            "nso_address": "0x710060e593",
+            "nso_equal": true
+          },
+          {
+            "selector": 13,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918da0",
+            "raw_offset": 9533856,
+            "size": 5,
+            "sha256": "8c1467db6bd57260ff285f8a8ac17021d33f24d4672ab290d7170534fa142c5c",
+            "hex": "8ec9a68a00",
+            "nso_address": "0x7100606cad",
+            "nso_equal": true
+          },
+          {
+            "selector": 14,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918d90",
+            "raw_offset": 9533840,
+            "size": 5,
+            "sha256": "75ddf976ec45921b2f95794ecd7e609861643e53cc61ea56346ae8955a565a74",
+            "hex": "948a8ac000",
+            "nso_address": "0x710060e58e",
+            "nso_equal": true
+          },
+          {
+            "selector": 15,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918db8",
+            "raw_offset": 9533880,
+            "size": 5,
+            "sha256": "2c11837131ea4845dd5df548388b7cea773dfeb5f9746bbf9720eb1b2424694e",
+            "hex": "89ceaae700",
+            "nso_address": "0x7100621fd5",
+            "nso_equal": true
+          },
+          {
+            "selector": 16,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918dc0",
+            "raw_offset": 9533888,
+            "size": 5,
+            "sha256": "c4a5ce672d859b31aae77bf9fc762f96fac6a6b95f39b1236a455e04e4d34639",
+            "hex": "89d793fe00",
+            "nso_address": "0x710062478f",
+            "nso_equal": true
+          },
+          {
+            "selector": 17,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918dc8",
+            "raw_offset": 9533896,
+            "size": 5,
+            "sha256": "4bd3890f7485d4a3664b294ebd588cdfccb5febf905158800d4ca9357a083dc1",
+            "hex": "86f2a7a400",
+            "nso_address": "0x71005ebb6c",
+            "nso_equal": true
+          }
+        ]
+      },
+      {
+        "locale": 4,
+        "table_rva": "0xa3e6c0",
+        "table_size": 136,
+        "table_sha256": "5ed2a88667ac22ec5e4586c3fa19d53a96a5b9886d32b1bab36a60c6db774f91",
+        "rows": [
+          {
+            "selector": 1,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918dd0",
+            "raw_offset": 9533904,
+            "size": 5,
+            "sha256": "25fde8a3da1ff0e0bdaeec7d3e16cde05c99d4d304b5a9705fd2067f713548ad",
+            "hex": "8cb88ec600",
+            "nso_address": "0x710060e598",
+            "nso_equal": true
+          },
+          {
+            "selector": 2,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918dd8",
+            "raw_offset": 9533912,
+            "size": 5,
+            "sha256": "93c57506d41967ebd9352bd70f27c42d1f14b11f974ee23b56c1efe529ad8360",
+            "hex": "8ee994f900",
+            "nso_address": "0x71005f6860",
+            "nso_equal": true
+          },
+          {
+            "selector": 3,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918de0",
+            "raw_offset": 9533920,
+            "size": 5,
+            "sha256": "c9e90c247c5ce8016a575d126e347a58b33b3eb37c424a867d60cf146b1aa01d",
+            "hex": "89db90c800",
+            "nso_address": "0x71005e37f4",
+            "nso_equal": true
+          },
+          {
+            "selector": 4,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918de8",
+            "raw_offset": 9533928,
+            "size": 5,
+            "sha256": "da57f655d486111222afd65507ab82a24013a0dd1d8262ddfa53a358ffa13e6b",
+            "hex": "a38ea19800",
+            "nso_address": "0x71005d5b32",
+            "nso_equal": true
+          },
+          {
+            "selector": 5,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918df0",
+            "raw_offset": 9533936,
+            "size": 13,
+            "sha256": "cf5aec6b9a46dcc5466deb3f2c707756b6a5d97cbebd081b7a07fce56e738a09",
+            "hex": "8cb18e8a97e08ca694a590c800",
+            "nso_address": "0x71005dae5d",
+            "nso_equal": true
+          },
+          {
+            "selector": 6,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918e00",
+            "raw_offset": 9533952,
+            "size": 5,
+            "sha256": "463f8fcf45fc9902e224ca0125da6380fffa36b00ca7ae913aff1c969856869e",
+            "hex": "9ae095d700",
+            "nso_address": "0x71005e63a0",
+            "nso_equal": true
+          },
+          {
+            "selector": 7,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918e08",
+            "raw_offset": 9533960,
+            "size": 5,
+            "sha256": "b746e4ceb291eb131fa01f782da6e64499437104f2923af86288927134b1a90b",
+            "hex": "8b97a09800",
+            "nso_address": "0x710061bbac",
+            "nso_equal": true
+          },
+          {
+            "selector": 8,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918e10",
+            "raw_offset": 9533968,
+            "size": 5,
+            "sha256": "e48055fc23935792facdd13439dd5fe3b285c931939b8c0c823977cf9c50ba69",
+            "hex": "89ba8ec900",
+            "nso_address": "0x7100624794",
+            "nso_equal": true
+          },
+          {
+            "selector": 9,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918e10",
+            "raw_offset": 9533968,
+            "size": 5,
+            "sha256": "e48055fc23935792facdd13439dd5fe3b285c931939b8c0c823977cf9c50ba69",
+            "hex": "89ba8ec900",
+            "nso_address": "0x7100624794",
+            "nso_equal": true
+          },
+          {
+            "selector": 10,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918e18",
+            "raw_offset": 9533976,
+            "size": 5,
+            "sha256": "530dfe761fe48dd3e536f3116246055195cf3a813cf26e51d45f88eeb819de02",
+            "hex": "a1b48ea700",
+            "nso_address": "0x71005fbb7a",
+            "nso_equal": true
+          },
+          {
+            "selector": 11,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918e20",
+            "raw_offset": 9533984,
+            "size": 5,
+            "sha256": "d0d89f74c5886f281aa672f38a39cfe0d3053a0b798f1d5d1bb8bd487f61d5d1",
+            "hex": "8bad9cbf00",
+            "nso_address": "0x71005dde23",
+            "nso_equal": true
+          },
+          {
+            "selector": 12,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918e20",
+            "raw_offset": 9533984,
+            "size": 5,
+            "sha256": "d0d89f74c5886f281aa672f38a39cfe0d3053a0b798f1d5d1bb8bd487f61d5d1",
+            "hex": "8bad9cbf00",
+            "nso_address": "0x71005dde23",
+            "nso_equal": true
+          },
+          {
+            "selector": 13,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918e10",
+            "raw_offset": 9533968,
+            "size": 5,
+            "sha256": "e48055fc23935792facdd13439dd5fe3b285c931939b8c0c823977cf9c50ba69",
+            "hex": "89ba8ec900",
+            "nso_address": "0x7100624794",
+            "nso_equal": true
+          },
+          {
+            "selector": 14,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918e00",
+            "raw_offset": 9533952,
+            "size": 5,
+            "sha256": "463f8fcf45fc9902e224ca0125da6380fffa36b00ca7ae913aff1c969856869e",
+            "hex": "9ae095d700",
+            "nso_address": "0x71005e63a0",
+            "nso_equal": true
+          },
+          {
+            "selector": 15,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918e28",
+            "raw_offset": 9533992,
+            "size": 5,
+            "sha256": "9792bbd20f1a9f003054da4523324fb5f320466c7a82d474db4592b089dafb40",
+            "hex": "88c4898900",
+            "nso_address": "0x71005fedd2",
+            "nso_equal": true
+          },
+          {
+            "selector": 16,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918e30",
+            "raw_offset": 9534000,
+            "size": 5,
+            "sha256": "876dbb445c571a5b503620904b0952430c1f62cb38d4ce3868d5d9b020c8b3f3",
+            "hex": "8bcd96c900",
+            "nso_address": "0x7100624799",
+            "nso_equal": true
+          },
+          {
+            "selector": 17,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918e38",
+            "raw_offset": 9534008,
+            "size": 9,
+            "sha256": "2acf3e5d0cb5514131f1d0ea4ab152f61dbc76750f2fbcdf9693accd2585b2fc",
+            "hex": "90de9dd69efc8ec600",
+            "nso_address": "0x710062725f",
+            "nso_equal": true
+          }
+        ]
+      },
+      {
+        "locale": 5,
+        "table_rva": "0xa3c3d0",
+        "table_size": 136,
+        "table_sha256": "ab1c73d539ef15c24c789ed346b99365f0bfa82840ee375a21659463474753b4",
+        "rows": [
+          {
+            "selector": 1,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918e48",
+            "raw_offset": 9534024,
+            "size": 8,
+            "sha256": "215d061c0d636b1716f598808fd4ea45b32d57bc27dc755dc46474ae3fb4fecf",
+            "hex": "4174746171756500",
+            "nso_address": "0x710060be24",
+            "nso_equal": true
+          },
+          {
+            "selector": 2,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918e50",
+            "raw_offset": 9534032,
+            "size": 6,
+            "sha256": "1411b9b4b1777e4c0af707ea0b1fd01343efeddab772ca892a0bf398c5d2eac8",
+            "hex": "436f6d702e00",
+            "nso_address": "0x71005dae6a",
+            "nso_equal": true
+          },
+          {
+            "selector": 3,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918e58",
+            "raw_offset": 9534040,
+            "size": 6,
+            "sha256": "00f4a21dcf43c43bb899357426ad5e181c66bb8614d80ffd92e5005052251f00",
+            "hex": "4f626a657400",
+            "nso_address": "0x71005e63a5",
+            "nso_equal": true
+          },
+          {
+            "selector": 4,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918e60",
+            "raw_offset": 9534048,
+            "size": 9,
+            "sha256": "273b2d27658c11b322e36c78f0bf94b2b6bbed7c381f1fb79edc1c08c5ab83d8",
+            "hex": "546163746971756500",
+            "nso_address": "0x71005d8a10",
+            "nso_equal": true
+          },
+          {
+            "selector": 5,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918e70",
+            "raw_offset": 9534064,
+            "size": 19,
+            "sha256": "ca4eca09bd9ad5e2de6e720c280f34393acdd5ec3cf3d102b8d65242c07da62a",
+            "hex": "4368616e67657220646520506572736f6e6100",
+            "nso_address": "0x710060be2c",
+            "nso_equal": true
+          },
+          {
+            "selector": 6,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918e84",
+            "raw_offset": 9534084,
+            "size": 6,
+            "sha256": "332ccf9cdda2ef8271fd6f755da17775b053f9039a68151498e0b24dc1f53033",
+            "hex": "467569746500",
+            "nso_address": "0x71005dae70",
+            "nso_equal": true
+          },
+          {
+            "selector": 7,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918e8c",
+            "raw_offset": 9534092,
+            "size": 6,
+            "sha256": "37a1bf245be5506cbe056eafe6cb887706dc6bdc0433a57b02a8f0c4a3e8c88a",
+            "hex": "476172646500",
+            "nso_address": "0x71005fedd7",
+            "nso_equal": true
+          },
+          {
+            "selector": 8,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918e98",
+            "raw_offset": 9534104,
+            "size": 9,
+            "sha256": "47b6c9be7c753a5b7461d365022ab363004aaf4bed229d31934fc67f78e51313",
+            "hex": "496d6d6f62696c6500",
+            "nso_address": "0x71005fbb7f",
+            "nso_equal": true
+          },
+          {
+            "selector": 9,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918e98",
+            "raw_offset": 9534104,
+            "size": 9,
+            "sha256": "47b6c9be7c753a5b7461d365022ab363004aaf4bed229d31934fc67f78e51313",
+            "hex": "496d6d6f62696c6500",
+            "nso_address": "0x71005fbb7f",
+            "nso_equal": true
+          },
+          {
+            "selector": 10,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918ea8",
+            "raw_offset": 9534120,
+            "size": 11,
+            "sha256": "af589d6aad892df2f99537481d3c751035b10e1494b927723a5adf8c9d61ca63",
+            "hex": "496e766f636174696f6e00",
+            "nso_address": "0x710061bbb1",
+            "nso_equal": true
+          },
+          {
+            "selector": 11,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918eb8",
+            "raw_offset": 9534136,
+            "size": 8,
+            "sha256": "b25e03472a8bb638cb511554c4caa1e6c5a14fafc59da119a88a0cfe8f4b6849",
+            "hex": "416e616c79736500",
+            "nso_address": "0x71005ee593",
+            "nso_equal": true
+          },
+          {
+            "selector": 12,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918eb8",
+            "raw_offset": 9534136,
+            "size": 8,
+            "sha256": "b25e03472a8bb638cb511554c4caa1e6c5a14fafc59da119a88a0cfe8f4b6849",
+            "hex": "416e616c79736500",
+            "nso_address": "0x71005ee593",
+            "nso_equal": true
+          },
+          {
+            "selector": 13,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918e98",
+            "raw_offset": 9534104,
+            "size": 9,
+            "sha256": "47b6c9be7c753a5b7461d365022ab363004aaf4bed229d31934fc67f78e51313",
+            "hex": "496d6d6f62696c6500",
+            "nso_address": "0x71005fbb7f",
+            "nso_equal": true
+          },
+          {
+            "selector": 14,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918e84",
+            "raw_offset": 9534084,
+            "size": 6,
+            "sha256": "332ccf9cdda2ef8271fd6f755da17775b053f9039a68151498e0b24dc1f53033",
+            "hex": "467569746500",
+            "nso_address": "0x71005dae70",
+            "nso_equal": true
+          },
+          {
+            "selector": 15,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918ec0",
+            "raw_offset": 9534144,
+            "size": 17,
+            "sha256": "7dfb4124531ce5bfcbb6b68ffaa6e6ef978f391245c90a8f5229b711b032dfd8",
+            "hex": "41737361757420679ce36e9ce372616c00",
+            "nso_address": "0x71005f15ed",
+            "nso_equal": true
+          },
+          {
+            "selector": 16,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918ed8",
+            "raw_offset": 9534168,
+            "size": 13,
+            "sha256": "7acad3031b11012d86938cc58ad636697914f6348e692c3c899a2bc6b8df1217",
+            "hex": "436f7570206465206d61696e00",
+            "nso_address": "0x7100610eb5",
+            "nso_equal": true
+          },
+          {
+            "selector": 17,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918ee8",
+            "raw_offset": 9534184,
+            "size": 18,
+            "sha256": "c8db1c3c860d65c3f1c0f7cabdf92799ad2d331a890b4348f7287fb348acf2fc",
+            "hex": "54689ce372617069652064652063686f6300",
+            "nso_address": "0x71005f6865",
+            "nso_equal": true
+          }
+        ]
+      },
+      {
+        "locale": 6,
+        "table_rva": "0xa3e610",
+        "table_size": 136,
+        "table_sha256": "a752069a3621e9aa53614b5a2e35ee842737db02233b3c052b4f7150d006947c",
+        "rows": [
+          {
+            "selector": 1,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918f00",
+            "raw_offset": 9534208,
+            "size": 8,
+            "sha256": "f64c86b26e15987e757bc44e41f16d4aee135eec7e772622e7489a95138fbb0d",
+            "hex": "416e677269666600",
+            "nso_address": "0x71005e0c43",
+            "nso_equal": true
+          },
+          {
+            "selector": 2,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918c50",
+            "raw_offset": 9533520,
+            "size": 6,
+            "sha256": "310a13cb51c0ba189a8e3069eec1eebf3848688e7549081c593547e530937934",
+            "hex": "536b696c6c00",
+            "nso_address": "0x71005ee586",
+            "nso_equal": true
+          },
+          {
+            "selector": 3,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918c58",
+            "raw_offset": 9533528,
+            "size": 5,
+            "sha256": "66166391faefe92860f6f53629810d4de0a8893d590f5c45c249365149e86b46",
+            "hex": "4974656d00",
+            "nso_address": "0x7100618f31",
+            "nso_equal": true
+          },
+          {
+            "selector": 4,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918f08",
+            "raw_offset": 9534216,
+            "size": 7,
+            "sha256": "7dc4af609df6b5643069d1824bdc28412b53cf324c9436b4b54b5b64b4ea25cc",
+            "hex": "54616b74696b00",
+            "nso_address": "0x71005d8a19",
+            "nso_equal": true
+          },
+          {
+            "selector": 5,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918f10",
+            "raw_offset": 9534224,
+            "size": 17,
+            "sha256": "51854ea99814fd45048b6984ffb725189b91d3e66dbef2c72af704a8ba555ce6",
+            "hex": "506572736f6e61207765636873656c6e00",
+            "nso_address": "0x710061394b",
+            "nso_equal": true
+          },
+          {
+            "selector": 6,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918f28",
+            "raw_offset": 9534248,
+            "size": 8,
+            "sha256": "8ee3320397f6429691f00f4e5ad9784c431baf05001f15d8cfb4d442a6322e21",
+            "hex": "466c696568656e00",
+            "nso_address": "0x71005e37f9",
+            "nso_equal": true
+          },
+          {
+            "selector": 7,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918f30",
+            "raw_offset": 9534256,
+            "size": 8,
+            "sha256": "02b42989979724528ece35bef11bb7acfdaf7916434b2e994ef402582e24e0c4",
+            "hex": "4465636b756e6700",
+            "nso_address": "0x71005feddd",
+            "nso_equal": true
+          },
+          {
+            "selector": 8,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918f38",
+            "raw_offset": 9534264,
+            "size": 10,
+            "sha256": "53f162b0c974108be91214c7bbc79e8231183c68dfb553e20970be8948cd413d",
+            "hex": "4175737365747a656e00",
+            "nso_address": "0x71005ee59b",
+            "nso_equal": true
+          },
+          {
+            "selector": 9,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918f38",
+            "raw_offset": 9534264,
+            "size": 10,
+            "sha256": "53f162b0c974108be91214c7bbc79e8231183c68dfb553e20970be8948cd413d",
+            "hex": "4175737365747a656e00",
+            "nso_address": "0x71005ee59b",
+            "nso_equal": true
+          },
+          {
+            "selector": 10,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918f44",
+            "raw_offset": 9534276,
+            "size": 6,
+            "sha256": "fc61c736833cb590ac5042504857068dcf0e7f6a1d728c57afce6590699549dd",
+            "hex": "527566656e00",
+            "nso_address": "0x7100606cb2",
+            "nso_equal": true
+          },
+          {
+            "selector": 11,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918eb8",
+            "raw_offset": 9534136,
+            "size": 8,
+            "sha256": "b25e03472a8bb638cb511554c4caa1e6c5a14fafc59da119a88a0cfe8f4b6849",
+            "hex": "416e616c79736500",
+            "nso_address": "0x71005ee593",
+            "nso_equal": true
+          },
+          {
+            "selector": 12,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918eb8",
+            "raw_offset": 9534136,
+            "size": 8,
+            "sha256": "b25e03472a8bb638cb511554c4caa1e6c5a14fafc59da119a88a0cfe8f4b6849",
+            "hex": "416e616c79736500",
+            "nso_address": "0x71005ee593",
+            "nso_equal": true
+          },
+          {
+            "selector": 13,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918f38",
+            "raw_offset": 9534264,
+            "size": 10,
+            "sha256": "53f162b0c974108be91214c7bbc79e8231183c68dfb553e20970be8948cd413d",
+            "hex": "4175737365747a656e00",
+            "nso_address": "0x71005ee59b",
+            "nso_equal": true
+          },
+          {
+            "selector": 14,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918f28",
+            "raw_offset": 9534248,
+            "size": 8,
+            "sha256": "8ee3320397f6429691f00f4e5ad9784c431baf05001f15d8cfb4d442a6322e21",
+            "hex": "466c696568656e00",
+            "nso_address": "0x71005e37f9",
+            "nso_equal": true
+          },
+          {
+            "selector": 15,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918f50",
+            "raw_offset": 9534288,
+            "size": 13,
+            "sha256": "ec3c781cb9ee18d7ed91519b22187c59932aeb75beadc8f3ced7df76f19221ae",
+            "hex": "47726f9cd9616e677269666600",
+            "nso_address": "0x71005dae76",
+            "nso_equal": true
+          },
+          {
+            "selector": 16,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918f60",
+            "raw_offset": 9534304,
+            "size": 21,
+            "sha256": "ce931c0f8ce4aa0e71c9d45a694bd9b00041929271b2cc0d3699e839173fbd3a",
+            "hex": "41756620646965204265696e652068656c66656e00",
+            "nso_address": "0x7100618f36",
+            "nso_equal": true
+          },
+          {
+            "selector": 17,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918f78",
+            "raw_offset": 9534328,
+            "size": 10,
+            "sha256": "99ace4d9254b2f33fea4bd85649340c3532bd07b4c65b8f6464fcd2749d08f2c",
+            "hex": "4175667765636b656e00",
+            "nso_address": "0x710062479e",
+            "nso_equal": true
+          }
+        ]
+      },
+      {
+        "locale": 7,
+        "table_rva": "0xa445d0",
+        "table_size": 136,
+        "table_sha256": "bb1f55946de011f2eb37497974c8fe9100ab338661660887eb52c6381f7291ef",
+        "rows": [
+          {
+            "selector": 1,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918f88",
+            "raw_offset": 9534344,
+            "size": 8,
+            "sha256": "541784f59d5f38df885065f2c6df822a4e6e4752454bd36391cb33802e681177",
+            "hex": "4174746163636f00",
+            "nso_address": "0x71005ebb71",
+            "nso_equal": true
+          },
+          {
+            "selector": 2,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918f90",
+            "raw_offset": 9534352,
+            "size": 9,
+            "sha256": "3ece99eb2ef36fda1fa32a90212216d65f2e4cfdcbfc532613a940d112ea8482",
+            "hex": "4162696c69749cda00",
+            "nso_address": "0x71005d2ddb",
+            "nso_equal": true
+          },
+          {
+            "selector": 3,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918fa0",
+            "raw_offset": 9534368,
+            "size": 8,
+            "sha256": "9674207795534e50874b428dae4401c57b584d5973ec9e23e09751b3c1f38098",
+            "hex": "4f67676574746900",
+            "nso_address": "0x7100610ec2",
+            "nso_equal": true
+          },
+          {
+            "selector": 4,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918fa8",
+            "raw_offset": 9534376,
+            "size": 9,
+            "sha256": "63d22719e140f3e01b60e984772d54105c82f25caf5af87924250fe47f009206",
+            "hex": "546174746963686500",
+            "nso_address": "0x71005e93c1",
+            "nso_equal": true
+          },
+          {
+            "selector": 5,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918fb8",
+            "raw_offset": 9534392,
+            "size": 15,
+            "sha256": "c07d113523a173de8ea4268ed1cb7343d817508b5f50cedee8bf1268e160bdcf",
+            "hex": "43616d62696120506572736f6e6100",
+            "nso_address": "0x710060e59d",
+            "nso_equal": true
+          },
+          {
+            "selector": 6,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918fc8",
+            "raw_offset": 9534408,
+            "size": 5,
+            "sha256": "1cdc7b53b36e877d771e3a39f8bcf49e0a0caa5aa650f9c6f0963e1cf83e2eb4",
+            "hex": "4675676100",
+            "nso_address": "0x710060408e",
+            "nso_equal": true
+          },
+          {
+            "selector": 7,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918fd0",
+            "raw_offset": 9534416,
+            "size": 8,
+            "sha256": "de0bad452da67cdff479a391f6c7f367f155b41b0c65419648e367a0d774cf45",
+            "hex": "4775617264696100",
+            "nso_address": "0x71005d5b37",
+            "nso_equal": true
+          },
+          {
+            "selector": 8,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918fd8",
+            "raw_offset": 9534424,
+            "size": 7,
+            "sha256": "3ee62b19ea661b50087c59d41f1c077788c724b8ecce399276e0e2bf4aa8c2a7",
+            "hex": "41747465736100",
+            "nso_address": "0x7100618f4b",
+            "nso_equal": true
+          },
+          {
+            "selector": 9,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918fd8",
+            "raw_offset": 9534424,
+            "size": 7,
+            "sha256": "3ee62b19ea661b50087c59d41f1c077788c724b8ecce399276e0e2bf4aa8c2a7",
+            "hex": "41747465736100",
+            "nso_address": "0x7100618f4b",
+            "nso_equal": true
+          },
+          {
+            "selector": 10,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918fe0",
+            "raw_offset": 9534432,
+            "size": 6,
+            "sha256": "579e929e1773304474374ac2a18f12a12ddcdfe6384c4534bf4e8d17ce2a37e1",
+            "hex": "45766f636100",
+            "nso_address": "0x7100621fda",
+            "nso_equal": true
+          },
+          {
+            "selector": 11,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918fe8",
+            "raw_offset": 9534440,
+            "size": 8,
+            "sha256": "31fbc0281d9a17686cc1c390434ae83ebf5751eb8ada60de931af794061d2dab",
+            "hex": "416e616c69736900",
+            "nso_address": "0x71005d2de4",
+            "nso_equal": true
+          },
+          {
+            "selector": 12,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918fe8",
+            "raw_offset": 9534440,
+            "size": 8,
+            "sha256": "31fbc0281d9a17686cc1c390434ae83ebf5751eb8ada60de931af794061d2dab",
+            "hex": "416e616c69736900",
+            "nso_address": "0x71005d2de4",
+            "nso_equal": true
+          },
+          {
+            "selector": 13,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918fd8",
+            "raw_offset": 9534424,
+            "size": 7,
+            "sha256": "3ee62b19ea661b50087c59d41f1c077788c724b8ecce399276e0e2bf4aa8c2a7",
+            "hex": "41747465736100",
+            "nso_address": "0x7100618f4b",
+            "nso_equal": true
+          },
+          {
+            "selector": 14,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918fc8",
+            "raw_offset": 9534408,
+            "size": 5,
+            "sha256": "1cdc7b53b36e877d771e3a39f8bcf49e0a0caa5aa650f9c6f0963e1cf83e2eb4",
+            "hex": "4675676100",
+            "nso_address": "0x710060408e",
+            "nso_equal": true
+          },
+          {
+            "selector": 15,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918ff0",
+            "raw_offset": 9534448,
+            "size": 8,
+            "sha256": "5cad6d4bf38241c643cf40584fa961115725def200310dba0f56000794dc69ed",
+            "hex": "417373616c746f00",
+            "nso_address": "0x710060980b",
+            "nso_equal": true
+          },
+          {
+            "selector": 16,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918ff8",
+            "raw_offset": 9534456,
+            "size": 19,
+            "sha256": "d312d4f3cca0767851c2c6b4a900886292d7059c356dbadd753b750bff4bc8ca",
+            "hex": "526563757065726f2061737369737469746f00",
+            "nso_address": "0x71005fbb88",
+            "nso_equal": true
+          },
+          {
+            "selector": 17,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x919010",
+            "raw_offset": 9534480,
+            "size": 17,
+            "sha256": "841f6d8e654f9f69a0b5fc5a71873835fa915550137cc2f1aa42b2d3340f6bdf",
+            "hex": "436f6c706f20616d69636865766f6c6500",
+            "nso_address": "0x7100610eca",
+            "nso_equal": true
+          }
+        ]
+      },
+      {
+        "locale": 8,
+        "table_rva": "0xa3e560",
+        "table_size": 136,
+        "table_sha256": "63533d035d65d1e03c08d990cf3afbde70cf29428acf259fe4539156187f1e0a",
+        "rows": [
+          {
+            "selector": 1,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x919024",
+            "raw_offset": 9534500,
+            "size": 7,
+            "sha256": "1d8d3c06cd9249deb48525cab6f60635e2a821e384d9a06f5034655ed362f39e",
+            "hex": "41746171756500",
+            "nso_address": "0x7100610edb",
+            "nso_equal": true
+          },
+          {
+            "selector": 2,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x919030",
+            "raw_offset": 9534512,
+            "size": 10,
+            "sha256": "b8b71e85dacadbb7a49ab140fccfd56700a6809a798e9c0012d91d068286ad6b",
+            "hex": "486162696c6964616400",
+            "nso_address": "0x7100610ee2",
+            "nso_equal": true
+          },
+          {
+            "selector": 3,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x91903c",
+            "raw_offset": 9534524,
+            "size": 7,
+            "sha256": "c213dc9d39c383cb6978a366f8e8c2efcfc04618bff647bfeec79eb89e799ac0",
+            "hex": "4f626a65746f00",
+            "nso_address": "0x7100601391",
+            "nso_equal": true
+          },
+          {
+            "selector": 4,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x919048",
+            "raw_offset": 9534536,
+            "size": 10,
+            "sha256": "1b2161c86c07833105d3c8678e7e0dfd8c42e375a91efa90b245d4afa5cb6569",
+            "hex": "549cdb63746963617300",
+            "nso_address": "0x71005f9330",
+            "nso_equal": true
+          },
+          {
+            "selector": 5,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x919058",
+            "raw_offset": 9534552,
+            "size": 17,
+            "sha256": "f5b61d110a428e9cee4fe62c40888f9ae2f8e0c3e4304b259ea983ef766a0190",
+            "hex": "43616d6269617220506572736f6e617300",
+            "nso_address": "0x710061bbbc",
+            "nso_equal": true
+          },
+          {
+            "selector": 6,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x919070",
+            "raw_offset": 9534576,
+            "size": 8,
+            "sha256": "af58beca1af96e5d6cf5b77e2696b6b54d730f656858fc2de1dd94526a95eadc",
+            "hex": "4573636170617200",
+            "nso_address": "0x7100609813",
+            "nso_equal": true
+          },
+          {
+            "selector": 7,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918fd0",
+            "raw_offset": 9534416,
+            "size": 8,
+            "sha256": "de0bad452da67cdff479a391f6c7f367f155b41b0c65419648e367a0d774cf45",
+            "hex": "4775617264696100",
+            "nso_address": "0x71005d5b37",
+            "nso_equal": true
+          },
+          {
+            "selector": 8,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x919078",
+            "raw_offset": 9534584,
+            "size": 8,
+            "sha256": "e5c3f1f2cd151a5d3a4bb821cdf71a2d0648ee40d5421b6d4ef04ec3ddef7c36",
+            "hex": "4573706572617200",
+            "nso_address": "0x71005e3801",
+            "nso_equal": true
+          },
+          {
+            "selector": 9,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x919078",
+            "raw_offset": 9534584,
+            "size": 8,
+            "sha256": "e5c3f1f2cd151a5d3a4bb821cdf71a2d0648ee40d5421b6d4ef04ec3ddef7c36",
+            "hex": "4573706572617200",
+            "nso_address": "0x71005e3801",
+            "nso_equal": true
+          },
+          {
+            "selector": 10,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x919080",
+            "raw_offset": 9534592,
+            "size": 8,
+            "sha256": "9eec6989f981f5833a7185fd9b1b298dc97a3d8e940ec9d4784431f3fdb10395",
+            "hex": "496e766f63617200",
+            "nso_address": "0x71005ebb79",
+            "nso_equal": true
+          },
+          {
+            "selector": 11,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x919088",
+            "raw_offset": 9534600,
+            "size": 9,
+            "sha256": "bd6ec45ba852d312c64a70a36ad48df87ac7184dda528e5ad9b270be72718543",
+            "hex": "416e616c697a617200",
+            "nso_address": "0x710061edac",
+            "nso_equal": true
+          },
+          {
+            "selector": 12,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x919088",
+            "raw_offset": 9534600,
+            "size": 9,
+            "sha256": "bd6ec45ba852d312c64a70a36ad48df87ac7184dda528e5ad9b270be72718543",
+            "hex": "416e616c697a617200",
+            "nso_address": "0x710061edac",
+            "nso_equal": true
+          },
+          {
+            "selector": 13,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x919078",
+            "raw_offset": 9534584,
+            "size": 8,
+            "sha256": "e5c3f1f2cd151a5d3a4bb821cdf71a2d0648ee40d5421b6d4ef04ec3ddef7c36",
+            "hex": "4573706572617200",
+            "nso_address": "0x71005e3801",
+            "nso_equal": true
+          },
+          {
+            "selector": 14,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x919070",
+            "raw_offset": 9534576,
+            "size": 8,
+            "sha256": "af58beca1af96e5d6cf5b77e2696b6b54d730f656858fc2de1dd94526a95eadc",
+            "hex": "4573636170617200",
+            "nso_address": "0x7100609813",
+            "nso_equal": true
+          },
+          {
+            "selector": 15,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x919098",
+            "raw_offset": 9534616,
+            "size": 17,
+            "sha256": "e3bb12fde38112a152d766a638b7ad53e015490d1aa6bfd1f857024288e8fd41",
+            "hex": "41746171756520636f6d62696e61646f00",
+            "nso_address": "0x71005e63ab",
+            "nso_equal": true
+          },
+          {
+            "selector": 16,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x9190b0",
+            "raw_offset": 9534640,
+            "size": 24,
+            "sha256": "a7042dc45991d8d528cfcd9c46c9d00af7c3fcfcb881ebf7bfbfcc9b38a5d7bf",
+            "hex": "526563757065726163699ced6e20636f6e20617975646100",
+            "nso_address": "0x7100610eec",
+            "nso_equal": true
+          },
+          {
+            "selector": 17,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x9190c8",
+            "raw_offset": 9534664,
+            "size": 21,
+            "sha256": "6fd0a150b453aeee940e6c8398e0e817c8e2cf69516ab1ee558db78d511534b8",
+            "hex": "476f6c706520706172612064657370657274617200",
+            "nso_address": "0x71005d5b3f",
+            "nso_equal": true
+          }
+        ]
+      }
+    ]
+  },
+  "selected_fields": [
+    {
+      "address": "0x00626520",
+      "ps2_size": 16,
+      "ps2_live_size": 9,
+      "ps2_alias_selectors": [
+        8,
+        11
+      ],
+      "native_alias_selectors": [
+        8,
+        9,
+        13
+      ],
+      "role": "standby",
+      "ps2_hex": "5374616e642042790000000000000000",
+      "ps2_sha256": "014698411440cbb0534018cff0930dd9940796cb18fba73de1c903b41c7de920",
+      "ps2_padding_size": 7,
+      "golden_locales": [
+        {
+          "locale": 0,
+          "root_rva": "0xa42710",
+          "alias_selectors": [
+            8,
+            9,
+            13
+          ],
+          "source": {
+            "selector": 8,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918bf4",
+            "raw_offset": 9533428,
+            "size": 5,
+            "sha256": "f2b38ffeebee020e98d1a2c590f9fa061c7d7a700ae4e4bcc7040497bf41e3d0",
+            "hex": "9195879c00",
+            "nso_address": "0x71005e93bc",
+            "nso_equal": true
+          }
+        },
+        {
+          "locale": 1,
+          "root_rva": "0xa44660",
+          "alias_selectors": [
+            8,
+            9,
+            13
+          ],
+          "source": {
+            "selector": 8,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918c88",
+            "raw_offset": 9533576,
+            "size": 9,
+            "sha256": "8180cf6fb13d14b8018fba11e10b872699cec4ce421d5405141b3a86ee01daa6",
+            "hex": "5374616e6420427900",
+            "nso_address": "0x7100627251",
+            "nso_equal": true
+          }
+        },
+        {
+          "locale": 2,
+          "root_rva": "0xa382c0",
+          "alias_selectors": [
+            8,
+            9,
+            13
+          ],
+          "source": {
+            "selector": 8,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918d18",
+            "raw_offset": 9533720,
+            "size": 5,
+            "sha256": "fdefc36fb185cc7856696e3ad293fa1b4fb5a66244bcd11da8fc57bcb28e13c9",
+            "hex": "86c684a300",
+            "nso_address": "0x71005f15e3",
+            "nso_equal": true
+          }
+        },
+        {
+          "locale": 3,
+          "root_rva": "0xa38370",
+          "alias_selectors": [
+            8,
+            9,
+            13
+          ],
+          "source": {
+            "selector": 8,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918da0",
+            "raw_offset": 9533856,
+            "size": 5,
+            "sha256": "8c1467db6bd57260ff285f8a8ac17021d33f24d4672ab290d7170534fa142c5c",
+            "hex": "8ec9a68a00",
+            "nso_address": "0x7100606cad",
+            "nso_equal": true
+          }
+        },
+        {
+          "locale": 4,
+          "root_rva": "0xa3e6c0",
+          "alias_selectors": [
+            8,
+            9,
+            13
+          ],
+          "source": {
+            "selector": 8,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918e10",
+            "raw_offset": 9533968,
+            "size": 5,
+            "sha256": "e48055fc23935792facdd13439dd5fe3b285c931939b8c0c823977cf9c50ba69",
+            "hex": "89ba8ec900",
+            "nso_address": "0x7100624794",
+            "nso_equal": true
+          }
+        },
+        {
+          "locale": 5,
+          "root_rva": "0xa3c3d0",
+          "alias_selectors": [
+            8,
+            9,
+            13
+          ],
+          "source": {
+            "selector": 8,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918e98",
+            "raw_offset": 9534104,
+            "size": 9,
+            "sha256": "47b6c9be7c753a5b7461d365022ab363004aaf4bed229d31934fc67f78e51313",
+            "hex": "496d6d6f62696c6500",
+            "nso_address": "0x71005fbb7f",
+            "nso_equal": true
+          }
+        },
+        {
+          "locale": 6,
+          "root_rva": "0xa3e610",
+          "alias_selectors": [
+            8,
+            9,
+            13
+          ],
+          "source": {
+            "selector": 8,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918f38",
+            "raw_offset": 9534264,
+            "size": 10,
+            "sha256": "53f162b0c974108be91214c7bbc79e8231183c68dfb553e20970be8948cd413d",
+            "hex": "4175737365747a656e00",
+            "nso_address": "0x71005ee59b",
+            "nso_equal": true
+          }
+        },
+        {
+          "locale": 7,
+          "root_rva": "0xa445d0",
+          "alias_selectors": [
+            8,
+            9,
+            13
+          ],
+          "source": {
+            "selector": 8,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918fd8",
+            "raw_offset": 9534424,
+            "size": 7,
+            "sha256": "3ee62b19ea661b50087c59d41f1c077788c724b8ecce399276e0e2bf4aa8c2a7",
+            "hex": "41747465736100",
+            "nso_address": "0x7100618f4b",
+            "nso_equal": true
+          }
+        },
+        {
+          "locale": 8,
+          "root_rva": "0xa3e560",
+          "alias_selectors": [
+            8,
+            9,
+            13
+          ],
+          "source": {
+            "selector": 8,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x919078",
+            "raw_offset": 9534584,
+            "size": 8,
+            "sha256": "e5c3f1f2cd151a5d3a4bb821cdf71a2d0648ee40d5421b6d4ef04ec3ddef7c36",
+            "hex": "4573706572617200",
+            "nso_address": "0x71005e3801",
+            "nso_equal": true
+          }
+        }
+      ]
+    },
+    {
+      "address": "0x00626530",
+      "ps2_size": 16,
+      "ps2_live_size": 9,
+      "ps2_alias_selectors": [
+        10
+      ],
+      "native_alias_selectors": [
+        11,
+        12
+      ],
+      "role": "analysis-caption renamedAnalyze",
+      "ps2_hex": "416e616c797369730000000000000000",
+      "ps2_sha256": "e7d292b2e1ac27f1f382f73c8efe0cd54f574eb58136f636ed1e1b96a19c8c7c",
+      "ps2_padding_size": 7,
+      "golden_locales": [
+        {
+          "locale": 0,
+          "root_rva": "0xa42710",
+          "alias_selectors": [
+            11,
+            12
+          ],
+          "source": {
+            "selector": 11,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918c08",
+            "raw_offset": 9533448,
+            "size": 11,
+            "sha256": "9062c58a18551703345062d9752edc50aa99f8f5583f1c2686858ee2a8f79247",
+            "hex": "81b381db81fa81b581cb00",
+            "nso_address": "0x7100627246",
+            "nso_equal": true
+          }
+        },
+        {
+          "locale": 1,
+          "root_rva": "0xa44660",
+          "alias_selectors": [
+            11,
+            12
+          ],
+          "source": {
+            "selector": 11,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918ca0",
+            "raw_offset": 9533600,
+            "size": 8,
+            "sha256": "2f520c23ee6b1532b3fc1960859a8e6bdbdb5cbe09085aa1213c83ee5b3d912e",
+            "hex": "416e616c797a6500",
+            "nso_address": "0x7100610e94",
+            "nso_equal": true
+          }
+        },
+        {
+          "locale": 2,
+          "root_rva": "0xa382c0",
+          "alias_selectors": [
+            11,
+            12
+          ],
+          "source": {
+            "selector": 11,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918d28",
+            "raw_offset": 9533736,
+            "size": 11,
+            "sha256": "8734e99bcab684b0a872c5cb9f2cb6203a67925914dc99115f79c0aa445d9eef",
+            "hex": "8ddd85cb888a8f8f908f00",
+            "nso_address": "0x71005e6395",
+            "nso_equal": true
+          }
+        },
+        {
+          "locale": 3,
+          "root_rva": "0xa38370",
+          "alias_selectors": [
+            11,
+            12
+          ],
+          "source": {
+            "selector": 11,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918db0",
+            "raw_offset": 9533872,
+            "size": 5,
+            "sha256": "35e103c01c9ff10339ac7bf8cb2ac2cabb774b6a214bd4dc1c9fe87ef26358c8",
+            "hex": "85e18cc300",
+            "nso_address": "0x710060e593",
+            "nso_equal": true
+          }
+        },
+        {
+          "locale": 4,
+          "root_rva": "0xa3e6c0",
+          "alias_selectors": [
+            11,
+            12
+          ],
+          "source": {
+            "selector": 11,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918e20",
+            "raw_offset": 9533984,
+            "size": 5,
+            "sha256": "d0d89f74c5886f281aa672f38a39cfe0d3053a0b798f1d5d1bb8bd487f61d5d1",
+            "hex": "8bad9cbf00",
+            "nso_address": "0x71005dde23",
+            "nso_equal": true
+          }
+        },
+        {
+          "locale": 5,
+          "root_rva": "0xa3c3d0",
+          "alias_selectors": [
+            11,
+            12
+          ],
+          "source": {
+            "selector": 11,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918eb8",
+            "raw_offset": 9534136,
+            "size": 8,
+            "sha256": "b25e03472a8bb638cb511554c4caa1e6c5a14fafc59da119a88a0cfe8f4b6849",
+            "hex": "416e616c79736500",
+            "nso_address": "0x71005ee593",
+            "nso_equal": true
+          }
+        },
+        {
+          "locale": 6,
+          "root_rva": "0xa3e610",
+          "alias_selectors": [
+            11,
+            12
+          ],
+          "source": {
+            "selector": 11,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918eb8",
+            "raw_offset": 9534136,
+            "size": 8,
+            "sha256": "b25e03472a8bb638cb511554c4caa1e6c5a14fafc59da119a88a0cfe8f4b6849",
+            "hex": "416e616c79736500",
+            "nso_address": "0x71005ee593",
+            "nso_equal": true
+          }
+        },
+        {
+          "locale": 7,
+          "root_rva": "0xa445d0",
+          "alias_selectors": [
+            11,
+            12
+          ],
+          "source": {
+            "selector": 11,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x918fe8",
+            "raw_offset": 9534440,
+            "size": 8,
+            "sha256": "31fbc0281d9a17686cc1c390434ae83ebf5751eb8ada60de931af794061d2dab",
+            "hex": "416e616c69736900",
+            "nso_address": "0x71005d2de4",
+            "nso_equal": true
+          }
+        },
+        {
+          "locale": 8,
+          "root_rva": "0xa3e560",
+          "alias_selectors": [
+            11,
+            12
+          ],
+          "source": {
+            "selector": 11,
+            "container": "P4G.exe",
+            "section": ".sdata",
+            "rva": "0x919088",
+            "raw_offset": 9534600,
+            "size": 9,
+            "sha256": "bd6ec45ba852d312c64a70a36ad48df87ac7184dda528e5ad9b270be72718543",
+            "hex": "416e616c697a617200",
+            "nso_address": "0x710061edac",
+            "nso_equal": true
+          }
+        }
+      ]
+    }
+  ],
+  "code_evidence": {
+    "steam_reader": {
+      "address": "0xdce60",
+      "end": "0xdcfbd",
+      "sha256": "926ecb1d77b3a5f5279daa46af5df37c333241ef070cfc3d6947d5d2b5b6c43b",
+      "section": ".shared",
+      "disassembly": [
+        "0xdce60 push rbx",
+        "0xdce62 sub rsp, 0x20",
+        "0xdce66 mov rbx, rcx",
+        "0xdce69 lea rcx, [rip + 0x1e3d2c5e] TARGET['0x1e4aface']",
+        "0xdce70 call 0x881a04",
+        "0xdce75 movzx ecx, word ptr [rbx + 8]",
+        "0xdce79 xor r11d, r11d",
+        "0xdce7c lea r10d, [r11 + 1]",
+        "0xdce80 cmp cx, 7",
+        "0xdce84 jne 0xdceae",
+        "0xdce86 mov rax, qword ptr [rbx]",
+        "0xdce89 test dword ptr [rax + 0x9c], 0x4000",
+        "0xdce93 je 0xdceae",
+        "0xdce95 mov rax, qword ptr [rax + 0xcf0]",
+        "0xdce9c cmp word ptr [rax + 2], r10w",
+        "0xdcea1 je 0xdcea9",
+        "0xdcea3 cmp byte ptr [rax + 0x10], 4",
+        "0xdcea7 jne 0xdceae",
+        "0xdcea9 mov r8d, r10d",
+        "0xdceac jmp 0xdceb1",
+        "0xdceae mov r8d, r11d",
+        "0xdceb1 movss xmm1, dword ptr [rbx + 0xc]",
+        "0xdceb6 xorps xmm0, xmm0",
+        "0xdceb9 ucomiss xmm1, xmm0",
+        "0xdcebc jp 0xdcf7c",
+        "0xdcec2 jne 0xdcf7c",
+        "0xdcec8 test cx, cx",
+        "0xdcecb je 0xdcfac",
+        "0xdced1 mov r9, qword ptr [rip + 0xde3a18] TARGET['0xec08f0']",
+        "0xdced8 lea rdx, [rip + 0x82e431] TARGET['0x90b310']",
+        "0xdcedf movsxd rax, dword ptr [rip + 0xef32fe] TARGET['0xfd01e4']",
+        "0xdcee6 mov r11d, 0xfffe",
+        "0xdceec movzx ecx, cx",
+        "0xdceef mov rax, qword ptr [rdx + rax*8]",
+        "0xdcef3 mov rdx, qword ptr [rax + rcx*8 - 8]",
+        "0xdcef8 mov rax, qword ptr [r9 + 0x14e8]",
+        "0xdceff mov rcx, qword ptr [rax + 0x48]",
+        "0xdcf03 mov qword ptr [rcx + 0x5588], rdx",
+        "0xdcf0a mov edx, 0xfff3",
+        "0xdcf0f mov dword ptr [rcx + 0x556e], 0x10000",
+        "0xdcf19 mov rax, qword ptr [rax + 0x48]",
+        "0xdcf1d and word ptr [rax + 0x556c], r11w",
+        "0xdcf25 mov dword ptr [rax + 0x5560], 0x20",
+        "0xdcf2f and word ptr [rcx + 0x556c], dx",
+        "0xdcf36 mov rax, qword ptr [r9 + 0x14e8]",
+        "0xdcf3d mov rcx, qword ptr [rax + 0x48]",
+        "0xdcf41 and word ptr [rcx + 0x556c], r11w",
+        "0xdcf49 test r8d, r8d",
+        "0xdcf4c jne 0xdcf5a",
+        "0xdcf4e mov dword ptr [rcx + 0x5560], 0x20",
+        "0xdcf58 jmp 0xdcf64",
+        "0xdcf5a mov dword ptr [rcx + 0x5560], 0x10",
+        "0xdcf64 mov rax, qword ptr [r9 + 0x14e8]",
+        "0xdcf6b mov rcx, qword ptr [rax + 0x48]",
+        "0xdcf6f or word ptr [rcx + 0x556c], 8",
+        "0xdcf77 movss xmm1, dword ptr [rbx + 0xc]",
+        "0xdcf7c movss xmm0, dword ptr [rip + 0xa4e38c] TARGET['0xb2b310']",
+        "0xdcf84 mulss xmm0, dword ptr [rip + 0x887cac] TARGET['0x964c38']",
+        "0xdcf8c addss xmm0, xmm1",
+        "0xdcf90 movss dword ptr [rbx + 0xc], xmm0",
+        "0xdcf95 test r8d, r8d",
+        "0xdcf98 jne 0xdcfa3",
+        "0xdcf9a comiss xmm0, dword ptr [rip + 0x8881ef] TARGET['0x965190']",
+        "0xdcfa1 jmp 0xdcfaa",
+        "0xdcfa3 comiss xmm0, dword ptr [rip + 0x88814a] TARGET['0x9650f4']",
+        "0xdcfaa jb 0xdcfb5",
+        "0xdcfac mov eax, r10d",
+        "0xdcfaf add rsp, 0x20",
+        "0xdcfb3 pop rbx",
+        "0xdcfb4 ret ",
+        "0xdcfb5 xor eax, eax",
+        "0xdcfb7 add rsp, 0x20",
+        "0xdcfbb pop rbx",
+        "0xdcfbc ret "
+      ]
+    },
+    "switch_reader": {
+      "image": "Switch 1.2 main.nso mapped",
+      "start": "0x84610",
+      "end": "0x84740",
+      "sha256": "6f5c39552ec28a572ca2663b0d148ca7899b46b2a2d7d6d3538a826ce1a554e2",
+      "hex": "fd7bbda9f50b00f9fd030091f44f02a908104079f30300aa1f1d007181000054680240f909754239c900303734008052600e40bd0820201e4001005422000014007946f91bdbff97083c00121f110071f4079f1a600e40bd0820201e4103005468124079680400b4f53f0090e93f0090b59642f929a142f96b3500f06b613691290180b9697969f8aa0240f940814af9280d088b01815ff842590094a80240f99f0200710904805200814af9080280522111881a77590094a80240f900814af9c059009437cd079401102c1e0008211e610e40bd2028201e600e00bd540100340840a8520101271e0020211e2b01005420008052f44f42a9f50b40f9fd7bc3a8c0035fd60110261e0020211e2affff54e0031f2af44f42a9f50b40f9fd7bc3a8c0035fd6000000000000000000000000",
+      "disassembly": [
+        "0x84610 stp x29, x30, [sp, #-0x30]!",
+        "0x84614 str x21, [sp, #0x10]",
+        "0x84618 mov x29, sp",
+        "0x8461c stp x20, x19, [sp, #0x20]",
+        "0x84620 ldrh w8, [x0, #8]",
+        "0x84624 mov x19, x0",
+        "0x84628 cmp w8, #7",
+        "0x8462c b.ne #0x8463c",
+        "0x84630 ldr x8, [x19]",
+        "0x84634 ldrb w9, [x8, #0x9d]",
+        "0x84638 tbnz w9, #6, #0x84650",
+        "0x8463c mov w20, #1",
+        "0x84640 ldr s0, [x19, #0xc]",
+        "0x84644 fcmp s0, #0.0",
+        "0x84648 b.eq #0x84670",
+        "0x8464c b #0x846d4",
+        "0x84650 ldr x0, [x8, #0xcf0]",
+        "0x84654 bl #0x7b2c0",
+        "0x84658 and w8, w0, #0xffff",
+        "0x8465c cmp w8, #4",
+        "0x84660 cset w20, ne",
+        "0x84664 ldr s0, [x19, #0xc]",
+        "0x84668 fcmp s0, #0.0",
+        "0x8466c b.ne #0x846d4",
+        "0x84670 ldrh w8, [x19, #8]",
+        "0x84674 cbz x8, #0x84700",
+        "0x84678 adrp x21, #0x880000",
+        "0x8467c adrp x9, #0x880000",
+        "0x84680 ldr x21, [x21, #0x528]",
+        "0x84684 ldr x9, [x9, #0x540]",
+        "0x84688 adrp x11, #0x733000",
+        "0x8468c add x11, x11, #0xd98",
+        "0x84690 ldrsw x9, [x9]",
+        "0x84694 ldr x9, [x11, x9, lsl #3]",
+        "0x84698 ldr x10, [x21]",
+        "0x8469c ldr x0, [x10, #0x1500]",
+        "0x846a0 add x8, x9, x8, lsl #3",
+        "0x846a4 ldur x1, [x8, #-8]",
+        "0x846a8 bl #0x9abb0",
+        "0x846ac ldr x8, [x21]",
+        "0x846b0 cmp w20, #0",
+        "0x846b4 mov w9, #0x20",
+        "0x846b8 ldr x0, [x8, #0x1500]",
+        "0x846bc mov w8, #0x10",
+        "0x846c0 csel w1, w9, w8, ne",
+        "0x846c4 bl #0x9aca0",
+        "0x846c8 ldr x8, [x21]",
+        "0x846cc ldr x0, [x8, #0x1500]",
+        "0x846d0 bl #0x9add0",
+        "0x846d4 bl #0x277bb0",
+        "0x846d8 fmov s1, #0.50000000",
+        "0x846dc fmul s0, s0, s1",
+        "0x846e0 ldr s1, [x19, #0xc]",
+        "0x846e4 fadd s0, s1, s0",
+        "0x846e8 str s0, [x19, #0xc]",
+        "0x846ec cbz w20, #0x84714",
+        "0x846f0 mov w8, #0x42000000",
+        "0x846f4 fmov s1, w8",
+        "0x846f8 fcmp s0, s1",
+        "0x846fc b.lt #0x84720",
+        "0x84700 mov w0, #1",
+        "0x84704 ldp x20, x19, [sp, #0x20]",
+        "0x84708 ldr x21, [sp, #0x10]",
+        "0x8470c ldp x29, x30, [sp], #0x30",
+        "0x84710 ret ",
+        "0x84714 fmov s1, #16.00000000",
+        "0x84718 fcmp s0, s1",
+        "0x8471c b.ge #0x84700",
+        "0x84720 mov w0, wzr",
+        "0x84724 ldp x20, x19, [sp, #0x20]",
+        "0x84728 ldr x21, [sp, #0x10]",
+        "0x8472c ldp x29, x30, [sp], #0x30",
+        "0x84730 ret ",
+        "0x84734 udf #0",
+        "0x84738 udf #0",
+        "0x8473c udf #0"
+      ]
+    },
+    "switch_constructor": {
+      "image": "Switch 1.2 main.nso mapped",
+      "start": "0x845c0",
+      "end": "0x84610",
+      "sha256": "65d7638ff9afcbd1a0ecdbd4466b9f08fac9993da7da61cabbc0f04de6a8a339",
+      "hex": "fd7bbea9f44f01a9fd030091f303012af40300aae0a0805201028052fd59ff970800009008411891085800f9086440f9140100f9131100791f0d00b9f44f41a9fd7bc2a8c0035fd60000000000000000",
+      "disassembly": [
+        "0x845c0 stp x29, x30, [sp, #-0x20]!",
+        "0x845c4 stp x20, x19, [sp, #0x10]",
+        "0x845c8 mov x29, sp",
+        "0x845cc mov w19, w1",
+        "0x845d0 mov x20, x0",
+        "0x845d4 mov w0, #0x507",
+        "0x845d8 mov w1, #0x10",
+        "0x845dc bl #0x5add0",
+        "0x845e0 adrp x8, #0x84000",
+        "0x845e4 add x8, x8, #0x610",
+        "0x845e8 str x8, [x0, #0xb0]",
+        "0x845ec ldr x8, [x0, #0xc8]",
+        "0x845f0 str x20, [x8]",
+        "0x845f4 strh w19, [x8, #8]",
+        "0x845f8 str wzr, [x8, #0xc]",
+        "0x845fc ldp x20, x19, [sp, #0x10]",
+        "0x84600 ldp x29, x30, [sp], #0x20",
+        "0x84604 ret ",
+        "0x84608 udf #0",
+        "0x8460c udf #0"
+      ]
+    }
+  },
+  "required_seams": [
+    {
+      "owner": "native battle caption packet constructor and selector producer",
+      "requirement": "Bind the actual type0x507 packet and its real unit pointer/native selector arguments; preserve 16-byte work, unit+0,selector u16+8,elapsed float+C initialized0, installed callback and packet lifetime. Selector0 completes without lookup; nonzero selectors must be actual native1..17, never an old ordinal blindly shifted or a dummy unit/state. Source correspondence for Stand By aliases8/9/13 and Analyze11/12 does not infer event meanings for the extra aliases."
+    },
+    {
+      "owner": "actual mutable language producer and caption source service",
+      "requirement": "Use the actual language slot0..8 consistently for the caption task and font/encoding path. Load the sealed complete selected Steam C-string field via real root90b310; old Stand By8/11 aliases map to the native Stand By field and old Analysis10 to native Analyze, with all nine locale fields in selected_fields. Preserve localized encoded bytes and terminators, not just English or guessed UTF-8. No fallback language is invented: the native reader itself does not guard the locale index."
+    },
+    {
+      "owner": "battle UI task, real time, unit state and ownership",
+      "requirement": "Preserve actual battle UI task/work and caption pointer/state/countdown writes; retain unit lifetime throughout the packet. Selector7 short duration depends on real flags0x4000 and actual data-unit class4, not a canned guard result. Use native float elapsed and real frame clock*0.5, first-frame start and mark-started then16/32 completion. Caption storage must remain alive for queued UI/text draws, with actual native font/charset/glyph pipeline and task teardown; no fabricated readiness or renderer state."
+    },
+    {
+      "owner": "logical text-field cutover and qualification",
+      "requirement": "Route direct, translated, indirect and inlined caption consumers through native logical fields; never copy variable localized bytes or host pointers into either old16-byte allocation. Each old field has9 live bytes plus7 alignment bytes, not an independently retained PS2 text value. Qualify both Stand By old aliases, Analysis-to-Analyze replacement, all native alias selectors and all9 locale slots, selector0, both durations and real UI lifecycle. Source-only pending-seam for M6c; frozen M6b acceptance is unchanged."
+    }
+  ],
+  "limitations": [
+    "No game/emulator execution, runtime acceptance, build or CI is claimed.",
+    "The independent Switch data-string equality only seals fields; actual typed callback/constructor and both pointer loaders establish correspondence.",
+    "All Steam text values are authored from actual build10836033 spans. The runtime does not decode or load NSO/PS2/private scratch images."
+  ]
+}

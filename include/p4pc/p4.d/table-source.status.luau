@@ -1,0 +1,3 @@
+--!capability table-source.status@4
+--!covers section:table-source.status
+-- Status-ailment rows: revision 4 adds end-of-turn ticks and enemy-rider refusal.

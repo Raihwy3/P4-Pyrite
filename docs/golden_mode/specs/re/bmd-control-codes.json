@@ -1,0 +1,3392 @@
+{
+  "schema_version": 1,
+  "title": "Golden BMD control-code execution evidence table",
+  "status": "54 observed variants accounted for. Exact Steam identities for 36 in-array variants; twelve non-null spillovers admitted Switch-derived with remaining target/read-extent dependencies; six null-slot selectors remain OPEN. No full runtime admission.",
+  "spec": "bmd-control-codes.md",
+  "census": {
+    "source": "M9-CENSUS",
+    "summary_sha256": "306b0a335a27fba2567194d6afe997e15579e0a4ebd2f209bc91735f26decd5c",
+    "bmd_objects": 709,
+    "embedded_bf_banks": 9473,
+    "variants": 54,
+    "control_occurrences": 3803033,
+    "counts_include_locale_and_nested_duplicates": true,
+    "execution_reachability_proved": false
+  },
+  "sources": {
+    "switch_nso_sha256": "854c7a1e33de1619abf009fa7f32b8c012960d685c8bf1bf99a92a6a4d0bda1c",
+    "switch_mapped_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637",
+    "ps2_elf_sha256": "f90675b8a38138ddb5dc5cdf641550f41800fcb86bb499c586073e964fb41836",
+    "steam_exe_sha256": "f327c7669e6cac72aaf355181b1e51ed12fdee4d71709fc1802dbf0da70546e",
+    "steam_build": 10836033,
+    "no_game_execution": true,
+    "no_arch_decoding": true
+  },
+  "encoding": {
+    "word_count": "selector & 15",
+    "argument_words": "(selector & 15)-1",
+    "encoded_bytes": "2*(selector & 15)",
+    "group": "second_byte >> 5",
+    "index": "second_byte & 31",
+    "U": "((lo-1)&255) | ((hi==255 ? 0 : ((hi-1)&255)) << 8)",
+    "S": "sign_extend_16(U)",
+    "L": "(lo-1)&255",
+    "raw": "Retained encoded byte pair; not interpreted by this handler"
+  },
+  "common_evidence": {
+    "switch_dispatch": "0x71002d42c0..0x71002d434c",
+    "switch_descriptor_root": "0x71007a0840 via relative relocation at 0x7100881050",
+    "ps2_dispatch": "frFontBuildText 0x002740b0, descriptors 0x0063ba00",
+    "steam_generic_entry": "0x453880 -> 0x27673530 (.arch), not decoded; separate from paired scanner",
+    "pending_work": "NSO 0x71002cc270; PS2 frFontUpdateTextWork 0x00273f70",
+    "native_counts": [
+      8,
+      8,
+      8,
+      2,
+      10,
+      14,
+      2
+    ],
+    "index_zero_slots": "null",
+    "steam_dispatch": "0x453c00; root load 0x453c58; indirect call 0x453c98..0x453cb9; argument skip 0x453cc3..0x453cd1",
+    "steam_descriptor_root": "0xab6fd0",
+    "steam_arrays": [
+      {
+        "group": 0,
+        "table_rva": "0xab7080",
+        "count": 8
+      },
+      {
+        "group": 1,
+        "table_rva": "0xab70c0",
+        "count": 8
+      },
+      {
+        "group": 2,
+        "table_rva": "0xab7040",
+        "count": 8
+      },
+      {
+        "group": 3,
+        "table_rva": "0xab5d68",
+        "count": 2
+      },
+      {
+        "group": 4,
+        "table_rva": "0xab6f80",
+        "count": 10
+      },
+      {
+        "group": 5,
+        "table_rva": "0xab7100",
+        "count": 14
+      },
+      {
+        "group": 6,
+        "table_rva": "0xab5ca8",
+        "count": 2
+      }
+    ]
+  },
+  "open_evidence": {
+    "S0": "Six null-slot selectors still need corpus-to-runtime path or non-reachability; twelve non-null spillover targets admitted Switch-derived subject to target and extent refusals.",
+    "D0": "F63C has a null physical slot; its corpus-to-runtime path remains unresolved.",
+    "D1": "Index equals 8-entry array length; adjacent next-array null is not a valid entry. Need corpus-to-runtime translation/dispatch or non-reachability proof.",
+    "D2": "Group 1 index 0 is null. Need corpus-to-runtime compatible dispatch/translation or non-reachability proof.",
+    "LOOKAHEAD": "The Switch spillover target reads beyond the selector declared extent. Require the actual native-readable bytes without consuming them twice or inventing padding; unresolved allocation/domain facts must fail closed.",
+    "A0": "CLOSED read count: exactly one cursor byte is read by Steam 0x44bd00 and NSO 0x71002c9610 in mode 0. OPEN why a zero-argument corpus tag uses this ordinary-table path.",
+    "A1": "CLOSED read count: cursor offsets 0,1,2,3 read by Steam 0x44bdd0 and NSO 0x71002c96b0. OPEN why corpus declares only one pair. Proved guard difference: Steam M<1, Switch M<2.",
+    "Q0": "Missing Golden window page/selection state machine, input acknowledge/cancel/commit, return value binding and script resume.",
+    "B0": "Missing Golden slot publisher, type/format contract, ownership/lifetime/domain and name/number/item/skill/persona producer bindings.",
+    "K0": "Missing native colour/item/icon valid domains and out-of-range policy.",
+    "N0": "Missing language index mapping, final-character-class consumers, and instruction-resolved empty-name edge cases.",
+    "T0": "Missing paired Golden reveal/timer consumer, units and skip/fast-mode semantics.",
+    "V0": "Missing audio service argument meanings, completion/errors, voice localization and assertion continuation.",
+    "C0": "Missing direct instruction-checked live call argument trace through Golden community accessor/copy helper.",
+    "R0": "Missing bank variant predicate closure, request flag meaning, ownership and asynchronous completion.",
+    "R1": "Missing task delay initialization, service domains, ownership and asynchronous completion.",
+    "X0": "Missing group-6 callback installations, subtype contracts, operation-2 producer, glyph bounds, operation-11 update and caller bindings.",
+    "S1": "Exact Steam identity established, but full shared-body/callee parity is not proved. Only documented direct shared observations are portable claims.",
+    "D3": "F110, F31A and F330 have null physical slots; their corpus-to-runtime path remains unresolved.",
+    "C1": "Missing point-state mutation/scaling in 0x710011be20, common guard meaning, domains and full shared-Steam callee parity.",
+    "I0": "Missing native item getter/setter bounds, clamp/wrap, category effects and capacity semantics; handler delta expression is proved.",
+    "G0": "Missing base-table and flag domains, guard policy, downstream mutation/value normalization."
+  },
+  "ordinary_scan_closure": {
+    "spec_section": "bmd-control-codes.md#additional-scanner-and-producer-closure",
+    "switch_scan": "0x71002d1c70..0x71002d1f90",
+    "steam_filter": "0x453c90..0x453c96",
+    "steam_stop": "0x453cd4..0x453ce4",
+    "ps2_lineage": ["frFontRunScript 0x002746e0", "frFontRunCommand 0x002748e0"],
+    "filter": "Nonzero filter dispatches only an exact command match; otherwise advance by the encoded token length.",
+    "unconditional_stop_codes": ["f121", "f124"],
+    "other_stop": "Nonzero dispatched-handler result",
+    "return_value": 0,
+    "switch_mode": "Save M, set supplied mode, clear E, restore M on return.",
+    "ps2_difference": "Filtered-out f121 is not an explicit stop in PS2; filtered-out f124 is.",
+    "diagnostic_stub": "0x7100349960: RET; diagnostic call does not reject or prevent the subsequent indirect call.",
+    "diagnostic_count_test": "index > count, not index >= count",
+    "diagnostic_zero_test": "Whole second byte == 0, not every group's index == 0",
+    "captured_switch_descriptor_consumers": [
+      {"entry": "0x71002d0a60", "references": ["0x71002d0b8c", "0x71002d0bc8"]},
+      {"entry": "0x71002d1c70", "references": ["0x71002d1d38", "0x71002d1e6c"]},
+      {"entry": "0x71002d4200", "references": ["0x71002d4288"]}
+    ],
+    "consumer_inventory_exhaustive_for_indirect_paths": false,
+    "window_choice_resume_proved": false
+  },
+  "m9_anomaly_path_closure": {
+    "scope": "18 incompatible selectors plus f104/f207; excludes only the four named native numeric formatters, NOT every possible request/translation path.",
+    "usage_sha256": "457678db8bc74d3166375512b7d372cf07dfdf18a93990b4f422bd5236d53df2",
+    "affected_banks": 275,
+    "standalone_or_nested_bmd_banks": 151,
+    "embedded_bf_banks": 124,
+    "archive": "data.cpk",
+    "resource_directory_counts": {"field/script": 274, "field/table": 1},
+    "non_script_resource": "field/table/dungeonat_aegis.bf",
+    "codes_present_in_every_affected_bank": ["f104", "f208"],
+    "same_virtual_path_locale_equivalent_banks": 0,
+    "locale_comparison": "Among all 10182 measured banks, exact equality after removing the first archive component; differently named translations are not excluded.",
+    "families": {"comumsg_nested_bmd": 37, "nm_bmd": 105, "ns_bf": 111, "npccomu_bf": 1, "dungeonat_aegis_bf": 12, "ns_underscore_bmd": 9},
+    "excluded_numeric_producers": [
+      {"switch": "0x71001e6940", "formats": ["field/script/n%03d_%03d.bf", "field/script/n%03d_%03d_yoru.bf"], "ps2": "NpcTable_RequestSecondaryTable 0x0015ccc0; format 0x005f07f0"},
+      {"switch": "0x71001db430", "formats": ["field/script/f%03d.bf"], "ps2": "FldHbnOpenScript 0x001601e0; format 0x005f11b0"},
+      {"switch": "0x71001e6c60", "formats": ["field/script/comu%02d.bf"], "request_guard": "unsigned id < 0x83", "ps2": "NpcTable_RequestBlockTable 0x0015d100; format 0x005f0850"},
+      {"switch": "0x71001cf920", "formats": ["field/script/dungeon%02d.bf"], "ps2": "0x0015c590; format 0x005f0740, sprintf call 0x0015c5a8, request call 0x0015c5d0"}
+    ],
+    "numeric_exclusion_method": "Compare logical resource paths with decimal formatter supersets allowing arbitrary widths and signed values; no numeric-domain assumption.",
+    "matching_banks_for_these_four_producers": 0,
+    "steam_producer_equivalence": "OPEN; these producer-side claims are Switch-only with PS2 lineage.",
+    "runtime_reachability": "OPEN: other native producers, BF string-driven requests, archive-selected objects and pre-dispatch translators are not excluded.",
+    "admission": "Twelve non-null NSO spillover dispatch targets admitted under owner ruling with target and readable-extent refusals; six null-slot dispatch and both prior arity-path refusals remain.",
+    "evidence": ["bmd-closure-usage-proof.json", "bmd-producer-exclusion-proof.json", "bmd-native-producer-lineage.json", "bmd-ps2-producer-instructions.txt", "71001e6940-l0c04.txt", "71001db430-l0c04.txt", "71001e6c60-l0c04.txt", "71001cf920-l0c04.txt"],
+    "priority": [
+      {"id": "f208", "occurrences": 16405, "bank_count": 275, "bmd": 5585, "bf": 10820},
+      {"id": "f13f", "occurrences": 16368, "bank_count": 238, "bmd": 5548, "bf": 10820},
+      {"id": "f104", "occurrences": 14828, "bank_count": 275, "bmd": 5488, "bf": 9340},
+      {"id": "f51f", "occurrences": 4790, "bank_count": 53, "bmd": 1303, "bf": 3487},
+      {"id": "f12f", "occurrences": 607, "bank_count": 8, "bmd": 171, "bf": 436},
+      {"id": "f420", "occurrences": 537, "bank_count": 23, "bmd": 27, "bf": 510},
+      {"id": "f63c", "occurrences": 321, "bank_count": 8, "bmd": 2, "bf": 319},
+      {"id": "f10a", "occurrences": 254, "bank_count": 18, "bmd": 23, "bf": 231},
+      {"id": "f131", "occurrences": 174, "bank_count": 22, "bmd": 97, "bf": 77},
+      {"id": "f214", "occurrences": 89, "bank_count": 6, "bmd": 0, "bf": 89},
+      {"id": "f10b", "occurrences": 76, "bank_count": 19, "bmd": 9, "bf": 67},
+      {"id": "f329", "occurrences": 43, "bank_count": 2, "bmd": 0, "bf": 43},
+      {"id": "f31a", "occurrences": 39, "bank_count": 13, "bmd": 0, "bf": 39},
+      {"id": "f207", "occurrences": 37, "bank_count": 37, "bmd": 37, "bf": 0},
+      {"id": "f110", "occurrences": 31, "bank_count": 11, "bmd": 0, "bf": 31},
+      {"id": "f21d", "occurrences": 25, "bank_count": 6, "bmd": 0, "bf": 25},
+      {"id": "f330", "occurrences": 25, "bank_count": 2, "bmd": 0, "bf": 25},
+      {"id": "f219", "occurrences": 16, "bank_count": 6, "bmd": 0, "bf": 16},
+      {"id": "f22e", "occurrences": 10, "bank_count": 1, "bmd": 0, "bf": 10},
+      {"id": "f138", "occurrences": 2, "bank_count": 1, "bmd": 0, "bf": 2}
+    ]
+  },
+  "variants": [
+    {
+      "id": "f104",
+      "occurrences": 5488,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F1 04",
+        "selector": 241,
+        "second_byte": 4,
+        "group": 0,
+        "index": 4,
+        "argument_words": 0,
+        "encoded_bytes": 2
+      },
+      "arguments": [],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "M==0: context.u8[0x0f]=next_byte-1; no operand is declared by this variant.",
+      "semantics_ref": "bmd-control-codes.md#style",
+      "evidence": {
+        "switch_handler": "0x71002c9610",
+        "ps2_handler": "0x0026e630",
+        "steam_handler": "0x44bd00",
+        "dispatch": "common_evidence",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab7080",
+        "steam_slot_rva": "0xab70a0",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY"
+      },
+      "open": [
+        "A0",
+        "T0"
+      ],
+      "steam_switch_difference": "Only expressly documented shared-body observations compared; no blanket equivalence.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments",
+      "read_extent": {
+        "declared_bytes": 0,
+        "steam_offsets": [
+          0
+        ],
+        "switch_offsets": [
+          0
+        ],
+        "read_when": "M==0",
+        "status": "PROVED_ARITY_MISMATCH"
+      },
+      "original_m8b": true,
+      "occurrences_m8b": 5488,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 14828,
+      "by_locale_m9": {
+        "": 14828
+      }
+    },
+    {
+      "id": "f10a",
+      "occurrences": 23,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F1 0A",
+        "selector": 241,
+        "second_byte": 10,
+        "group": 0,
+        "index": 10,
+        "argument_words": 0,
+        "encoded_bytes": 2
+      },
+      "arguments": [],
+      "semantics_scope": "SWITCH_DERIVED_SPILLOVER",
+      "semantics": "F2 22 wait body; run command is actual F10A; dispatcher calls returning diagnostic, then target with actual selector, and advances by declared encoded length.",
+      "semantics_ref": "bmd-control-codes.md#common-archive-alternate-vocabulary-boundary",
+      "read_extent": {"max_bytes_after_selector": 2, "declared_argument_bytes": 0, "mode_and_branch_conditional": true, "status": "SWITCH_MAX_FOOTPRINT"},
+      "evidence": {
+        "switch_handler": "0x71002c9750",
+        "ps2_handler": null,
+        "steam_handler": null,
+        "dispatch": "common_evidence",
+        "ordinary_scanner_physical_read": {
+          "id": "f10a",
+          "group": 0,
+          "index": 10,
+          "steam_physical_slot": "0xab70d0",
+          "steam_value": "0x14044bea0",
+          "steam_rva_if_image_pointer": "0x44bea0",
+          "switch_physical_slot": "0x71007a06f0",
+          "switch_value": "0x71002c9750"
+        },
+        "steam_pair_status": "INVALID_OR_OUTSIDE_DECLARED_ARRAY"
+      },
+      "open": ["LOOKAHEAD", "T0"],
+      "steam_switch_difference": "Switch-derived physical spillover; protected Steam target equivalence is unverified and Steam physical slot may differ.",
+      "admission": "Admit NSO spillover target subject to remaining domain, service and readable-extent refusals.",
+      "original_m8b": true,
+      "occurrences_m8b": 23,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 254,
+      "by_locale_m9": {
+        "": 254
+      }
+    },
+    {
+      "id": "f10b",
+      "occurrences": 9,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F1 0B",
+        "selector": 241,
+        "second_byte": 11,
+        "group": 0,
+        "index": 11,
+        "argument_words": 0,
+        "encoded_bytes": 2
+      },
+      "arguments": [],
+      "semantics_scope": "SWITCH_DERIVED_SPILLOVER",
+      "semantics": "F2 23 deferred-wait body; run command is actual F10B; dispatcher calls returning diagnostic, then target with actual selector, and advances by declared encoded length.",
+      "semantics_ref": "bmd-control-codes.md#common-archive-alternate-vocabulary-boundary",
+      "read_extent": {"max_bytes_after_selector": 2, "declared_argument_bytes": 0, "mode_and_branch_conditional": true, "status": "SWITCH_MAX_FOOTPRINT"},
+      "evidence": {
+        "switch_handler": "0x71002c9830",
+        "ps2_handler": null,
+        "steam_handler": null,
+        "dispatch": "common_evidence",
+        "ordinary_scanner_physical_read": {
+          "id": "f10b",
+          "group": 0,
+          "index": 11,
+          "steam_physical_slot": "0xab70d8",
+          "steam_value": "0x14044bf70",
+          "steam_rva_if_image_pointer": "0x44bf70",
+          "switch_physical_slot": "0x71007a06f8",
+          "switch_value": "0x71002c9830"
+        },
+        "steam_pair_status": "INVALID_OR_OUTSIDE_DECLARED_ARRAY"
+      },
+      "open": ["LOOKAHEAD", "T0", "V0"],
+      "steam_switch_difference": "Switch-derived physical spillover; protected Steam target equivalence is unverified and Steam physical slot may differ.",
+      "admission": "Admit NSO spillover target subject to remaining domain, service and readable-extent refusals.",
+      "original_m8b": true,
+      "occurrences_m8b": 9,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 76,
+      "by_locale_m9": {
+        "": 76
+      }
+    },
+    {
+      "id": "f110",
+      "occurrences": 31,
+      "occurrence_census": "M9",
+      "original_m8b": false,
+      "occurrences_m8b": 0,
+      "occurrences_m9": 31,
+      "by_locale_m9": {
+        "": 31
+      },
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F1 10",
+        "selector": 241,
+        "second_byte": 16,
+        "group": 0,
+        "index": 16,
+        "argument_words": 0,
+        "encoded_bytes": 2
+      },
+      "arguments": [],
+      "semantics_scope": "UNRESOLVED_DISPATCH",
+      "semantics": null,
+      "semantics_ref": "bmd-control-codes.md#common-archive-alternate-vocabulary-boundary",
+      "named_refusal": "pending:BMD-0-F110-native-null-slot",
+      "safe_disposition": {"skip_encoded_bytes": 2, "increment_diagnostic_counter": 1, "call_handler": false, "continue_page": true, "requires_complete_token": true, "native_runtime_equivalence": "UNPROVED"},
+      "evidence": {
+        "switch_handler": null,
+        "ps2_handler": null,
+        "steam_handler": null,
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab7080",
+        "steam_slot_rva": "0xab7100",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "OUTSIDE_DECLARED_ARRAY",
+        "dispatch": "common_evidence"
+      },
+      "open": [
+        "S0",
+        "D3"
+      ],
+      "steam_switch_difference": "No compatible intended dispatch; not assigned spillover function semantics.",
+      "admission": "Supersede aggregate dispatch refusal with named native-null-slot refusal; for a well-bounded token count one diagnostic and skip the encoded length without a handler, then continue."
+    },
+    {
+      "id": "f121",
+      "occurrences": 14391,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F1 21",
+        "selector": 241,
+        "second_byte": 33,
+        "group": 1,
+        "index": 1,
+        "argument_words": 0,
+        "encoded_bytes": 2
+      },
+      "arguments": [],
+      "semantics_scope": "PAIRED_STEAM_DISPATCH_PLUS_NSO_BODY_STANDING_RULE",
+      "semantics": "E |= 1; return 1.",
+      "semantics_ref": "bmd-control-codes.md#stop",
+      "evidence": {
+        "switch_handler": "0x71002c9730",
+        "ps2_handler": "0x0026e910",
+        "steam_handler": "0x44be70",
+        "dispatch": "common_evidence",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab70c0",
+        "steam_slot_rva": "0xab70c8",
+        "steam_protected_transfer": "0x271bdd30",
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY"
+      },
+      "open": [
+        "Q0"
+      ],
+      "steam_switch_difference": "Protected Steam body not decoded; NSO body paired by dispatch under standing rule.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments",
+      "original_m8b": true,
+      "occurrences_m8b": 14391,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 923928,
+      "by_locale_m9": {
+        "": 106178,
+        "c": 102747,
+        "ck": 102597,
+        "de": 102604,
+        "e": 99235,
+        "es": 102604,
+        "fr": 102604,
+        "it": 102604,
+        "k": 102755
+      }
+    },
+    {
+      "id": "f124",
+      "occurrences": 63,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F1 24",
+        "selector": 241,
+        "second_byte": 36,
+        "group": 1,
+        "index": 4,
+        "argument_words": 0,
+        "encoded_bytes": 2
+      },
+      "arguments": [],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "E |= 3; return 1.",
+      "semantics_ref": "bmd-control-codes.md#stop",
+      "evidence": {
+        "switch_handler": "0x71002c9970",
+        "ps2_handler": "0x0026eba0",
+        "steam_handler": "0x44c050",
+        "dispatch": "common_evidence",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab70c0",
+        "steam_slot_rva": "0xab70e0",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY"
+      },
+      "open": [
+        "Q0",
+        "S1"
+      ],
+      "steam_switch_difference": "Only expressly documented shared-body observations compared; no blanket equivalence.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments",
+      "original_m8b": true,
+      "occurrences_m8b": 63,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 20715,
+      "by_locale_m9": {
+        "": 2381,
+        "c": 2297,
+        "ck": 2297,
+        "de": 2297,
+        "e": 2255,
+        "es": 2297,
+        "fr": 2297,
+        "it": 2297,
+        "k": 2297
+      }
+    },
+    {
+      "id": "f125",
+      "occurrences": 92,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F1 25",
+        "selector": 241,
+        "second_byte": 37,
+        "group": 1,
+        "index": 5,
+        "argument_words": 0,
+        "encoded_bytes": 2
+      },
+      "arguments": [],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "M==0: copy subsequent encoded line through newline to 128-byte label buffer, replace newline with NUL, E|=4, advance cursor by copied count; return 0.",
+      "semantics_ref": "bmd-control-codes.md#copy-line",
+      "evidence": {
+        "switch_handler": "0x71002c9990",
+        "ps2_handler": "0x0026ebe0",
+        "steam_handler": "0x44c080",
+        "dispatch": "common_evidence",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab70c0",
+        "steam_slot_rva": "0xab70e8",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY"
+      },
+      "open": [
+        "Q0",
+        "S1"
+      ],
+      "steam_switch_difference": "Only expressly documented shared-body observations compared; no blanket equivalence.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments",
+      "original_m8b": true,
+      "occurrences_m8b": 92,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 23623,
+      "by_locale_m9": {
+        "": 2869,
+        "c": 2617,
+        "ck": 2617,
+        "de": 2610,
+        "e": 2463,
+        "es": 2610,
+        "fr": 2610,
+        "it": 2610,
+        "k": 2617
+      }
+    },
+    {
+      "id": "f12f",
+      "occurrences": 171,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F1 2F",
+        "selector": 241,
+        "second_byte": 47,
+        "group": 1,
+        "index": 15,
+        "argument_words": 0,
+        "encoded_bytes": 2
+      },
+      "arguments": [],
+      "semantics_scope": "SWITCH_DERIVED_SPILLOVER",
+      "semantics": "F5 47 guarded flag-write body; dispatcher calls returning diagnostic, then target with actual selector, and advances by declared encoded length.",
+      "semantics_ref": "bmd-control-codes.md#common-archive-alternate-vocabulary-boundary",
+      "read_extent": {"max_bytes_after_selector": 8, "declared_argument_bytes": 0, "mode_and_branch_conditional": true, "status": "SWITCH_MAX_FOOTPRINT"},
+      "evidence": {
+        "switch_handler": "0x71002ca4d0",
+        "ps2_handler": null,
+        "steam_handler": null,
+        "dispatch": "common_evidence",
+        "ordinary_scanner_physical_read": {
+          "id": "f12f",
+          "group": 1,
+          "index": 15,
+          "steam_physical_slot": "0xab7138",
+          "steam_value": "0x14044e360",
+          "steam_rva_if_image_pointer": "0x44e360",
+          "switch_physical_slot": "0x71007a0758",
+          "switch_value": "0x71002ca4d0"
+        },
+        "steam_pair_status": "INVALID_OR_OUTSIDE_DECLARED_ARRAY"
+      },
+      "open": ["LOOKAHEAD", "G0"],
+      "steam_switch_difference": "Switch-derived physical spillover; protected Steam target equivalence is unverified and Steam physical slot may differ.",
+      "admission": "Admit NSO spillover target subject to remaining domain, service and readable-extent refusals.",
+      "original_m8b": true,
+      "occurrences_m8b": 171,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 607,
+      "by_locale_m9": {
+        "": 607
+      }
+    },
+    {
+      "id": "f131",
+      "occurrences": 97,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F1 31",
+        "selector": 241,
+        "second_byte": 49,
+        "group": 1,
+        "index": 17,
+        "argument_words": 0,
+        "encoded_bytes": 2
+      },
+      "arguments": [],
+      "semantics_scope": "SWITCH_DERIVED_SPILLOVER",
+      "semantics": "F5 61 audio body; dispatcher calls returning diagnostic, then target with actual selector, and advances by declared encoded length.",
+      "semantics_ref": "bmd-control-codes.md#common-archive-alternate-vocabulary-boundary",
+      "read_extent": {"max_bytes_after_selector": 8, "declared_argument_bytes": 0, "mode_and_branch_conditional": true, "status": "SWITCH_MAX_FOOTPRINT"},
+      "evidence": {
+        "switch_handler": "0x71002ca600",
+        "ps2_handler": null,
+        "steam_handler": null,
+        "dispatch": "common_evidence",
+        "ordinary_scanner_physical_read": {
+          "id": "f131",
+          "group": 1,
+          "index": 17,
+          "steam_physical_slot": "0xab7148",
+          "steam_value": "0x14044e6a0",
+          "steam_rva_if_image_pointer": "0x44e6a0",
+          "switch_physical_slot": "0x71007a0768",
+          "switch_value": "0x71002ca600"
+        },
+        "steam_pair_status": "INVALID_OR_OUTSIDE_DECLARED_ARRAY"
+      },
+      "open": ["LOOKAHEAD", "V0"],
+      "steam_switch_difference": "Switch-derived physical spillover; protected Steam target equivalence is unverified and Steam physical slot may differ.",
+      "admission": "Admit NSO spillover target subject to remaining domain, service and readable-extent refusals.",
+      "original_m8b": true,
+      "occurrences_m8b": 97,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 174,
+      "by_locale_m9": {
+        "": 174
+      }
+    },
+    {
+      "id": "f138",
+      "occurrences": 2,
+      "occurrence_census": "M9",
+      "original_m8b": false,
+      "occurrences_m8b": 0,
+      "occurrences_m9": 2,
+      "by_locale_m9": {
+        "": 2
+      },
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F1 38",
+        "selector": 241,
+        "second_byte": 56,
+        "group": 1,
+        "index": 24,
+        "argument_words": 0,
+        "encoded_bytes": 2
+      },
+      "arguments": [],
+      "semantics_scope": "SWITCH_DERIVED_SPILLOVER",
+      "semantics": "F5 86 bank-request body; dispatcher calls returning diagnostic, then target with actual selector, and advances by declared encoded length.",
+      "semantics_ref": "bmd-control-codes.md#common-archive-alternate-vocabulary-boundary",
+      "read_extent": {"max_bytes_after_selector": 8, "declared_argument_bytes": 0, "mode_and_branch_conditional": true, "status": "SWITCH_MAX_FOOTPRINT"},
+      "evidence": {
+        "switch_handler": "0x71002cb0f0",
+        "ps2_handler": null,
+        "steam_handler": null,
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab70c0",
+        "steam_slot_rva": "0xab7180",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "OUTSIDE_DECLARED_ARRAY",
+        "dispatch": "common_evidence"
+      },
+      "open": ["LOOKAHEAD", "R0"],
+      "steam_switch_difference": "Switch-derived physical spillover; protected Steam target equivalence is unverified and Steam physical slot may differ.",
+      "admission": "Admit NSO spillover target subject to remaining domain, service and readable-extent refusals."
+    },
+    {
+      "id": "f13f",
+      "occurrences": 5548,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F1 3F",
+        "selector": 241,
+        "second_byte": 63,
+        "group": 1,
+        "index": 31,
+        "argument_words": 0,
+        "encoded_bytes": 2
+      },
+      "arguments": [],
+      "semantics_scope": "SWITCH_DERIVED_SPILLOVER",
+      "semantics": "Community-name lookup and layout body; dispatcher calls returning diagnostic, then target with actual selector, and advances by declared encoded length.",
+      "semantics_ref": "bmd-control-codes.md#common-archive-alternate-vocabulary-boundary",
+      "read_extent": {"max_bytes_after_selector": 2, "declared_argument_bytes": 0, "mode_and_branch_conditional": true, "status": "SWITCH_MAX_FOOTPRINT"},
+      "evidence": {
+        "switch_handler": "0x71002cb640",
+        "ps2_handler": null,
+        "steam_handler": null,
+        "dispatch": "common_evidence",
+        "ordinary_scanner_physical_read": {
+          "id": "f13f",
+          "group": 1,
+          "index": 31,
+          "steam_physical_slot": "0xab71b8",
+          "steam_value": "0x15e417a20",
+          "steam_rva_if_image_pointer": "0x1e417a20",
+          "switch_physical_slot": "0x71007a07d8",
+          "switch_value": "0x71002cb640"
+        },
+        "steam_pair_status": "INVALID_OR_OUTSIDE_DECLARED_ARRAY"
+      },
+      "open": ["LOOKAHEAD", "C0", "N0"],
+      "steam_switch_difference": "Switch-derived physical spillover; protected Steam target equivalence is unverified and Steam physical slot may differ.",
+      "admission": "Admit NSO spillover target subject to remaining domain, service and readable-extent refusals.",
+      "original_m8b": true,
+      "occurrences_m8b": 5548,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 16368,
+      "by_locale_m9": {
+        "": 16368
+      }
+    },
+    {
+      "id": "f141",
+      "occurrences": 70200,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F1 41",
+        "selector": 241,
+        "second_byte": 65,
+        "group": 2,
+        "index": 1,
+        "argument_words": 0,
+        "encoded_bytes": 2
+      },
+      "arguments": [],
+      "semantics_scope": "PAIRED_STEAM_DISPATCH_PLUS_NSO_BODY_STANDING_RULE",
+      "semantics": "M==0: context.u8[0x0f]=40; context.u16[0x26]=32; P=0; return 0. PS2 byte is 20 instead of 40.",
+      "semantics_ref": "bmd-control-codes.md#reset",
+      "evidence": {
+        "switch_handler": "0x71002c9c20",
+        "ps2_handler": "0x0026ef00",
+        "steam_handler": "0x44c2b0",
+        "dispatch": "common_evidence",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab7040",
+        "steam_slot_rva": "0xab7048",
+        "steam_protected_transfer": "0x271edf00",
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY"
+      },
+      "open": [
+        "T0"
+      ],
+      "steam_switch_difference": "Protected Steam body not decoded; NSO body paired by dispatch under standing rule.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments",
+      "original_m8b": true,
+      "occurrences_m8b": 70200,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 1105206,
+      "by_locale_m9": {
+        "": 127173,
+        "c": 122850,
+        "ck": 122678,
+        "de": 122673,
+        "e": 118961,
+        "es": 122675,
+        "fr": 122673,
+        "it": 122673,
+        "k": 122850
+      }
+    },
+    {
+      "id": "f181",
+      "occurrences": 5,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F1 81",
+        "selector": 241,
+        "second_byte": 129,
+        "group": 4,
+        "index": 1,
+        "argument_words": 0,
+        "encoded_bytes": 2
+      },
+      "arguments": [],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "M in {0,4}: append protagonist name part accessor 0x7100111990(1); update language final-character class; return 0.",
+      "semantics_ref": "bmd-control-codes.md#names",
+      "evidence": {
+        "switch_handler": "0x71002ca830",
+        "ps2_handler": "0x0026fba0",
+        "steam_handler": "0x44ccc0",
+        "dispatch": "common_evidence",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab6f80",
+        "steam_slot_rva": "0xab6f88",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY"
+      },
+      "open": [
+        "N0",
+        "S1"
+      ],
+      "steam_switch_difference": "Only expressly documented shared-body observations compared; no blanket equivalence.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments",
+      "original_m8b": true,
+      "occurrences_m8b": 5,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 9144,
+      "by_locale_m9": {
+        "": 1889,
+        "c": 1865,
+        "ck": 1865,
+        "de": 323,
+        "e": 325,
+        "es": 323,
+        "fr": 371,
+        "it": 325,
+        "k": 1858
+      }
+    },
+    {
+      "id": "f182",
+      "occurrences": 4,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F1 82",
+        "selector": 241,
+        "second_byte": 130,
+        "group": 4,
+        "index": 2,
+        "argument_words": 0,
+        "encoded_bytes": 2
+      },
+      "arguments": [],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "M in {0,4}: append protagonist name part accessor 0x71001119d0(1); update language final-character class; return 0.",
+      "semantics_ref": "bmd-control-codes.md#names",
+      "evidence": {
+        "switch_handler": "0x71002ca9c0",
+        "ps2_handler": "0x0026fc20",
+        "steam_handler": "0x44ce20",
+        "dispatch": "common_evidence",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab6f80",
+        "steam_slot_rva": "0xab6f90",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY"
+      },
+      "open": [
+        "N0",
+        "S1"
+      ],
+      "steam_switch_difference": "Only expressly documented shared-body observations compared; no blanket equivalence.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments",
+      "original_m8b": true,
+      "occurrences_m8b": 4,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 8717,
+      "by_locale_m9": {
+        "": 334,
+        "c": 279,
+        "ck": 276,
+        "de": 1507,
+        "e": 1510,
+        "es": 1564,
+        "fr": 1457,
+        "it": 1510,
+        "k": 280
+      }
+    },
+    {
+      "id": "f183",
+      "occurrences": 9,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F1 83",
+        "selector": 241,
+        "second_byte": 131,
+        "group": 4,
+        "index": 3,
+        "argument_words": 0,
+        "encoded_bytes": 2
+      },
+      "arguments": [],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "M in {0,4}: append both protagonist name parts separated by language space; order reverses for language==1 or language>4; update final-character class; return 0.",
+      "semantics_ref": "bmd-control-codes.md#names",
+      "evidence": {
+        "switch_handler": "0x71002cab50",
+        "ps2_handler": "0x0026fca0",
+        "steam_handler": "0x44cf80",
+        "dispatch": "common_evidence",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab6f80",
+        "steam_slot_rva": "0xab6f98",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY"
+      },
+      "open": [
+        "N0",
+        "S1"
+      ],
+      "steam_switch_difference": "Only expressly documented shared-body observations compared; no blanket equivalence.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments",
+      "original_m8b": true,
+      "occurrences_m8b": 9,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 18,
+      "by_locale_m9": {
+        "": 2,
+        "c": 2,
+        "ck": 2,
+        "de": 2,
+        "e": 2,
+        "es": 2,
+        "fr": 2,
+        "it": 2,
+        "k": 2
+      }
+    },
+    {
+      "id": "f201",
+      "occurrences": 8453,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F2 01",
+        "selector": 242,
+        "second_byte": 1,
+        "group": 0,
+        "index": 1,
+        "argument_words": 1,
+        "encoded_bytes": 4
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "colour",
+          "decode": "S",
+          "meaning": "Native colour-table index"
+        }
+      ],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "M in {0,4}: context.u8[0x0d]=0; context.u32[0x28]=colour_table[S(a0)]; return 0.",
+      "semantics_ref": "bmd-control-codes.md#colour",
+      "evidence": {
+        "switch_handler": "0x71002c9560",
+        "ps2_handler": "0x0026e4c0",
+        "steam_handler": "0x44bc30",
+        "dispatch": "common_evidence",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab7080",
+        "steam_slot_rva": "0xab7088",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY"
+      },
+      "open": [
+        "K0",
+        "S1"
+      ],
+      "steam_switch_difference": "Only expressly documented shared-body observations compared; no blanket equivalence.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments",
+      "original_m8b": true,
+      "occurrences_m8b": 8453,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 120809,
+      "by_locale_m9": {
+        "": 13453,
+        "c": 13453,
+        "ck": 13451,
+        "de": 13293,
+        "e": 13574,
+        "es": 13373,
+        "fr": 13479,
+        "it": 13287,
+        "k": 13446
+      }
+    },
+    {
+      "id": "f202",
+      "occurrences": 4,
+      "status": "HANDLER_RESOLVED",
+      "encoding": {
+        "bytes": "F2 02",
+        "selector": 242,
+        "second_byte": 2,
+        "group": 0,
+        "index": 2,
+        "argument_words": 1,
+        "encoded_bytes": 4
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "ignored",
+          "decode": "raw",
+          "meaning": "Not read by handler"
+        }
+      ],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "Handler has no writes and returns 0; dispatcher still advances and marks pending work.",
+      "semantics_ref": "bmd-control-codes.md#no-op",
+      "evidence": {
+        "switch_handler": "0x71002c95d0",
+        "ps2_handler": "0x0026e560",
+        "steam_handler": "0x44bca0",
+        "dispatch": "common_evidence",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab7080",
+        "steam_slot_rva": "0xab7090",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY"
+      },
+      "open": [],
+      "steam_switch_difference": "Only expressly documented shared-body observations compared; no blanket equivalence.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments",
+      "original_m8b": true,
+      "occurrences_m8b": 4,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 87,
+      "by_locale_m9": {
+        "": 87
+      }
+    },
+    {
+      "id": "f203",
+      "occurrences": 169,
+      "occurrence_census": "M9",
+      "original_m8b": false,
+      "occurrences_m8b": 0,
+      "occurrences_m9": 169,
+      "by_locale_m9": {
+        "": 169
+      },
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F2 03",
+        "selector": 242,
+        "second_byte": 3,
+        "group": 0,
+        "index": 3,
+        "argument_words": 1,
+        "encoded_bytes": 4
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "style",
+          "decode": "L",
+          "meaning": "Only first byte read; high byte ignored"
+        }
+      ],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "M==0: context.u8[0x0c]=L(a0); return 0.",
+      "semantics_ref": "bmd-control-codes.md#added-conditional-and-clamped-waits",
+      "evidence": {
+        "switch_handler": "0x71002c95e0",
+        "ps2_handler": "0x0026e590",
+        "steam_handler": "0x44bcc0",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab7080",
+        "steam_slot_rva": "0xab7098",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY",
+        "dispatch": "common_evidence"
+      },
+      "open": [
+        "S1"
+      ],
+      "steam_switch_difference": "Full shared-body/callee parity OPEN S1; only described direct observations established.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments"
+    },
+    {
+      "id": "f204",
+      "occurrences": 201,
+      "occurrence_census": "M9",
+      "original_m8b": false,
+      "occurrences_m8b": 0,
+      "occurrences_m9": 201,
+      "by_locale_m9": {
+        "": 23,
+        "c": 23,
+        "ck": 23,
+        "de": 22,
+        "e": 21,
+        "es": 22,
+        "fr": 22,
+        "it": 22,
+        "k": 23
+      },
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F2 04",
+        "selector": 242,
+        "second_byte": 4,
+        "group": 0,
+        "index": 4,
+        "argument_words": 1,
+        "encoded_bytes": 4
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "reveal_byte",
+          "decode": "L",
+          "meaning": "Only first byte read; high byte ignored"
+        }
+      ],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "M==0: context.u8[0x0f]=L(a0); return 0. Unlike F1 04 this variant declares a containing pair.",
+      "semantics_ref": "bmd-control-codes.md#added-conditional-and-clamped-waits",
+      "evidence": {
+        "switch_handler": "0x71002c9610",
+        "ps2_handler": "0x0026e630",
+        "steam_handler": "0x44bd00",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab7080",
+        "steam_slot_rva": "0xab70a0",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY",
+        "dispatch": "common_evidence"
+      },
+      "open": [
+        "T0",
+        "S1"
+      ],
+      "steam_switch_difference": "Full shared-body/callee parity OPEN S1; only described direct observations established.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments"
+    },
+    {
+      "id": "f205",
+      "occurrences": 70200,
+      "status": "HANDLER_RESOLVED",
+      "encoding": {
+        "bytes": "F2 05",
+        "selector": 242,
+        "second_byte": 5,
+        "group": 0,
+        "index": 5,
+        "argument_words": 1,
+        "encoded_bytes": 4
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "ignored",
+          "decode": "raw",
+          "meaning": "Not read; FF FF is not a generic reset sentinel"
+        }
+      ],
+      "semantics_scope": "PAIRED_STEAM_DISPATCH_PLUS_NSO_BODY_STANDING_RULE",
+      "semantics": "Handler has no writes and returns 0; dispatcher still advances and marks pending work.",
+      "semantics_ref": "bmd-control-codes.md#no-op",
+      "evidence": {
+        "switch_handler": "0x71002c9640",
+        "ps2_handler": "0x0026e6d0",
+        "steam_handler": "0x44bd40",
+        "dispatch": "common_evidence",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab7080",
+        "steam_slot_rva": "0xab70a8",
+        "steam_protected_transfer": "0x270f54a0",
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY"
+      },
+      "open": [],
+      "steam_switch_difference": "Protected Steam body not decoded; NSO body paired by dispatch under standing rule.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments",
+      "original_m8b": true,
+      "occurrences_m8b": 70200,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 1105206,
+      "by_locale_m9": {
+        "": 127173,
+        "c": 122850,
+        "ck": 122678,
+        "de": 122673,
+        "e": 118961,
+        "es": 122675,
+        "fr": 122673,
+        "it": 122673,
+        "k": 122850
+      }
+    },
+    {
+      "id": "f207",
+      "occurrences": 37,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F2 07",
+        "selector": 242,
+        "second_byte": 7,
+        "group": 0,
+        "index": 7,
+        "argument_words": 1,
+        "encoded_bytes": 4
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "x",
+          "decode": "S",
+          "meaning": "Internal x = a0*16; y operand is missing from declared span"
+        }
+      ],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "M in {0,1}: x=S(a0)*16; y=S(next undeclared pair)*8; return 0. Not a self-contained two-argument position token.",
+      "semantics_ref": "bmd-control-codes.md#position",
+      "evidence": {
+        "switch_handler": "0x71002c96b0",
+        "ps2_handler": "0x0026e7f0",
+        "steam_handler": "0x44bdd0",
+        "dispatch": "common_evidence",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab7080",
+        "steam_slot_rva": "0xab70b8",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY"
+      },
+      "open": [
+        "A1"
+      ],
+      "steam_switch_difference": "PROVED: Steam position guard unsigned M<1 versus Switch M<2. Both read four cursor bytes.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments",
+      "read_extent": {
+        "declared_bytes": 2,
+        "steam_offsets": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "switch_offsets": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "read_when": "Steam M<1; Switch M<2",
+        "status": "PROVED_ARITY_MISMATCH"
+      },
+      "original_m8b": true,
+      "occurrences_m8b": 37,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 37,
+      "by_locale_m9": {
+        "": 37
+      }
+    },
+    {
+      "id": "f208",
+      "occurrences": 5585,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F2 08",
+        "selector": 242,
+        "second_byte": 8,
+        "group": 0,
+        "index": 8,
+        "argument_words": 1,
+        "encoded_bytes": 4
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "unresolved_0",
+          "decode": "raw",
+          "meaning": "OPEN: index equals group array length"
+        }
+      ],
+      "semantics_scope": "UNRESOLVED_DISPATCH",
+      "semantics": null,
+      "semantics_ref": "bmd-control-codes.md#common-archive-alternate-vocabulary-boundary",
+      "named_refusal": "pending:BMD-0-F208-native-null-slot",
+      "safe_disposition": {"skip_encoded_bytes": 4, "increment_diagnostic_counter": 1, "call_handler": false, "continue_page": true, "requires_complete_token": true, "native_runtime_equivalence": "UNPROVED"},
+      "evidence": {
+        "switch_handler": null,
+        "ps2_handler": null,
+        "steam_handler": null,
+        "dispatch": "common_evidence",
+        "ordinary_scanner_physical_read": {
+          "id": "f208",
+          "group": 0,
+          "index": 8,
+          "steam_physical_slot": "0xab70c0",
+          "steam_value": "0x0",
+          "steam_rva_if_image_pointer": null,
+          "switch_physical_slot": "0x71007a06e0",
+          "switch_value": "0x0"
+        },
+        "steam_pair_status": "INVALID_OR_OUTSIDE_DECLARED_ARRAY"
+      },
+      "open": [
+        "S0",
+        "D1"
+      ],
+      "steam_switch_difference": "OPEN; no per-command Steam pair established",
+      "admission": "Supersede aggregate dispatch refusal with named native-null-slot refusal; for a well-bounded token count one diagnostic and skip the encoded length without a handler, then continue.",
+      "original_m8b": true,
+      "occurrences_m8b": 5585,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 16405,
+      "by_locale_m9": {
+        "": 16405
+      }
+    },
+    {
+      "id": "f214",
+      "occurrences": 89,
+      "occurrence_census": "M9",
+      "original_m8b": false,
+      "occurrences_m8b": 0,
+      "occurrences_m9": 89,
+      "by_locale_m9": {
+        "": 89
+      },
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F2 14",
+        "selector": 242,
+        "second_byte": 20,
+        "group": 0,
+        "index": 20,
+        "argument_words": 1,
+        "encoded_bytes": 4
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "unresolved_0",
+          "decode": "raw",
+          "meaning": "Raw encoded bytes; target read/use is specified by the spillover contract"
+        }
+      ],
+      "semantics_scope": "SWITCH_DERIVED_SPILLOVER",
+      "semantics": "F2 44 bound-text layout body; dispatcher calls returning diagnostic, then target with actual selector, and advances by declared encoded length.",
+      "semantics_ref": "bmd-control-codes.md#common-archive-alternate-vocabulary-boundary",
+      "read_extent": {"max_bytes_after_selector": 2, "declared_argument_bytes": 2, "mode_and_branch_conditional": true, "status": "SWITCH_MAX_FOOTPRINT"},
+      "evidence": {
+        "switch_handler": "0x71002c9de0",
+        "ps2_handler": null,
+        "steam_handler": null,
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab7080",
+        "steam_slot_rva": "0xab7120",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "OUTSIDE_DECLARED_ARRAY",
+        "dispatch": "common_evidence"
+      },
+      "open": ["B0", "N0"],
+      "steam_switch_difference": "Switch-derived physical spillover; protected Steam target equivalence is unverified and Steam physical slot may differ.",
+      "admission": "Admit NSO spillover target subject to remaining domain, service and readable-extent refusals."
+    },
+    {
+      "id": "f219",
+      "occurrences": 16,
+      "occurrence_census": "M9",
+      "original_m8b": false,
+      "occurrences_m8b": 0,
+      "occurrences_m9": 16,
+      "by_locale_m9": {
+        "": 16
+      },
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F2 19",
+        "selector": 242,
+        "second_byte": 25,
+        "group": 0,
+        "index": 25,
+        "argument_words": 1,
+        "encoded_bytes": 4
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "unresolved_0",
+          "decode": "raw",
+          "meaning": "Raw encoded bytes; target read/use is specified by the spillover contract"
+        }
+      ],
+      "semantics_scope": "SWITCH_DERIVED_SPILLOVER",
+      "semantics": "F5 61 audio body; dispatcher calls returning diagnostic, then target with actual selector, and advances by declared encoded length.",
+      "semantics_ref": "bmd-control-codes.md#common-archive-alternate-vocabulary-boundary",
+      "read_extent": {"max_bytes_after_selector": 8, "declared_argument_bytes": 2, "mode_and_branch_conditional": true, "status": "SWITCH_MAX_FOOTPRINT"},
+      "evidence": {
+        "switch_handler": "0x71002ca600",
+        "ps2_handler": null,
+        "steam_handler": null,
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab7080",
+        "steam_slot_rva": "0xab7148",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "OUTSIDE_DECLARED_ARRAY",
+        "dispatch": "common_evidence"
+      },
+      "open": ["LOOKAHEAD", "V0"],
+      "steam_switch_difference": "Switch-derived physical spillover; protected Steam target equivalence is unverified and Steam physical slot may differ.",
+      "admission": "Admit NSO spillover target subject to remaining domain, service and readable-extent refusals."
+    },
+    {
+      "id": "f21d",
+      "occurrences": 25,
+      "occurrence_census": "M9",
+      "original_m8b": false,
+      "occurrences_m8b": 0,
+      "occurrences_m9": 25,
+      "by_locale_m9": {
+        "": 25
+      },
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F2 1D",
+        "selector": 242,
+        "second_byte": 29,
+        "group": 0,
+        "index": 29,
+        "argument_words": 1,
+        "encoded_bytes": 4
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "unresolved_0",
+          "decode": "raw",
+          "meaning": "Raw encoded bytes; target read/use is specified by the spillover contract"
+        }
+      ],
+      "semantics_scope": "SWITCH_DERIVED_SPILLOVER",
+      "semantics": "F1 83 two-name layout body; declared pair ignored; dispatcher calls returning diagnostic, then target with actual selector, and advances by declared encoded length.",
+      "semantics_ref": "bmd-control-codes.md#common-archive-alternate-vocabulary-boundary",
+      "read_extent": {"max_bytes_after_selector": 0, "declared_argument_bytes": 2, "mode_and_branch_conditional": true, "status": "SWITCH_MAX_FOOTPRINT"},
+      "evidence": {
+        "switch_handler": "0x71002cab50",
+        "ps2_handler": null,
+        "steam_handler": null,
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab7080",
+        "steam_slot_rva": "0xab7168",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "OUTSIDE_DECLARED_ARRAY",
+        "dispatch": "common_evidence"
+      },
+      "open": ["N0"],
+      "steam_switch_difference": "Switch-derived physical spillover; protected Steam target equivalence is unverified and Steam physical slot may differ.",
+      "admission": "Admit NSO spillover target subject to remaining domain, service and readable-extent refusals."
+    },
+    {
+      "id": "f222",
+      "occurrences": 562,
+      "occurrence_census": "M9",
+      "original_m8b": false,
+      "occurrences_m8b": 0,
+      "occurrences_m9": 562,
+      "by_locale_m9": {
+        "": 46,
+        "c": 46,
+        "ck": 46,
+        "de": 83,
+        "e": 46,
+        "es": 83,
+        "fr": 83,
+        "it": 83,
+        "k": 46
+      },
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F2 22",
+        "selector": 242,
+        "second_byte": 34,
+        "group": 1,
+        "index": 2,
+        "argument_words": 1,
+        "encoded_bytes": 4
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "duration",
+          "decode": "S",
+          "meaning": "FFFF initially -1 but final negative clamp makes zero"
+        }
+      ],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "M==0: mark run/store command, quarter ordinary signed duration in fast mode, store float duration, clamp negative to zero, E|=0x20, return 0.",
+      "semantics_ref": "bmd-control-codes.md#added-conditional-and-clamped-waits",
+      "evidence": {
+        "switch_handler": "0x71002c9750",
+        "ps2_handler": "0x0026e940",
+        "steam_handler": "0x44bea0",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab70c0",
+        "steam_slot_rva": "0xab70d0",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY",
+        "dispatch": "common_evidence"
+      },
+      "open": [
+        "T0",
+        "S1"
+      ],
+      "steam_switch_difference": "Full shared-body/callee parity OPEN S1; only described direct observations established.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments"
+    },
+    {
+      "id": "f223",
+      "occurrences": 90,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F2 23",
+        "selector": 242,
+        "second_byte": 35,
+        "group": 1,
+        "index": 3,
+        "argument_words": 1,
+        "encoded_bytes": 4
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "duration",
+          "decode": "S",
+          "meaning": "Duration unless A==0 derives line count; U==FFFF sentinel when A!=0"
+        }
+      ],
+      "semantics_scope": "PAIRED_STEAM_DISPATCH_PLUS_NSO_BODY_STANDING_RULE",
+      "semantics": "M==0 and flag 0x3b: write run command/duration, P=1, E|=0x10, A=-1; duration is float, derived or quartered as documented; return 0.",
+      "semantics_ref": "bmd-control-codes.md#deferred-wait",
+      "evidence": {
+        "switch_handler": "0x71002c9830",
+        "ps2_handler": "0x0026ea50",
+        "steam_handler": "0x44bf70",
+        "dispatch": "common_evidence",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab70c0",
+        "steam_slot_rva": "0xab70d8",
+        "steam_protected_transfer": "0x271cdf20",
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY"
+      },
+      "open": [
+        "T0",
+        "V0"
+      ],
+      "steam_switch_difference": "Protected Steam body not decoded; NSO body paired by dispatch under standing rule.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments",
+      "original_m8b": true,
+      "occurrences_m8b": 90,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 28866,
+      "by_locale_m9": {
+        "": 3493,
+        "c": 3484,
+        "ck": 3484,
+        "de": 3484,
+        "e": 985,
+        "es": 3484,
+        "fr": 3484,
+        "it": 3484,
+        "k": 3484
+      }
+    },
+    {
+      "id": "f226",
+      "occurrences": 3023,
+      "occurrence_census": "M9",
+      "original_m8b": false,
+      "occurrences_m8b": 0,
+      "occurrences_m9": 3023,
+      "by_locale_m9": {
+        "": 823,
+        "c": 275,
+        "ck": 275,
+        "de": 275,
+        "e": 275,
+        "es": 275,
+        "fr": 275,
+        "it": 275,
+        "k": 275
+      },
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F2 26",
+        "selector": 242,
+        "second_byte": 38,
+        "group": 1,
+        "index": 6,
+        "argument_words": 1,
+        "encoded_bytes": 4
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "duration",
+          "decode": "S",
+          "meaning": "Used when flag 0x3a; otherwise 35; FFFF preserves -1"
+        }
+      ],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "M==0: mark run, store command, choose duration by flag 0x3a, preserve -1 or quarter ordinary duration in fast mode, store float +0x54, return 0. No clamp/E/P write.",
+      "semantics_ref": "bmd-control-codes.md#added-conditional-and-clamped-waits",
+      "evidence": {
+        "switch_handler": "0x71002c9a80",
+        "ps2_handler": "0x0026ed00",
+        "steam_handler": "0x44c140",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab70c0",
+        "steam_slot_rva": "0xab70f0",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY",
+        "dispatch": "common_evidence"
+      },
+      "open": [
+        "T0",
+        "S1"
+      ],
+      "steam_switch_difference": "Full shared-body/callee parity OPEN S1; only described direct observations established.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments"
+    },
+    {
+      "id": "f22e",
+      "occurrences": 10,
+      "occurrence_census": "M9",
+      "original_m8b": false,
+      "occurrences_m8b": 0,
+      "occurrences_m9": 10,
+      "by_locale_m9": {
+        "": 10
+      },
+      "status": "HANDLER_RESOLVED",
+      "encoding": {
+        "bytes": "F2 2E",
+        "selector": 242,
+        "second_byte": 46,
+        "group": 1,
+        "index": 14,
+        "argument_words": 1,
+        "encoded_bytes": 4
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "unresolved_0",
+          "decode": "raw",
+          "meaning": "Raw encoded bytes; target read/use is specified by the spillover contract"
+        }
+      ],
+      "semantics_scope": "SWITCH_DERIVED_SPILLOVER",
+      "semantics": "Returns 0; declared pair ignored; dispatcher calls returning diagnostic, then target with actual selector, and advances by declared encoded length.",
+      "semantics_ref": "bmd-control-codes.md#common-archive-alternate-vocabulary-boundary",
+      "read_extent": {"max_bytes_after_selector": 0, "declared_argument_bytes": 2, "mode_and_branch_conditional": true, "status": "SWITCH_MAX_FOOTPRINT"},
+      "evidence": {
+        "switch_handler": "0x71002ca4c0",
+        "ps2_handler": null,
+        "steam_handler": null,
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab70c0",
+        "steam_slot_rva": "0xab7130",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "OUTSIDE_DECLARED_ARRAY",
+        "dispatch": "common_evidence"
+      },
+      "open": [],
+      "steam_switch_difference": "Switch-derived physical spillover; protected Steam target equivalence is unverified and Steam physical slot may differ.",
+      "admission": "Admit NSO spillover target subject to remaining domain, service and readable-extent refusals."
+    },
+    {
+      "id": "f244",
+      "occurrences": 3210,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F2 44",
+        "selector": 242,
+        "second_byte": 68,
+        "group": 2,
+        "index": 4,
+        "argument_words": 1,
+        "encoded_bytes": 4
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "slot",
+          "decode": "U",
+          "meaning": "Full u16 null test, then low-u8 text-render slot index"
+        }
+      ],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "M in {0,4}: when slot pointer nonnull flush and append bound text, update language final-character class; return 0.",
+      "semantics_ref": "bmd-control-codes.md#bound-text",
+      "evidence": {
+        "switch_handler": "0x71002c9de0",
+        "ps2_handler": "0x0026f1e0",
+        "steam_handler": "0x44c430",
+        "dispatch": "common_evidence",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab7040",
+        "steam_slot_rva": "0xab7060",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY"
+      },
+      "open": [
+        "B0",
+        "N0",
+        "S1"
+      ],
+      "steam_switch_difference": "Only expressly documented shared-body observations compared; no blanket equivalence.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments",
+      "original_m8b": true,
+      "occurrences_m8b": 3210,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 38564,
+      "by_locale_m9": {
+        "": 4367,
+        "c": 4368,
+        "ck": 4278,
+        "de": 4221,
+        "e": 4300,
+        "es": 4220,
+        "fr": 4221,
+        "it": 4221,
+        "k": 4368
+      }
+    },
+    {
+      "id": "f287",
+      "occurrences": 811,
+      "occurrence_census": "M9",
+      "original_m8b": false,
+      "occurrences_m8b": 0,
+      "occurrences_m9": 811,
+      "by_locale_m9": {
+        "": 411,
+        "e": 400
+      },
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F2 87",
+        "selector": 242,
+        "second_byte": 135,
+        "group": 4,
+        "index": 7,
+        "argument_words": 1,
+        "encoded_bytes": 4
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "request_selector",
+          "decode": "U",
+          "meaning": "Same decoded selector as F4 87; no trailing pairs"
+        }
+      ],
+      "semantics_scope": "PAIRED_STEAM_DISPATCH_PLUS_NSO_BODY_STANDING_RULE",
+      "semantics": "Same handler body as F4 87 with one declared pair. M==0: select flags and call 0x71002c58b0(0,flags); return 0.",
+      "semantics_ref": "bmd-control-codes.md#bank-settle",
+      "evidence": {
+        "switch_handler": "0x71002cb2d0",
+        "ps2_handler": "0x00270390",
+        "steam_handler": "0x44d5b0",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab6f80",
+        "steam_slot_rva": "0xab6fb8",
+        "steam_protected_transfer": "0x272f9f50",
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY",
+        "dispatch": "common_evidence"
+      },
+      "open": [
+        "R0"
+      ],
+      "steam_switch_difference": "Standing paired-NSO-body rule; protected body not decoded.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments"
+    },
+    {
+      "id": "f2a7",
+      "occurrences": 18,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F2 A7",
+        "selector": 242,
+        "second_byte": 167,
+        "group": 5,
+        "index": 7,
+        "argument_words": 1,
+        "encoded_bytes": 4
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "community_selector",
+          "decode": "U",
+          "meaning": "Zero condition observed; actual Golden argument binding OPEN"
+        }
+      ],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "M==0: conditionally call 0x710011c070 for decoded zero, call 0x710011ce10 then copy/append through 0x71002cca80; return 0. Call arguments require instruction cross-check.",
+      "semantics_ref": "bmd-control-codes.md#community",
+      "evidence": {
+        "switch_handler": "0x71002cb880",
+        "ps2_handler": "0x00270a80",
+        "steam_handler": "0x44e360",
+        "dispatch": "common_evidence",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab7100",
+        "steam_slot_rva": "0xab7138",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY"
+      },
+      "open": [
+        "C0",
+        "S1"
+      ],
+      "steam_switch_difference": "Only expressly documented shared-body observations compared; no blanket equivalence.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments",
+      "original_m8b": true,
+      "occurrences_m8b": 18,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 18,
+      "by_locale_m9": {
+        "": 2,
+        "c": 2,
+        "ck": 2,
+        "de": 2,
+        "e": 2,
+        "es": 2,
+        "fr": 2,
+        "it": 2,
+        "k": 2
+      }
+    },
+    {
+      "id": "f306",
+      "occurrences": 162,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F3 06",
+        "selector": 243,
+        "second_byte": 6,
+        "group": 0,
+        "index": 6,
+        "argument_words": 2,
+        "encoded_bytes": 6
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "reveal_byte",
+          "decode": "L",
+          "meaning": "Stored at context+0x0f"
+        },
+        {
+          "word_index": 1,
+          "byte_offset": 4,
+          "name": "threshold_halfword",
+          "decode": "U",
+          "meaning": "Stored at context+0x26"
+        }
+      ],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "M==0: context.u8[0x0f]=L(a0); context.u16[0x26]=U(a1); return 0.",
+      "semantics_ref": "bmd-control-codes.md#style",
+      "evidence": {
+        "switch_handler": "0x71002c9650",
+        "ps2_handler": "0x0026e700",
+        "steam_handler": "0x44bd60",
+        "dispatch": "common_evidence",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab7080",
+        "steam_slot_rva": "0xab70b0",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY"
+      },
+      "open": [
+        "T0"
+      ],
+      "steam_switch_difference": "Only expressly documented shared-body observations compared; no blanket equivalence.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments",
+      "original_m8b": true,
+      "occurrences_m8b": 162,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 189,
+      "by_locale_m9": {
+        "": 21,
+        "c": 21,
+        "ck": 21,
+        "de": 21,
+        "e": 21,
+        "es": 21,
+        "fr": 21,
+        "it": 21,
+        "k": 21
+      }
+    },
+    {
+      "id": "f31a",
+      "occurrences": 39,
+      "occurrence_census": "M9",
+      "original_m8b": false,
+      "occurrences_m8b": 0,
+      "occurrences_m9": 39,
+      "by_locale_m9": {
+        "": 39
+      },
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F3 1A",
+        "selector": 243,
+        "second_byte": 26,
+        "group": 0,
+        "index": 26,
+        "argument_words": 2,
+        "encoded_bytes": 6
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "unresolved_0",
+          "decode": "raw",
+          "meaning": "OPEN D3: no compatible intended dispatch"
+        },
+        {
+          "word_index": 1,
+          "byte_offset": 4,
+          "name": "unresolved_1",
+          "decode": "raw",
+          "meaning": "OPEN D3: no compatible intended dispatch"
+        }
+      ],
+      "semantics_scope": "UNRESOLVED_DISPATCH",
+      "semantics": null,
+      "semantics_ref": "bmd-control-codes.md#common-archive-alternate-vocabulary-boundary",
+      "named_refusal": "pending:BMD-0-F31A-native-null-slot",
+      "safe_disposition": {"skip_encoded_bytes": 6, "increment_diagnostic_counter": 1, "call_handler": false, "continue_page": true, "requires_complete_token": true, "native_runtime_equivalence": "UNPROVED"},
+      "evidence": {
+        "switch_handler": null,
+        "ps2_handler": null,
+        "steam_handler": null,
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab7080",
+        "steam_slot_rva": "0xab7150",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "OUTSIDE_DECLARED_ARRAY",
+        "dispatch": "common_evidence"
+      },
+      "open": [
+        "S0",
+        "D3"
+      ],
+      "steam_switch_difference": "No compatible intended dispatch; not assigned spillover function semantics.",
+      "admission": "Supersede aggregate dispatch refusal with named native-null-slot refusal; for a well-bounded token count one diagnostic and skip the encoded length without a handler, then continue."
+    },
+    {
+      "id": "f324",
+      "occurrences": 51,
+      "occurrence_census": "M9",
+      "original_m8b": false,
+      "occurrences_m8b": 0,
+      "occurrences_m9": 51,
+      "by_locale_m9": {
+        "": 51
+      },
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F3 24",
+        "selector": 243,
+        "second_byte": 36,
+        "group": 1,
+        "index": 4,
+        "argument_words": 2,
+        "encoded_bytes": 6
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "ignored_0",
+          "decode": "raw",
+          "meaning": "Not read"
+        },
+        {
+          "word_index": 1,
+          "byte_offset": 4,
+          "name": "ignored_1",
+          "decode": "raw",
+          "meaning": "Not read"
+        }
+      ],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "E|=3; return 1; both encoded pairs ignored by handler, but dispatcher skips them before returning.",
+      "semantics_ref": "bmd-control-codes.md#stop",
+      "evidence": {
+        "switch_handler": "0x71002c9970",
+        "ps2_handler": "0x0026eba0",
+        "steam_handler": "0x44c050",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab70c0",
+        "steam_slot_rva": "0xab70e0",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY",
+        "dispatch": "common_evidence"
+      },
+      "open": [
+        "Q0",
+        "S1"
+      ],
+      "steam_switch_difference": "Full shared-body/callee parity OPEN S1; only described direct observations established.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments"
+    },
+    {
+      "id": "f329",
+      "occurrences": 43,
+      "occurrence_census": "M9",
+      "original_m8b": false,
+      "occurrences_m8b": 0,
+      "occurrences_m9": 43,
+      "by_locale_m9": {
+        "": 43
+      },
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F3 29",
+        "selector": 243,
+        "second_byte": 41,
+        "group": 1,
+        "index": 9,
+        "argument_words": 2,
+        "encoded_bytes": 6
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "unresolved_0",
+          "decode": "raw",
+          "meaning": "Raw encoded bytes; target read/use is specified by the spillover contract"
+        },
+        {
+          "word_index": 1,
+          "byte_offset": 4,
+          "name": "unresolved_1",
+          "decode": "raw",
+          "meaning": "Raw encoded bytes; target read/use is specified by the spillover contract"
+        }
+      ],
+      "semantics_scope": "SWITCH_DERIVED_SPILLOVER",
+      "semantics": "F1 41 pending-state reset body; declared pairs ignored; dispatcher calls returning diagnostic, then target with actual selector, and advances by declared encoded length.",
+      "semantics_ref": "bmd-control-codes.md#common-archive-alternate-vocabulary-boundary",
+      "read_extent": {"max_bytes_after_selector": 0, "declared_argument_bytes": 4, "mode_and_branch_conditional": true, "status": "SWITCH_MAX_FOOTPRINT"},
+      "evidence": {
+        "switch_handler": "0x71002c9c20",
+        "ps2_handler": null,
+        "steam_handler": null,
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab70c0",
+        "steam_slot_rva": "0xab7108",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "OUTSIDE_DECLARED_ARRAY",
+        "dispatch": "common_evidence"
+      },
+      "open": ["T0"],
+      "steam_switch_difference": "Switch-derived physical spillover; protected Steam target equivalence is unverified and Steam physical slot may differ.",
+      "admission": "Admit NSO spillover target subject to remaining domain, service and readable-extent refusals."
+    },
+    {
+      "id": "f330",
+      "occurrences": 25,
+      "occurrence_census": "M9",
+      "original_m8b": false,
+      "occurrences_m8b": 0,
+      "occurrences_m9": 25,
+      "by_locale_m9": {
+        "": 25
+      },
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F3 30",
+        "selector": 243,
+        "second_byte": 48,
+        "group": 1,
+        "index": 16,
+        "argument_words": 2,
+        "encoded_bytes": 6
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "unresolved_0",
+          "decode": "raw",
+          "meaning": "OPEN D3: no compatible intended dispatch"
+        },
+        {
+          "word_index": 1,
+          "byte_offset": 4,
+          "name": "unresolved_1",
+          "decode": "raw",
+          "meaning": "OPEN D3: no compatible intended dispatch"
+        }
+      ],
+      "semantics_scope": "UNRESOLVED_DISPATCH",
+      "semantics": null,
+      "semantics_ref": "bmd-control-codes.md#common-archive-alternate-vocabulary-boundary",
+      "named_refusal": "pending:BMD-1-F330-native-null-slot",
+      "safe_disposition": {"skip_encoded_bytes": 6, "increment_diagnostic_counter": 1, "call_handler": false, "continue_page": true, "requires_complete_token": true, "native_runtime_equivalence": "UNPROVED"},
+      "evidence": {
+        "switch_handler": null,
+        "ps2_handler": null,
+        "steam_handler": null,
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab70c0",
+        "steam_slot_rva": "0xab7140",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "OUTSIDE_DECLARED_ARRAY",
+        "dispatch": "common_evidence"
+      },
+      "open": [
+        "S0",
+        "D3"
+      ],
+      "steam_switch_difference": "No compatible intended dispatch; not assigned spillover function semantics.",
+      "admission": "Supersede aggregate dispatch refusal with named native-null-slot refusal; for a well-bounded token count one diagnostic and skip the encoded length without a handler, then continue."
+    },
+    {
+      "id": "f342",
+      "occurrences": 67,
+      "occurrence_census": "M9",
+      "original_m8b": false,
+      "occurrences_m8b": 0,
+      "occurrences_m9": 67,
+      "by_locale_m9": {
+        "": 19,
+        "c": 4,
+        "ck": 4,
+        "de": 8,
+        "e": 4,
+        "es": 8,
+        "fr": 8,
+        "it": 8,
+        "k": 4
+      },
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F3 42",
+        "selector": 243,
+        "second_byte": 66,
+        "group": 2,
+        "index": 2,
+        "argument_words": 2,
+        "encoded_bytes": 6
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "table",
+          "decode": "S",
+          "meaning": "Signed base-table selector"
+        },
+        {
+          "word_index": 1,
+          "byte_offset": 4,
+          "name": "relative_flag",
+          "decode": "S",
+          "meaning": "Added to selected base"
+        }
+      ],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "M==0: flag=base_table[S(a0)]+S(a1); if 0x71000d8640()==0 or 0x71000d8650(flag)!=0 call 0x71002e30d0(flag,1); return 0.",
+      "semantics_ref": "bmd-control-codes.md#added-guarded-data-flag-writes",
+      "evidence": {
+        "switch_handler": "0x71002c9c60",
+        "ps2_handler": "0x0026ef60",
+        "steam_handler": "0x44c2f0",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab7040",
+        "steam_slot_rva": "0xab7050",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY",
+        "dispatch": "common_evidence"
+      },
+      "open": [
+        "G0",
+        "S1"
+      ],
+      "steam_switch_difference": "Full shared-body/callee parity OPEN S1; only described direct observations established.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments"
+    },
+    {
+      "id": "f343",
+      "occurrences": 15,
+      "occurrence_census": "M9",
+      "original_m8b": false,
+      "occurrences_m8b": 0,
+      "occurrences_m9": 15,
+      "by_locale_m9": {
+        "": 15
+      },
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F3 43",
+        "selector": 243,
+        "second_byte": 67,
+        "group": 2,
+        "index": 3,
+        "argument_words": 2,
+        "encoded_bytes": 6
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "table",
+          "decode": "S",
+          "meaning": "Signed base-table selector"
+        },
+        {
+          "word_index": 1,
+          "byte_offset": 4,
+          "name": "relative_flag",
+          "decode": "S",
+          "meaning": "Added to selected base"
+        }
+      ],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "M==0: flag=base_table[S(a0)]+S(a1); same guard as F3 42; call 0x71002e30d0(flag,0); return 0.",
+      "semantics_ref": "bmd-control-codes.md#added-guarded-data-flag-writes",
+      "evidence": {
+        "switch_handler": "0x71002c9d20",
+        "ps2_handler": "0x0026f0a0",
+        "steam_handler": "0x44c390",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab7040",
+        "steam_slot_rva": "0xab7058",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY",
+        "dispatch": "common_evidence"
+      },
+      "open": [
+        "G0",
+        "S1"
+      ],
+      "steam_switch_difference": "Full shared-body/callee parity OPEN S1; only described direct observations established.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments"
+    },
+    {
+      "id": "f385",
+      "occurrences": 72,
+      "occurrence_census": "M9",
+      "original_m8b": false,
+      "occurrences_m8b": 0,
+      "occurrences_m9": 72,
+      "by_locale_m9": {
+        "": 8,
+        "c": 8,
+        "ck": 8,
+        "de": 8,
+        "e": 8,
+        "es": 8,
+        "fr": 8,
+        "it": 8,
+        "k": 8
+      },
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F3 85",
+        "selector": 243,
+        "second_byte": 133,
+        "group": 4,
+        "index": 5,
+        "argument_words": 2,
+        "encoded_bytes": 6
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "item",
+          "decode": "U",
+          "meaning": "Native item ID"
+        },
+        {
+          "word_index": 1,
+          "byte_offset": 4,
+          "name": "delta",
+          "decode": "raw",
+          "meaning": "Only encoded low byte read; expression current+(u32)raw_low-1, not masked L"
+        }
+      ],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "M==0: current=0x7100111c90(item); 0x7100111cb0(item,current+(u32)encoded_low(a1)-1); return 0. High count byte ignored.",
+      "semantics_ref": "bmd-control-codes.md#added-item-count-mutation",
+      "evidence": {
+        "switch_handler": "0x71002cb060",
+        "ps2_handler": "0x0026fff0",
+        "steam_handler": "0x44d2d0",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab6f80",
+        "steam_slot_rva": "0xab6fa8",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY",
+        "dispatch": "common_evidence"
+      },
+      "open": [
+        "I0",
+        "S1"
+      ],
+      "steam_switch_difference": "Full shared-body/callee parity OPEN S1; only described direct observations established.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments"
+    },
+    {
+      "id": "f388",
+      "occurrences": 2007,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F3 88",
+        "selector": 243,
+        "second_byte": 136,
+        "group": 4,
+        "index": 8,
+        "argument_words": 2,
+        "encoded_bytes": 6
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "resource",
+          "decode": "U",
+          "meaning": "Task resource"
+        },
+        {
+          "word_index": 1,
+          "byte_offset": 4,
+          "name": "icon",
+          "decode": "L",
+          "meaning": "Low byte used"
+        }
+      ],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "M==0: create frEmotionIcon task with resource/icon; update decrements delay then calls 0x71002a5420; return 0.",
+      "semantics_ref": "bmd-control-codes.md#scene-tasks",
+      "evidence": {
+        "switch_handler": "0x71002cb360",
+        "ps2_handler": "0x002703d0",
+        "steam_handler": "0x44d890",
+        "dispatch": "common_evidence",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab6f80",
+        "steam_slot_rva": "0xab6fc0",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY"
+      },
+      "open": [
+        "R1",
+        "S1"
+      ],
+      "steam_switch_difference": "Only expressly documented shared-body observations compared; no blanket equivalence.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments",
+      "original_m8b": true,
+      "occurrences_m8b": 2007,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 20682,
+      "by_locale_m9": {
+        "": 2298,
+        "c": 2298,
+        "ck": 2298,
+        "de": 2298,
+        "e": 2298,
+        "es": 2298,
+        "fr": 2298,
+        "it": 2298,
+        "k": 2298
+      }
+    },
+    {
+      "id": "f3a8",
+      "occurrences": 1548,
+      "occurrence_census": "M9",
+      "original_m8b": false,
+      "occurrences_m8b": 0,
+      "occurrences_m9": 1548,
+      "by_locale_m9": {
+        "": 172,
+        "c": 172,
+        "ck": 172,
+        "de": 172,
+        "e": 172,
+        "es": 172,
+        "fr": 172,
+        "it": 172,
+        "k": 172
+      },
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F3 A8",
+        "selector": 243,
+        "second_byte": 168,
+        "group": 5,
+        "index": 8,
+        "argument_words": 2,
+        "encoded_bytes": 6
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "community",
+          "decode": "U",
+          "meaning": "Zero resolves current community"
+        },
+        {
+          "word_index": 1,
+          "byte_offset": 4,
+          "name": "points",
+          "decode": "U",
+          "meaning": "Passed to common point routine"
+        }
+      ],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "M==0: resolve zero community then call 0x710011bf60(id,points,-1), return 0. Common callee can request sound/icons.",
+      "semantics_ref": "bmd-control-codes.md#added-community-point-calls",
+      "evidence": {
+        "switch_handler": "0x71002cb920",
+        "ps2_handler": "0x00270b80",
+        "steam_handler": "0x44e490",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab7100",
+        "steam_slot_rva": "0xab7140",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY",
+        "dispatch": "common_evidence"
+      },
+      "open": [
+        "C1",
+        "S1"
+      ],
+      "steam_switch_difference": "Full shared-body/callee parity OPEN S1; only described direct observations established.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments"
+    },
+    {
+      "id": "f420",
+      "occurrences": 27,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F4 20",
+        "selector": 244,
+        "second_byte": 32,
+        "group": 1,
+        "index": 0,
+        "argument_words": 3,
+        "encoded_bytes": 8
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "unresolved_0",
+          "decode": "raw",
+          "meaning": "OPEN: null dispatch slot"
+        },
+        {
+          "word_index": 1,
+          "byte_offset": 4,
+          "name": "unresolved_1",
+          "decode": "raw",
+          "meaning": "OPEN"
+        },
+        {
+          "word_index": 2,
+          "byte_offset": 6,
+          "name": "unresolved_2",
+          "decode": "raw",
+          "meaning": "OPEN"
+        }
+      ],
+      "semantics_scope": "UNRESOLVED_DISPATCH",
+      "semantics": null,
+      "semantics_ref": "bmd-control-codes.md#common-archive-alternate-vocabulary-boundary",
+      "named_refusal": "pending:BMD-1-F420-native-null-slot",
+      "safe_disposition": {"skip_encoded_bytes": 8, "increment_diagnostic_counter": 1, "call_handler": false, "continue_page": true, "requires_complete_token": true, "native_runtime_equivalence": "UNPROVED"},
+      "evidence": {
+        "switch_handler": null,
+        "ps2_handler": null,
+        "steam_handler": null,
+        "dispatch": "common_evidence",
+        "ordinary_scanner_physical_read": {
+          "id": "f420",
+          "group": 1,
+          "index": 0,
+          "steam_physical_slot": "0xab70c0",
+          "steam_value": "0x0",
+          "steam_rva_if_image_pointer": null,
+          "switch_physical_slot": "0x71007a06e0",
+          "switch_value": "0x0"
+        },
+        "steam_pair_status": "INVALID_OR_OUTSIDE_DECLARED_ARRAY"
+      },
+      "open": [
+        "S0",
+        "D2"
+      ],
+      "steam_switch_difference": "OPEN; no per-command Steam pair established",
+      "admission": "Supersede aggregate dispatch refusal with named native-null-slot refusal; for a well-bounded token count one diagnostic and skip the encoded length without a handler, then continue.",
+      "original_m8b": true,
+      "occurrences_m8b": 27,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 537,
+      "by_locale_m9": {
+        "": 537
+      }
+    },
+    {
+      "id": "f445",
+      "occurrences": 225,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F4 45",
+        "selector": 244,
+        "second_byte": 69,
+        "group": 2,
+        "index": 5,
+        "argument_words": 3,
+        "encoded_bytes": 8
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "colour",
+          "decode": "U",
+          "meaning": "FFFF preserves current colour"
+        },
+        {
+          "word_index": 1,
+          "byte_offset": 4,
+          "name": "icon_selector",
+          "decode": "U",
+          "meaning": "FFFF means bound numeric item ID; otherwise explicit icon plus bound text"
+        },
+        {
+          "word_index": 2,
+          "byte_offset": 6,
+          "name": "slot",
+          "decode": "U",
+          "meaning": "Full u16 null test; bound text renderer truncates to u8"
+        }
+      ],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "M in {0,4}: save/apply colour; append explicit icon+bound text or derived item icon+item name; restore colour and clear palette byte; update language class; return 0.",
+      "semantics_ref": "bmd-control-codes.md#bound-item",
+      "evidence": {
+        "switch_handler": "0x71002c9f90",
+        "ps2_handler": "0x0026f2c0",
+        "steam_handler": "0x44c4f0",
+        "dispatch": "common_evidence",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab7040",
+        "steam_slot_rva": "0xab7068",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY"
+      },
+      "open": [
+        "B0",
+        "K0",
+        "N0",
+        "S1"
+      ],
+      "steam_switch_difference": "Only expressly documented shared-body observations compared; no blanket equivalence.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments",
+      "original_m8b": true,
+      "occurrences_m8b": 225,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 13899,
+      "by_locale_m9": {
+        "": 1627,
+        "c": 1571,
+        "ck": 1569,
+        "de": 1500,
+        "e": 1569,
+        "es": 1500,
+        "fr": 1500,
+        "it": 1492,
+        "k": 1571
+      }
+    },
+    {
+      "id": "f484",
+      "occurrences": 36,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F4 84",
+        "selector": 244,
+        "second_byte": 132,
+        "group": 4,
+        "index": 4,
+        "argument_words": 3,
+        "encoded_bytes": 8
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "colour",
+          "decode": "U",
+          "meaning": "FFFF preserves current colour"
+        },
+        {
+          "word_index": 1,
+          "byte_offset": 4,
+          "name": "ignored",
+          "decode": "raw",
+          "meaning": "Not read by Switch handler"
+        },
+        {
+          "word_index": 2,
+          "byte_offset": 6,
+          "name": "item_id",
+          "decode": "U",
+          "meaning": "Native item ID"
+        }
+      ],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "M in {0,4}: save/apply colour, always append derived item icon+name, restore colour, clear palette byte, update language class; return 0.",
+      "semantics_ref": "bmd-control-codes.md#item-name",
+      "evidence": {
+        "switch_handler": "0x71002cad80",
+        "ps2_handler": "0x0026fd90",
+        "steam_handler": "0x44d0b0",
+        "dispatch": "common_evidence",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab6f80",
+        "steam_slot_rva": "0xab6fa0",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY"
+      },
+      "open": [
+        "K0",
+        "N0",
+        "S1"
+      ],
+      "steam_switch_difference": "Only expressly documented shared-body observations compared; no blanket equivalence.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments",
+      "original_m8b": true,
+      "occurrences_m8b": 36,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 12238,
+      "by_locale_m9": {
+        "": 1381,
+        "c": 1381,
+        "ck": 1381,
+        "de": 1360,
+        "e": 1361,
+        "es": 1327,
+        "fr": 1309,
+        "it": 1357,
+        "k": 1381
+      }
+    },
+    {
+      "id": "f487",
+      "occurrences": 81,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F4 87",
+        "selector": 244,
+        "second_byte": 135,
+        "group": 4,
+        "index": 7,
+        "argument_words": 3,
+        "encoded_bytes": 8
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "request_selector",
+          "decode": "U",
+          "meaning": "Selects request flags for service 0x71002c58b0"
+        },
+        {
+          "word_index": 1,
+          "byte_offset": 4,
+          "name": "ignored_1",
+          "decode": "raw",
+          "meaning": "Not read"
+        },
+        {
+          "word_index": 2,
+          "byte_offset": 6,
+          "name": "ignored_2",
+          "decode": "raw",
+          "meaning": "Not read"
+        }
+      ],
+      "semantics_scope": "PAIRED_STEAM_DISPATCH_PLUS_NSO_BODY_STANDING_RULE",
+      "semantics": "M==0: call 0x71002c58b0(0, flags), selected as documented; return 0.",
+      "semantics_ref": "bmd-control-codes.md#bank-settle",
+      "evidence": {
+        "switch_handler": "0x71002cb2d0",
+        "ps2_handler": "0x00270390",
+        "steam_handler": "0x44d5b0",
+        "dispatch": "common_evidence",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab6f80",
+        "steam_slot_rva": "0xab6fb8",
+        "steam_protected_transfer": "0x272f9f50",
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY"
+      },
+      "open": [
+        "R0"
+      ],
+      "steam_switch_difference": "Protected Steam body not decoded; NSO body paired by dispatch under standing rule.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments",
+      "original_m8b": true,
+      "occurrences_m8b": 81,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 28743,
+      "by_locale_m9": {
+        "": 3023,
+        "c": 3292,
+        "ck": 3292,
+        "de": 3282,
+        "e": 2716,
+        "es": 3282,
+        "fr": 3282,
+        "it": 3282,
+        "k": 3292
+      }
+    },
+    {
+      "id": "f4ad",
+      "occurrences": 1105,
+      "occurrence_census": "M9",
+      "original_m8b": false,
+      "occurrences_m8b": 0,
+      "occurrences_m9": 1105,
+      "by_locale_m9": {
+        "": 121,
+        "c": 121,
+        "ck": 121,
+        "de": 125,
+        "e": 121,
+        "es": 125,
+        "fr": 125,
+        "it": 125,
+        "k": 121
+      },
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F4 AD",
+        "selector": 244,
+        "second_byte": 173,
+        "group": 5,
+        "index": 13,
+        "argument_words": 3,
+        "encoded_bytes": 8
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "community",
+          "decode": "U",
+          "meaning": "Zero resolves current community"
+        },
+        {
+          "word_index": 1,
+          "byte_offset": 4,
+          "name": "points",
+          "decode": "U",
+          "meaning": "Passed to common point routine"
+        },
+        {
+          "word_index": 2,
+          "byte_offset": 6,
+          "name": "resource",
+          "decode": "S",
+          "meaning": "Optional resource for resulting icon"
+        }
+      ],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "M==0: resolve zero community; if 0x710011ae00(id)!=0 call 0x710011bf60(id,points,resource); return 0.",
+      "semantics_ref": "bmd-control-codes.md#added-community-point-calls",
+      "evidence": {
+        "switch_handler": "0x71002cbad0",
+        "ps2_handler": "0x00270ca0",
+        "steam_handler": "0x44e570",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab7100",
+        "steam_slot_rva": "0xab7168",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY",
+        "dispatch": "common_evidence"
+      },
+      "open": [
+        "C1",
+        "S1"
+      ],
+      "steam_switch_difference": "Full shared-body/callee parity OPEN S1; only described direct observations established.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments"
+    },
+    {
+      "id": "f51f",
+      "occurrences": 1303,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F5 1F",
+        "selector": 245,
+        "second_byte": 31,
+        "group": 0,
+        "index": 31,
+        "argument_words": 4,
+        "encoded_bytes": 10
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "unresolved_0",
+          "decode": "raw",
+          "meaning": "Raw encoded bytes; target read/use is specified by the spillover contract"
+        },
+        {
+          "word_index": 1,
+          "byte_offset": 4,
+          "name": "unresolved_1",
+          "decode": "raw",
+          "meaning": "Raw encoded bytes; target read/use is specified by the spillover contract"
+        },
+        {
+          "word_index": 2,
+          "byte_offset": 6,
+          "name": "unresolved_2",
+          "decode": "raw",
+          "meaning": "Raw encoded bytes; target read/use is specified by the spillover contract"
+        },
+        {
+          "word_index": 3,
+          "byte_offset": 8,
+          "name": "unresolved_3",
+          "decode": "raw",
+          "meaning": "Raw encoded bytes; target read/use is specified by the spillover contract"
+        }
+      ],
+      "semantics_scope": "SWITCH_DERIVED_SPILLOVER",
+      "semantics": "F3 85 item-count mutation body; dispatcher calls returning diagnostic, then target with actual selector, and advances by declared encoded length.",
+      "semantics_ref": "bmd-control-codes.md#common-archive-alternate-vocabulary-boundary",
+      "read_extent": {"max_bytes_after_selector": 4, "declared_argument_bytes": 8, "mode_and_branch_conditional": true, "status": "SWITCH_MAX_FOOTPRINT"},
+      "evidence": {
+        "switch_handler": "0x71002cb060",
+        "ps2_handler": null,
+        "steam_handler": null,
+        "dispatch": "common_evidence",
+        "ordinary_scanner_physical_read": {
+          "id": "f51f",
+          "group": 0,
+          "index": 31,
+          "steam_physical_slot": "0xab7178",
+          "steam_value": "0x15e416e20",
+          "steam_rva_if_image_pointer": "0x1e416e20",
+          "switch_physical_slot": "0x71007a0798",
+          "switch_value": "0x71002cb060"
+        },
+        "steam_pair_status": "INVALID_OR_OUTSIDE_DECLARED_ARRAY"
+      },
+      "open": ["I0"],
+      "steam_switch_difference": "Switch-derived physical spillover; protected Steam target equivalence is unverified and Steam physical slot may differ.",
+      "admission": "Admit NSO spillover target subject to remaining domain, service and readable-extent refusals.",
+      "original_m8b": true,
+      "occurrences_m8b": 1303,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 4790,
+      "by_locale_m9": {
+        "": 4790
+      }
+    },
+    {
+      "id": "f547",
+      "occurrences": 25,
+      "occurrence_census": "M9",
+      "original_m8b": false,
+      "occurrences_m8b": 0,
+      "occurrences_m9": 25,
+      "by_locale_m9": {
+        "": 5,
+        "c": 5,
+        "ck": 5,
+        "e": 5,
+        "k": 5
+      },
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F5 47",
+        "selector": 245,
+        "second_byte": 71,
+        "group": 2,
+        "index": 7,
+        "argument_words": 4,
+        "encoded_bytes": 10
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "operation",
+          "decode": "U",
+          "meaning": "Only zero has observed NSO branch"
+        },
+        {
+          "word_index": 1,
+          "byte_offset": 4,
+          "name": "table",
+          "decode": "S",
+          "meaning": "Signed base-table selector"
+        },
+        {
+          "word_index": 2,
+          "byte_offset": 6,
+          "name": "relative_flag",
+          "decode": "S",
+          "meaning": "Added to selected base"
+        },
+        {
+          "word_index": 3,
+          "byte_offset": 8,
+          "name": "value",
+          "decode": "S",
+          "meaning": "Passed to downstream flag setter"
+        }
+      ],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "Only M==3 and operation==0: compute table-based flag, apply guard and call 0x71002e30d0(flag,value); return 0. Other operations no body branch.",
+      "semantics_ref": "bmd-control-codes.md#added-guarded-data-flag-writes",
+      "evidence": {
+        "switch_handler": "0x71002ca4d0",
+        "ps2_handler": "0x0026f5e0",
+        "steam_handler": "0x44c8b0",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab7040",
+        "steam_slot_rva": "0xab7078",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY",
+        "dispatch": "common_evidence"
+      },
+      "open": [
+        "G0",
+        "S1"
+      ],
+      "steam_switch_difference": "Full shared-body/callee parity OPEN S1; only described direct observations established.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments"
+    },
+    {
+      "id": "f561",
+      "occurrences": 657,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F5 61",
+        "selector": 245,
+        "second_byte": 97,
+        "group": 3,
+        "index": 1,
+        "argument_words": 4,
+        "encoded_bytes": 10
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "kind",
+          "decode": "U",
+          "meaning": "Selects audio/deferred branch"
+        },
+        {
+          "word_index": 1,
+          "byte_offset": 4,
+          "name": "source_a",
+          "decode": "U",
+          "meaning": "Voice source/filename branch input"
+        },
+        {
+          "word_index": 2,
+          "byte_offset": 6,
+          "name": "source_b",
+          "decode": "S",
+          "meaning": "Audio source input"
+        },
+        {
+          "word_index": 3,
+          "byte_offset": 8,
+          "name": "value",
+          "decode": "S",
+          "meaning": "Cue/value/duration input"
+        }
+      ],
+      "semantics_scope": "PAIRED_STEAM_DISPATCH_PLUS_NSO_BODY_STANDING_RULE",
+      "semantics": "Mode/kind-dependent E/A writes and channel 1/2 service calls; kind 0 Switch body formats voice path but has no playback call; return 0. See complete observed branch table.",
+      "semantics_ref": "bmd-control-codes.md#audio",
+      "evidence": {
+        "switch_handler": "0x71002ca600",
+        "ps2_handler": "0x0026f860",
+        "steam_handler": "0x44ca70",
+        "dispatch": "common_evidence",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab5d68",
+        "steam_slot_rva": "0xab5d70",
+        "steam_protected_transfer": "0x27224ce0",
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY"
+      },
+      "open": [
+        "V0",
+        "T0"
+      ],
+      "steam_switch_difference": "Protected Steam body not decoded; NSO body paired by dispatch under standing rule.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments",
+      "original_m8b": true,
+      "occurrences_m8b": 657,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 64053,
+      "by_locale_m9": {
+        "": 8127,
+        "c": 7564,
+        "ck": 7559,
+        "de": 7045,
+        "e": 5060,
+        "es": 7045,
+        "fr": 7045,
+        "it": 7045,
+        "k": 7563
+      }
+    },
+    {
+      "id": "f586",
+      "occurrences": 1710,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F5 86",
+        "selector": 245,
+        "second_byte": 134,
+        "group": 4,
+        "index": 6,
+        "argument_words": 4,
+        "encoded_bytes": 10
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "bank_a",
+          "decode": "L",
+          "meaning": "Request key bits 16..23"
+        },
+        {
+          "word_index": 1,
+          "byte_offset": 4,
+          "name": "bank_b",
+          "decode": "L",
+          "meaning": "Request key bits 8..15"
+        },
+        {
+          "word_index": 2,
+          "byte_offset": 6,
+          "name": "variant",
+          "decode": "U",
+          "meaning": "FFFF derives from calendar/day flags"
+        },
+        {
+          "word_index": 3,
+          "byte_offset": 8,
+          "name": "flags_index",
+          "decode": "U",
+          "meaning": "Native flag table for index<4; fallback 0x100000"
+        }
+      ],
+      "semantics_scope": "PAIRED_STEAM_DISPATCH_PLUS_NSO_BODY_STANDING_RULE",
+      "semantics": "M==0: derive request key/flags, call 0x71002c58b0 then 0x71002c62d0; return 0.",
+      "semantics_ref": "bmd-control-codes.md#bank-request",
+      "evidence": {
+        "switch_handler": "0x71002cb0f0",
+        "ps2_handler": "0x00270100",
+        "steam_handler": "0x44d350",
+        "dispatch": "common_evidence",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab6f80",
+        "steam_slot_rva": "0xab6fb0",
+        "steam_protected_transfer": "0x2725c940",
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY"
+      },
+      "open": [
+        "R0"
+      ],
+      "steam_switch_difference": "Protected Steam body not decoded; NSO body paired by dispatch under standing rule.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments",
+      "original_m8b": true,
+      "occurrences_m8b": 1710,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 168866,
+      "by_locale_m9": {
+        "": 20335,
+        "c": 18763,
+        "ck": 18760,
+        "de": 18745,
+        "e": 17264,
+        "es": 18745,
+        "fr": 18745,
+        "it": 18745,
+        "k": 18764
+      }
+    },
+    {
+      "id": "f5c1",
+      "occurrences": 23874,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F5 C1",
+        "selector": 245,
+        "second_byte": 193,
+        "group": 6,
+        "index": 1,
+        "argument_words": 4,
+        "encoded_bytes": 10
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "operation",
+          "decode": "S",
+          "meaning": "Multiplexer operation 1..11"
+        },
+        {
+          "word_index": 1,
+          "byte_offset": 4,
+          "name": "suboperation",
+          "decode": "S",
+          "meaning": "Operation-specific selector"
+        },
+        {
+          "word_index": 2,
+          "byte_offset": 6,
+          "name": "parameter",
+          "decode": "S",
+          "meaning": "Operation-specific value/resource"
+        },
+        {
+          "word_index": 3,
+          "byte_offset": 8,
+          "name": "value",
+          "decode": "S",
+          "meaning": "Operation-specific duration/style/audio/task value"
+        }
+      ],
+      "semantics_scope": "SWITCH_BODY_AND_EXACT_STEAM_IDENTITY",
+      "semantics": "M==0: execute operation/suboperation branch documented in extended table; includes callbacks, glyphs, audio, waits and scene task changes; return 0. No PS2 group-6 counterpart.",
+      "semantics_ref": "bmd-control-codes.md#extended",
+      "evidence": {
+        "switch_handler": "0x71002cbbc0",
+        "ps2_handler": null,
+        "steam_handler": "0x44e9a0",
+        "dispatch": "common_evidence",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab5ca8",
+        "steam_slot_rva": "0xab5cb0",
+        "steam_protected_transfer": null,
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY"
+      },
+      "open": [
+        "X0",
+        "R1",
+        "T0",
+        "V0",
+        "S1"
+      ],
+      "steam_switch_difference": "Only expressly documented shared-body observations compared; no blanket equivalence.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments",
+      "original_m8b": true,
+      "occurrences_m8b": 23874,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 23901,
+      "by_locale_m9": {
+        "": 2657,
+        "c": 2657,
+        "ck": 2657,
+        "de": 2654,
+        "e": 2655,
+        "es": 2655,
+        "fr": 2654,
+        "it": 2655,
+        "k": 2657
+      }
+    },
+    {
+      "id": "f63c",
+      "occurrences": 2,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F6 3C",
+        "selector": 246,
+        "second_byte": 60,
+        "group": 1,
+        "index": 28,
+        "argument_words": 5,
+        "encoded_bytes": 12
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "unresolved_0",
+          "decode": "raw",
+          "meaning": "OPEN: outside inspected dispatch array"
+        },
+        {
+          "word_index": 1,
+          "byte_offset": 4,
+          "name": "unresolved_1",
+          "decode": "raw",
+          "meaning": "OPEN: outside inspected dispatch array"
+        },
+        {
+          "word_index": 2,
+          "byte_offset": 6,
+          "name": "unresolved_2",
+          "decode": "raw",
+          "meaning": "OPEN: outside inspected dispatch array"
+        },
+        {
+          "word_index": 3,
+          "byte_offset": 8,
+          "name": "unresolved_3",
+          "decode": "raw",
+          "meaning": "OPEN: outside inspected dispatch array"
+        },
+        {
+          "word_index": 4,
+          "byte_offset": 10,
+          "name": "unresolved_4",
+          "decode": "raw",
+          "meaning": "OPEN: outside inspected dispatch array"
+        }
+      ],
+      "semantics_scope": "UNRESOLVED_DISPATCH",
+      "semantics": null,
+      "semantics_ref": "bmd-control-codes.md#common-archive-alternate-vocabulary-boundary",
+      "named_refusal": "pending:BMD-1-F63C-native-null-slot",
+      "safe_disposition": {"skip_encoded_bytes": 12, "increment_diagnostic_counter": 1, "call_handler": false, "continue_page": true, "requires_complete_token": true, "native_runtime_equivalence": "UNPROVED"},
+      "evidence": {
+        "switch_handler": null,
+        "ps2_handler": null,
+        "steam_handler": null,
+        "dispatch": "common_evidence",
+        "ordinary_scanner_physical_read": {
+          "id": "f63c",
+          "group": 1,
+          "index": 28,
+          "steam_physical_slot": "0xab71a0",
+          "steam_value": "0x15e417000",
+          "steam_rva_if_image_pointer": "0x1e417000",
+          "switch_physical_slot": "0x71007a07c0",
+          "switch_value": "0x0"
+        },
+        "steam_pair_status": "INVALID_OR_OUTSIDE_DECLARED_ARRAY"
+      },
+      "open": [
+        "S0",
+        "D0"
+      ],
+      "steam_switch_difference": "OPEN; no per-command Steam pair established",
+      "admission": "Supersede aggregate dispatch refusal with named native-null-slot refusal; for a well-bounded token count one diagnostic and skip the encoded length without a handler, then continue.",
+      "original_m8b": true,
+      "occurrences_m8b": 2,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 321,
+      "by_locale_m9": {
+        "": 321
+      }
+    },
+    {
+      "id": "f689",
+      "occurrences": 3591,
+      "status": "OPEN",
+      "encoding": {
+        "bytes": "F6 89",
+        "selector": 246,
+        "second_byte": 137,
+        "group": 4,
+        "index": 9,
+        "argument_words": 5,
+        "encoded_bytes": 12
+      },
+      "arguments": [
+        {
+          "word_index": 0,
+          "byte_offset": 2,
+          "name": "resource",
+          "decode": "U",
+          "meaning": "Task resource/name key"
+        },
+        {
+          "word_index": 1,
+          "byte_offset": 4,
+          "name": "service_parameter_1",
+          "decode": "U",
+          "meaning": "Passed to motion service argument 1"
+        },
+        {
+          "word_index": 2,
+          "byte_offset": 6,
+          "name": "service_parameter_2",
+          "decode": "U",
+          "meaning": "Passed to motion service argument 2"
+        },
+        {
+          "word_index": 3,
+          "byte_offset": 8,
+          "name": "service_parameter_3",
+          "decode": "U",
+          "meaning": "Passed to motion service argument 3"
+        },
+        {
+          "word_index": 4,
+          "byte_offset": 10,
+          "name": "service_parameter_4",
+          "decode": "U",
+          "meaning": "Passed to motion service argument 4"
+        }
+      ],
+      "semantics_scope": "PAIRED_STEAM_DISPATCH_PLUS_NSO_BODY_STANDING_RULE",
+      "semantics": "M==0: create frModelMotionSet task carrying all five operands; update decrements delay then calls 0x71002a3110 with them; return 0.",
+      "semantics_ref": "bmd-control-codes.md#scene-tasks",
+      "evidence": {
+        "switch_handler": "0x71002cb440",
+        "ps2_handler": "0x002704f0",
+        "steam_handler": "0x44dbf0",
+        "dispatch": "common_evidence",
+        "steam_descriptor_rva": "0xab6fd0",
+        "steam_table_rva": "0xab6f80",
+        "steam_slot_rva": "0xab6fc8",
+        "steam_protected_transfer": "0x274054f0",
+        "steam_pair_status": "EXACT_DISPATCH_IDENTITY"
+      },
+      "open": [
+        "R1"
+      ],
+      "steam_switch_difference": "Protected Steam body not decoded; NSO body paired by dispatch under standing rule.",
+      "admission": "REFUSE unresolved execution; preserve token and raw arguments",
+      "original_m8b": true,
+      "occurrences_m8b": 3591,
+      "occurrence_census": "M8b",
+      "occurrences_m9": 23235,
+      "by_locale_m9": {
+        "": 2582,
+        "c": 2582,
+        "ck": 2582,
+        "de": 2582,
+        "e": 2579,
+        "es": 2582,
+        "fr": 2582,
+        "it": 2582,
+        "k": 2582
+      }
+    }
+  ],
+  "alternate_vocabulary": {
+    "archive": "data.cpk",
+    "objects": 151,
+    "locale_archive_objects": 0,
+    "header_version_probe": "Four SHA-checked MSG1/version-2 members; version does not distinguish vocabulary",
+    "variants": [
+      "f104",
+      "f10a",
+      "f10b",
+      "f12f",
+      "f131",
+      "f13f",
+      "f202",
+      "f207",
+      "f208",
+      "f420",
+      "f51f",
+      "f63c"
+    ],
+    "runtime_reachability": "OPEN",
+    "evidence": "CENSUS object-level control_ids and bmd-anomalous-bank-metadata.json"
+  },
+  "original_m8b_census": {
+    "commit": "911240c4b90528ab04d79add8a7c609fd385d740",
+    "receipt_sha256": "d9bdc8cc721815332f5ce741ade528cfa38ea40b30ced4a8888546903b5d1525",
+    "objects": 709,
+    "variants": 33,
+    "control_occurrences": 217372,
+    "counts_include_locale_and_nested_duplicates": true,
+    "execution_reachability_proved": false
+  }
+}

@@ -1,0 +1,294 @@
+{
+  "schema": 1,
+  "proof_id": "L1-c12-radian-degree-scale",
+  "runtime_status": "pending-seam",
+  "source_boundary": "ordinary Steam10836033 .shared code and .sdata data plus original ELF, no .arch decoding or runtime execution; source-value proof only, no function-match/BBV/runtime claim.",
+  "source_pins": {
+    "steam_build": 10836033,
+    "steam_image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+    "original_source_pin": "18016afe6",
+    "ordinary_owner_span": {
+      "rva": "0xaf050",
+      "size": 126,
+      "sha256": "35457f0dbfe274db9eb2c93989a9f3a834470e745a637e873fe0549ad1e7ee66",
+      "section": ".shared"
+    }
+  },
+  "structural_correspondence": "Actual original1ec1c0 and ordinary Steamaf050 share ordered X/Z second-minus-first deltas, coincident-zero selection, a two-scalar angle-call result multiplied by the selected f32, and Y-axis quaternion output. Original1ec210 loads GP761138; actual Steamaf09f MULSS reads .sdata965248. This establishes the typed radian-to-degree operand, not merely a 57.29578 byte match. Golden additionally guards null output; no whole-function or protected-import-binding equivalence is claimed.",
+  "paired_original_reader": {
+    "address": "0x1ec1c0",
+    "source": "src/Battle/btlTarget.c:225-238",
+    "actual_load": {
+      "va": "0x1ec210",
+      "bytes": "488081c702080046",
+      "gp": "0x7690f0",
+      "displacement": -32696,
+      "target": "0x761138"
+    }
+  },
+  "paired_golden_reader": {
+    "address": "0xaf050",
+    "size": 126,
+    "instructions": [
+      {
+        "rva": "0xaf050",
+        "bytes": "48895c2408",
+        "op": "mov qword ptr [rsp + 8], rbx"
+      },
+      {
+        "rva": "0xaf055",
+        "bytes": "4889742410",
+        "op": "mov qword ptr [rsp + 0x10], rsi"
+      },
+      {
+        "rva": "0xaf05a",
+        "bytes": "57",
+        "op": "push rdi"
+      },
+      {
+        "rva": "0xaf05b",
+        "bytes": "4883ec20",
+        "op": "sub rsp, 0x20"
+      },
+      {
+        "rva": "0xaf05f",
+        "bytes": "488bf1",
+        "op": "mov rsi, rcx"
+      },
+      {
+        "rva": "0xaf062",
+        "bytes": "498bd8",
+        "op": "mov rbx, r8"
+      },
+      {
+        "rva": "0xaf065",
+        "bytes": "488d0d620a401e",
+        "op": "lea rcx, [rip + 0x1e400a62]"
+      },
+      {
+        "rva": "0xaf06c",
+        "bytes": "488bfa",
+        "op": "mov rdi, rdx"
+      },
+      {
+        "rva": "0xaf06f",
+        "bytes": "e890297d00",
+        "op": "call 0x881a04"
+      },
+      {
+        "rva": "0xaf074",
+        "bytes": "f30f1013",
+        "op": "movss xmm2, dword ptr [rbx]"
+      },
+      {
+        "rva": "0xaf078",
+        "bytes": "0f57c0",
+        "op": "xorps xmm0, xmm0"
+      },
+      {
+        "rva": "0xaf07b",
+        "bytes": "f30f5c17",
+        "op": "subss xmm2, dword ptr [rdi]"
+      },
+      {
+        "rva": "0xaf07f",
+        "bytes": "f30f104b08",
+        "op": "movss xmm1, dword ptr [rbx + 8]"
+      },
+      {
+        "rva": "0xaf084",
+        "bytes": "f30f5c4f08",
+        "op": "subss xmm1, dword ptr [rdi + 8]"
+      },
+      {
+        "rva": "0xaf089",
+        "bytes": "0f2ed0",
+        "op": "ucomiss xmm2, xmm0"
+      },
+      {
+        "rva": "0xaf08c",
+        "bytes": "7a09",
+        "op": "jp 0xaf097"
+      },
+      {
+        "rva": "0xaf08e",
+        "bytes": "7507",
+        "op": "jne 0xaf097"
+      },
+      {
+        "rva": "0xaf090",
+        "bytes": "0f2ec8",
+        "op": "ucomiss xmm1, xmm0"
+      },
+      {
+        "rva": "0xaf093",
+        "bytes": "7a02",
+        "op": "jp 0xaf097"
+      },
+      {
+        "rva": "0xaf095",
+        "bytes": "7410",
+        "op": "je 0xaf0a7"
+      },
+      {
+        "rva": "0xaf097",
+        "bytes": "0f28c2",
+        "op": "movaps xmm0, xmm2"
+      },
+      {
+        "rva": "0xaf09a",
+        "bytes": "e88b617700",
+        "op": "call 0x82522a"
+      },
+      {
+        "rva": "0xaf09f",
+        "bytes": "f30f5905a1618b00",
+        "op": "mulss xmm0, dword ptr [rip + 0x8b61a1]"
+      },
+      {
+        "rva": "0xaf0a7",
+        "bytes": "4885f6",
+        "op": "test rsi, rsi"
+      },
+      {
+        "rva": "0xaf0aa",
+        "bytes": "7412",
+        "op": "je 0xaf0be"
+      },
+      {
+        "rva": "0xaf0ac",
+        "bytes": "0f28d0",
+        "op": "movaps xmm2, xmm0"
+      },
+      {
+        "rva": "0xaf0af",
+        "bytes": "488d1512059800",
+        "op": "lea rdx, [rip + 0x980512]"
+      },
+      {
+        "rva": "0xaf0b6",
+        "bytes": "488bce",
+        "op": "mov rcx, rsi"
+      },
+      {
+        "rva": "0xaf0b9",
+        "bytes": "e812184500",
+        "op": "call 0x5008d0"
+      },
+      {
+        "rva": "0xaf0be",
+        "bytes": "488b5c2430",
+        "op": "mov rbx, qword ptr [rsp + 0x30]"
+      },
+      {
+        "rva": "0xaf0c3",
+        "bytes": "488b742438",
+        "op": "mov rsi, qword ptr [rsp + 0x38]"
+      },
+      {
+        "rva": "0xaf0c8",
+        "bytes": "4883c420",
+        "op": "add rsp, 0x20"
+      },
+      {
+        "rva": "0xaf0cc",
+        "bytes": "5f",
+        "op": "pop rdi"
+      },
+      {
+        "rva": "0xaf0cd",
+        "bytes": "c3",
+        "op": "ret "
+      }
+    ],
+    "axis": {
+      "ps2": "0x60a0e0",
+      "steam": "0xa2f5c8",
+      "size": 12,
+      "bytes": "000000000000803f00000000"
+    },
+    "math_thunk": "0x82522a",
+    "quaternion_callee": "0x5008d0",
+    "import_binding_status": "Unresolved: ordinary thunk jumps through887ca0, not a named entry in relocated PE imports. Name-string presence is not an import-binding proof; no .arch code decoded."
+  },
+  "original_alias_roles": [
+    {
+      "function": "0x196610",
+      "source": "src/Battle/btlUnit.c:567-574",
+      "role": "Two atan2-derived yaw values scaled before degree-space difference."
+    },
+    {
+      "function": "0x197d70",
+      "source": "src/Battle/btlUnit_inferred_00197a80.c:194-198",
+      "role": "atan2 XZ heading into Y-axis quaternion."
+    },
+    {
+      "function": "0x198050",
+      "source": "src/Battle/btlUnit.c:902-906",
+      "role": "atan2 XZ heading into Y-axis quaternion."
+    },
+    {
+      "function": "0x1bd7d0",
+      "source": "src/Battle/btlCamera_inferred_001bd7d0.c:216-217",
+      "role": "Real battle camera FOV radians scaled for degree-space camera API."
+    },
+    {
+      "function": "0x1ec1c0",
+      "source": "src/Battle/btlTarget.c:225-238",
+      "role": "Paired coincident-aware XZ heading wrapper."
+    },
+    {
+      "function": "0x269db0",
+      "source": "src/Scene/mt_sceneFunc.c:840-858",
+      "role": "Inverse-trigonometric Euler components scaled before180-degree correction."
+    },
+    {
+      "function": "0x471370",
+      "source": "src/Graphics/Model/mdlManager.c:1184-1204",
+      "role": "Inverse-trigonometric pitch/yaw scaled before90/180 offsets and360-degree normalization."
+    },
+    {
+      "function": "0x4aed70",
+      "source": "src/Graphics/Effect/effObjectParticle.c:519,560,613",
+      "role": "Authored particle angular value scaled for actual matrix rotation API, in both paths."
+    }
+  ],
+  "source_verification": {
+    "script": "<scratch>/GoldenRE-notes/l1/l1c12_angle_scale_proof.py",
+    "observed_result": "exit0 ANGLE_SCALE_SOURCE_PASS1",
+    "checks": "Pinned full Steam hash; original actual GP load/MUL words; exact f32 source bytes; native MULSS RIP target; both actual delta subtractions, angle and quaternion call operands; original/native typed Y-axis values; complete ordinary126B owner hash. Private import probe resolved no ordinary named binding and that gap is expressly not promoted."
+  },
+  "objects": {
+    "0x00761138": {
+      "address": "0x00761138",
+      "size": 4,
+      "decision": "PROVEN",
+      "value_hex": "e12e6542",
+      "f32_value": 57.295780181884766,
+      "source": {
+        "container": "P4G.exe",
+        "source_build": 10836033,
+        "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+        "rva": "0x965248",
+        "raw_offset": 9846344,
+        "section": ".sdata",
+        "size": 4,
+        "sha256": "13d9c37710cb541647611bcf017e187d9a3fb6c4132766d61615f874a76b7d7d",
+        "hex": "e12e6542",
+        "kind": "f32-radians-to-degrees",
+        "mapping_proven": true,
+        "proof": "l1-radian-degree-scale-proof.json#/objects/0x00761138"
+      },
+      "required_seams": [
+        {
+          "owner": "Golden unit-conversion value and all observed GP aliases",
+          "requirement": "Bind exact little-endian f32 bits e12e6542 from pinned Steam .sdata RVA965248 (4B) to the 0x00761138 radian-to-degree source; preserve f32 multiply and all eight listed direct/inlined aliases. Never globally replace unrelated equal-number literals or retain a PS2 numeric fallback. Qualify each actual native reader before runtime closure."
+        },
+        {
+          "owner": "Real heading, pose, camera and particle producers",
+          "requirement": "Use real source/destination XZ positions, actor/model transforms and look limits, Euler inputs, camera FOV radians, particle authored angle/age/axis and genuine output lifecycle. The paired Golden wrapper computes second-first X/Z; coincident ordered-zero deltas select +0, otherwise calls actual math thunk82522a and scales its result; null output bypasses quaternion write. Preserve native operand/evaluation order, unordered branch behavior, quaternion axis/precision and null guard. Do not feed zero angles, identity quaternions or fixed FOV, assume unchanged PS2 consumer semantics, or claim the unresolved protected import binding is qualified."
+        }
+      ]
+    }
+  }
+}

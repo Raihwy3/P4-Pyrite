@@ -1,0 +1,1044 @@
+diff --git a/src/Battle/btlUnit.c b/src/Battle/btlUnit.c
+index ca02f9f..e76d72d 100644
+--- a/src/Battle/btlUnit.c
++++ b/src/Battle/btlUnit.c
+@@ -571,6 +571,14 @@ u32 btlUnitUpdateFollowPath(u8 *context)
+             angle = fGpffff8048 *
+                     func_0044b950(targetPos.x, targetPos.z);
+             nextZ = turn - angle;
++#ifdef __3DS__
++            /* The ARM result can straddle atan2's ±180-degree boundary.
++             * Compare the shortest turn before checking the facing tolerance. */
++            if (nextZ > 180.0f)
++                nextZ -= 360.0f;
++            else if (nextZ < -180.0f)
++                nextZ += 360.0f;
++#endif
+             lastDistance =
+                 dptofp(func_0044b310(fptodp(nextZ)));
+             if ((lastDistance > D_007614c0) &&
+diff --git a/src/Event/Fcl/fclBankManager_inferred_00103510.c b/src/Event/Fcl/fclBankManager_inferred_00103510.c
+index 73cfdd0..0df0b53 100644
+--- a/src/Event/Fcl/fclBankManager_inferred_00103510.c
++++ b/src/Event/Fcl/fclBankManager_inferred_00103510.c
+@@ -503,6 +503,10 @@ void fclBankSlotLoad(u8 *slot)
+             texture = MEMBER(u8 *, offset + (u32)slot, FclBankDisplay, textures[0]);
+             ((RwTexture *)texture)->filterAddressing =
+                 (((RwTexture *)texture)->filterAddressing & 0xFFFF00FF) | 0x3300;
++#ifdef __3DS__
++            extern void p4_3ds_filter_portrait(void *raster);
++            p4_3ds_filter_portrait(((RwTexture *)texture)->raster);
++#endif
+             MEMBER(u8 *, slot, FclBankDisplay, request) = NULL;
+             MEMBER(s32, slot, FclBankDisplay, entryIndex) = MEMBER(s32, slot, FclBankDisplay, entryIndex) + 1;
+             ((FclBankDisplay *)slot)->state = 1;
+diff --git a/src/Graphics/Primitive/sdkPrimitive.c b/src/Graphics/Primitive/sdkPrimitive.c
+index c0e2050..623e45d 100644
+--- a/src/Graphics/Primitive/sdkPrimitive.c
++++ b/src/Graphics/Primitive/sdkPrimitive.c
+@@ -275,7 +275,14 @@ void PrimBatchExecute(void *unused, PrimBatch *work) {
+     if (work->alpha == 1) {
+         iGpffffabe8 |= 0x80;
+     }
++#ifdef __3DS__
++    extern void p4_3ds_dialogue_accent(s32 enabled);
++    if (enabled == 2) p4_3ds_dialogue_accent(1);
++#endif
+     D_00887310[0](work->primType, out, count);
++#ifdef __3DS__
++    if (enabled == 2) p4_3ds_dialogue_accent(0);
++#endif
+     if (work->alpha == 1) {
+         iGpffffabe8 &= ~0x80;
+     }
+diff --git a/src/Kernel/h_malloc_inferred_001441e0.c b/src/Kernel/h_malloc_inferred_001441e0.c
+index d46f587..b5b47e8 100644
+--- a/src/Kernel/h_malloc_inferred_001441e0.c
++++ b/src/Kernel/h_malloc_inferred_001441e0.c
+@@ -541,6 +541,10 @@ s32 fieldRoomFileExists(s32 fieldId, s32 roomId)
+     return result;
+ }
+
++#ifdef __3DS__
++extern void p4_3ds_scene_load_checkpoint(int phase, s32 field, s32 room);
++#endif
++
+ /* Loads field `arg0`, room `arg1`: same-room reloads only reset the resource lists; a new room rebuilds the scene. */
+ // FUN_00144C90
+ void fieldSceneLoad(s32 fieldId, s32 roomId) {
+@@ -570,6 +574,9 @@ loop_5_test:
+         return;
+     }
+     fieldSceneUnload();
++#ifdef __3DS__
++    p4_3ds_scene_load_checkpoint(0, fieldId, roomId);
++#endif
+     ((FieldSceneState *)iGpffff9db0)->loadState = 0;
+     ((FieldSceneState *)iGpffff9db0)->field.value = fieldId;
+     ((FieldSceneState *)iGpffff9db0)->room.value = roomId;
+@@ -677,6 +684,10 @@ s32 fieldSceneLoadStep(void)
+         resourceScene = iGpffff9db0;
+         FldResource_QueueFieldResources(((FieldSceneState *)resourceScene)->field.half[0], ((FieldSceneState *)resourceScene)->room.half[0]);
+         stateAddress = iGpffff9db0;
++#ifdef __3DS__
++        p4_3ds_scene_load_checkpoint(1, ((FieldSceneState *)stateAddress)->field.half[0],
++                                     ((FieldSceneState *)stateAddress)->room.half[0]);
++#endif
+         ((FieldSceneState *)stateAddress)->loadState = ((FieldSceneState *)stateAddress)->loadState + 1;
+         return 0;
+     default:
+@@ -685,6 +696,10 @@ s32 fieldSceneLoadStep(void)
+         }
+         if (*(s32 *)&(((FieldSceneState *)iGpffff9db0)->sceneTask) == 0) {
+             *(s32 *)&(((FieldSceneState *)iGpffff9db0)->sceneTask) = MT_SceneManager_Create();
++#ifdef __3DS__
++            p4_3ds_scene_load_checkpoint(2, ((FieldSceneState *)iGpffff9db0)->field.half[0],
++                                         ((FieldSceneState *)iGpffff9db0)->room.half[0]);
++#endif
+         }
+         return 1;
+     }
+diff --git a/src/Kernel/sdkCdvd.c b/src/Kernel/sdkCdvd.c
+index f020024..3fdbf99 100644
+--- a/src/Kernel/sdkCdvd.c
++++ b/src/Kernel/sdkCdvd.c
+@@ -172,7 +172,12 @@ loop:
+                 }
+                 node->fileMemory = (void *)aligned;
+             }
++#ifdef __3DS__
++            extern s32 p4pc_adxf_submit_request(ADXF handle, s32 count, void *buffer);
++            blocks = p4pc_adxf_submit_request(node->adxf,
++#else
+             blocks = func_004c9010(node->adxf,
++#endif
+                                    func_004c95f8(node->adxf),
+                                    node->fileMemory);
+             if (blocks != func_004c95f8(node->adxf)) {
+diff --git a/src/Kosaka/Field/k_fldEvent.c b/src/Kosaka/Field/k_fldEvent.c
+index 08f1688..2e52748 100644
+--- a/src/Kosaka/Field/k_fldEvent.c
++++ b/src/Kosaka/Field/k_fldEvent.c
+@@ -1642,6 +1642,18 @@ s32 FldEvent_TriggerUpdate(u8 *task)
+     }
+     switch (((FldEventWork *)h)->mode) {
+     case 0:
++#ifdef __3DS__
++        {
++            extern s32 p4_3ds_forecast_open(void);
++            extern void p4_3ds_open_forecast(void *parent);
++            if (p4_3ds_forecast_open())
++                break;
++            if (D_008C024E[0] & 0x800) {
++                p4_3ds_open_forecast(task);
++                break;
++            }
++        }
++#endif
+         for (i = 0; i < ((((FldEventWork *)h)->eventPending != 0) ? 1 : 0xB); i++) {
+             if (((s32 (*)(u8 *))D_005F17D0[i * 2])(task) == 1) {
+                 ((FldEventWork *)h)->unknown0c = i;
+@@ -1910,6 +1922,25 @@ s32 FldEvent_StepMoveToward(u8 *task)
+     }
+     camera.z = (f32)D_008C025F[0] - 128.0f;
+     camera.x = (f32)D_008C025E[0] - 128.0f;
++#ifdef __3DS__
++    extern void FldFrameTask_GetPosition(u8 *destination, u8 *task);
++    extern int p4_3ds_free_camera_enabled(void);
++    extern float p4_3ds_field_camera_step(void *view, s32 mode, const float *position, float stick, s32 shoulders);
++    float extraYaw = 0.0f;
++    extern int citro3d_p4_stereo_autofocus(void);
++    if (p4_3ds_free_camera_enabled() || citro3d_p4_stereo_autofocus()) {
++        FldFrame *frame = (FldFrame *)MT_Scene_GetFrameState();
++        ResrcRecord *actor = (ResrcRecord *)((FldEventWork *)h)->resource;
++        if (frame && frame->cameraTask && actor && actor->handle220) {
++            const s32 mode = FldFrame_GetStatus(frame->cameraTask);
++            FldEventVec3 position;
++            FldFrameTask_GetPosition((u8 *)&position, (u8 *)actor->handle220);
++            extraYaw = p4_3ds_field_camera_step(kwlnGetCamera(), mode, &position.x,
++                datGetFlag(0x3E) == 1 ? -camera.x : camera.x,
++                ((D_008C024C[0] & 4) != 0) - ((D_008C024C[0] & 8) != 0));
++        }
++    }
++#endif
+     if (D_008C024C[0] & 8) {
+         if (FldFrame_GetStatus(((FldFrame *)MT_Scene_GetFrameState())->cameraTask) == 0 || FldFrame_GetStatus(((FldFrame *)MT_Scene_GetFrameState())->cameraTask) == 6 || FldFrame_GetStatus(((FldFrame *)MT_Scene_GetFrameState())->cameraTask) == 7) {
+             f20 = -iGpffffb288;
+@@ -2012,6 +2043,9 @@ bigmove:
+         {
+             f32 ang = -func_0044b950(cameraMatrix.right.z, cameraMatrix.right.x);
+             f21 = (180.0f * ang) / gPI;
++#ifdef __3DS__
++            f21 += extraYaw;
++#endif
+         }
+         modelMatrix = *(MovementMatrix *)&((RwFrame *)((u8 *)mdlGetClumpFrame(((ResrcRecord *)(MEMBER(s32, h, FldEventWork, resource)))->modelHandle164)))->modelling;
+         func_003e0670(&modelMatrix, &modelMatrix);
+diff --git a/src/Kosaka/Field/k_fldUnit.c b/src/Kosaka/Field/k_fldUnit.c
+index 73b1f5f..d6eb868 100644
+--- a/src/Kosaka/Field/k_fldUnit.c
++++ b/src/Kosaka/Field/k_fldUnit.c
+@@ -1562,6 +1562,17 @@ void FldUnit_UpdateSlot(s32 slotIndex)
+             matrixDestination += 8;
+         } while (i > 0);
+         RwMatrixUpdate((u8 *)mdlGetMatrix(*modelSlot));
++#ifdef __3DS__
++        if (slotIndex == 0) {
++            u8 *color = mdlGetColor((s32)*modelSlot);
++            /* The detached model's reset tint has zero alpha. The native
++             * model draw skips zero-alpha actors even after they reattach. */
++            if (color[3] == 0) {
++                color[3] = 0xFF;
++                func_00440b68("[P4PyriteCTR] restored field leader opacity on reattach\n");
++            }
++        }
++#endif
+         SceneDraw_SetResVisibleChecked(*(u16 *)*sceneSlot, 1);
+         FldFrameTask_SetFlags(*(s32 *)&((FieldUnitSceneResource *)*sceneSlot)->movementTask, 0x40000000);
+         FldFrameTask_UpdateTile(*(s32 *)&((FieldUnitSceneResource *)*sceneSlot)->movementTask);
+diff --git a/src/Kosaka/k_clump/k_clump_inferred.c b/src/Kosaka/k_clump/k_clump_inferred.c
+index 6770365..62c6514 100644
+--- a/src/Kosaka/k_clump/k_clump_inferred.c
++++ b/src/Kosaka/k_clump/k_clump_inferred.c
+@@ -315,6 +315,11 @@ void sdkOtFlushBuckets(u8 *firstBucket)
+
+     bucket = firstBucket;
+     while (bucket != NULL) {
++#ifdef __3DS__
++        extern s32 p4_3ds_choice_route_node(const void *node);
++        extern s32 p4_3ds_choice_route(s32 enabled);
++        const s32 previousRoute = p4_3ds_choice_route_node(bucket);
++#endif
+         startCallback = (void (*)(u8 *, s32, void *))(u32)((OtPrimitiveNode *)bucket)->callback;
+         if ((startCallback != NULL) && (((((OtPrimitiveNode *)bucket)->reserved1A & 1) == 0) || (*(u32 *)bucket != 0))) {
+             startCallback(bucket + 0x1C, MEMBER(s32, bucket, OtPrimitiveNode, callbackData), (void *)startCallback);
+@@ -428,6 +433,9 @@ void sdkOtFlushBuckets(u8 *firstBucket)
+         if ((endCallback != NULL) && (((((OtPrimitiveNode *)bucket)->reserved1A & 1) == 0) || (*(u32 *)bucket != 0))) {
+             endCallback(bucket + 0x1C, MEMBER(s32, bucket, OtPrimitiveNode, endCallbackData), (void *)endCallback);
+         }
++#ifdef __3DS__
++        p4_3ds_choice_route(previousRoute);
++#endif
+
+         bucket = *(u8 **)bucket;
+     }
+diff --git a/src/Yajima/y_timeLimit_inferred_002a03b0.c b/src/Yajima/y_timeLimit_inferred_002a03b0.c
+index 4d1efc1..15a6ef7 100644
+--- a/src/Yajima/y_timeLimit_inferred_002a03b0.c
++++ b/src/Yajima/y_timeLimit_inferred_002a03b0.c
+@@ -5,6 +5,9 @@
+ #include "fr_font_internal.h"
+ #include "name_entry_internal.h"
+ #include "kwln_task_internal.h"
++#ifdef __3DS__
++#include "p4pc/name_entry_default.h"
++#endif
+
+ extern void (*jtbl_008873EC[])(void *);
+ extern u16 *D_00764658;
+@@ -306,28 +309,39 @@ void yTimeNameDrawKeyboard(u8 *task) {
+         (((NameEntryWork *)work)->transitionStarted == 0)) {
+         sdkSpriteDrawNowUnscaled(0.0f, 102.0f, 0.0f, 0xFFFFFF, 0xFF, 0xAC, iGpffffb540, 1);
+     }
+-    if ((strlen(D_00882EF0) >> 1) != 0) {
+-        firstNameLength = (u32)(strlen(D_00882EF0) >> 1);
++#ifdef __3DS__
++    const int firstIsHint = p4_name_entry_empty(D_00882EF0, &iGpffffa7e8);
++    const int lastIsHint = p4_name_entry_empty(D_00882ED0, &iGpffffa7e8);
++    const u8 *firstName = firstIsHint ? p4_default_first_name : D_00882EF0;
++    const u8 *lastName = lastIsHint ? p4_default_last_name : D_00882ED0;
++#else
++    const int firstIsHint = 0;
++    const int lastIsHint = 0;
++    const u8 *firstName = D_00882EF0;
++    const u8 *lastName = D_00882ED0;
++#endif
++    if ((strlen(firstName) >> 1) != 0) {
++        firstNameLength = (u32)(strlen(firstName) >> 1);
+         sum = 0;
+         firstNameX = 0xE7;
+         firstNameIndex = 0;
+         while (firstNameIndex < firstNameLength) {
+-            strncpy(iGpffffb528, D_00882EF0 + (firstNameIndex * 2), 2);
++            strncpy(iGpffffb528, firstName + (firstNameIndex * 2), 2);
+             sum += frFontExDrawText((f32)firstNameX, 121.0f, 0.0f,
+-                                 0xCCFFFFFF, 0, 0, iGpffffb528, 0, 0);
++                                 firstIsHint ? 0xCC909090 : 0xCCFFFFFF, 0, 0, iGpffffb528, 0, 0);
+             firstNameX += 0x1C;
+             firstNameIndex += 1;
+         }
+     }
+-    if ((strlen(D_00882ED0) >> 1) != 0) {
+-        lastNameLength = (u32)(strlen(D_00882ED0) >> 1);
++    if ((strlen(lastName) >> 1) != 0) {
++        lastNameLength = (u32)(strlen(lastName) >> 1);
+         sum = 0;
+         lastNameX = 0xE7;
+         lastNameIndex = 0;
+         while (lastNameIndex < lastNameLength) {
+-            strncpy(iGpffffb528, D_00882ED0 + (lastNameIndex * 2), 2);
++            strncpy(iGpffffb528, lastName + (lastNameIndex * 2), 2);
+             sum += frFontExDrawText((f32)lastNameX, 153.0f, 0.0f,
+-                                 0xCCFFFFFF, 0, 0, iGpffffb528, 0, 0);
++                                 lastIsHint ? 0xCC909090 : 0xCCFFFFFF, 0, 0, iGpffffb528, 0, 0);
+             lastNameX += 0x1C;
+             lastNameIndex += 1;
+         }
+diff --git a/src/Yajima/y_timeLimit_inferred_002a1f20.c b/src/Yajima/y_timeLimit_inferred_002a1f20.c
+index c155449..6bb13a0 100644
+--- a/src/Yajima/y_timeLimit_inferred_002a1f20.c
++++ b/src/Yajima/y_timeLimit_inferred_002a1f20.c
+@@ -7,6 +7,9 @@
+ #include "name_entry_internal.h"
+ #include "kwln_task_internal.h"
+ #include "primitive_queue_internal.h"
++#ifdef __3DS__
++#include "p4pc/name_entry_default.h"
++#endif
+
+ extern void (*jtbl_008873EC[])(void *);
+ extern u16 *D_00764658;
+@@ -185,6 +188,9 @@ s32 yTimeLimitDraw(u8 *task) {
+             if (work->transitionStarted == 0) {
+                 answer = yTimeNameConfirm(task);
+                 if (answer == 0) {
++#ifdef __3DS__
++                    p4_name_entry_fill_defaults(D_00882EF0, D_00882ED0, &iGpffffa7e8);
++#endif
+                     firstNameOffset = 0xE;
+                     goto loop_25_cond;
+ loop_25_body:
+diff --git a/src/itfMesManager_inferred_0027a6f0.c b/src/itfMesManager_inferred_0027a6f0.c
+index aa61061..3cd4eba 100644
+--- a/src/itfMesManager_inferred_0027a6f0.c
++++ b/src/itfMesManager_inferred_0027a6f0.c
+@@ -167,6 +167,11 @@ void itfMesWindowAdvanceRow(u8 *window)
+                 (transitionFields = (ItfMesRow *)(state), transitionFields)->transition = 1;
+             }
+             if ((((ItfMesWindow *)window)->flags.value & 0x4000000) == 0) {
++#ifdef __3DS__
++                extern s32 p4_3ds_dialogue_touch(const void *);
++                if (p4_3ds_dialogue_touch(window))
++                    goto do_action;
++#endif
+                 if ((D_008C024E[0] & 0x40) != 0 ||
+                     (D_008C024E[0] & 0x20) != 0) {
+                     goto do_action;
+diff --git a/src/itfMesManager_inferred_0027ae90.c b/src/itfMesManager_inferred_0027ae90.c
+index 377e0ea..405b45c 100644
+--- a/src/itfMesManager_inferred_0027ae90.c
++++ b/src/itfMesManager_inferred_0027ae90.c
+@@ -57,7 +57,16 @@ s32 itfMesWindowPollSelection(u8 *window)
+         itfMesWindowMoveSelection(state, result);
+         return 0;
+     }
++#ifdef __3DS__
++    extern int p4_3ds_choice_touch(const void *window);
++    const int tapped = p4_3ds_choice_touch(window);
++    if (tapped >= 0 && tapped < ((ItfMesSelection *)state)->count)
++        ((ItfMesSelection *)state)->cursor = tapped;
++    if ((tapped >= 0 && tapped < ((ItfMesSelection *)state)->count) ||
++        (D_008C024E[0] & 0x40)) {
++#else
+     if (D_008C024E[0] & 0x40) {
++#endif
+         s32 remaining;
+         u32 bits;
+         s32 i;
+diff --git a/src/itfMesManager_inferred_0027b1c0.c b/src/itfMesManager_inferred_0027b1c0.c
+index 07c2084..6809567 100644
+--- a/src/itfMesManager_inferred_0027b1c0.c
++++ b/src/itfMesManager_inferred_0027b1c0.c
+@@ -167,9 +167,20 @@ node_done:
+         third = ((ItfMesWindow *)window)->selection.list.value;
+         if ((flags & 0x40000) == 0) {
+             mask = flags & 0x38;
++#ifdef __3DS__
++            extern s32 p4_3ds_choice_route(s32 enabled);
++            s32 drawn = 0;
++            if (mask >= 0x18U) {
++                const s32 previousRoute = p4_3ds_choice_route(1);
++                drawn = frFontDrawListMode(third, 1);
++                p4_3ds_choice_route(previousRoute);
++            }
++            if (drawn > 0 && mask == 0x18U) {
++#else
+             if (mask >= 0x18U &&
+                 frFontDrawListMode(third, 1) > 0 &&
+                 mask == 0x18U) {
++#endif
+                 u8 *state;
+                 s32 current;
+
+diff --git a/src/itfMesManager_inferred_0027b7c0.c b/src/itfMesManager_inferred_0027b7c0.c
+index 775ae7b..93ad028 100644
+--- a/src/itfMesManager_inferred_0027b7c0.c
++++ b/src/itfMesManager_inferred_0027b7c0.c
+@@ -164,6 +164,20 @@ s32 itfMesWindowSendChoiceBuilt(s32 handle)
+     }
+     return 1;
+ }
++#ifdef __3DS__
++static s32 drawBottomChoiceProcedure(s32 (*procedure)(s32, s32), s32 handle, s32 operation)
++{
++    extern s32 p4_3ds_choice_scope(s32 enabled);
++    extern s32 p4_3ds_choice_route(s32 enabled);
++    const s32 previousScope = p4_3ds_choice_scope(1);
++    const s32 previousRoute = p4_3ds_choice_route(1);
++    const s32 completed = procedure(handle, operation);
++    p4_3ds_choice_route(previousRoute);
++    p4_3ds_choice_scope(previousScope);
++    return completed;
++}
++#endif
++
+ /* Poll op 11 while the choice transition group is opening; absent handlers return completion. */
+ // FUN_0027BC20
+ s32 itfMesWindowSendChoiceOpeningStep(s32 handle)
+@@ -173,7 +187,11 @@ s32 itfMesWindowSendChoiceOpeningStep(s32 handle)
+     itfMesWindowGetSubTable(handle);
+     procedure = ((ItfMesProcedure *)itfMesWindowGetSubTable(handle))->callback;
+     if (procedure != NULL) {
++#ifdef __3DS__
++        return drawBottomChoiceProcedure(procedure, handle, 0xB);
++#else
+         return procedure(handle, 0xB);
++#endif
+     }
+     return 1;
+ }
+@@ -186,7 +204,11 @@ s32 itfMesWindowSendChoiceActiveStep(s32 handle)
+     itfMesWindowGetSubTable(handle);
+     procedure = ((ItfMesProcedure *)itfMesWindowGetSubTable(handle))->callback;
+     if (procedure != NULL) {
++#ifdef __3DS__
++        return drawBottomChoiceProcedure(procedure, handle, 0xC);
++#else
+         return procedure(handle, 0xC);
++#endif
+     }
+     return 1;
+ }
+@@ -199,7 +221,11 @@ s32 itfMesWindowSendChoiceClosingStep(s32 handle)
+     itfMesWindowGetSubTable(handle);
+     procedure = ((ItfMesProcedure *)itfMesWindowGetSubTable(handle))->callback;
+     if (procedure != NULL) {
++#ifdef __3DS__
++        return drawBottomChoiceProcedure(procedure, handle, 0xD);
++#else
+         return procedure(handle, 0xD);
++#endif
+     }
+     return 1;
+ }
+diff --git a/src/itfMsgProcedure_Window.c b/src/itfMsgProcedure_Window.c
+index 23f3e8f..8d3b5f9 100644
+--- a/src/itfMsgProcedure_Window.c
++++ b/src/itfMsgProcedure_Window.c
+@@ -146,6 +146,29 @@ extern char D_0063C120[];
+ extern char D_0063C170[];
+ extern MsgProcWindowF2 D_0063C030[10];
+
++#ifdef __3DS__
++/* PrimBatchExecute uses this state to give the dialogue accent a coverage edge. */
++#define DIALOGUE_ACCENT_STATE 2
++#else
++#define DIALOGUE_ACCENT_STATE 1
++#endif
++
++static void msgWinDrawAdvanceIndicator(s32 window, float x, float y, s32 ringColor,
++                                       s32 centerColor, u8 alpha, float angle, s32 center)
++{
++#ifdef __3DS__
++    extern void p4_3ds_indicator_setup(s32, float, float);
++    p4_3ds_indicator_setup(window, x, y);
++#endif
++    sdkSpriteDrawQueued(x, y, 0.0f, ringColor, alpha, 2, (void *)iGpffffb4d8, 1, 0xE, 0xE,
++                        angle, 1.0f, 1.0f, D_00796490);
++    if (center)
++        sdkSpriteDrawQueuedUnscaled(x, y, 0.0f, centerColor, alpha, 3,
++                                    (void *)iGpffffb4d8, 1, D_00796490);
++#ifdef __3DS__
++    p4_3ds_indicator_setup(-1, 0.0f, 0.0f);
++#endif
++}
+
+ /* Advance one queued window exit effect; return nonzero when its frame sequence ends. */
+ // FUN_0027CAE0
+@@ -237,7 +260,8 @@ s32 msgWinEntryStep(MsgProcWindowEntry *entry)
+     case 6:
+         ease = sinf(iGpffff8094 * (float)entry->elapsed / 10.0f);
+         fade = (1.0f - ease) * 255.0f;
+-        sdkSpriteDrawQueued(592.0f, 394.0f, 0.0f, 0xFFA107, (u8)fade, 2, (void *)iGpffffb4d8, 1, 0xE, 0xE, ease * 360.0f + 180.0f, 1.0f, 1.0f, D_00796490);
++        msgWinDrawAdvanceIndicator(-1, 592.0f, 394.0f, 0xFFA107, 0, (u8)fade,
++                                   ease * 360.0f + 180.0f, 0);
+         if (entry->elapsed < 10) {
+             break;
+         }
+@@ -482,7 +506,9 @@ void msgWinDrawShape(s32 x, s32 y, s32 rgb, s32 opacity, s16 pivotX, s16 pivotY,
+     color->a = (u8) alpha;
+   }
+
+-  PrimQueueBatchAlpha(&work.colors[0], &work.points[0], depth, 10, 4, 1, pivotX, pivotY, rotation, scaleX, scaleY, queue);
++  PrimQueueBatchAlpha(&work.colors[0], &work.points[0], depth, 10, 4,
++                     rgb == 0xFFA107 ? DIALOGUE_ACCENT_STATE : 1,
++                     pivotX, pivotY, rotation, scaleX, scaleY, queue);
+ }
+
+ /* Message-window choice phases (cases 0-18); case 8 comes before case 7 and point tables are copied
+@@ -522,6 +548,36 @@ static inline MsgProcWindowEntry *msgWinFreeEntry(void)
+     return (MsgProcWindowEntry *)0;
+ }
+
++#ifdef __3DS__
++static float msgWinChoiceBoxRight(s32 window)
++{
++    /* Match the selection bar's width (23..443, ~448 wide like quick travel),
++     * expanding up to the retail backdrop right (599) only if a choice line
++     * actually extends past the bar. */
++    float right = 450.0f;
++    u8 *node = (u8 *)itfMesWindowGetFontList((void *)window);
++    while (node != (u8 *)0) {
++        const float textRight = 90.0f + (float)frFontNodeWidth(node) + 24.0f;
++        if (textRight > right) {
++            right = textRight;
++        }
++        node = *(u8 **)(node + 0x24);
++    }
++    return right > 599.0f ? 599.0f : right;
++}
++
++static void msgWinTrimChoicePoints(MsgProcWindowF2 *points, float boxRight)
++{
++    const float trimX = 599.0f - boxRight;
++    if (trimX > 0.0f) {
++        s32 idx;
++        for (idx = 8; idx < 16; idx++) {
++            points[idx].x -= trimX;
++        }
++    }
++}
++#endif
++
+ /* Dispatch choice-window setup, text layout, opening/closing animations and cursor phases. */
+ // FUN_0027D970
+ s32 msgWinChoicePhase(s32 window, u32 operation)
+@@ -570,6 +626,18 @@ s32 msgWinChoicePhase(s32 window, u32 operation)
+
+     flags = itfMesWindowGetFlags((s32)window);
+     completed = 0;
++#ifdef __3DS__
++    float choiceBoxRight = 450.0f;
++    if (operation >= 11 && operation <= 13) {
++        extern void p4_3ds_choice_bounds(float left, float top, float right, float bottom);
++        const s32 count = itfMesWindowGetChoiceCount(window);
++        const float rowOffset = 30.0f * (5 - count);
++        const float top = 135.0f + rowOffset;
++        const float compactExtent = 30.0f * (float)count + 10.0f;
++        choiceBoxRight = msgWinChoiceBoxRight(window);
++        p4_3ds_choice_bounds(12.0f, top - 8.0f, choiceBoxRight + 8.0f, top + compactExtent + 13.0f);
++    }
++#endif
+     switch (operation) {
+     case 0:
+         itfMesWindowClearFlagBits((void *)window, 0x100000);
+@@ -629,7 +697,7 @@ s32 msgWinChoicePhase(s32 window, u32 operation)
+                     color->b = 0x07;
+                     color->a = 0xFF;
+                 }
+-                PrimQueueBatchAlpha(&outroAccent.colors[0], &outroAccent.points[0], 0.0f, 10, 4, 1, 0, 0, iGpffff81e8 * (1.0f - progress), 1.0f, 1.0f, D_00796430);
++                PrimQueueBatchAlpha(&outroAccent.colors[0], &outroAccent.points[0], 0.0f, 10, 4, DIALOGUE_ACCENT_STATE, 0, 0, iGpffff81e8 * (1.0f - progress), 1.0f, 1.0f, D_00796430);
+                 *(MsgProcWindowCopy10 *)outroBackground.points = *(MsgProcWindowCopy10 *)D_0063C030;
+                 outroBackground.points[1].y = 83.0f;
+                 outroBackground.points[3].y = 85.0f;
+@@ -673,7 +741,7 @@ s32 msgWinChoicePhase(s32 window, u32 operation)
+                 color->b = 0x07;
+                 color->a = 0xFF;
+             }
+-            PrimQueueBatchAlpha(&idleAccent.colors[0], &idleAccent.points[0], 0.0f, 10, 4, 1, 0, 0, iGpffff81e8, 1.0f, 1.0f, D_00796430);
++            PrimQueueBatchAlpha(&idleAccent.colors[0], &idleAccent.points[0], 0.0f, 10, 4, DIALOGUE_ACCENT_STATE, 0, 0, iGpffff81e8, 1.0f, 1.0f, D_00796430);
+             *(MsgProcWindowCopy10 *)idleBackground.points = *(MsgProcWindowCopy10 *)D_0063C030;
+             idleBackground.points[1].y = 83.0f;
+             idleBackground.points[3].y = 85.0f;
+@@ -771,7 +839,12 @@ s32 msgWinChoicePhase(s32 window, u32 operation)
+             openingY = (5 - openingRowCount) * 0x1E + 0x87;
+             *(MsgProcWindowCopy16 *)introChoices.points = *(MsgProcWindowCopy16 *)D_0063C080;
+             product = (float)(5 - openingRowCount) * 30.0f;
++#ifdef __3DS__
++            msgWinTrimChoicePoints(introChoices.points, choiceBoxRight);
++            extent = (30.0f * (float)openingRowCount + 10.0f) * progress;
++#else
+             extent = 254.0f * (((259.0f - product) / 259.0f) * progress);
++#endif
+             introChoices.points[1].y = extent;
+             introChoices.points[3].y = extent + 2.0f;
+             introChoices.points[5].y = extent + 4.0f;
+@@ -817,9 +890,18 @@ s32 msgWinChoicePhase(s32 window, u32 operation)
+                 selectedRow = itfMesWindowGetAnimAux((s32)window);
+                 rowCount = (s16)itfMesWindowGetChoiceCount((s32)window);
+                 rowY = (5 - rowCount) * 0x1E + 0x87;
++#ifdef __3DS__
++                extern void p4_3ds_choice_touch_rows(s32, float, float, float, int);
++                p4_3ds_choice_touch_rows(window, 20.0f, choiceBoxRight, rowY, rowCount);
++#endif
+                 *(MsgProcWindowCopy16 *)idleChoices.points = *(MsgProcWindowCopy16 *)D_0063C080;
+                 product = 30.0f * (float)(5 - rowCount);
++#ifdef __3DS__
++                msgWinTrimChoicePoints(idleChoices.points, choiceBoxRight);
++                extent = 30.0f * (float)rowCount + 10.0f;
++#else
+                 extent = 254.0f * ((259.0f - product) / 259.0f);
++#endif
+                 idleChoices.points[1].y = extent;
+                 idleChoices.points[3].y = extent + 2.0f;
+                 idleChoices.points[5].y = extent + 4.0f;
+@@ -904,7 +986,18 @@ s32 msgWinChoicePhase(s32 window, u32 operation)
+                     }
+                     cursorY = (5 - closingRowCount) * 0x1E + 0x87;
+                     *(MsgProcWindowCopy16 *)outroChoices.points = *(MsgProcWindowCopy16 *)D_0063C080;
++#ifdef __3DS__
++                    msgWinTrimChoicePoints(outroChoices.points, choiceBoxRight);
++                    extent = (30.0f * (float)closingRowCount + 10.0f) * (1.0f - ease * ease);
++                    if (extent < (float)((closingRow + 1) * 0x1E) - offset) {
++                        extent = (float)((closingRow + 1) * 0x1E) - offset;
++                    }
++                    if (extent < 5.0f) {
++                        extent = 5.0f;
++                    }
++#else
+                     extent = 254.0f * scale;
++#endif
+                     outroChoices.points[1].y = extent;
+                     outroChoices.points[3].y = extent + 2.0f;
+                     outroChoices.points[5].y = extent + 4.0f;
+@@ -971,8 +1064,8 @@ s32 msgWinChoicePhase(s32 window, u32 operation)
+                 }
+                 frame++;
+                 progress = sinf(iGpffff8094 * (float)frame / 5.0f);
+-                sdkSpriteDrawQueued(592.0f, 394.0f, 0.0f, 0xFFA107, 0xFF, 2, (void *)iGpffffb4d8, 1, 0xE, 0xE, progress * 180.0f, 1.0f, 1.0f, D_00796490);
+-                sdkSpriteDrawQueuedUnscaled(592.0f, 394.0f, 0.0f, 0xFFA107, 0xFF, 3, (void *)iGpffffb4d8, 1, D_00796490);
++                msgWinDrawAdvanceIndicator(window, 592.0f, 394.0f, 0xFFA107, 0xFFA107,
++                                           0xFF, progress * 180.0f, 1);
+                 if (frame >= 5) {
+                     D_00882000[0] &= ~0x20;
+                     frame = 0;
+@@ -986,8 +1079,8 @@ s32 msgWinChoicePhase(s32 window, u32 operation)
+     case 17:
+         if (itfMsgWindowCanDraw((s32)window) != 0) {
+             if (msgWinReady() != 0) {
+-                sdkSpriteDrawQueued(592.0f, 394.0f, 0.0f, 0xFFA107, 0xFF, 2, (void *)iGpffffb4d8, 1, 0xE, 0xE, 180.0f, 1.0f, 1.0f, D_00796490);
+-                sdkSpriteDrawQueuedUnscaled(592.0f, 394.0f, 0.0f, 0xFFA107, 0xFF, 3, (void *)iGpffffb4d8, 1, D_00796490);
++                msgWinDrawAdvanceIndicator(window, 592.0f, 394.0f, 0xFFA107, 0xFFA107,
++                                           0xFF, 180.0f, 1);
+             }
+         }
+         break;
+@@ -1749,8 +1842,8 @@ s32 msgWinDrawSelection(s32 window, u32 operation)
+                 firstProduct = (float)windowX16;
+                 secondProduct = (float)windowY16;
+                 angle = progress * 180.0f;
+-                sdkSpriteDrawQueued(firstProduct, secondProduct, 0.0f, 0xFFFFFF, 0xFF, 2, (void *)iGpffffb4d8, 1, 0xE, 0xE, angle, 1.0f, 1.0f, (void *)D_00796490);
+-                sdkSpriteDrawQueuedUnscaled((float)windowX16, (float)windowY16, 0.0f, 0xFAFF20, 0xFF, 3, (void *)iGpffffb4d8, 1, (void *)D_00796490);
++                msgWinDrawAdvanceIndicator(window, firstProduct, secondProduct, 0xFFFFFF,
++                                           0xFAFF20, 0xFF, angle, 1);
+                 if (frameCountWord >= 5) {
+                     D_00882020[0] &= ~0x20u;
+                     frameCount = 0;
+@@ -1782,8 +1875,8 @@ s32 msgWinDrawSelection(s32 window, u32 operation)
+                     windowY17 = 0x142;
+                     break;
+                 }
+-                sdkSpriteDrawQueued((float)windowX17, (float)windowY17, 0.0f, 0xFFFFFF, 0xFF, 2, (void *)iGpffffb4d8, 1, 0xE, 0xE, 180.0f, 1.0f, 1.0f, (void *)D_00796490);
+-                sdkSpriteDrawQueuedUnscaled((float)windowX17, (float)windowY17, 0.0f, 0xFAFF1F, 0xFF, 3, (void *)iGpffffb4d8, 1, (void *)D_00796490);
++                msgWinDrawAdvanceIndicator(window, (float)windowX17, (float)windowY17,
++                                           0xFFFFFF, 0xFAFF1F, 0xFF, 180.0f, 1);
+             }
+         }
+         break;
+@@ -1817,7 +1910,9 @@ s32 msgWinDrawSelection(s32 window, u32 operation)
+                 frameCount++;
+                 frameCountWord = (s32)frameCount;
+                 progress = sinf((iGpffff8094 * (float)frameCountWord) / 10.0f);
+-                sdkSpriteDrawQueued((float)windowX18, (float)windowY18, 0.0f, 0xFFFFFF, (u8)((1.0f - progress) * 255.0f), 2, (void *)iGpffffb4d8, 1, 0xE, 0xE, progress * 360.0f + 180.0f, 1.0f, 1.0f, (void *)D_00796490);
++                msgWinDrawAdvanceIndicator(-1, (float)windowX18, (float)windowY18, 0xFFFFFF,
++                                           0, (u8)((1.0f - progress) * 255.0f),
++                                           progress * 360.0f + 180.0f, 0);
+                 if (frameCountWord >= 10) {
+                     D_00882020[0] &= ~0x80u;
+                     frameCount = 0;
+@@ -2008,6 +2103,13 @@ s32 msgWinRunPhaseAlt(u8 *window, s32 operation)
+     s32 backgroundY;
+     itfMesWindowGetFlags((s32)window);
+     completed = 0;
++#ifdef __3DS__
++    if (operation >= 11 && operation <= 13) {
++        extern void p4_3ds_choice_bounds(float left, float top, float right, float bottom);
++        const float rowOffset = 30.0f * (4 - itfMesWindowGetChoiceCount((s32)window));
++        p4_3ds_choice_bounds(-5.0f, 206.0f + rowOffset, 443.0f, 385.0f);
++    }
++#endif
+     switch (operation) {
+     case 0:
+         itfMesWindowSetFlagBits(window, 0x100000);
+@@ -2145,6 +2247,10 @@ s32 msgWinRunPhaseAlt(u8 *window, s32 operation)
+                 backgroundY = rowOffset + 0xCE;
+                 sflDataDrawNarrowRoundedFrame(-5, backgroundY, 0.0f, 0x1C0, (rowCount - 4) * 0x1E + 0xB3, 0x1B1811, 0xE5, 1, 0, 0, (void *)D_00796490, 0.0f, 1.0f, 1.0f);
+                 baseline = rowOffset + 0xD5;
++#ifdef __3DS__
++                extern void p4_3ds_choice_touch_rows(s32, float, float, float, int);
++                p4_3ds_choice_touch_rows((s32)window, 0.0f, 443.0f, backgroundY, rowCount);
++#endif
+                 rowPosition = (s32)((float)selectedRow * 30.0f + (float)baseline + 0.0f);
+                 sdkSpriteDrawQueuedUnscaled(23.0f, (float)rowPosition, 0.0f, 0xFFAE20, 0xFF, 0, (void *)iGpffffb4d8, 1, (void *)D_00796490);
+                 sdkSpriteDrawQueuedUnscaled(407.0f, (float)rowPosition, 0.0f, 0xFFAE20, 0xFF, 1, (void *)iGpffffb4d8, 1, (void *)D_00796490);
+@@ -2468,7 +2574,11 @@ void msgCalendarDraw(u8 *unusedTask, u8 *parameters)
+         if (handle == NULL) {
+             break;
+         }
+-        if (itfMsgWindowCanDraw(window) == 0) {
++        if (
++#ifdef __3DS__
++            window != -1 &&
++#endif
++            itfMsgWindowCanDraw(window) == 0) {
+             break;
+         }
+         frame = args.elapsed;
+@@ -2612,7 +2722,11 @@ void msgCalendarDraw(u8 *unusedTask, u8 *parameters)
+         if (handle == NULL) {
+             break;
+         }
+-        if (itfMsgWindowCanDraw(window) == 0) {
++        if (
++#ifdef __3DS__
++            window != -1 &&
++#endif
++            itfMsgWindowCanDraw(window) == 0) {
+             break;
+         }
+         color.value = iGpffffa78c;
+@@ -2879,3 +2993,73 @@ s32 msgWinRunPhaseAux(void *window, s32 operation)
+     }
+     return completed;
+ }
++
++#ifdef __3DS__
++/* Standalone entry to the TV forecast's existing intro and idle renderer. */
++typedef struct {
++    s32 flags;
++    s16 elapsed;
++    s16 reserved;
++    s32 unused[2];
++    s32 window;
++    s32 operation;
++} FieldTvForecast;
++
++extern u8 *kwlnTaskGetWork(void *task);
++static const char fieldTvForecastName[] = "FieldTvForecast";
++
++static s32 fieldTvForecastUpdate(u8 *task)
++{
++    extern u16 D_008C024E[];
++    FieldTvForecast *work = (FieldTvForecast *)kwlnTaskGetWork(task);
++    u8 *node;
++
++    if (work->flags == 2)
++        return -1;
++    if ((work->flags && (D_008C024E[0] & 0x800)) ||
++        (D_008C024E[0] & 0x20)) {
++        /* Keep field controls blocked through the dismissal frame. */
++        work->flags = 2;
++        return 0;
++    }
++    work->flags = 1;
++    if (!msgCalendarResource(0) || !msgCalendarResource(1))
++        return 0;
++
++    if (++work->elapsed >= (work->operation == 4 ? 15 : 120)) {
++        work->elapsed = 0;
++        work->operation = 5;
++    }
++    node = PrimAllocQueueNode();
++    ((PrimQueueNode *)node)->callback = (void *)msgCalendarDraw;
++    ((PrimQueueNode *)node)->argument.data = (u8 *)work;
++    PrimAppendNode(D_00796490, node);
++    return 0;
++}
++
++static void fieldTvForecastDestroy(u8 *task)
++{
++    jtbl_008873EC[0](kwlnTaskGetWork(task));
++}
++
++s32 p4_3ds_forecast_open(void)
++{
++    return kwlnTaskGetTaskByName((s8 *)fieldTvForecastName) != 0;
++}
++
++void p4_3ds_open_forecast(void *parent)
++{
++    FieldTvForecast *work;
++
++    if (p4_3ds_forecast_open())
++        return;
++    work = D_008873F4[0](1, sizeof(*work), 0x40000);
++    if (!work)
++        return;
++    work->window = -1;
++    work->operation = 4;
++    if (!kwlnTaskCreateChild(parent, fieldTvForecastName, 0x10, 0, 0,
++                            fieldTvForecastUpdate, fieldTvForecastDestroy, (u8 *)work))
++        jtbl_008873EC[0](work);
++}
++#endif
+diff --git a/src/promoted/code1_0012.c b/src/promoted/code1_0012.c
+index 9c3b0f0..fb2e434 100644
+--- a/src/promoted/code1_0012.c
++++ b/src/promoted/code1_0012.c
+@@ -730,6 +730,10 @@ void titleDrawTaskView(void *unusedDrawData, void *task) {
+
+     workWords = (u32 *)kwlnTaskGetWork((void*)(task));
+     titleTask = (TitleTask *)workWords;
++#ifdef __3DS__
++    extern int p4_3ds_title_cpu_transform(int enabled);
++    const int previousTitleTransform = p4_3ds_title_cpu_transform(1);
++#endif
+     titleYawAxis = D_005E5628;
+     titlePitchAxis = D_005E5638;
+     fileSize = 0;
+@@ -737,6 +741,13 @@ void titleDrawTaskView(void *unusedDrawData, void *task) {
+     drawColor = initialColor;
+     effMiscDrawScreenColor((u8 *)&drawColor, 1);
+     drawState = (u32)(titleTask->state);
++#ifdef __3DS__
++    extern s32 p4_3ds_bottom_title(s32 selection, s32 white, s32 prompt, s32 cursor);
++    if (drawState <= 3)
++        p4_3ds_bottom_title(-1, 255, 0, 0);
++    else
++        p4_3ds_bottom_title(-1, 0, 0, 0);
++#endif
+     switch (drawState) {
+     case 0:
+         titleTask->barFrame = 0;
+@@ -772,6 +783,12 @@ void titleDrawTaskView(void *unusedDrawData, void *task) {
+     case 5:
+         frame = (s32)(titleTask->timer + 1);
+         titleTask->timer = frame;
++#ifdef __3DS__
++        if (frame <= 0x19)
++            p4_3ds_bottom_title(-1, 255, 0, 0);
++        else if (frame >= 0x74)
++            p4_3ds_bottom_title(-1, 0, 255, 0);
++#endif
+         if (frame > 0x19) {
+             if (frame < 0x74) {
+                 shdSpriteDrawNow(-1.0f, -1.0f, 0.0f, 0xFFFFFFU, 0xFF, 0, 0, titleTask->sprites, 1);
+@@ -1040,6 +1057,9 @@ void titleDrawTaskView(void *unusedDrawData, void *task) {
+             }
+             if (frame < 0x74) {
+                 backgroundFade = sinf(((((1.5707964f * (f32) (frame - 0x19)) / 90.0f))));
++#ifdef __3DS__
++                p4_3ds_bottom_title(-1, (s32)(255.0f * (1.0f - backgroundFade)), 255, 0);
++#endif
+                 fadeSource1Byte = fadeSource1.bytes;
+                 clearCount7 = 4;
+                 if (fadeSource1Byte != NULL) {
+@@ -1488,6 +1508,9 @@ spriteBlend = sinf(((((1.5707964f * (f32) (frame - 0x5A)) / 10.0f))));
+         }
+         titleDrawScene(0xA, 0xFF, 0xFF, 0x40, (u8 *)workWords);
+         shdSpriteDrawNow(195.0f, 72.0f, 0.0f, 0xFFFFFFU, 0xFF, 0x10001, 0, titleTask->sprites, 1);
++#ifdef __3DS__
++        if (!p4_3ds_bottom_title(-1, 0, (s32)(255.0f * fadeT), 0))
++#endif
+         shdSpriteDrawNowEx(204.0f, (f32) 0x143, 0.0f, 0xFFFFFFU, (u8)(255.0f * fadeT), 0x10007, 0, titleTask->sprites, 1, 0, 0, 0.0f, 1.0f, 1.0f);
+         shdSpriteDrawNow(268.0f, (f32) 0x169, 0.0f, 0xFFFFFFU, 0xFF, 0x10002, 0, titleTask->sprites, 1);
+         break;
+@@ -1624,10 +1647,15 @@ spriteBlend = sinf(((((1.5707964f * (f32) (frame - 0x5A)) / 10.0f))));
+             scrollPosition = (s32)((f32)scrollStep + scrollTarget);
+         }
+         scrollQuarterStep = 32.0f * ((f32)scrollPosition / 65535.0f) + 327.0f;
++#ifdef __3DS__
++        if (!p4_3ds_bottom_title(titleTask->scroll, 0, 0, (s32)((scrollQuarterStep - 327.0f) * (55.0f / 32.0f))))
++#endif
++        {
+         shdSpriteDrawNow((f32) 0x18B, scrollQuarterStep, 0.0f, 0xFFFFFFU, 0xFF, 0x10006, 0, titleTask->sprites, 1);
+         shdSpriteDrawNow(414.0f, 330.0f, 0.0f, 0xFFFFFFU, 0xFF, 0x10003, 0, titleTask->sprites, 1);
+         shdSpriteDrawNow(444.0f, 362.0f, 0.0f, 0xFFFFFFU, 0xFF, 0x10004, 0, titleTask->sprites, 1);
+         shdSpriteDrawNow((f32) 0x193, 394.0f, 0.0f, 0xFFFFFFU, 0xFF, 0x10005, 0, titleTask->sprites, 1);
++        }
+         break;
+     case 10:
+     case 11:
+@@ -1662,6 +1690,9 @@ spriteBlend = sinf(((((1.5707964f * (f32) (frame - 0x5A)) / 10.0f))));
+         sflDataDrawTexturedQuad(0, 0, 0.0f, 0x280, 0x1C0, 0xFFFFFF, fadeAlpha,
+                       1, 0, 0, NULL, RpSkyGetDisplayBufferRaster(), fadeUv.pairs);
+     }
++#ifdef __3DS__
++    p4_3ds_title_cpu_transform(previousTitleTransform);
++#endif
+ }
+ #pragma pop
+ typedef struct Code12FrameVector { f32 x, y, z; } Code12FrameVector;
+@@ -1790,6 +1821,10 @@ s32 titleTaskUpdate(u8 *task)
+     translation.vector = initialTranslation.vector;
+     ((TitleTask *)(work))->state = ((TitleTask *)work)->currentState;
+     state = ((TitleTask *)work)->currentState;
++#ifdef __3DS__
++    extern void p4_3ds_trace_title(s32 state, u16 buttons);
++    p4_3ds_trace_title(state, D_008C024E[0]);
++#endif
+     switch (state) {
+     case 0:
+         ((TitleTask *)work)->currentState = 1;
+@@ -1959,6 +1994,14 @@ s32 titleTaskUpdate(u8 *task)
+             ((TitleTask *)(work))->fadeFrames = 0xD;
+             ((TitleTask *)work)->currentState = 6;
+         } else {
++#ifdef __3DS__
++            extern int p4_3ds_title_touch(int prompt);
++            const int tapped = p4_3ds_title_touch(0);
++            if (tapped >= 0) {
++                sdkSndStartStream(0, 0, 0, 1);
++                result = tapped + 1;
++            } else
++#endif
+             result = titleSelectMenu(work);
+             switch (result) {
+             case 0:
+diff --git a/src/sdkOt.c b/src/sdkOt.c
+index d0fb18e..e051ea9 100644
+--- a/src/sdkOt.c
++++ b/src/sdkOt.c
+@@ -21,6 +21,10 @@ void PrimAppendNode(u8 *list, u8 *node)
+     u8 *tail;
+
+     tail = list;
++#ifdef __3DS__
++    extern void p4_3ds_choice_queue_node(void *node);
++    p4_3ds_choice_queue_node(node);
++#endif
+     if (list == 0) {
+         kAssertFail(&iGpffffaf70, 0xBE);
+     }
+@@ -348,6 +352,10 @@ u8 *PrimQueueDrawPrimitive(void *inputList, s32 primitive, void *vertices, s32 c
+     node->primitive = primitive;
+     node->vertices = vertices;
+     node->count = count;
++#ifdef __3DS__
++    extern void p4_3ds_choice_queue_node(void *node);
++    p4_3ds_choice_queue_node(node);
++#endif
+     /* Interpret the queue links after constructing the primitive payload. */
+     list = (OtPrimitiveNode *)inputList;
+     tail = list;
+diff --git a/src/unplaced/unplaced_inferred_00170960.c b/src/unplaced/unplaced_inferred_00170960.c
+index 4c3c250..46d6a22 100644
+--- a/src/unplaced/unplaced_inferred_00170960.c
++++ b/src/unplaced/unplaced_inferred_00170960.c
+@@ -150,12 +150,34 @@ s32 FldCampTriggerRun(u8 *task)
+         fclMiscStopAndClose();
+         fclMiscSetDoneFlag();
+         FldFrameObjSetActive((s32)((FldFrame *)MT_Scene_GetFrameState())->supporterTask, 1);
+-        ((FldEventWork *)work)->scriptTask = cmpMainTaskCreate((s32)task, 1);
++#ifdef __3DS__
++        extern s32 p4_3ds_field_config_create(void *parent);
++        const s32 config = p4_3ds_field_config_create(task);
++        if (config != 0) {
++            ((FldEventWork *)work)->scriptTask = config;
++        } else
++#endif
++            ((FldEventWork *)work)->scriptTask = cmpMainTaskCreate((s32)task, 1);
+         if (((FldFrame *)MT_Scene_GetFrameState())->smapObject != 0)
+             smapSetPhase((s32)((FldFrame *)MT_Scene_GetFrameState())->smapObject, 1);
+         FldSlotBroadcastState(1);
++#ifdef __3DS__
++        if (config != 0) {
++            eventWork->state = 4;
++            break;
++        }
++#endif
+         eventWork->state += 1;
+         break;
++#ifdef __3DS__
++    case 4: {
++        extern s32 p4_3ds_field_config_close(s32 config);
++        if (!p4_3ds_field_config_close(eventWork->scriptTask))
++            break;
++        eventWork->state = 1;
++        /* Fall through to the normal Camp exit for HUD and field controls. */
++    }
++#endif
+     case 1:
+         if (kwlnTaskIsLinked(((FldEventWork *)work)->scriptTask) != 1) {
+             if (((FldFrame *)MT_Scene_GetFrameState())->panelTask != 0)
+diff --git a/src/unplaced/unplaced_inferred_0025e9e0.c b/src/unplaced/unplaced_inferred_0025e9e0.c
+index 0fd1fc7..8ab6982 100644
+--- a/src/unplaced/unplaced_inferred_0025e9e0.c
++++ b/src/unplaced/unplaced_inferred_0025e9e0.c
+@@ -105,6 +105,10 @@ drawWithoutStates:
+     ((PrimQueueNode *)drawNode)->callback = (void *)sdkSpriteDrawAndFreeFlag0;
+     ((PrimQueueNode *)drawNode)->argument.data = sprite;
+ enqueue:
++#ifdef __3DS__
++    extern void p4_3ds_indicator_tag(const void *);
++    p4_3ds_indicator_tag(sprite);
++#endif
+     PrimAppendNode(queue, drawNode);
+     goto done;
+ cleanup:
+@@ -116,7 +120,14 @@ done:
+ // Queued draw callback: draws the sprite node with flag 1, then frees it.
+ // FUN_0025EC10
+ void sdkSpriteDrawAndFreeFlag1(s32 drawContext, u8 *sprite) {
++#ifdef __3DS__
++    extern void p4_3ds_indicator_draw(const void *);
++    p4_3ds_indicator_draw(sprite);
++#endif
+     sdkSpriteDraw(sprite, 1);
++#ifdef __3DS__
++    p4_3ds_indicator_draw(NULL);
++#endif
+     sdkSpriteFreeNode(sprite);
+ }
+
+diff --git a/src/unplaced/unplaced_inferred_00285cc0.c b/src/unplaced/unplaced_inferred_00285cc0.c
+index 7ec9e01..297d15c 100644
+--- a/src/unplaced/unplaced_inferred_00285cc0.c
++++ b/src/unplaced/unplaced_inferred_00285cc0.c
+@@ -146,6 +146,13 @@ s32 evtStepEventTask(u8 *sdkTaskBytes) {
+     char path[64];
+
+     data = (u8 *)kwlnTaskGetWork(sdkTaskBytes);
++#ifdef __3DS__
++    const EvtEventWork *event = (const EvtEventWork *)data;
++    if (event->eventId[0] == 104 && event->eventId[1] == 1 && event->eventId[2] == 0) {
++        extern void p4_3ds_trace_station_event(int stage);
++        p4_3ds_trace_station_event(event->loadState);
++    }
++#endif
+     switch (((EvtEventWork *)data)->loadState) {
+     case 0:
+         MEMBER(s32, data, EvtEventWork, loadState) = 1;
+diff --git a/src/unplaced/unplaced_inferred_0029e9b0.c b/src/unplaced/unplaced_inferred_0029e9b0.c
+index 121c06a..bacf675 100644
+--- a/src/unplaced/unplaced_inferred_0029e9b0.c
++++ b/src/unplaced/unplaced_inferred_0029e9b0.c
+@@ -314,6 +314,10 @@ void yTimeLimitUpdateInput(u8 *task)
+     *(s16 *)cursor = 0;
+     operation = 0;
+     if (D_0076462C == 0) {
++#ifdef __3DS__
++        operation = 1;
++        *(s16 *)cursor = 1;
++#else
+         firstBlanks = 0;
+         firstIndex = 0;
+         while (firstIndex < 8) {
+@@ -338,6 +342,7 @@ void yTimeLimitUpdateInput(u8 *task)
+                 *(s16 *)cursor = 1;
+             }
+         }
++#endif
+     }
+     if ((D_008C024E[0] & 0x800) && (operation > 0)) {
+         ((NameEntryWork *)work)->inputState = 3;

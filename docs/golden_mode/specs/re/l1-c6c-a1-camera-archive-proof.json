@@ -1,0 +1,403 @@
+{
+  "proof_id": "L1-c6C-A1-battle-effects-and-camera-kernels-20261114",
+  "scope": "Only006095c0/32B and00761204/4,00761290/4,00761274/4,00761270/4 exact A1C. Other camera scalars and battle outline/command banks remain separately undecided.",
+  "runtime_status": "pending-seam",
+  "source_pins": {
+    "steam_build": 10836033,
+    "steam_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+    "switch_mapped_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637",
+    "switch_nso_sha256": "854c7a1e33de1619abf009fa7f32b8c012960d685c8bf1bf99a92a6a4d0bda1c",
+    "ps2_elf_sha256": "f90675b8a38138ddb5dc5cdf641550f41800fcb86bb499c586073e964fb41836",
+    "ps2_decomp_revision": "18016afe6"
+  },
+  "method": "Positive actual typed loader, camera branch and complete cached-quaternion kernels, independently bound to ordinary Steam data spans and Switch code. Raw call/continuation checks override truncated/PIC and tail-following worker output. Static only, no.arch decoding or game execution.",
+  "rows": [
+    {
+      "address": "0x006095c0",
+      "size": 32,
+      "decision": "PROVEN",
+      "runtime_status": "pending-seam",
+      "ps2": {
+        "sha256": "1ec645c86526256d03f75f76d2cd08f1227b82386b1228bd4b7bb0f8a225e50f",
+        "readers": [
+          {
+            "function": "0x1d7760",
+            "name": "func_001d7760",
+            "file": "src/Battle/btlEffect.c"
+          }
+        ]
+      },
+      "source": {
+        "container": "P4G.exe",
+        "source_build": 10836033,
+        "section": ".sdata",
+        "rva": "0x917fb8",
+        "raw_offset": 9530296,
+        "size": 18,
+        "sha256": "35d95cdb44d47280d1fd8b7f0e157c505ddbb7a3270900e3eb0fe377ebd9ee8f",
+        "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+        "mapping_proven": true
+      },
+      "structural_correspondence": "Old1d7760 is the asynchronous battle effect archive loader: acquires selected filename, polls readiness, loops48 members, allocates each with kind2, binds member, then publishes battle-state flag40000. Actual Native4a4e0 positively corresponds: existing-resource lookup398470 with size, owned fallback397d20+poll398080, copies loaded archive into owned storage14b8, loops indices0..48 inclusive via396fa0, allocates kind2 with328a0 and binds32fd0, releases only the owned fallback and sets40000. Its loop265hex..296hex has49 iterations, NOT48. All three actual path arguments select61633a. Independently ordinary Steam9b160 loads exact917fb8 in existing/acquire/readiness branches at9b199/1af/1fe, copies the archive, walks24hex-byte member headers and allocates/binds49 instances at9b270..9b2d5. Thus actual Golden filename is battle/btleff.bin, not the PS2 battle/effect/btleff.bin; this is a corresponding loader field, not filename similarity or a whole-payload-layout admission.",
+      "required_seams": [
+        "battle-effects-archive:replace every old1d7760 filename use and load-packet/init/update/computed aliases with complete18-byte Golden battle/btleff.bin; use actual Golden resource lookup/poll/copy/owned-handle-release/error/lifetime protocol",
+        "battle-effects-archive:route complete Golden49-member namespace and native member-header/instance allocation/bind/draw/free lifecycle; no old48-member truncation, PS2 archive-ABI interpretation or retained presentation; source proof of filename does not itself admit opaque payload layouts",
+        "battle-effects-archive:bind only18 source bytes including NUL, never adjacent Golden suffix; larger native resource work is separate from the old32-byte literal object; no runtime NSO reads"
+      ],
+      "golden_string": "battle/btleff.bin",
+      "switch": {
+        "container": "Switch 1.2 mapped NSO",
+        "address": "0x710061633a",
+        "size": 18,
+        "sha256": "35d95cdb44d47280d1fd8b7f0e157c505ddbb7a3270900e3eb0fe377ebd9ee8f",
+        "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+      },
+      "native_loader": {
+        "container": "Switch 1.2 mapped NSO",
+        "address": "0x710004a4e0",
+        "size": 384,
+        "sha256": "e2d82241b557e4dd4239060143a877f1cdbc1aacf52b58eeb15564a52cfd535b",
+        "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+      },
+      "steam_loader": {
+        "container": "P4G.exe",
+        "source_build": 10836033,
+        "section": ".shared",
+        "rva": "0x9b160",
+        "raw_offset": 632672,
+        "size": 464,
+        "sha256": "c952acef60749cd48905375e236583e2327b0f593b488232d210f7bcc561ac59",
+        "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+        "mapping_proven": true
+      },
+      "golden_member_count": 49,
+      "old_member_count": 48
+    },
+    {
+      "address": "0x00761204",
+      "size": 4,
+      "decision": "PROVEN",
+      "runtime_status": "pending-seam",
+      "ps2": {
+        "sha256": "5298966618dc41cfb566fcb489258d0c9577f30ded303b28e3de906e8785ce15",
+        "readers": [
+          {
+            "function": "0x1cfed0",
+            "name": "btlAct_ENEMY_ALL",
+            "file": "src/Battle/btlCamera_inferred_001ce470.c"
+          }
+        ]
+      },
+      "source": {
+        "container": "P4G.exe",
+        "source_build": 10836033,
+        "section": ".sdata",
+        "rva": "0x964f4c",
+        "raw_offset": 9845580,
+        "size": 4,
+        "sha256": "5298966618dc41cfb566fcb489258d0c9577f30ded303b28e3de906e8785ce15",
+        "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+        "mapping_proven": true
+      },
+      "structural_correspondence": "Old1cfed0 ENEMY_ALL supplies selected firstFactor2.9 and secondFactor2.5 to actual old1cfad0 status-roll framing. That helper takes action unit, status100000, animated bounds center, signed five-percent height, forward200 plus55, normalized direction, minimum sphere extent75, random yaw plus/minus30, two factors divided by tan(FOV*.5*scale), Y floors25, base colors, two poses and duration3. Actual Native44070 independently matches that complete typed operation; actual Native37860 is its leaf tail-wrapper defining exact2.9 and2.5. Raw37860..37874 proves this leaf; worker output follows/inlines the tail target and must not be mistaken for instructions stored at37860. Native37834 also supplies the same pair on another corresponding action branch. Independently ordinary Steam93900 loads secondFactor2.5 at93915 and selected span964f4c as firstFactor at93920, then tail-jumps93330. Source identity is established by paired wrapper arguments and complete status-roll consumer, not other incidental2.9 copies.",
+      "required_seams": [
+        "camera-enemy-all:route all old1cfed0 direct/computed/inlined aliases through actual Golden status-roll firstFactor2.9/secondFactor2.5 and native action/unit/status/RNG/framing/FOV/pose/color/timing/lifetime behavior; include actual shared/wrapper branches, no PS2 presentation fallback"
+      ],
+      "golden_u32": "0x4039999a",
+      "golden_f32": 2.9000000953674316,
+      "native_definitions": [
+        {
+          "container": "Switch 1.2 mapped NSO",
+          "address": "0x7100037860",
+          "size": 20,
+          "sha256": "4a4c0cfe1ed5d2927bb35dd69c03711de0e0f0b9ad9966d3d278aa4ee14fa707",
+          "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+        },
+        {
+          "container": "Switch 1.2 mapped NSO",
+          "address": "0x7100037834",
+          "size": 32,
+          "sha256": "136b40b20b17c6f79a10fa6e2facaefd874390dfdf4c432cff31d7c50f2ef407",
+          "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+        }
+      ],
+      "native_typed_consumer": {
+        "container": "Switch 1.2 mapped NSO",
+        "address": "0x7100044070",
+        "size": 768,
+        "sha256": "01d74133da1bfefa8155eaa71f1df9cd47d8b408db2318611f73897af1320793",
+        "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+      },
+      "steam_wrapper": {
+        "container": "P4G.exe",
+        "source_build": 10836033,
+        "section": ".shared",
+        "rva": "0x93900",
+        "raw_offset": 601856,
+        "size": 50,
+        "sha256": "e91a35473ae320b6be549432a7ccc3c2c5bd3c5d484b8667b4a55d4531b6fe83",
+        "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+        "mapping_proven": true
+      }
+    },
+    {
+      "address": "0x00761290",
+      "size": 4,
+      "decision": "PROVEN",
+      "runtime_status": "pending-seam",
+      "ps2": {
+        "sha256": "4831aac83a0afc94ceaaa84dd70982b373f5b57d731a8b41b217b68a863e1d5c",
+        "readers": [
+          {
+            "function": "0x1ccdb0",
+            "name": "btlAct_NOP",
+            "file": "src/Battle/btlCamera.c"
+          }
+        ]
+      },
+      "source": {
+        "container": "P4G.exe",
+        "source_build": 10836033,
+        "section": ".sdata",
+        "rva": "0x964ec8",
+        "raw_offset": 9845448,
+        "size": 4,
+        "sha256": "4831aac83a0afc94ceaaa84dd70982b373f5b57d731a8b41b217b68a863e1d5c",
+        "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+        "mapping_proven": true
+      },
+      "structural_correspondence": "Old1ccdb0 NOP chooses selected duration2.35 only openingSide0/1 on the non-special branch: group3 bounds/group2 center, quarter-height, actor sphere center minus20-percent height, look-at, FOV-framed distance, yaw12 or5, offset clamp/Y floor25, paired target and midpoint with first Y. Actual Native41c40 matches those branch/field/geometry roles and defines40166666 at41e38/41e3c after the midpoint helper. The other openingSide2 duration3.5 and special flag20000000 duration2 remain separate Golden branches; no global replacement. It submits two action geometry modes1/100hex, three poses, then4ff0 duration. Independently ordinary Steam corresponding NOP region90410..90484 builds/clamps the first pose, gets paired target, calls7c6d0 midpoint and loads the selected span964ec8 into duration at9047c before the common continuation.",
+      "required_seams": [
+        "camera-default-duration:replace all old1ccdb0 selected-duration aliases with exact Golden40166666 only in corresponding openingSide0/1 branch; preserve complete Golden opening/special-state domain, geometry/rotation/bounds/FOV/clamp/midpoint/three-pose/timing behavior and separate3.5/2 durations; no PS2 cosmetic retention"
+      ],
+      "golden_u32": "0x40166666",
+      "golden_f32": 2.3499999046325684,
+      "native_definition": {
+        "container": "Switch 1.2 mapped NSO",
+        "address": "0x7100041e38",
+        "size": 8,
+        "sha256": "34464eaddac90ddc11edeea6e6c7866cb9dd206f92fbe4f0c020c79eff06fe56",
+        "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+      },
+      "native_typed_reader": {
+        "container": "Switch 1.2 mapped NSO",
+        "address": "0x7100041c40",
+        "size": 1744,
+        "sha256": "10e454287cd4fe64375b0b0d7e916f0b21d4051b5eeff3deeaa90c596e7481f1",
+        "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+      },
+      "steam_typed_reader": {
+        "container": "P4G.exe",
+        "source_build": 10836033,
+        "section": ".shared",
+        "rva": "0x90410",
+        "raw_offset": 588304,
+        "size": 121,
+        "sha256": "9f5620d07110d203c5285f1b3326c8a17cfde34c0cca3c5fd914b7a5af5ed456",
+        "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+        "mapping_proven": true
+      }
+    },
+    {
+      "address": "0x00761274",
+      "size": 4,
+      "decision": "PROVEN",
+      "runtime_status": "pending-seam",
+      "ps2": {
+        "sha256": "c357f0c270b94e30a5f19255f58838c7562d79b4404656e329168fdbf5861793",
+        "readers": [
+          {
+            "function": "0x1bdb60",
+            "name": "func_001bdb60",
+            "file": "src/Battle/btlCamera_inferred_001bd7d0.c"
+          },
+          {
+            "function": "0x1cdaf0",
+            "name": "btlAct_CONDITION",
+            "file": "src/Battle/btlCamera.c"
+          },
+          {
+            "function": "0x200960",
+            "name": "func_00200960",
+            "file": "src/Graphics/Model/mdlEffect_inferred_00200770.c"
+          }
+        ]
+      },
+      "source": {
+        "container": "P4G.exe",
+        "source_build": 10836033,
+        "section": ".sdata",
+        "rva": "0x964c8c",
+        "raw_offset": 9844876,
+        "size": 4,
+        "sha256": "c357f0c270b94e30a5f19255f58838c7562d79b4404656e329168fdbf5861793",
+        "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+        "mapping_proven": true
+      },
+      "structural_correspondence": "All three old roles are positively accounted for, not a generic40-degree label. Old1bdb60 initializes camera/list/default pose and radians FOV with selected value; actual Native36810 matches camera35/40 setup,48-byte list configuration, workList, curve flags and default pose, and its raw64-bit MOV/MOVK store at368b0..368c0 contains3f32b8c2 in the upper word written to battle-state+ec. The worker falsely drops this live initialization after the BL338840 PIC/memset; raw BL and following instructions are authoritative. Old200960 resets the same selected shared field; actual Native50c00..50c18 independently loads the same battle-state GOT880528 and writes exact3f32b8c2 at+ec. Old1cdaf0 CONDITION copies current pose, looks at second queued action unit with quarter-height offset, measures quaternion angle and caps blend by selected angle/value (else0.8), cached slerps, rebuilds forward/look-at, mode8c0 and duration. Actual Native42810 matches the whole operation and defines selected threshold/ratio at428b0/428c4; ordinary Steam corresponding CONDITION90d80 reads actual data span964c8c at90e5c. Actual roles and identical native bit definitions bind all aliases to the Golden radians value; do not substitute decimal40 or infer a separate unrelated UI scale.",
+      "required_seams": [
+        "camera-radian-FOV:replace all old1bdb60 initialization,200960 shared-field reset and1cdaf0 angle-cap aliases/inlines with exact Golden3f32b8c2 in actual native fields/domains; preserve radians versus API-degree conversion and init/reset ordering",
+        "camera-radian-FOV:complete Golden camera curve/list/default-pose/history/work initialization, shared-field ownership, CONDITION queued-unit/slerp/forward/action geometry/native state/timing/lifetime routes; no PS2 camera or overlay fallback; never use truncated worker CFG as retirement evidence"
+      ],
+      "golden_u32": "0x3f32b8c2",
+      "golden_f32": 0.6981316804885864,
+      "native_definitions": [
+        {
+          "container": "Switch 1.2 mapped NSO",
+          "address": "0x71000368b0",
+          "size": 20,
+          "sha256": "23595ca0ae969061e32f2acc8f801a8e9a078cd2ed1c66399631aa601c625de7",
+          "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+        },
+        {
+          "container": "Switch 1.2 mapped NSO",
+          "address": "0x7100050c00",
+          "size": 28,
+          "sha256": "0006da20b5d59754eff4e6c7605a61724f5757b27cc697412ff5962dfa7c1e8d",
+          "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+        },
+        {
+          "container": "Switch 1.2 mapped NSO",
+          "address": "0x71000428b0",
+          "size": 8,
+          "sha256": "03458a0a55530be0a1a6d3ee5b0ea3be2396faa621ef8a572d943f374afe7089",
+          "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+        },
+        {
+          "container": "Switch 1.2 mapped NSO",
+          "address": "0x71000428c4",
+          "size": 8,
+          "sha256": "03458a0a55530be0a1a6d3ee5b0ea3be2396faa621ef8a572d943f374afe7089",
+          "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+        }
+      ],
+      "native_typed_readers": [
+        {
+          "container": "Switch 1.2 mapped NSO",
+          "address": "0x7100036810",
+          "size": 288,
+          "sha256": "fb53b7a08964496445ed38c7e25f3c2f20e4ddac8655f7ec2a9b815bc640c091",
+          "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+        },
+        {
+          "container": "Switch 1.2 mapped NSO",
+          "address": "0x7100042810",
+          "size": 432,
+          "sha256": "267974e121016a70479baf9433a1b5dad21d218392927c0881695a518884cb09",
+          "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+        }
+      ],
+      "steam_typed_reader": "0x90d80; selected read0x90e5c"
+    },
+    {
+      "address": "0x00761270",
+      "size": 4,
+      "decision": "PROVEN",
+      "runtime_status": "pending-seam",
+      "ps2": {
+        "sha256": "04a4a3dbc39105fa4676872548db03eccd9b71ee51c06bf8c1daddafbd9f5a4f",
+        "readers": [
+          {
+            "function": "0x1be050",
+            "name": "func_001be050",
+            "file": "src/Battle/btlCamera.c"
+          },
+          {
+            "function": "0x1bfc00",
+            "name": "btlAct_SKILL_RECITE_E",
+            "file": "src/Battle/btlCamera_inferred_001be900.c"
+          },
+          {
+            "function": "0x1c09b0",
+            "name": "func_001c09b0",
+            "file": "src/Battle/btlCamera.c"
+          },
+          {
+            "function": "0x1cc5d0",
+            "name": "func_001cc5d0",
+            "file": "src/Battle/btlCamera.c"
+          },
+          {
+            "function": "0x1cdaf0",
+            "name": "btlAct_CONDITION",
+            "file": "src/Battle/btlCamera.c"
+          }
+        ]
+      },
+      "source": {
+        "container": "P4G.exe",
+        "source_build": 10836033,
+        "section": ".sdata",
+        "rva": "0x964a28",
+        "raw_offset": 9844264,
+        "size": 4,
+        "sha256": "04a4a3dbc39105fa4676872548db03eccd9b71ee51c06bf8c1daddafbd9f5a4f",
+        "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+        "mapping_proven": true
+      },
+      "structural_correspondence": "This is the highest-order SINE polynomial coefficient used by cached quaternion spherical interpolation, NOT an acos coefficient or an arbitrary epsilon. All five old readers1be050/1bfc00/1c09b0/1cc5d0/1cdaf0 implement the same setup/interpolation domain: endpoint choices for t<=0/t>=1, otherwise1-t; when cached mode0 use x=(1-t)*angle and x=t*angle, evaluate x+x*xSquared*Horner(xSquared), then weight four quaternion components from cached endpoints. Actual Native339c90 builds the signed-dot/shortest-path40-byte cache, angle and mode at+20/+24, and uses exact2f2ec9d3 in its reciprocal-sin normalization at33a0d8/33a0dc. Actual Native33a210 performs the matching endpoint/linear-versus-spherical mode branches and both weighted-angle polynomials, defines exact2f2ec9d3 at33a270/33a274, then blends four components. It is directly used by positively corresponding CONDITION42810 (old1cdaf0). Independently ordinary Steam setup region5002bc reads964a28 at5002c9 for reciprocal-sin normalization; actual500370 interpolation reads the same span at50040f and50046f for both weighted angles before the four-component blend. Exact domain/expression/cache correspondence qualifies the shared coefficient and all old inline copies; the AwQuat source-file label alone is not the proof.",
+      "required_seams": [
+        "quaternion-slerp-sine:replace every old five-reader direct/computed/inlined polynomial occurrence with exact Golden2f2ec9d3 and the complete actual native cached quaternion setup/interpolation kernel; preserve shortest-path sign, dot clamp/acos, cache layout, mode threshold, endpoints, Horner operation order and four-component blend; no approximate generic math substitution",
+        "quaternion-slerp-sine:bind all higher camera action aliases and actual native copies through their Golden geometry/state/timing/native-render/lifetime routes; constant evidence never permits retaining PS2 action presentation or reading NSO at runtime"
+      ],
+      "golden_u32": "0x2f2ec9d3",
+      "golden_f32": 1.5896910177115586e-10,
+      "native_definitions": [
+        {
+          "container": "Switch 1.2 mapped NSO",
+          "address": "0x710033a0d8",
+          "size": 8,
+          "sha256": "54bc9085f230a8bab3e1e88f0bde41964cd730b0ac6cbb8565e18a1a62a0e003",
+          "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+        },
+        {
+          "container": "Switch 1.2 mapped NSO",
+          "address": "0x710033a270",
+          "size": 8,
+          "sha256": "54bc9085f230a8bab3e1e88f0bde41964cd730b0ac6cbb8565e18a1a62a0e003",
+          "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+        }
+      ],
+      "native_typed_readers": [
+        {
+          "container": "Switch 1.2 mapped NSO",
+          "address": "0x7100339c90",
+          "size": 1408,
+          "sha256": "5853a25b7dee3e0e70f9892cbf1708836c85db8fad13d1d7b32dd37089b713cb",
+          "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+        },
+        {
+          "container": "Switch 1.2 mapped NSO",
+          "address": "0x710033a210",
+          "size": 480,
+          "sha256": "c97bbc8fccd73b963bcfd3557cb6265f3eb3432816285dd3df2664ecde57a0fe",
+          "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+        }
+      ],
+      "steam_typed_reader_spans": [
+        {
+          "container": "P4G.exe",
+          "source_build": 10836033,
+          "section": ".shared",
+          "rva": "0x5002bc",
+          "raw_offset": 5241020,
+          "size": 178,
+          "sha256": "8330a14271e7fad3bc9077b52433260f71942f6ff2d5356d6e437d3c35f4be20",
+          "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+          "mapping_proven": true
+        },
+        {
+          "container": "P4G.exe",
+          "source_build": 10836033,
+          "section": ".shared",
+          "rva": "0x500370",
+          "raw_offset": 5241200,
+          "size": 448,
+          "sha256": "60a311ad9260dabd00474152653e25dd79a05afc73a254a5ff75c0b510ea4e37",
+          "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+          "mapping_proven": true
+        }
+      ]
+    }
+  ]
+}

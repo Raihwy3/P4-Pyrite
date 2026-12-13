@@ -1,0 +1,320 @@
+{
+  "proof_id": "L1-c6-2-persona-cleanup-skill-diagnostic-20261113",
+  "source_pins": {
+    "ps2_decomp_commit": "18016afe6",
+    "steam_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+    "switch_nso_sha256": "854c7a1e33de1619abf009fa7f32b8c012960d685c8bf1bf99a92a6a4d0bda1c",
+    "switch_mapped_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637",
+    "method": "Static ELF/data, ordinary Steam .shared/.sdata/.xpdata and decompressed NSO code/data only. No .arch decode, game execution or runtime binding."
+  },
+  "runtime_status": "pending-seam",
+  "scope": "Two exact retained fields: persona deferred-cleanup dependency name, selected-skill source diagnostic identity. No other owner rows or global counts.",
+  "admissions": [
+    {
+      "address": "0x005e4e40",
+      "size": 32,
+      "class": "PROVEN",
+      "golden": {
+        "kind": "native-cleanup-dependency-name",
+        "value": "cmpMiscTextureFree",
+        "switch_address": "0x7100759788",
+        "steam": {
+          "section": ".xpdata",
+          "rva": "0xb075a8",
+          "raw_offset": 11558312,
+          "size": 19,
+          "sha256": "3a5eeb7a503a612e213e079910c312810619f1b6ae4109447125d99518a3cc4f"
+        },
+        "search_domain": [
+          ".shared",
+          ".sdata",
+          ".xpdata",
+          ".edata",
+          ".ecode",
+          ".sbss",
+          ".link",
+          ".debug",
+          ".xcode",
+          ".didata",
+          ".reloc",
+          ".rsrc",
+          ".text1",
+          ".udata",
+          ".text",
+          ".rdata"
+        ],
+        "complete_span_occurrences": 1
+      },
+      "reason": "Old11d1f0 waits shdPersonaDispCtlFree before starting the pst_%03x.tmx request;11d3c0 hands pending stream/directory to that named cleanup;11e0c0 creates the same cleanup on retarget. Actual Golden2abff0 independently registers shdPersonaDispCtlDraw and authors same pst_%03x.tmx role into texture work+58;2ac180 calls f76b0 and2ac1f0 calls f7560 on that exact slot. f76b0 case1 waits actual cmpMiscTextureFree;f7560 registers the same actual name with stream/file payload on cancellation or pending file load. This closed producer/wait/destroy/retarget chain, not name absence, proves the new dependency identity.",
+      "required_seams": [
+        "golden-native-driver:persona-texture-cleanup: Cut over all old11d1f0/11d3c0/11e0c0 name uses plus direct/translated/inlined/native aliases to actual2abff0/2ac180/2ac1f0 and f7500/f7560/f76b0 texture-slot state machine. Preserve native cmpMiscTextureFree global scoped dependency, schedulerF/2/2 cleanup callbacks f8c70/f8d00, file/request/buffer/cancel ownership and retarget delay1/4, not old local persona cleanup name/work or terminal state3. Steam counterpart has real completion4 versus NSO5 as independently sealed by l1-cohort-3A2-panel-texture-lifecycle-proof.json; use real Steam lifecycle, not callback/work casts. Require actual readiness, loaded texture consumers and release; no unobserved game behavior claimed."
+      ],
+      "runtime_status": "pending-seam",
+      "ps2_sha256": "e04bd39f144c2b882ccdb73849c141cce6aed93d0eed5ebe702db15e874c04d3",
+      "old_consumers": [
+        {
+          "function": "0x11d1f0",
+          "name": "func_0011d1f0",
+          "file": "src/shdPersona.c",
+          "body": "// FUN_0011D1F0\ns32 shdPersonaLoadModelStep(u8 *task)\n{\n    u8 *work;\n    s32 state;\n    s32 directory;\n    s32 completed;\n\n    work = ((SdkTask *)task)->work;\n    state = ((ShdPersonaModelWork *)work)->state;\n    switch (state) {\n    case 0:\n        if (((ShdPersonaModelWork *)work)->resourceId != 0) {\n            if (kwlnTaskGetTaskByName(D_005E4E40) != 0) {\n                func_00440b68(D_005E4E60);\n            } else {\n                sprintf(work + 0x54, D_005E4E90, MEMBER(s32, work, ShdPersonaModelWork, resourceId));\n                func_00440b68(&iGpffff9c18, D_005E4868, 0x1046);\n                directory = H_Cdvd_AcquireDirectory(work + 0x54, 0);\n                ((ShdPersonaModelWork *)work)->directory = directory;\n                if (directory == 0) {\n                    kAssertFail(D_005E4868, 0x1047);\n                }\n                shdPersonaDispCtlSetPosition(task, NULL);\n                ((ShdPersonaModelWork *)work)->state = 1;\n            }\n        } else {\n            ((ShdPersonaModelWork *)work)->state = 3;\n        }\n        break;\n    case 1:\n        if (H_Cdvd_IsFileLoaded(((ShdPersonaModelWork *)work)->directory) != 0) {\n            ((ShdPersonaModelWork *)work)->stream = filerEnqueueRequest(0, (const char *)(work + 0x54), 0, 0, 0, 0, 0, 0, 0, 0);\n            ((ShdPersonaModelWork *)work)->state = 2;\n        }\n        break;\n    case 2:\n        ((ShdPersonaModelWork *)work)->loaded = filerTakeCompletedRequest(((ShdPersonaModelWork *)work)->stream, &completed, 0);\n        if (completed != 0) {\n            MEMBER(s32, work, ShdPersonaModelWork, stream) = 0;\n            H_Cdvd_Destroy(((ShdPersonaModelWork *)work)->directory);\n            MEMBER(s32, work, ShdPersonaModelWork, directory) = 0;\n            ((ShdPersonaModelWork *)work)->state = 3;\n        }\n        break;\n    case 3:\n        break;\n    }\n    return 0;\n}\n\n\n// Destroys a persona model-load task, freeing its child and its work block.\n"
+        },
+        {
+          "function": "0x11d3c0",
+          "name": "func_0011d3c0",
+          "file": "src/shdPersona.c",
+          "body": "// FUN_0011D3C0\nvoid shdPersonaModelDestroy(u8 *task)\n{\n    u8 *b = ((SdkTask *)task)->work;\n    if (((ShdPersonaModelWork *)b)->stream != 0) {\n        shdPersonaDispCtlCreate(((ShdPersonaModelWork *)b)->stream, ((ShdPersonaModelWork *)b)->directory, D_005E4E40);\n        MEMBER(s32, b, ShdPersonaModelWork, stream) = 0;\n        MEMBER(s32, b, ShdPersonaModelWork, directory) = 0;\n        ((ShdPersonaModelWork *)b)->loaded = 0;\n    } else {\n        if (((ShdPersonaModelWork *)b)->directory != 0) {\n            H_Cdvd_Destroy(((ShdPersonaModelWork *)b)->directory);\n            MEMBER(s32, b, ShdPersonaModelWork, directory) = 0;\n        }\n        if (((ShdPersonaModelWork *)b)->loaded != 0) {\n            func_003ef3a0(((ShdPersonaModelWork *)b)->loaded);\n            MEMBER(s32, b, ShdPersonaModelWork, loaded) = 0;\n        }\n    }\n    jtbl_008873EC[0](b);\n}\n\n\n// Create a persona model-load child task that loads the 166.ADX stream and its model.\n"
+        },
+        {
+          "function": "0x11e0c0",
+          "name": "func_0011e0c0",
+          "file": "src/shdPersona.c",
+          "body": "// FUN_0011E0C0\nvoid shdPersonaDispCtlReconfigure(u8 *task, s32 inputResourceId, s32 inputHandle)\n{\n    u8 *w = ((SdkTask *)task)->work;\n    s32 p48;\n    s32 p4c;\n    u8 *r;\n\n    if (((ShdPersonaModelWork *)w)->resourceId != inputResourceId || (((ShdPersonaModelWork *)w)->handle & ~0xFF) != (inputHandle & ~0xFF)) {\n        p48 = ((ShdPersonaModelWork *)w)->stream;\n        if (p48 != 0) {\n            p4c = ((ShdPersonaModelWork *)w)->directory;\n            chkmemAllocSiteTag(D_005E4868, 0x11B2);\n            r = D_008873F4[0](1, 8, 0x40000);\n            if (r != 0 && (s32)kwlnTaskCreate((const void *)(D_005E4E40), 0xF, 0, 0, shdPersonaDispCtlUpdate, shdPersonaDispCtlDestroy, (u8 *)(r)) != 0) {\n                if (p4c != 0) {\n                    func_00440b68((s32)D_005E4F10, (s32)(p4c + 0x10));\n                }\n                *(s32 *)r = p48;\n                ((ShdPersonaStreamWork *)r)->directory = p4c;\n            }\n            MEMBER(s32, w, ShdPersonaModelWork, stream) = 0;\n            MEMBER(s32, w, ShdPersonaModelWork, directory) = 0;\n            ((ShdPersonaModelWork *)w)->loaded = 0;\n        } else {\n            p4c = ((ShdPersonaModelWork *)w)->directory;\n            if (p4c != 0) {\n                H_Cdvd_Destroy(p4c);\n                MEMBER(s32, w, ShdPersonaModelWork, directory) = 0;\n            }\n            p4c = ((ShdPersonaModelWork *)w)->loaded;\n            if (p4c != 0) {\n                func_003ef3a0(p4c);\n                MEMBER(s32, w, ShdPersonaModelWork, loaded) = 0;\n            }\n        }\n        ((ShdPersonaModelWork *)w)->handle = inputHandle;\n        MEMBER(s32, w, ShdPersonaModelWork, resourceId) = inputResourceId;\n        ((ShdPersonaModelWork *)w)->state = 0;\n    }\n}\n// Store a handle value in the display-control block.\n"
+        }
+      ]
+    },
+    {
+      "address": "0x005ed9f0",
+      "size": 16,
+      "class": "D10c",
+      "golden": {
+        "kind": "diagnostic-consumer-replacement",
+        "native_producer": "0x710010a500..0x710010a800",
+        "old_source_file_calls_removed": true,
+        "not_absence_of_skill_application": true
+      },
+      "reason": "The complete actual selected-skill producer13f720 is positively paired with NSO10a500: twelve-byte entry, persona save/select/restore, skillF6 field-exit and1401, single/all recipients, conditional HP/SP debit, threshold recheck and0/1/2/3 sound-result protocol. Native writes actualHP/SP directly via1126a0/1126c0 after getter-cost subtraction, without either oldHP<=0/SP<0 source-file assertion. Those setters are complete u16 stores into actual unit state; no hidden clamp/assert or invented guard is substituted. Native return/audio control positively handles only0/1/2/3, removing the original default diagnostic too. NativeF6 failure after f6d90 refunds BOTH costs and emits native audio before1401. All16 non.arch Steam sections contain neither complete filename nor nonNUL substring. This proves only retirement of this old diagnostic field, not removal of costs, failure semantics or Golden logging generally.",
+      "required_seams": [
+        "golden-native-driver:skill-application: Bind full actual Golden10a500 selected-skill producer, native caster rejection1114e0, all-recipient extra112a20 exclusion, real persona state07db60/07d490 and target/effect111570/111510 semantics, signed positive-cost conditions and actual u16 setter stores1126a0/1126c0, F6/f6d80/f6d90 refund+1401 route and result/audio3a36d0. Include109b90 controller and all direct/inlined/translated/native aliases. Do not retain original cmpSkillSeq.c assertions or default-output path, fake success/refunds, clamp negative costs, or carry old entry offsets/ordinals. Exact source-file retirement is positive consumer replacement plus16-section absence, not missing string alone. Runtime qualification remains pending."
+      ],
+      "runtime_status": "pending-seam",
+      "ps2_sha256": "51a5b1f079fc37a974c3b19886b1913ead86cb1038cd0b6ef1539762f7b1ce96",
+      "old_consumers": [
+        {
+          "function": "0x13f720",
+          "name": "cmpSkillApplySelected",
+          "file": "src/Kernel/h_malloc_inferred_0013f720.c",
+          "body": "// FUN_0013F720\n/* Apply the selected skill to one/all targets, deduct costs and restore persona\n * context. Return 0 for failure, 1/2 for application outcomes, or 3 for skill 0xF6. */\ns32 cmpSkillApplySelected(s16 casterId, s16 targetId, s32 skillIndex, u8 *menu) {\n    u8 *skillIdField;\n    u8 *personaIdField;\n    u8 *targetIdField;\n    s32 result;\n    s16 previousPersona;\n    s32 skillId;\n    s16 personaId;\n    s32 hpCost;\n    s32 spCost;\n    s32 appliedCount;\n    s32 targetIndex;\n    s32 thresholdPassed;\n    s32 resultCode;\n    s32 remainingHp;\n    s32 remainingSp;\n    s32 soundResult;\n    s16 thresholdPreviousPersona;\n    s16 thresholdPersonaId;\n    s32 thresholdSkillId;\n    u8 *skillEntry;\n    u8 *targetEntry;\n\n    result = 1;\n    previousPersona = -1;\n    skillEntry = byteAddressAdd((u32)(skillIndex * 0xC), menu);\n    skillIdField = skillEntry + 0x102;\n    skillId = ((CmpSkillEntry *)(skillEntry + 0x100))->skillId;\n    personaIdField = skillEntry + 0x100;\n    personaId = ((CmpSkillEntry *)(skillEntry + 0x100))->personaId;\n    hpCost = ((CmpSkillEntry *)(skillEntry + 0x100))->hpCost;\n    spCost = ((CmpSkillEntry *)(skillEntry + 0x100))->spCost;\n    if (personaId != -1) {\n        previousPersona = (s16)func_0010b510();\n        func_0010b3b0(personaId);\n    }\n    if ((skillId & 0xFFFF) == 0xF6) {\n        if (FldStepNotAtBoundaryQuery() != 0) {\n            result = 3;\n        } else {\n            result = 0;\n        }\n    } else if ((s16)targetId == -1) {\n        appliedCount = 0;\n        targetIndex = 0;\n        while (targetIndex < ((CmpSkillMenu *)menu)->targetCount) {\n            targetEntry = menu + targetIndex * 2;\n            targetIdField = targetEntry + 0xF4;\n            if (datCalcSkillEffectFlagsById(casterId, ((CmpSkillMenu *)targetEntry)->targetIds[0], skillId, 0) == 0) {\n                datCalcApplySkillEffectById(casterId, *(s16 *)targetIdField, skillId, 0);\n                appliedCount += 1;\n            }\n            targetIndex += 1;\n        }\n        if (appliedCount == 0) {\n            result = 0;\n        }\n    } else if (datCalcSkillEffectFlagsById(casterId, targetId, skillId, 0) == 0) {\n        datCalcApplySkillEffectById(casterId, targetId, skillId, 0);\n    } else {\n        result = 0;\n    }\n    resultCode = (s8)result;\n    if (resultCode > 0) {\n        if (hpCost > 0) {\n            remainingHp = (datCalcGetHpById(casterId) & 0xFFFF) - hpCost;\n            if (remainingHp <= 0) {\n                kAssertFail(D_005ED9F0, 0x25B);\n            }\n            datSetUnitHp(casterId, (s16)remainingHp);\n        }\n        if (spCost > 0) {\n            remainingSp = (datCalcGetSpById(casterId) & 0xFFFF) - spCost;\n            if (remainingSp < 0) {\n                kAssertFail(D_005ED9F0, 0x261);\n            }\n            datSetUnitSp(casterId, (s16)remainingSp);\n        }\n        if (resultCode == 3) {\n            datSetFlag(0x1401, 1);\n        } else {\n            thresholdPassed = 1;\n            thresholdPreviousPersona = -1;\n            thresholdSkillId = *(u16 *)skillIdField;\n            thresholdPersonaId = *(s16 *)personaIdField;\n            if (datIsSkillAvailable(thresholdSkillId) == 0) {\n                thresholdPassed = 0;\n            } else {\n                if (thresholdPersonaId != -1) {\n                    thresholdPreviousPersona = (s16)func_0010b510();\n                    func_0010b3b0(thresholdPersonaId);\n                }\n                if (datCalcThresholdTriggerById(casterId, thresholdSkillId) != 0) {\n                    thresholdPassed = 0;\n                }\n                if (thresholdPreviousPersona != -1) {\n                    func_0010b3b0(thresholdPreviousPersona);\n                }\n            }\n            if (thresholdPassed == 0) {\n                result = 2;\n            } else {\n                cmpSkillRandomizeCellMotions(menu);\n            }\n        }\n    }\n    if (previousPersona != -1) {\n        func_0010b3b0(previousPersona);\n    }\n    soundResult = (s8)result;\n    switch (soundResult) {\n    case 0:\n        sdkSndStartStream(0, 0, 0, 8);\n        break;\n    case 1:\n    case 2:\n        sdkSndStartStream(1, 3, 2, 0x16);\n        break;\n    case 3:\n        break;\n    default:\n        kAssertFail(D_005ED9F0, 0x28C);\n        break;\n    }\n    return result;\n}\n\n/* Zeroes and initialises the 0x18B0-byte radar state block; called from radarUpdateState. */\n"
+        }
+      ]
+    }
+  ],
+  "native_bodies": {
+    "0x710010a500": {
+      "end_exclusive": "0x710010a800",
+      "bytes_hex": "ffc301d1fd7b01a9fd430091fc6f02a9fa6703a9f85f04a9f65705a9f44f06a9880180525b0c289bf3ff9f52772f4478fc031baa96ef5f787a2340b8796340b8f40303aaf803012af503002adf02136ba000005483cdfd97f303002ae003162acccbfd97e003152ae103172add1b0094c0030034f6031f2ae803332a1f3d007260000054e003132ac2cbfd97c80600511f090071c2000054c302805220008052610080524200805206000014d6000035e0031f2ae1031f2ae2031f2a0301805244640a94e003162af44f46a9f65745a9f85f44a9fa6743a9fc6f42a9fd7b41a9ffc30191c0035fd6ffda037161050054e4b1ff9700fcff3476008052370080525f070071cb000054e003152acd1f009401001a4be003152a222000943f070071cb000054e003152ace1f00940100194be003152a2320009497050034d5b1ff9740020035e003152abe1f0094f403002ae003152ac31f0094f603002a81021a0be003152a0f200094c102190be003152a14200094c302805220008052610080524200805213640a94208082525962079476008052b9ffff17e803382a1f3d007240050054e003152ae103182ae203172ae3031f2aaf1b0094f6031f2ae0f5ff35e003152ae103182ae203172ae3031f2a901b0094f7031f2a360080525f0700714af9ff54ceffff1777034079e003172a980340795f1b009440020034e8ff9f521f03086b8006005416cdfd97f903002ae803202ae003182a1a3d00125dcbfd97e003152ae103172a6e1b0094f503002a1a060034e003192a56cbfd9755050034560080528dffff17887ac0791f0500712bf1ff54b9c31fb8f8031faaf6031f2a99d2009105000014887a8079180700911f0308eb2a020054217b7878e003152ae203172ae3031f2a7a1b0094e0feff35207b7878a320009480feff35217b7878e003152ae203172ae3031f2a591b0094d6060011edffff1716eeff34b9c35fb8f7031f2a360080525f070071eaf1ff5493ffff17e003152ae103172a411b009400fbff35e00314aa26fbff9763ffff1795faff35fcffff170000000000000000",
+      "sha256": "ab33188b16c71bbda6e53d4497921812d27a87beae2f322c726b17b7a5d1f87a",
+      "decompilation": "\nint FUN_710010a500(unsigned int param_1,unsigned int param_2,int param_3,long param_4)\n\n{\n  long lVar1;\n  int iVar2;\n  short sVar3;\n  short sVar4;\n  unsigned char bVar5;\n  unsigned int uVar6;\n  int iVar7;\n  int iVar8;\n  int iVar9;\n  unsigned int uVar10;\n  unsigned long long uVar11;\n  unsigned long long uVar12;\n  unsigned long long uVar13;\n  unsigned long long uVar14;\n  long lVar15;\n  long lVar16;\n  \n  lVar16 = param_4 + (long)param_3 * 0xc;\n  uVar6 = 0xffff;\n  sVar3 = *(short *)(lVar16 + 0x42);\n  sVar4 = *(short *)(lVar16 + 0x40);\n  iVar9 = *(int *)(lVar16 + 0x44);\n  iVar2 = *(int *)(lVar16 + 0x48);\n  if (sVar4 != -1) {\n    uVar6 = func_0x00710007db60();\n    func_0x00710007d490(sVar4);\n  }\n  iVar7 = func_0x0071001114e0(param_1,sVar3);\n  if (iVar7 != 0) {\nLAB_710010a574:\n    iVar8 = 0;\n  }\n  else {\n    if (sVar3 == 0xf6) {\n      iVar7 = FUN_71000f6d80();\n      if (iVar7 == 0) goto LAB_710010a574;\n      iVar8 = 3;\n      bVar5 = 1;\n    }\n    else if ((~param_2 & 0xffff) != 0) {\n      iVar7 = func_0x007100111570(param_1,param_2,sVar3,0);\n      iVar8 = 0;\n      if (iVar7 != 0) goto LAB_710010a578;\n      func_0x007100111510(param_1,param_2,sVar3,0);\n      bVar5 = 0;\n      iVar8 = 1;\n    }\n    else {\n      if (*(short *)(param_4 + 0x3c) < 1) goto LAB_710010a574;\n      lVar15 = 0;\n      iVar7 = 0;\n      lVar1 = param_4 + 0x34;\n      do {\n        iVar8 = func_0x007100111570(param_1,*(unsigned short *)(lVar1 + lVar15 * 2),sVar3,0);\n        if ((iVar8 == 0) &&\n           (iVar8 = func_0x007100112a20(*(unsigned short *)(lVar1 + lVar15 * 2)), iVar8 == 0)) {\n          func_0x007100111510(param_1,*(unsigned short *)(lVar1 + lVar15 * 2),sVar3,0);\n          iVar7 = iVar7 + 1;\n        }\n        lVar15 = lVar15 + 1;\n      } while (lVar15 < *(short *)(param_4 + 0x3c));\n      iVar8 = 0;\n      if (iVar7 == 0) goto LAB_710010a578;\n      bVar5 = 0;\n      iVar8 = 1;\n    }\n    if (0 < iVar9) {\n      iVar7 = func_0x007100112540(param_1);\n      func_0x0071001126a0(param_1,iVar7 - iVar9);\n    }\n    if (0 < iVar2) {\n      iVar7 = func_0x007100112560(param_1);\n      func_0x0071001126c0(param_1,iVar7 - iVar2);\n    }\n    if (bVar5) {\n      iVar7 = FUN_71000f6d90();\n      if (iVar7 == 0) {\n        iVar7 = func_0x007100112540(param_1);\n        iVar8 = func_0x007100112560(param_1);\n        func_0x0071001126a0(param_1,iVar7 + iVar9);\n        func_0x0071001126c0(param_1,iVar8 + iVar2);\n        FUN_71003a36d0(1,3,2,0x16);\n      }\n      func_0x0071002e2ff0(0x1401);\n      iVar8 = 3;\n    }\n    else {\n      sVar3 = *(short *)(lVar16 + 0x42);\n      sVar4 = *(short *)(lVar16 + 0x40);\n      iVar9 = func_0x007100111470(sVar3);\n      if (iVar9 != 0) {\n        if (sVar4 != -1) {\n          uVar10 = func_0x00710007db60();\n          func_0x00710007d490(sVar4);\n          iVar9 = func_0x0071001114e0(param_1,sVar3);\n          if ((~uVar10 & 0xffff) != 0) {\n            func_0x00710007d490(uVar10);\n          }\n        }\n        else {\n          iVar9 = func_0x0071001114e0(param_1,sVar3);\n        }\n        if (iVar9 != 0) {\n          iVar8 = 2;\n        }\n        else {\n          func_0x007100109480(param_4);\n        }\n      }\n      else {\n        iVar8 = 2;\n      }\n    }\n  }\nLAB_710010a578:\n  if ((~uVar6 & 0xffff) != 0) {\n    func_0x00710007d490(uVar6);\n  }\n  if (iVar8 - 1U < 2) {\n    uVar14 = 0x16;\n    uVar11 = 1;\n    uVar12 = 3;\n    uVar13 = 2;\n  }\n  else {\n    if (iVar8 != 0) {\n      return iVar8;\n    }\n    uVar11 = 0;\n    uVar12 = 0;\n    uVar13 = 0;\n    uVar14 = 8;\n  }\n  FUN_71003a36d0(uVar11,uVar12,uVar13,uVar14);\n  return iVar8;\n}\n\n"
+    },
+    "0x7100112540": {
+      "end_exclusive": "0x7100112560",
+      "bytes_hex": "284700d0086145f9093c40938a10805228210a9b001102d1727cfd1700000000",
+      "sha256": "0948de4875fcf50f7e3cc177dfd0c6e9a5abe411c73b59966d7bfe0b70828bbc",
+      "decompilation": "\nunsigned short FUN_7100112540(short param_1)\n\n{\n  return *(unsigned short *)((lRam00000071009f8ac0 + (long)param_1 * 0x84) - 0x7c);\n}\n\n"
+    },
+    "0x7100112560": {
+      "end_exclusive": "0x7100112580",
+      "bytes_hex": "284700d0086145f9093c40938a10805228210a9b001102d16e7cfd1700000000",
+      "sha256": "4f74b57ad8b52a65e0621484611b16058fdedf75f22b42a4146469f412107f73",
+      "decompilation": "\nunsigned short FUN_7100112560(short param_1)\n\n{\n  return *(unsigned short *)((lRam00000071009f8ac0 + (long)param_1 * 0x84) - 0x7a);\n}\n\n"
+    },
+    "0x71001126a0": {
+      "end_exclusive": "0x71001126c0",
+      "bytes_hex": "284700d0086145f9093c40938a10805228210a9b01411878c0035fd600000000",
+      "sha256": "a7d9c25f462cfb5fbda6d148e0ca3fa31a019dc25e3bf58c973eda7c28011f98",
+      "decompilation": "\nvoid FUN_71001126a0(short param_1,unsigned short param_2)\n\n{\n  *(unsigned short *)((lRam00000071009f8ac0 + (long)param_1 * 0x84) - 0x7c) = param_2;\n  return;\n}\n\n"
+    },
+    "0x71001126c0": {
+      "end_exclusive": "0x71001126e0",
+      "bytes_hex": "284700d0086145f9093c40938a10805228210a9b01611878c0035fd600000000",
+      "sha256": "c3ea3c4c7c9b0742f8405fa6eeeda8237b1d584e92369cef60c2f8035a4cf05d",
+      "decompilation": "\nvoid FUN_71001126c0(short param_1,unsigned short param_2)\n\n{\n  *(unsigned short *)((lRam00000071009f8ac0 + (long)param_1 * 0x84) - 0x7a) = param_2;\n  return;\n}\n\n"
+    },
+    "0x71002abff0": {
+      "end_exclusive": "0x71002ac180",
+      "bytes_hex": "ff4305d1e88300fdfd7b11a9fd430491fc5f12a9f65713a9f44f14a9f503012af70300aa081ca04e801b009000a8289141108352f403032af303022afdc4039401338052200080528200a052e5c60394200800b4f60300aa211900f02188379105000090a500069106000090c6c00791e00317aae203152ae3031f2ae4031f2ae70316aa8fcc0394f50300aa200700b4e0031f2ac1008052d352002921f4f897881e00120800082ac80a00b9c81600bda82640f90a0088d2ca8aa8f2091cb8520a1cf8f2093100b9091cb8d20ac103f80a1cb8d20900c8f2c98ae8f22a6be8f2092902a90a2ea8d20a00c8f2ca8ae8f20a0d00f91f0d00b9a82640f90926b852094103f8c86240b908010032c86200b9b62640f9c80240b91f01136ba1000054c80640b90801144a1f0104712302005473010034811b00f0219c3b91e0030091e203132a3b120a94c0620191e103009105000014f5031faa06000014c0620191e1031faaeb2cf997d3520029df5200b9e88340fde00315aaf44f54a9f65753a9fc5f52a9fd7b51a9ff430591c0035fd6",
+      "sha256": "d159adf5aa0bffb4cfe1e853dacc57f13381d9f20bcdc768becadc87f4b07e45",
+      "decompilation": "\nlong FUN_71002abff0(float param_1,unsigned long long param_2,unsigned int param_3,int param_4,unsigned int param_5)\n\n{\n  unsigned int uVar1;\n  int *piVar2;\n  long lVar3;\n  unsigned char *puVar4;\n  long lVar5;\n  unsigned char auStack_150 [256];\n  \n  puVar4 = auStack_150;\n  FUN_710039d420(\"D:/Projects/P4G-NSW/xrd654v/skeleton/src/shared/shdPersona.c\",0x1882);\n  piVar2 = (int *)FUN_710039dbd0(1,0x198,0x40000);\n  if (piVar2 != (int *)0x0) {\n    lVar3 = FUN_710039f2b0(param_2,\"shdPersonaDispCtlDraw\",param_3,0,0,&LAB_71002ac180,\n                           &LAB_71002ac1f0,piVar2);\n    if (lVar3 != 0) {\n      *piVar2 = param_4;\n      piVar2[1] = param_5;\n      uVar1 = func_0x0071000e9110(0,6);\n      piVar2[2] = uVar1 | (param_5 & 0xff);\n      piVar2[5] = param_1;\n      lVar5 = *(long *)(lVar3 + 0x48);\n      *(unsigned int *)(lVar5 + 0x30) = 0xc0e00000;\n      *(unsigned long long *)(lVar5 + 0x3c) = 0xc0e0000044564000;\n      *(unsigned long long *)(lVar5 + 0x20) = 0x44564000c0e00000;\n      *(unsigned long long *)(lVar5 + 0x28) = 0x43590000c0e00000;\n      *(unsigned long long *)(lVar5 + 0x18) = 0x4456400041700000;\n      *(unsigned int *)(lVar5 + 0xc) = 0;\n      *(unsigned long long *)(*(long *)(lVar3 + 0x48) + 0x34) = 0xc1300000;\n      piVar2[0x18] = piVar2[0x18] | 1;\n      piVar2 = *(int **)(lVar3 + 0x48);\n      if ((*piVar2 != param_4) || (0xff < (piVar2[1] ^ param_5))) {\n        if (param_4 != 0) {\n          func_0x007100530a20(auStack_150,\"camp/persona/pst_%03x.tmx\",param_4);\n        }\n        else {\n          puVar4 = (unsigned char *)0x0;\n        }\n        func_0x0071000f7500(piVar2 + 0x16,puVar4);\n        *piVar2 = param_4;\n        piVar2[1] = param_5;\n        piVar2[0x14] = 0;\n      }\n    }\n  }\n  else {\n    lVar3 = 0;\n  }\n  return lVar3;\n}\n\n"
+    },
+    "0x71002ac180": {
+      "end_exclusive": "0x71002ac1f0",
+      "bytes_hex": "fd7bbea9f30b00f9fd030091132440f9685240b9a8000034f30b40f9e0031faafd7bc2a8c0035fd6680240b968ffff3468a643290a2ea8526062019168a6072968a604296a1a00b97f0e00b9392df997605200b9f30b40f9e0031faafd7bc2a8c0035fd6000000000000000000000000",
+      "sha256": "e4380933530134967dc02e7f6d00d12d88fe63647044172c133ce55cd4e19aee",
+      "decompilation": "\nunsigned long long FUN_71002ac180(long param_1)\n\n{\n  int iVar1;\n  int *piVar2;\n  \n  piVar2 = *(int **)(param_1 + 0x48);\n  if ((piVar2[0x14] == 0) && (*piVar2 != 0)) {\n    piVar2[0xf] = piVar2[7];\n    piVar2[0x10] = piVar2[8];\n    piVar2[9] = piVar2[7];\n    piVar2[10] = piVar2[8];\n    piVar2[6] = 0x41700000;\n    piVar2[3] = 0;\n    iVar1 = func_0x0071000f76b0(piVar2 + 0x16);\n    piVar2[0x14] = iVar1;\n    return 0;\n  }\n  return 0;\n}\n\n"
+    },
+    "0x71002ac1f0": {
+      "end_exclusive": "0x71002ac220",
+      "bytes_hex": "fd7bbea9f30b00f9fd030091132440f960620191d72cf997e00313aaf30b40f9fd7bc2a89fc503140000000000000000",
+      "sha256": "507dddee743d673f5f6f44fa79560242970bebdf7f68927bef684a91342db746",
+      "decompilation": "\n/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */\n\nunsigned char  [16] FUN_71002ac1f0(long param_1)\n\n{\n  int *piVar1;\n  int iVar2;\n  void *__ptr;\n  unsigned long long extraout_x1;\n  long lVar3;\n  unsigned char auVar4 [16];\n  unsigned char auVar5 [16];\n  \n  lVar3 = *(long *)(param_1 + 0x48);\n  FUN_71000f7560(lVar3 + 0x58);\n  piVar1 = _DAT_71008818e0;\n  auVar5._8_8_ = 0;\n  auVar5._0_8_ = extraout_x1;\n  auVar5 = auVar5 << 0x40;\n  if (lVar3 != 0) {\n    if (*_DAT_71008818e0 == 0) {\n      iVar2 = func_0x00710032d130(_DAT_71008818e8,\"mem lwMutex\",2,0);\n      if (iVar2 != 0) {\n        FUN_7100349960(\"D:/Projects/P4G-NSW/xrd654v/sdk/src/kernel/sdkChkmem.c\",0xcb);\n      }\n      *piVar1 = 1;\n    }\n    iVar2 = func_0x00710032d280(_DAT_71008818e8,1,0);\n    if (iVar2 != 0) {\n      FUN_7100349970(\"D:/Projects/P4G-NSW/xrd654v/sdk/src/kernel/sdkChkmem.c\",0xcf,\"0x%08x\",iVar2);\n    }\n    __ptr = (void *)func_0x00710039d5b0(lVar3);\n    free(__ptr);\n    auVar5 = func_0x00710032d2e0(_DAT_71008818e8,1);\n    if (auVar5._0_4_ != 0) {\n      auVar4._8_8_ = 0xd4;\n      auVar4._0_8_ = \"D:/Projects/P4G-NSW/xrd654v/sdk/src/kernel/sdkChkmem.c\";\n      return auVar4;\n    }\n  }\n  return auVar5;\n}\n\n"
+    },
+    "0x71000f7500": {
+      "end_exclusive": "0x71000f7560",
+      "bytes_hex": "fd7bbea9f30b00f9fd030091f30300aaa10100b460c20091022080526de51094691240f93f0100f189008052e8031f2a29159f1a68260029f30b40f9fd7bc2a8c0035fd6e00313aa06000094a8008052680200b9f30b40f9fd7bc2a8c0035fd6",
+      "sha256": "e836668fe86966b483ff59c6d4d592b6af84cb2d10f5bbe5966e8d3d3a0ee5d8",
+      "decompilation": "\nvoid FUN_71000f7500(unsigned int *param_1,long param_2)\n\n{\n  unsigned int uVar1;\n  \n  if (param_2 != 0) {\n    func_0x007100530ad0(param_1 + 0xc,param_2,0x100);\n    uVar1 = 4;\n    if (*(long *)(param_1 + 8) == 0) {\n      uVar1 = 1;\n    }\n    *param_1 = 0;\n    param_1[1] = uVar1;\n    return;\n  }\n  FUN_71000f7560(param_1);\n  *param_1 = 5;\n  return;\n}\n\n"
+    },
+    "0x71000f7560": {
+      "end_exclusive": "0x71000f76b0",
+      "bytes_hex": "fd7bbda9f65701a9fd030091f44f02a9f30300aa001440f9600000b44dc106947f1600f9f50313aab60e41f8b40640f9f60300b4a028009000d83b91015a8352a0970a9420008052010280528200a05288990a94000200b4f30300aa013300d021201e91050000b0a5c03191060000b0c6003491e0031faae20180524300805244008052e70313aa329f0a94400000b4765200a9bffe00a9bf0200f9f44f42a9f65741a9fd7bc3a8c0035fd6340400b4e00314aa9b820a94740e40f980000034e00314aaab810a9419000014a028009000d83b91015a83527a970a9420008052010280528200a05262990a94000200b4f50300aa013300d021201e91050000b0a5c03191060000b0c6003491e0031faae20180524300805244008052e70315aa0c9f0a94400000b4bf5200a97f0e00f9601240f940fbffb4128e0a947f1200f9f44f42a9f65741a9fd7bc3a8c0035fd6",
+      "sha256": "dabb53eb227fe159e8529b05238578c9d4914f7cb3ece7760a550b9de0e2d6b0",
+      "decompilation": "\nvoid FUN_71000f7560(long param_1)\n\n{\n  int iVar1;\n  long *plVar2;\n  long lVar3;\n  unsigned long long *puVar4;\n  long lVar5;\n  unsigned long long uVar6;\n  long lVar7;\n  \n  if (*(long *)(param_1 + 0x28) != 0) {\n    func_0x0071002a7ab0();\n    *(unsigned long long *)(param_1 + 0x28) = 0;\n  }\n  lVar7 = *(long *)(param_1 + 0x10);\n  lVar5 = *(long *)(param_1 + 0x18);\n  if (lVar7 != 0) {\n    FUN_710039d420(\"D:/Projects/P4G-NSW/xrd654v/skeleton/src/camp/cmpMisc.c\",0x1ad0);\n    plVar2 = (long *)FUN_710039dbd0(1,0x10,0x40000);\n    if ((plVar2 != (long *)0x0) &&\n       (lVar3 = FUN_710039f2b0(0,s_cmpMiscTextureFree_7100759788,0xf,2,2,&LAB_71000f8c70,\n                               &LAB_71000f8d00,plVar2), lVar3 != 0)) {\n      *plVar2 = lVar7;\n      plVar2[1] = lVar5;\n    }\n    *(unsigned long long *)(param_1 + 0x18) = 0;\n    *(unsigned long long *)(param_1 + 0x20) = 0;\n    *(long *)(param_1 + 0x10) = 0;\n  }\n  else {\n    if (lVar5 != 0) {\n      iVar1 = func_0x007100398080(lVar5);\n      uVar6 = *(unsigned long long *)(param_1 + 0x18);\n      if (iVar1 != 0) {\n        func_0x007100397cd0(uVar6);\n      }\n      else {\n        FUN_710039d420(\"D:/Projects/P4G-NSW/xrd654v/skeleton/src/camp/cmpMisc.c\",0x1ad0);\n        puVar4 = (unsigned long long *)FUN_710039dbd0(1,0x10,0x40000);\n        if ((puVar4 != (unsigned long long *)0x0) &&\n           (lVar5 = FUN_710039f2b0(0,s_cmpMiscTextureFree_7100759788,0xf,2,2,&LAB_71000f8c70,\n                                   &LAB_71000f8d00,puVar4), lVar5 != 0)) {\n          *puVar4 = 0;\n          puVar4[1] = uVar6;\n        }\n      }\n      *(unsigned long long *)(param_1 + 0x18) = 0;\n    }\n    if (*(long *)(param_1 + 0x20) != 0) {\n      func_0x00710039aee0();\n      *(unsigned long long *)(param_1 + 0x20) = 0;\n      return;\n    }\n  }\n  return;\n}\n\n"
+    },
+    "0x71000f76b0": {
+      "end_exclusive": "0x71000f7a00",
+      "bytes_hex": "ff4301d1fd7b02a9fd830091f65703a9f44f04a9080040b91f150071e8180054c92900d029250091aa0000102b6968384a090b8bf30300aa40011fd6680640b908050071680600b98c170054e00313aa98ffff9728008052680200b9003300d000201e91279f0a94801600b568224039a80f083660c20091e1031faa51830a94200f00b4e50300aa20008052e1031faae2031faaff7f00a9e3031f2ae4031faae6031f2ae7031faa92b20a94e80300aae0031f2a680a00f968008052680200b99f000014600e40f942820a9480130034680e40f920008052e1031faae2031faae3031f2a054d40f9e4031faae6031f2ae7031faaff7f00a97eb20a9468008052600a00f9680200b902000014600a40f9a11300d1e2031faadeb20a94601200f9a8c35fb8a8100034600e40f97f0a00f93c810a94a8008052680200b9682240397f0e00f9a80f0036689e40f9e80900b488008052e0031f2a680200b978000014689e40f9002100913ea40a94800e0034f60313aac88e42f8280100b4a028009000d83b91c1ad82524a480994c00240f9600000b49bc00694df0200f9609e40f910980a94a028009000d83b917f9e00f961af8252ef960a94000e80528100a052b8970a94609e00f91f7c00a91f7c01a91f7c02a9749e40f9681240f9e0031f2a95220091940200f90ba540a90a0140f98a1a00f98ba603a90aa542a908ad41a9963600f988ae04a98aa605a9b9390a94b6008052220000d042c00691e10315aae30314aae4031f2ae503162a6da30a94e0031f2a760200b941000014689e40f9e80000b40021009106a40a9480070034609e40f9e3970a947f9e00f9200080523700001460c20091e1031f2a01810a94e80300aae0031f2a680e00f948008052680200b92e000014f50313aaa88e42f8280100b4a028009000d83b91a1aa825204480994a00240f9600000b455c00694bf0200f9a028009000d83b9181ab8252ac960a94000e80528100a05275970a94609e00f91f7c00a91f7c01a91f7c02a9749e40f9681240f9e0031f2a93220091940200f90ba540a90a0140f98a1a00f98ba603a90aa542a908ad41a9953600f988ae04a98aa605a976390a94220000d042c00691a5008052e10313aae30314aae4031f2a2ba30a94e0031f2af44f44a9f65743a9fd7b42a9ff430191c0035fd6",
+      "sha256": "12784fa5783512bc6266ed16190ecd17cbb29b19c31b8bbd64ca99a5f747aa65",
+      "decompilation": "\nunsigned long long FUN_71000f76b0(unsigned int *param_1)\n\n{\n  unsigned long long uVar1;\n  unsigned long long uVar2;\n  unsigned long long uVar3;\n  int iVar4;\n  int iVar5;\n  unsigned long long *puVar6;\n  unsigned long long uVar7;\n  long lVar8;\n  long *plVar9;\n  int iStack_34;\n  \n  switch(*param_1) {\n  case 0:\n    iVar4 = param_1[1];\n    iVar5 = iVar4 - 1;\n    param_1[1] = iVar5;\n    if (iVar5 != 0 && 0 < iVar4) {\n      return 0;\n    }\n    FUN_71000f7560(param_1);\n    *param_1 = 1;\n  case 1:\n    lVar8 = func_0x00710039f3b0(s_cmpMiscTextureFree_7100759788);\n    if (lVar8 != 0) {\n      return 0;\n    }\n    if ((((*(unsigned char *)(param_1 + 2) >> 1) & 1) != 0) &&\n       (lVar8 = func_0x007100398470(param_1 + 0xc,0), lVar8 != 0)) {\n      uVar7 = FUN_71003a41a0(1,0,0,0,0,lVar8,0,0,0,0);\n      *(unsigned long long *)(param_1 + 4) = uVar7;\n      *param_1 = 3;\n      return 0;\n    }\n    uVar7 = FUN_7100397d20(param_1 + 0xc,0);\n    *(unsigned long long *)(param_1 + 6) = uVar7;\n    *param_1 = 2;\n    return 0;\n  case 2:\n    uVar7 = func_0x007100398080(*(unsigned long long *)(param_1 + 6));\n    if ((int)uVar7 == 0) {\n      return uVar7;\n    }\n    uVar7 = FUN_71003a41a0(1,0,0,0,0,*(unsigned long long *)(*(long *)(param_1 + 6) + 0x98),0,0,0,0);\n    *(unsigned long long *)(param_1 + 4) = uVar7;\n    *param_1 = 3;\n    break;\n  case 3:\n    uVar7 = *(unsigned long long *)(param_1 + 4);\n    break;\n  case 4:\n    uVar7 = func_0x0071003a0910(*(long *)(param_1 + 0x4e) + 8);\n    if ((int)uVar7 == 0) {\n      return uVar7;\n    }\n    plVar9 = (long *)(param_1 + 10);\n    if ((*plVar9 != 0) &&\n       (FUN_7100349960(\"D:/Projects/P4G-NSW/xrd654v/skeleton/src/camp/cmpMisc.c\",0x156e),\n       *plVar9 != 0)) {\n      func_0x0071002a7ab0();\n      *plVar9 = 0;\n    }\n    func_0x00710039d890(*(unsigned long long *)(param_1 + 0x4e));\n    *(unsigned long long *)(param_1 + 0x4e) = 0;\n    FUN_710039d420(\"D:/Projects/P4G-NSW/xrd654v/skeleton/src/camp/cmpMisc.c\",0x157b);\n    puVar6 = (unsigned long long *)FUN_710039d750(0x70,0x40000);\n    *(unsigned long long **)(param_1 + 0x4e) = puVar6;\n    *puVar6 = 0;\n    puVar6[1] = 0;\n    puVar6[2] = 0;\n    puVar6[3] = 0;\n    puVar6[4] = 0;\n    puVar6[5] = 0;\n    lVar8 = *(long *)(param_1 + 0x4e);\n    puVar6 = *(unsigned long long **)(param_1 + 8);\n    *(long *)lVar8 = lVar8;\n    uVar7 = puVar6[1];\n    uVar1 = puVar6[2];\n    *(unsigned long long *)(lVar8 + 0x30) = *puVar6;\n    *(unsigned long long *)(lVar8 + 0x38) = uVar7;\n    *(unsigned long long *)(lVar8 + 0x40) = uVar1;\n    uVar7 = puVar6[5];\n    uVar2 = puVar6[6];\n    uVar1 = puVar6[3];\n    uVar3 = puVar6[4];\n    *(long **)(lVar8 + 0x68) = plVar9;\n    *(unsigned long long *)(lVar8 + 0x48) = uVar1;\n    *(unsigned long long *)(lVar8 + 0x50) = uVar3;\n    *(unsigned long long *)(lVar8 + 0x58) = uVar7;\n    *(unsigned long long *)(lVar8 + 0x60) = uVar2;\n    uVar7 = func_0x007100385fa0(0);\n    func_0x0071003a0690(uVar7,lVar8 + 8,&LAB_71000fd1b0,lVar8,0,5);\n    *param_1 = 5;\n    return 0;\n  case 5:\n    if (*(long *)(param_1 + 0x4e) != 0) {\n      uVar7 = func_0x0071003a0910(*(long *)(param_1 + 0x4e) + 8);\n      if ((int)uVar7 == 0) {\n        return uVar7;\n      }\n      func_0x00710039d890(*(unsigned long long *)(param_1 + 0x4e));\n      *(unsigned long long *)(param_1 + 0x4e) = 0;\n    }\n    return 1;\n  default:\n    return 0;\n  }\n  uVar7 = FUN_71003a4340(uVar7,&iStack_34,0);\n  *(unsigned long long *)(param_1 + 8) = uVar7;\n  if (iStack_34 != 0) {\n    *(unsigned long long *)(param_1 + 4) = 0;\n    func_0x007100397cd0(*(unsigned long long *)(param_1 + 6));\n    *param_1 = 5;\n    *(unsigned long long *)(param_1 + 6) = 0;\n    if ((*(unsigned char *)(param_1 + 2) & 1) != 0) {\n      if (*(long *)(param_1 + 0x4e) != 0) {\n        *param_1 = 4;\n        return 0;\n      }\n      plVar9 = (long *)(param_1 + 10);\n      if ((*plVar9 != 0) &&\n         (FUN_7100349960(\"D:/Projects/P4G-NSW/xrd654v/skeleton/src/camp/cmpMisc.c\",0x1555),\n         *plVar9 != 0)) {\n        func_0x0071002a7ab0();\n        *plVar9 = 0;\n      }\n      FUN_710039d420(\"D:/Projects/P4G-NSW/xrd654v/skeleton/src/camp/cmpMisc.c\",0x155c);\n      puVar6 = (unsigned long long *)FUN_710039d750(0x70,0x40000);\n      *(unsigned long long **)(param_1 + 0x4e) = puVar6;\n      *puVar6 = 0;\n      puVar6[1] = 0;\n      puVar6[2] = 0;\n      puVar6[3] = 0;\n      puVar6[4] = 0;\n      puVar6[5] = 0;\n      lVar8 = *(long *)(param_1 + 0x4e);\n      puVar6 = *(unsigned long long **)(param_1 + 8);\n      *(long *)lVar8 = lVar8;\n      uVar7 = puVar6[1];\n      uVar1 = puVar6[2];\n      *(unsigned long long *)(lVar8 + 0x30) = *puVar6;\n      *(unsigned long long *)(lVar8 + 0x38) = uVar7;\n      *(unsigned long long *)(lVar8 + 0x40) = uVar1;\n      uVar7 = puVar6[5];\n      uVar2 = puVar6[6];\n      uVar1 = puVar6[3];\n      uVar3 = puVar6[4];\n      *(long **)(lVar8 + 0x68) = plVar9;\n      *(unsigned long long *)(lVar8 + 0x48) = uVar1;\n      *(unsigned long long *)(lVar8 + 0x50) = uVar3;\n      *(unsigned long long *)(lVar8 + 0x58) = uVar7;\n      *(unsigned long long *)(lVar8 + 0x60) = uVar2;\n      uVar7 = func_0x007100385fa0(0);\n      func_0x0071003a0690(uVar7,lVar8 + 8,&LAB_71000fd1b0,lVar8,0,5);\n    }\n  }\n  return 0;\n}\n\n"
+    }
+  },
+  "steam_absence": [
+    {
+      "section": ".shared",
+      "rva": "0x1000",
+      "raw_offset": 1536,
+      "size": 8934912,
+      "sha256": "c4a56941449dab7acf2aff2cd37a7df4e3d18c523007e90008149faff9909175",
+      "substring_occurrences": 0,
+      "nul_span_occurrences": 0
+    },
+    {
+      "section": ".sdata",
+      "rva": "0x887000",
+      "raw_offset": 8936448,
+      "size": 1674240,
+      "sha256": "aad0bdc1f37e48e0f980ef9ee0e79a96a7381ec6a6fa1c7df537f2a5edce2050",
+      "substring_occurrences": 0,
+      "nul_span_occurrences": 0
+    },
+    {
+      "section": ".xpdata",
+      "rva": "0xa20000",
+      "raw_offset": 10610688,
+      "size": 1810944,
+      "sha256": "53ce0c9100aa919f973dfb4dc367cf922fbc7df08694dd6ea1fbdde88250ace5",
+      "substring_occurrences": 0,
+      "nul_span_occurrences": 0
+    },
+    {
+      "section": ".edata",
+      "rva": "0x1e43a000",
+      "raw_offset": 12421632,
+      "size": 512,
+      "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
+      "substring_occurrences": 0,
+      "nul_span_occurrences": 0
+    },
+    {
+      "section": ".ecode",
+      "rva": "0x1e4a8000",
+      "raw_offset": 12422144,
+      "size": 1024,
+      "sha256": "d3f1319745290d431b59f450ce5766019fba8f6c50e2ce739edbec9278df00c0",
+      "substring_occurrences": 0,
+      "nul_span_occurrences": 0
+    },
+    {
+      "section": ".sbss",
+      "rva": "0x1e4a9000",
+      "raw_offset": 12423168,
+      "size": 28160,
+      "sha256": "14bd080038e447442cc1f9f78eefe954bd7d06f21b82ad4e8bd63f21b1733848",
+      "substring_occurrences": 0,
+      "nul_span_occurrences": 0
+    },
+    {
+      "section": ".link",
+      "rva": "0x1e4b0000",
+      "raw_offset": 12451328,
+      "size": 3584,
+      "sha256": "d41beef529e64e240bd62ad09dd0a7368999c686f22ffcd32b62e2b1299163a8",
+      "substring_occurrences": 0,
+      "nul_span_occurrences": 0
+    },
+    {
+      "section": ".debug",
+      "rva": "0x1e4b1000",
+      "raw_offset": 12454912,
+      "size": 271360,
+      "sha256": "0f2043e11d7baf3a79a2a604d2da21e688d240389ea548825bb3ea8a4a063586",
+      "substring_occurrences": 0,
+      "nul_span_occurrences": 0
+    },
+    {
+      "section": ".xcode",
+      "rva": "0x1e4f4000",
+      "raw_offset": 12726272,
+      "size": 512,
+      "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
+      "substring_occurrences": 0,
+      "nul_span_occurrences": 0
+    },
+    {
+      "section": ".didata",
+      "rva": "0x37835000",
+      "raw_offset": 435519488,
+      "size": 7680,
+      "sha256": "3b9eb6a0b99afb710dc77c0c912c98ca06d4652398502b3fd115339b9c386883",
+      "substring_occurrences": 0,
+      "nul_span_occurrences": 0
+    },
+    {
+      "section": ".reloc",
+      "rva": "0x37837000",
+      "raw_offset": 435527168,
+      "size": 512,
+      "sha256": "ed3b609bea8804bb9d8c4642e3b6bd609336a85a6e10ab31964fe024bd91beb8",
+      "substring_occurrences": 0,
+      "nul_span_occurrences": 0
+    },
+    {
+      "section": ".rsrc",
+      "rva": "0x37838000",
+      "raw_offset": 435527680,
+      "size": 512,
+      "sha256": "4d8090c5e9101a21a24e782bec8c28d77e7ba4fbeb6e3b29104a905ebb75ee12",
+      "substring_occurrences": 0,
+      "nul_span_occurrences": 0
+    },
+    {
+      "section": ".text1",
+      "rva": "0x37839000",
+      "raw_offset": 435528192,
+      "size": 512,
+      "sha256": "90134ce7612976ec7cb8ddf19d422e556b8ddee29a48dd16c6bdc67f6884e5ee",
+      "substring_occurrences": 0,
+      "nul_span_occurrences": 0
+    },
+    {
+      "section": ".udata",
+      "rva": "0x3783a000",
+      "raw_offset": 435528704,
+      "size": 11776,
+      "sha256": "1674a7cb0e88f5d174dd57eeef5ccd326ae44b48a436d4289d211bb10de64dd3",
+      "substring_occurrences": 0,
+      "nul_span_occurrences": 0
+    },
+    {
+      "section": ".text",
+      "rva": "0x3783d000",
+      "raw_offset": 435540480,
+      "size": 25600,
+      "sha256": "3f20b28890c81dc9fb1b04e010a1e0573766a1a9cb930a924984bbb96f2ccd96",
+      "substring_occurrences": 0,
+      "nul_span_occurrences": 0
+    },
+    {
+      "section": ".rdata",
+      "rva": "0x37844000",
+      "raw_offset": 435566080,
+      "size": 450560,
+      "sha256": "ce0f8574639db858e1cfa7b7a8f5fcede940947130e1d6b2bef0b318e4cdaac5",
+      "substring_occurrences": 0,
+      "nul_span_occurrences": 0
+    }
+  ],
+  "counts": {
+    "PROVEN": 1,
+    "D10c": 1,
+    "PS2_bytes": 48
+  }
+}

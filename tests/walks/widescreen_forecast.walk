@@ -1,0 +1,21 @@
+# From saves/story0415 (04/15 evening, Dojima living room): load through the title, walk to the TV, check it and open the weather
+# forecast window (noise over the picture, the ring hanging from the top-left corner). Frame 2200 shows the forecast.
+timeout:6000
+wait:140
+press:cross               # the slot
+wait:140
+press:cross               # Yes
+wait:140
+press:cross               # Load successful
+skipmsg                   # the load's Help window, until the player is free
+timeout:40000
+waitcontrol:on
+wait:30
+autoskip:off
+walk:-250,-220,90         # in front of the TV (check_livingroom_tv: area x -480..-168, z -403..-50)
+push:-480,-220,40
+wait:60
+press:cross               # check the TV
+wait:600
+press:cross               # the weather forecast
+wait:600

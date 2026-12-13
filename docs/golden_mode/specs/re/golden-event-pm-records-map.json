@@ -1,0 +1,554 @@
+{
+ "binder": {
+  "function": "evtPolygonMovieBind 0x28FC40",
+  "pm1": {
+   "1": "+0x18/+0x1C",
+   "10": "+0x28",
+   "11": "+0x2C",
+   "12": "+0x30",
+   "2": "+0x20/+0x24",
+   "22": "+0x54/+0x58",
+   "23": "+0x5C",
+   "27": "skipped",
+   "3": "+0x34/+0x38",
+   "6": "+0x4C/+0x50",
+   "7": "+0x40/+0x44",
+   "8": "+0x48",
+   "9": "+0x3C"
+  },
+  "pm2": {
+   "0": "+0x90",
+   "1": "+0x88/+0x8C",
+   "13": "+0xB8/+0xBC",
+   "14": "+0xC0/+0xC4",
+   "15": "+0xC8/+0xCC",
+   "16": "+0xD0/+0xD4",
+   "17": "+0xD8/+0xDC",
+   "18": "+0xE0/+0xE4",
+   "19": "+0xE8/+0xEC",
+   "20": "+0xF0/+0xF4",
+   "21": "+0x100/+0x104",
+   "24": "+0xF8/+0xFC",
+   "25": "+0x108/+0x10C",
+   "26": "+0x60/+0x64",
+   "4": "+0x98 (+0x94 when the header variant is 4), count +0xAC",
+   "5": "+0xB0/+0xB4"
+  },
+  "pm3": {
+   "4": "+0xA4, count +0xA8"
+  },
+  "present_in_data": {
+   "pm2": [
+    0,
+    4,
+    21,
+    26
+   ],
+   "pm3": [
+    4
+   ]
+  }
+ },
+ "classes": [
+  {
+   "handler": "0x288170",
+   "loader": "evtNodeLoadRecordsByCount 0x294A90 -> evtNodeLoadRecordEntry 0x294610",
+   "meaning": "resource command (motion, scale, colour, shadow, model slot)",
+   "note": "by group",
+   "type": 1
+  },
+  {
+   "handler": "0x2894b0",
+   "loader": "mtMiscCollectType4Records 0x2962F0",
+   "meaning": "message step (selection for the node id)",
+   "note": "only while a message window is open and has records",
+   "type": 4
+  },
+  {
+   "handler": "0x289fb0",
+   "loader": "mtMiscCollectType5Records 0x296600",
+   "meaning": "cue playback (PM3 overlay list)",
+   "note": "position (4 s16), s16 +0x14, s8 +0x16",
+   "type": 5
+  },
+  {
+   "handler": "0x28a7c0",
+   "loader": "inline in mtMiscBuildScene 0x296850",
+   "meaning": "(handler 0x28A7C0)",
+   "note": "0x28-byte payload copy; s16 at node+0x12 == -1 becomes 0",
+   "type": 6
+  },
+  {
+   "handler": "0x28a560",
+   "loader": "inline",
+   "meaning": "range flag (sets / clears flag 2 on nodes whose ids lie in a range)",
+   "note": "s16 at +0x14",
+   "type": 7
+  },
+  {
+   "handler": "0x28a850",
+   "loader": "evtNodeLoadRecords0A 0x295DB0",
+   "meaning": "interpolated pose / camera path (node kind 10 owns a 0x30-byte record filled by evtInterpolateNodeMatrices)",
+   "note": "three nodes matched by index",
+   "type": 10
+  },
+  {
+   "handler": "0x28a3b0",
+   "loader": "mtMiscCollectType19Records 0x296720",
+   "meaning": "sound cue: plays a cue, queues a sound or stops a channel (PM3 overlay list)",
+   "note": "three settings halfwords +0x14, +0x16, +0x18",
+   "type": 19
+  },
+  {
+   "handler": "0x28a6a0",
+   "loader": "inline",
+   "meaning": "draws the gated entry or stops pad rumble",
+   "note": "payload by kind",
+   "type": 28
+  },
+  {
+   "handler": "0x288af0",
+   "loader": "evtNodeLoadCameraRecords 0x294BE0",
+   "meaning": "camera move (placed camera resources 0x1E58 / 0x1E59)",
+   "note": "sub-kind byte 30 in every record of both games",
+   "type": 33
+  },
+  {
+   "handler": null,
+   "loader": "inline",
+   "meaning": "wait node (no dispatch entry; the event update sets wait bits 0x20 / 0x2000)",
+   "note": "position only",
+   "type": 34
+  },
+  {
+   "handler": "0x28a8e0",
+   "loader": "evtNodeLoadRecords24 0x2951C0",
+   "meaning": "(handler 0x28A8E0)",
+   "note": "three slot nodes (absent in both games)",
+   "type": 36
+  },
+  {
+   "handler": "0x2891d0",
+   "loader": "inline, only when the effect table is non-empty",
+   "meaning": "resource placement (placement, motion, slot or material)",
+   "note": "0x28-byte payload",
+   "type": 37
+  },
+  {
+   "handler": null,
+   "loader": "inline",
+   "meaning": "choice range (no dispatch entry; evtMain 0x287BF0 picks the choice whose range contains a frame)",
+   "note": "u32 at payload +0, f32 at +4",
+   "type": 38
+  },
+  {
+   "handler": "0x288f20",
+   "loader": "evtNodeLoadRecords2F 0x2954F0",
+   "meaning": "resource display (show, hide, fade)",
+   "note": "s16 at +0x1A clamped to 100",
+   "type": 47
+  },
+  {
+   "handler": "0x288170",
+   "loader": "evtNodeLoadRecords30 0x295910",
+   "meaning": "resource command for model slots (same handler as 1)",
+   "note": "eight slot nodes by slot byte at payload +0x20, then the model descriptors of PM2 code 21 (20-byte records, five words copied) and evtNodeCreateModel 0x295740",
+   "type": 48
+  },
+  {
+   "handler": "0x2890b0",
+   "loader": "inline",
+   "meaning": "resource enable",
+   "note": "two s32 from the payload",
+   "type": 49
+  },
+  {
+   "handler": "0x28a2a0",
+   "loader": "inline",
+   "meaning": "stream playback (sound stream for the node type)",
+   "note": "s32 from the payload",
+   "type": 50
+  },
+  {
+   "handler": "0x289780",
+   "loader": "inline",
+   "meaning": "label text (two counters and a letter onto text slot 0xF)",
+   "note": "0x28-byte payload",
+   "type": 51
+  },
+  {
+   "handler": "0x2898b0",
+   "loader": "evtNodeLoadRecords34 0x295B80",
+   "meaning": "task slot (replaces the slot at event work +0x6D0 with a task of kind 0..6)",
+   "note": "three slot nodes, 0x28-byte payload each",
+   "type": 52
+  },
+  {
+   "handler": "0x289b10",
+   "loader": "inline",
+   "meaning": "env slot (saves or restores the light / env slot)",
+   "note": "0x28-byte payload",
+   "type": 53
+  },
+  {
+   "handler": "0x28a100",
+   "loader": "inline",
+   "meaning": "soundtrack request or channel fade for the node id",
+   "note": "payload by kind",
+   "type": 54
+  },
+  {
+   "handler": "0x289c90",
+   "loader": "inline",
+   "meaning": "screen colour (colour and fade value)",
+   "note": "payload",
+   "type": 55
+  },
+  {
+   "handler": "0x289d70",
+   "loader": "inline",
+   "meaning": "task handle (creates the task at +0x768 when flag 0x10 is set)",
+   "note": "payload",
+   "type": 56
+  },
+  {
+   "handler": "0x289ec0",
+   "loader": "inline",
+   "meaning": "camera position (x / y from the command operands)",
+   "note": "payload",
+   "type": 57
+  }
+ ],
+ "handler_table": {
+  "address": "0x63C420",
+  "entries": 58,
+  "populated": [
+   1,
+   4,
+   5,
+   6,
+   7,
+   10,
+   19,
+   28,
+   33,
+   36,
+   37,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57
+  ]
+ },
+ "header": {
+  "code0_words": "see field-labels-and-room-reload-golden-vs-ps2.md section 4",
+  "event_work_copies": {
+   "+0x08": "word 2",
+   "+0x0C": "word 0",
+   "+0x10": "word 1",
+   "+0x24..+0x44": "words 0..8",
+   "+0xD0": "word 3"
+  },
+  "variant_word": 12
+ },
+ "histogram": {
+  "PM2:0x01": {
+   "gold": {
+    "files": 1106,
+    "records": 104435,
+    "subkinds": 11
+   },
+   "ps2": {
+    "files": 823,
+    "records": 68312,
+    "subkinds": 11
+   }
+  },
+  "PM2:0x04": {
+   "gold": {
+    "files": 1094,
+    "records": 21629,
+    "subkinds": 128
+   },
+   "ps2": {
+    "files": 849,
+    "records": 15307,
+    "subkinds": 128
+   }
+  },
+  "PM2:0x06": {
+   "gold": {
+    "files": 1145,
+    "records": 3205,
+    "subkinds": 2
+   },
+   "ps2": {
+    "files": 860,
+    "records": 2366,
+    "subkinds": 2
+   }
+  },
+  "PM2:0x07": {
+   "gold": {
+    "files": 58,
+    "records": 108,
+    "subkinds": 27
+   },
+   "ps2": {
+    "files": 39,
+    "records": 52,
+    "subkinds": 21
+   }
+  },
+  "PM2:0x0a": {
+   "gold": {
+    "files": 204,
+    "records": 863,
+    "subkinds": 2
+   },
+   "ps2": {
+    "files": 120,
+    "records": 352,
+    "subkinds": 2
+   }
+  },
+  "PM2:0x1c": {
+   "gold": {
+    "files": 34,
+    "records": 45,
+    "subkinds": 1
+   },
+   "ps2": {
+    "files": 31,
+    "records": 42,
+    "subkinds": 1
+   }
+  },
+  "PM2:0x21": {
+   "gold": {
+    "files": 1124,
+    "records": 4564,
+    "subkinds": 1
+   },
+   "ps2": {
+    "files": 841,
+    "records": 2560,
+    "subkinds": 1
+   }
+  },
+  "PM2:0x22": {
+   "gold": {
+    "files": 436,
+    "records": 968,
+    "subkinds": 1
+   },
+   "ps2": {
+    "files": 289,
+    "records": 555,
+    "subkinds": 1
+   }
+  },
+  "PM2:0x25": {
+   "gold": {
+    "files": 226,
+    "records": 2401,
+    "subkinds": 5
+   },
+   "ps2": {
+    "files": 155,
+    "records": 1494,
+    "subkinds": 5
+   }
+  },
+  "PM2:0x26": {
+   "gold": {
+    "files": 289,
+    "records": 756,
+    "subkinds": 224
+   },
+   "ps2": {
+    "files": 120,
+    "records": 269,
+    "subkinds": 133
+   }
+  },
+  "PM2:0x2f": {
+   "gold": {
+    "files": 541,
+    "records": 2208,
+    "subkinds": 2
+   },
+   "ps2": {
+    "files": 392,
+    "records": 1352,
+    "subkinds": 2
+   }
+  },
+  "PM2:0x30": {
+   "gold": {
+    "files": 163,
+    "records": 2408,
+    "subkinds": 8
+   },
+   "ps2": {
+    "files": 113,
+    "records": 896,
+    "subkinds": 7
+   }
+  },
+  "PM2:0x31": {
+   "gold": {
+    "files": 164,
+    "records": 266,
+    "subkinds": 3
+   },
+   "ps2": {
+    "files": 7,
+    "records": 13,
+    "subkinds": 1
+   }
+  },
+  "PM2:0x32": {
+   "gold": {
+    "files": 67,
+    "records": 178,
+    "subkinds": 2
+   },
+   "ps2": {
+    "files": 39,
+    "records": 74,
+    "subkinds": 2
+   }
+  },
+  "PM2:0x33": {
+   "gold": {
+    "files": 613,
+    "records": 1674,
+    "subkinds": 1
+   },
+   "ps2": {
+    "files": 459,
+    "records": 965,
+    "subkinds": 1
+   }
+  },
+  "PM2:0x34": {
+   "gold": {
+    "files": 68,
+    "records": 235,
+    "subkinds": 26
+   },
+   "ps2": {
+    "files": 47,
+    "records": 165,
+    "subkinds": 19
+   }
+  },
+  "PM2:0x35": {
+   "gold": {
+    "files": 80,
+    "records": 150,
+    "subkinds": 2
+   },
+   "ps2": {
+    "files": 48,
+    "records": 93,
+    "subkinds": 2
+   }
+  },
+  "PM2:0x36": {
+   "gold": {
+    "files": 544,
+    "records": 1389,
+    "subkinds": 86
+   },
+   "ps2": {
+    "files": 369,
+    "records": 882,
+    "subkinds": 58
+   }
+  },
+  "PM2:0x37": {
+   "gold": {
+    "files": 16,
+    "records": 34,
+    "subkinds": 10
+   },
+   "ps2": {
+    "files": 13,
+    "records": 20,
+    "subkinds": 11
+   }
+  },
+  "PM2:0x38": {
+   "gold": {
+    "files": 62,
+    "records": 111,
+    "subkinds": 2
+   },
+   "ps2": {
+    "files": 61,
+    "records": 110,
+    "subkinds": 2
+   }
+  },
+  "PM2:0x39": {
+   "gold": {
+    "files": 29,
+    "records": 45,
+    "subkinds": 15
+   },
+   "ps2": {
+    "files": 26,
+    "records": 70,
+    "subkinds": 21
+   }
+  },
+  "PM3:0x05": {
+   "gold": {
+    "files": 505,
+    "records": 1940,
+    "subkinds": 244
+   },
+   "ps2": {
+    "files": 300,
+    "records": 1001,
+    "subkinds": 217
+   }
+  },
+  "PM3:0x13": {
+   "gold": {
+    "files": 472,
+    "records": 1075,
+    "subkinds": 3
+   },
+   "ps2": {
+    "files": 298,
+    "records": 693,
+    "subkinds": 3
+   }
+  }
+ },
+ "note": "Record types, addresses and counts only (no payload values). Sources: the PS2 executable (evtLoadSave / mt_misc / evtMain code), the PS2 disc and Golden event PM2 / PM3 files.",
+ "record": {
+  "compact": "header variant 4 selects 16-byte records at +0x94 (type, id, u16, s16 x2, s8 x3): no installed file has variant 4 (all PM2 files are variant 12)",
+  "fields": {
+   "+0x00": "u16 type (node class)",
+   "+0x02": "u16 id (the scene resource id / ordinal the node addresses)",
+   "+0x04": "u16 copied to node+2 (types 4, 5, 6, 7, 0x13)",
+   "+0x08": "u16 group (type 1: matched against the node group count)",
+   "+0x0A": "s16 index into PM2 code 26 (type 1, sub-kind 1)",
+   "+0x0C..+0x13": "four s16 position (x, y, z, w) copied to node+8",
+   "+0x14": "payload: byte = sub-kind (node+0x10), then s32 at +0x18, +0x1C, +0x20, +0x24, +0x28, +0x2C (-> node+0x14..+0x2C); type 0x30 also +0x34 (slot byte at +0x34); +0x38 for header variant 12 -> node+0x34"
+  },
+  "size": 60
+ },
+ "schema": 1
+}

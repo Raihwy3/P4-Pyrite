@@ -1,0 +1,538 @@
+{
+ "note": "Measured on the owner install; numbers and names only. PS2: the eight tc0N.RMD of TITLE/TITLE.BIN (RW clump + three RW 0x1B animations + RMD chunks 0xF0F00004/5/6). Golden: the eight fcNNN_title01.AMD of title/title.bin (GMO: one motion block).",
+ "verdicts": {
+  "identity": "fc00N_title01.AMD == tc0N.RMD: Golden bone count == PS2 HAnim node count for models 1..7 (92,85,72,94,86,73,72); model 8 (Teddie) 56 vs 66; Golden total key count correlates 0.98 with the PS2 animation-2 frame count",
+  "motion_mapping": "Golden motion (20 frames at 30 fps, loop 0..20 = 0.667 s) == PS2 animation id 2 (0.667 s in all eight); PS2 ids 0 and 1 (1.5..2.33 s idle clips) have no Golden clip",
+  "node_100": "PS2 helper id 100 (RMD chunk 0xF0F00006, HAnim node id 5001, 74 bytes) exists in tc01..tc07 and NOT in tc08; Golden has no helper 100 (ids 2, 500..503, 1100, 1101): answer node 100 as absent, the PS2 task already handles that case (Teddie)"
+ },
+ "models": [
+  {
+   "slot": 1,
+   "ps2": {
+    "member": "tc01.RMD",
+    "bytes": 133928,
+    "hanim_nodes": 92,
+    "animations": [
+     {
+      "frames": 293,
+      "seconds": 2.0
+     },
+     {
+      "frames": 301,
+      "seconds": 2.0
+     },
+     {
+      "frames": 684,
+      "seconds": 0.667
+     }
+    ],
+    "anim_info_names": [
+     "step_eye",
+     "step_eye"
+    ],
+    "helper_100": [
+     {
+      "helper_id": 100,
+      "hanim_node_id": 5001,
+      "chunk_bytes": 74
+     }
+    ]
+   },
+   "golden": {
+    "member": "fc001_title01.AMD",
+    "bytes": 89440,
+    "bones": 92,
+    "motions": 1,
+    "motion_loop_frames": [
+     0.0,
+     20.0
+    ],
+    "fps": 30.0,
+    "curves": 73,
+    "keys": 738,
+    "key_times_frames": "0..20 (21 distinct)",
+    "helpers": [
+     {
+      "helper_id": 2,
+      "owner_bone": "Head_Bone"
+     },
+     {
+      "helper_id": 502,
+      "owner_bone": "Hand_Bone"
+     },
+     {
+      "helper_id": 501,
+      "owner_bone": "Hand_Bone"
+     },
+     {
+      "helper_id": 500,
+      "owner_bone": "Hand_Bone"
+     },
+     {
+      "helper_id": 1100,
+      "owner_bone": "Foot_Bone"
+     },
+     {
+      "helper_id": 1101,
+      "owner_bone": "Foot_Bone"
+     }
+    ]
+   }
+  },
+  {
+   "slot": 2,
+   "ps2": {
+    "member": "tc02.RMD",
+    "bytes": 138665,
+    "hanim_nodes": 85,
+    "animations": [
+     {
+      "frames": 289,
+      "seconds": 1.667
+     },
+     {
+      "frames": 235,
+      "seconds": 2.0
+     },
+     {
+      "frames": 468,
+      "seconds": 0.667
+     }
+    ],
+    "anim_info_names": [
+     "step_eye",
+     "step_eye"
+    ],
+    "helper_100": [
+     {
+      "helper_id": 100,
+      "hanim_node_id": 5001,
+      "chunk_bytes": 74
+     }
+    ]
+   },
+   "golden": {
+    "member": "fc002_title01.AMD",
+    "bytes": 85472,
+    "bones": 85,
+    "motions": 1,
+    "motion_loop_frames": [
+     0.0,
+     20.0
+    ],
+    "fps": 30.0,
+    "curves": 62,
+    "keys": 439,
+    "key_times_frames": "0..20 (21 distinct)",
+    "helpers": [
+     {
+      "helper_id": 2,
+      "owner_bone": "Head_Bone"
+     },
+     {
+      "helper_id": 502,
+      "owner_bone": "Hand_Bone"
+     },
+     {
+      "helper_id": 501,
+      "owner_bone": "Hand_Bone"
+     },
+     {
+      "helper_id": 500,
+      "owner_bone": "Hand_Bone"
+     }
+    ]
+   }
+  },
+  {
+   "slot": 3,
+   "ps2": {
+    "member": "tc03.RMD",
+    "bytes": 116899,
+    "hanim_nodes": 72,
+    "animations": [
+     {
+      "frames": 244,
+      "seconds": 2.0
+     },
+     {
+      "frames": 252,
+      "seconds": 2.0
+     },
+     {
+      "frames": 513,
+      "seconds": 0.667
+     }
+    ],
+    "anim_info_names": [
+     "step_eye",
+     "step_eye"
+    ],
+    "helper_100": [
+     {
+      "helper_id": 100,
+      "hanim_node_id": 5001,
+      "chunk_bytes": 74
+     }
+    ]
+   },
+   "golden": {
+    "member": "fc003_title01.AMD",
+    "bytes": 74752,
+    "bones": 72,
+    "motions": 1,
+    "motion_loop_frames": [
+     0.0,
+     20.0
+    ],
+    "fps": 30.0,
+    "curves": 57,
+    "keys": 585,
+    "key_times_frames": "0..20 (21 distinct)",
+    "helpers": [
+     {
+      "helper_id": 2,
+      "owner_bone": "Head_Bone"
+     },
+     {
+      "helper_id": 503,
+      "owner_bone": "Head_Bone"
+     },
+     {
+      "helper_id": 502,
+      "owner_bone": "Hand_Bone"
+     },
+     {
+      "helper_id": 501,
+      "owner_bone": "Hand_Bone"
+     },
+     {
+      "helper_id": 500,
+      "owner_bone": "Hand_Bone"
+     }
+    ]
+   }
+  },
+  {
+   "slot": 4,
+   "ps2": {
+    "member": "tc04.RMD",
+    "bytes": 132808,
+    "hanim_nodes": 94,
+    "animations": [
+     {
+      "frames": 393,
+      "seconds": 2.0
+     },
+     {
+      "frames": 347,
+      "seconds": 2.0
+     },
+     {
+      "frames": 888,
+      "seconds": 0.667
+     }
+    ],
+    "anim_info_names": [
+     "step_me",
+     "step_me",
+     "step_me"
+    ],
+    "helper_100": [
+     {
+      "helper_id": 100,
+      "hanim_node_id": 5001,
+      "chunk_bytes": 74
+     }
+    ]
+   },
+   "golden": {
+    "member": "fc004_title01.AMD",
+    "bytes": 85088,
+    "bones": 94,
+    "motions": 1,
+    "motion_loop_frames": [
+     0.0,
+     20.0
+    ],
+    "fps": 30.0,
+    "curves": 78,
+    "keys": 946,
+    "key_times_frames": "0..20 (21 distinct)",
+    "helpers": [
+     {
+      "helper_id": 2,
+      "owner_bone": "Head_Bone"
+     },
+     {
+      "helper_id": 502,
+      "owner_bone": "Hand_Bone"
+     },
+     {
+      "helper_id": 501,
+      "owner_bone": "Hand_Bone"
+     },
+     {
+      "helper_id": 500,
+      "owner_bone": "Hand_Bone"
+     }
+    ]
+   }
+  },
+  {
+   "slot": 5,
+   "ps2": {
+    "member": "tc05.RMD",
+    "bytes": 127085,
+    "hanim_nodes": 86,
+    "animations": [
+     {
+      "frames": 302,
+      "seconds": 2.0
+     },
+     {
+      "frames": 259,
+      "seconds": 1.667
+     },
+     {
+      "frames": 512,
+      "seconds": 0.667
+     }
+    ],
+    "anim_info_names": [
+     "step_me",
+     "step_kuti"
+    ],
+    "helper_100": [
+     {
+      "helper_id": 100,
+      "hanim_node_id": 5001,
+      "chunk_bytes": 74
+     }
+    ]
+   },
+   "golden": {
+    "member": "fc005_title01.AMD",
+    "bytes": 83136,
+    "bones": 86,
+    "motions": 1,
+    "motion_loop_frames": [
+     0.0,
+     20.0
+    ],
+    "fps": 30.0,
+    "curves": 67,
+    "keys": 593,
+    "key_times_frames": "0..20 (21 distinct)",
+    "helpers": [
+     {
+      "helper_id": 2,
+      "owner_bone": "Head_Bone"
+     },
+     {
+      "helper_id": 502,
+      "owner_bone": "Hand_Bone"
+     },
+     {
+      "helper_id": 501,
+      "owner_bone": "Hand_Bone"
+     },
+     {
+      "helper_id": 500,
+      "owner_bone": "Hand_Bone"
+     }
+    ]
+   }
+  },
+  {
+   "slot": 6,
+   "ps2": {
+    "member": "tc06.RMD",
+    "bytes": 126755,
+    "hanim_nodes": 73,
+    "animations": [
+     {
+      "frames": 288,
+      "seconds": 2.333
+     },
+     {
+      "frames": 266,
+      "seconds": 2.333
+     },
+     {
+      "frames": 567,
+      "seconds": 0.667
+     }
+    ],
+    "anim_info_names": [
+     "step_eye",
+     "step_eye"
+    ],
+    "helper_100": [
+     {
+      "helper_id": 100,
+      "hanim_node_id": 5001,
+      "chunk_bytes": 74
+     }
+    ]
+   },
+   "golden": {
+    "member": "fc006_title01.AMD",
+    "bytes": 79584,
+    "bones": 73,
+    "motions": 1,
+    "motion_loop_frames": [
+     0.0,
+     20.0
+    ],
+    "fps": 30.0,
+    "curves": 66,
+    "keys": 627,
+    "key_times_frames": "0..20 (21 distinct)",
+    "helpers": [
+     {
+      "helper_id": 2,
+      "owner_bone": "Head_Bone"
+     },
+     {
+      "helper_id": 502,
+      "owner_bone": "Hand_Bone"
+     },
+     {
+      "helper_id": 501,
+      "owner_bone": "Hand_Bone"
+     },
+     {
+      "helper_id": 500,
+      "owner_bone": "Hand_Bone"
+     }
+    ]
+   }
+  },
+  {
+   "slot": 7,
+   "ps2": {
+    "member": "tc07.RMD",
+    "bytes": 129749,
+    "hanim_nodes": 72,
+    "animations": [
+     {
+      "frames": 284,
+      "seconds": 2.0
+     },
+     {
+      "frames": 342,
+      "seconds": 2.0
+     },
+     {
+      "frames": 427,
+      "seconds": 0.667
+     }
+    ],
+    "anim_info_names": [
+     "step_eye",
+     "step_eye"
+    ],
+    "helper_100": [
+     {
+      "helper_id": 100,
+      "hanim_node_id": 5001,
+      "chunk_bytes": 74
+     }
+    ]
+   },
+   "golden": {
+    "member": "fc007_title01.AMD",
+    "bytes": 77216,
+    "bones": 72,
+    "motions": 1,
+    "motion_loop_frames": [
+     0.0,
+     20.0
+    ],
+    "fps": 30.0,
+    "curves": 57,
+    "keys": 423,
+    "key_times_frames": "0..20 (21 distinct)",
+    "helpers": [
+     {
+      "helper_id": 2,
+      "owner_bone": "Head_Bone"
+     },
+     {
+      "helper_id": 502,
+      "owner_bone": "Hand_Bone"
+     },
+     {
+      "helper_id": 501,
+      "owner_bone": "Hand_Bone"
+     },
+     {
+      "helper_id": 500,
+      "owner_bone": "Hand_Bone"
+     }
+    ]
+   }
+  },
+  {
+   "slot": 8,
+   "ps2": {
+    "member": "tc08.RMD",
+    "bytes": 96192,
+    "hanim_nodes": 66,
+    "animations": [
+     {
+      "frames": 232,
+      "seconds": 1.667
+     },
+     {
+      "frames": 226,
+      "seconds": 1.5
+     },
+     {
+      "frames": 389,
+      "seconds": 0.667
+     }
+    ],
+    "anim_info_names": [
+     "step_eye",
+     "step_eye",
+     "step_eye"
+    ],
+    "helper_100": []
+   },
+   "golden": {
+    "member": "fc008_title01.AMD",
+    "bytes": 55200,
+    "bones": 56,
+    "motions": 1,
+    "motion_loop_frames": [
+     0.0,
+     20.0
+    ],
+    "fps": 30.0,
+    "curves": 47,
+    "keys": 377,
+    "key_times_frames": "0..20 (21 distinct)",
+    "helpers": [
+     {
+      "helper_id": 2,
+      "owner_bone": "Head_Bone"
+     },
+     {
+      "helper_id": 502,
+      "owner_bone": "Hand_Bone"
+     },
+     {
+      "helper_id": 501,
+      "owner_bone": "Hand_Bone"
+     },
+     {
+      "helper_id": 500,
+      "owner_bone": "Hand_Bone"
+     }
+    ]
+   }
+  }
+ ]
+}

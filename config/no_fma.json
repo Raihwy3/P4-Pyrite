@@ -1,0 +1,17 @@
+{
+  "about": "Policy of tools/check_no_fma.py: which objects of a build tree must contain no fused multiply-add instruction (the EE's multiply and add are separate roundings). Globs are fnmatch patterns over the path relative to the directory given to the tool ('*' crosses '/'). A scope is the port's own machine code; vendored libraries (SDL, FFmpeg, libc) are not in it.",
+  "scopes": {
+    "game": [
+      "gen/obj*/units/*",
+      "*/gen/obj*/units/*",
+      "CMakeFiles/p4*.dir/*",
+      "*/CMakeFiles/p4*.dir/*",
+      "tools/luau/*",
+      "*/tools/luau/*",
+      "tools/mods/*",
+      "*/tools/mods/*"
+    ],
+    "all": ["*"]
+  },
+  "allow": []
+}

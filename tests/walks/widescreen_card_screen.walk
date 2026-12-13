@@ -1,0 +1,18 @@
+# From saves/story0415 (04/15 evening, Dojima living room): load through the title, then the calendar (the save_point area) opens
+# the memory-card screen: the card check, then the sliding DATA list over the big translucent circles.
+timeout:6000
+wait:140
+press:cross               # the slot
+wait:140
+press:cross               # Yes
+wait:140
+press:cross               # Load successful
+skipmsg                   # the load's Help window, until the player is free
+timeout:40000
+waitcontrol:on
+wait:30
+autoskip:off
+push:103,-217,150
+wait:900
+press:cross               # the calendar: the memory card screen
+wait:900

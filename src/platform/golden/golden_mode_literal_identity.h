@@ -1,0 +1,5 @@
+/* Generated metadata identity; no game bytes. */
+#define P4_GOLDEN_LITERAL_MANIFEST_SHA256 "c4fed1bbcb77a3edd15fdaab6921cf2223ad509779c03628d3be511586524af4"
+#define P4_GOLDEN_LITERAL_SOURCE_COUNT 23u
+#define P4_GOLDEN_LITERAL_BYTES 7188u
+#define P4_GOLDEN_LITERAL_PE_BYTES 6976u

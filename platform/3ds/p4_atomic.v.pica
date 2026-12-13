@@ -1,0 +1,78 @@
+; Shared atomic material data (columns) consumed directly on PICA.
+.fvec data[24]
+.fvec uvScaleFog
+.bool useLighting, useUv2, useModelUv, useEnvMap, useFog
+.constf k(0.0, 1.0, 0.5, 0.00392156862745)
+.constf epsilon(1.0e-18, 0.0, 0.0, 0.0)
+.out outpos position
+.out outclr color
+.out outuv texcoord0
+.proc main
+    mul r0, data[0], v0.xxxx
+    mad r0, v0.yyyy, data[1], r0
+    mad r0, v0.zzzz, data[2], r0
+    add r0, data[3], r0
+    mov outpos.x, r0.yyyy
+    mov outpos.y, -r0.xxxx
+    add r1.x, r0.zzzz, r0.wwww
+    mul outpos.z, -k.zzzz, r1.xxxx
+    mov outpos.w, r0.wwww
+
+    mul r1, k.wwww, v3
+    ifu useLighting
+        mul r2.xyz, data[7], v1.xxxx
+        mad r2.xyz, v1.yyyy, data[8], r2
+        mad r2.xyz, v1.zzzz, data[9], r2
+        dp3 r3.x, r2, r2
+        max r3.x, epsilon.xxxx, r3.xxxx
+        rsq r3.x, r3.xxxx
+        mul r2.xyz, r2, r3.xxxx
+        dp3 r3.x, data[12], -r2
+        dp3 r3.y, data[13], -r2
+        max r3.xy, k.xxxx, r3
+        mul r4.xyz, data[14], r3.xxxx
+        mad r4.xyz, r3.yyyy, data[15], r4
+        add r4.xyz, data[11], r4
+        add r1.xyz, r1, r4
+        max r1.xyz, k.xxxx, r1
+        min r1.xyz, k.yyyy, r1
+    .end
+    mul r1, data[16], r1
+
+    mov r2.xy, v2
+    ifu useUv2
+        mov r2.xy, v4
+    .end
+    mul r3.xy, data[20], r2.xxxx
+    mad r3.xy, r2.yyyy, data[21], r3
+    add r3.xy, data[22], r3
+    ifu useModelUv
+        mul r3.xy, data[10].xxxx, v2
+        add r3.xy, data[10].yz, r3
+    .end
+    ifu useEnvMap
+        mul r2.xy, data[4], v1.xxxx
+        mad r2.xy, v1.yyyy, data[5], r2
+        mad r2.xy, v1.zzzz, data[6], r2
+        mul r3.xy, k.zzzz, r2
+        add r3.x, k.zzzz, r3.xxxx
+        add r3.y, k.zzzz, -r3.yyyy
+        mov r1.xyz, data[23].yyyy
+        mov r1.w, k.yyyy
+    .end
+    mov r5.xy, r3
+    ifu useFog
+        add r2.x, data[19].yyyy, -r0.wwww
+        mul r2.x, uvScaleFog.zzzz, r2.xxxx
+        max r2.x, k.xxxx, r2.xxxx
+        min r2.x, k.yyyy, r2.xxxx
+        add r3.xyz, -data[17], r1
+        mul r3.xyz, r3, r2.xxxx
+        add r1.xyz, data[17], r3
+    .end
+    mov outclr, r1
+    mul r2.xy, uvScaleFog, r5
+    mov outuv.x, r2.xxxx
+    add outuv.y, k.yyyy, -r2.yyyy
+    end
+.end

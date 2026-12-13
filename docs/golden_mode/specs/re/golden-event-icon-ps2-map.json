@@ -1,0 +1,1243 @@
+{
+ "schema": 1,
+ "note": "Sizes, hashes, counts and structural fields only; no retail bytes. PS2: owner PS2 image (DATA volume, EVENT/ICON.BIN); Golden: init.bin::event/icon.bin (the same member, same hash, in data.cpk and data_e.cpk).",
+ "ps2": {
+  "file": "DATA\\EVENT\\ICON.BIN",
+  "size": 265536,
+  "sha256": "c88ee788ce9bb7567b1fe07488804ab4b558ffd5c71f8a43e438f1c9ee0741b4",
+  "members": 26,
+  "container": "archive kind 1 (0x100-byte entry headers, 0x40 payload alignment, explicit 0x100 zero terminator at offset 265280)",
+  "terminator_offset": 265280,
+  "init": "iconInit 0x26D840 (assert file Icon.c, line 0x38): H_Cdvd_AcquireDirectory(\"event/icon.bin\", 1) + H_Cdvd_ReadSync 0x456150; no destroy: the archive stays registered; called from the init chain at 0x1011A8 right after cmmLoadTables 0x246700",
+  "name_table": "0x63B4F0: 26 pointers to \"event/_ICON1.EPL\" .. \"event/_ICON26.EPL\" (32-byte strings from 0x63B1B0)",
+  "lookup": "by NAME: 0x455F70(name, &size) scans the 0x100-entry cdvd cache at 0x8D8780 (stride 0x94), case-insensitive on the normalized path",
+  "task": "iconSet 0x26DA30(handle, kind): kind 10 destroys the current icon (0x4B1170 -> 0x485FE0), any other kind starts the task (run 0x26D890, destroy 0x26D9F0) that loads _ICON(kind+1).EPL, builds it with 0x4B1130 -> mdlEffectBuildFromResource 0x484BB0 and stores the tree in the object at +0x140 (object type 1 or 3)",
+  "builder_version_assert": "0x46D730 is `jr $ra` in retail: the version (<= 210), kind (<= 32) and null-constructor assertions do not stop the build"
+ },
+ "golden": {
+  "source": "init.bin::event/icon.bin (PAK v2 member of init.bin; byte-identical in data.cpk and data_e.cpk)",
+  "size": 427116,
+  "sha256": "7799e841994b2688152ccb5a8622b104ded5903fd53cc48509d7841ce36a9b16",
+  "members": 26,
+  "names_equal_ps2_in_order": true,
+  "container": "PAK v2: u32 count, then count x {char name[32]; u32 size; payload}, no padding, no terminator"
+ },
+ "classes": {
+  "identical": 2,
+  "identical-plus-16-byte-trailer": 15,
+  "retuned-parameters": 1,
+  "retuned-128px-texture": 5,
+  "model-gmo-v220": 3
+ },
+ "unbuildable_members": [
+  "_ICON3.EPL",
+  "_ICON4.EPL",
+  "_ICON22.EPL"
+ ],
+ "members": [
+  {
+   "index": 0,
+   "name": "_ICON1.EPL",
+   "class": "retuned-128px-texture",
+   "verdict": "builds",
+   "ps2_size": 10768,
+   "ps2_sha256": "5baf5b3d11619f381ab9b683097901afdccc9c4d7c5726625f32addd28c07f78",
+   "golden_size": 35360,
+   "golden_sha256": "419957b5504a91136e2a6da0a9191adbb0d0fdcabec7745d7c6a0245337e1a0c",
+   "common_prefix_bytes": 20,
+   "parts": 4,
+   "clone_parts": 0,
+   "ps2_kinds": [
+    1
+   ],
+   "golden_kinds": [
+    1
+   ],
+   "ps2_versions": [
+    210
+   ],
+   "golden_versions": [
+    210
+   ],
+   "ps2_adjunct_kinds": [
+    1
+   ],
+   "golden_adjunct_kinds": [
+    1
+   ],
+   "ps2_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "golden_kind1_textures": [
+    [
+     128,
+     128,
+     "0x14",
+     8320
+    ]
+   ],
+   "ps2_model_head": null,
+   "golden_model_head": null
+  },
+  {
+   "index": 1,
+   "name": "_ICON2.EPL",
+   "class": "retuned-128px-texture",
+   "verdict": "builds",
+   "ps2_size": 21392,
+   "ps2_sha256": "0e40c1fe4de1121949e52d109bbe636d50428b9197135d656278d47c15110b04",
+   "golden_size": 70560,
+   "golden_sha256": "d1f15c72717d7ae5b2b5b495c209f9ce6928d98bdd7a0a9e0d45e6c95ba8e12b",
+   "common_prefix_bytes": 20,
+   "parts": 8,
+   "clone_parts": 0,
+   "ps2_kinds": [
+    1
+   ],
+   "golden_kinds": [
+    1
+   ],
+   "ps2_versions": [
+    210
+   ],
+   "golden_versions": [
+    210
+   ],
+   "ps2_adjunct_kinds": [
+    1
+   ],
+   "golden_adjunct_kinds": [
+    1
+   ],
+   "ps2_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ],
+    [
+     64,
+     64,
+     "0x2c",
+     2176
+    ]
+   ],
+   "golden_kind1_textures": [
+    [
+     128,
+     128,
+     "0x14",
+     8320
+    ]
+   ],
+   "ps2_model_head": null,
+   "golden_model_head": null
+  },
+  {
+   "index": 2,
+   "name": "_ICON3.EPL",
+   "class": "model-gmo-v220",
+   "verdict": "unbuildable",
+   "ps2_size": 7424,
+   "ps2_sha256": "eaec34199c0caf0015f87be4d6103f9063f5b16a6811b7ed014c9896d0248181",
+   "golden_size": 12928,
+   "golden_sha256": "c8174ba08c05c1d7c62cb57138c3487e376dcf16713d3341a6018fc413e46688",
+   "common_prefix_bytes": 4,
+   "parts": 1,
+   "clone_parts": 0,
+   "ps2_kinds": [
+    26
+   ],
+   "golden_kinds": [
+    26
+   ],
+   "ps2_versions": [
+    210
+   ],
+   "golden_versions": [
+    220
+   ],
+   "ps2_adjunct_kinds": [
+    3
+   ],
+   "golden_adjunct_kinds": [
+    3
+   ],
+   "ps2_kind1_textures": [],
+   "golden_kind1_textures": [],
+   "ps2_model_head": "f000f0f002000000",
+   "golden_model_head": "4f4d472e30302e31"
+  },
+  {
+   "index": 3,
+   "name": "_ICON4.EPL",
+   "class": "model-gmo-v220",
+   "verdict": "unbuildable",
+   "ps2_size": 7008,
+   "ps2_sha256": "ff2a8bae10912b3954735dcf4bd5d7f0e85cbb4cfe7e83cc9acf383e40947907",
+   "golden_size": 32928,
+   "golden_sha256": "2f173d83c1e9a766c6bd5f21b90812ba376f44e2c7fd4b314b3e8c3004087b64",
+   "common_prefix_bytes": 4,
+   "parts": 1,
+   "clone_parts": 0,
+   "ps2_kinds": [
+    26
+   ],
+   "golden_kinds": [
+    26
+   ],
+   "ps2_versions": [
+    210
+   ],
+   "golden_versions": [
+    220
+   ],
+   "ps2_adjunct_kinds": [
+    3
+   ],
+   "golden_adjunct_kinds": [
+    3
+   ],
+   "ps2_kind1_textures": [],
+   "golden_kind1_textures": [],
+   "ps2_model_head": "f000f0f002000000",
+   "golden_model_head": "4f4d472e30302e31"
+  },
+  {
+   "index": 4,
+   "name": "_ICON5.EPL",
+   "class": "identical-plus-16-byte-trailer",
+   "verdict": "builds",
+   "ps2_size": 10448,
+   "ps2_sha256": "e3d0cfe9e8aee6ddca766700a8c5ab941751aa335fe5595e61baac4aa32f2d8f",
+   "golden_size": 10464,
+   "golden_sha256": "72c96b08b6fdf5fcc5aad1a3dc4961b30e063647d1c8bac2a51ec464789c7bdd",
+   "common_prefix_bytes": 10448,
+   "parts": 4,
+   "clone_parts": 0,
+   "ps2_kinds": [
+    7
+   ],
+   "golden_kinds": [
+    7
+   ],
+   "ps2_versions": [
+    210
+   ],
+   "golden_versions": [
+    210
+   ],
+   "ps2_adjunct_kinds": [
+    1
+   ],
+   "golden_adjunct_kinds": [
+    1
+   ],
+   "ps2_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "golden_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "ps2_model_head": null,
+   "golden_model_head": null
+  },
+  {
+   "index": 5,
+   "name": "_ICON6.EPL",
+   "class": "identical-plus-16-byte-trailer",
+   "verdict": "builds",
+   "ps2_size": 24048,
+   "ps2_sha256": "c0eda25e0821b9b3e54821b58db03941da61599b788cef49f386a7b5675c8f88",
+   "golden_size": 24064,
+   "golden_sha256": "9115e4344e6efa200a9b2bad425236d6c514a6f4109e1154b080140c0889cd1b",
+   "common_prefix_bytes": 24048,
+   "parts": 9,
+   "clone_parts": 0,
+   "ps2_kinds": [
+    1
+   ],
+   "golden_kinds": [
+    1
+   ],
+   "ps2_versions": [
+    210
+   ],
+   "golden_versions": [
+    210
+   ],
+   "ps2_adjunct_kinds": [
+    1
+   ],
+   "golden_adjunct_kinds": [
+    1
+   ],
+   "ps2_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "golden_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "ps2_model_head": null,
+   "golden_model_head": null
+  },
+  {
+   "index": 6,
+   "name": "_ICON7.EPL",
+   "class": "identical-plus-16-byte-trailer",
+   "verdict": "builds",
+   "ps2_size": 2800,
+   "ps2_sha256": "b238582920e072e6b66dbbc14b561a31a98e3d498c759b643189e9048395aa0a",
+   "golden_size": 2816,
+   "golden_sha256": "dedee54a4f210c6a3e993d17ed78bbc896a6c1e97acafc1e50e21b7ceb78f149",
+   "common_prefix_bytes": 2800,
+   "parts": 1,
+   "clone_parts": 0,
+   "ps2_kinds": [
+    1
+   ],
+   "golden_kinds": [
+    1
+   ],
+   "ps2_versions": [
+    210
+   ],
+   "golden_versions": [
+    210
+   ],
+   "ps2_adjunct_kinds": [
+    1
+   ],
+   "golden_adjunct_kinds": [
+    1
+   ],
+   "ps2_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "golden_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "ps2_model_head": null,
+   "golden_model_head": null
+  },
+  {
+   "index": 7,
+   "name": "_ICON8.EPL",
+   "class": "identical-plus-16-byte-trailer",
+   "verdict": "builds",
+   "ps2_size": 5456,
+   "ps2_sha256": "9d9a8c89ef68c7b57c2c95821d3fe821935997073b2455a8fd695fb8f8ddc14b",
+   "golden_size": 5472,
+   "golden_sha256": "15038b74e6204b01c8f1fee6595dba30b926e4a37e052bc8de8f53b10fb77dec",
+   "common_prefix_bytes": 5456,
+   "parts": 2,
+   "clone_parts": 0,
+   "ps2_kinds": [
+    1
+   ],
+   "golden_kinds": [
+    1
+   ],
+   "ps2_versions": [
+    210
+   ],
+   "golden_versions": [
+    210
+   ],
+   "ps2_adjunct_kinds": [
+    1
+   ],
+   "golden_adjunct_kinds": [
+    1
+   ],
+   "ps2_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "golden_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "ps2_model_head": null,
+   "golden_model_head": null
+  },
+  {
+   "index": 8,
+   "name": "_ICON9.EPL",
+   "class": "identical-plus-16-byte-trailer",
+   "verdict": "builds",
+   "ps2_size": 34672,
+   "ps2_sha256": "9db13288f84b42a0dac5742969e3e4b97239d7f1b1ef3e148930aef87b329e06",
+   "golden_size": 34688,
+   "golden_sha256": "f4970730444758d9b1e2c20933ecdba4d9c69a92422d4722eb33caf384c0491b",
+   "common_prefix_bytes": 34672,
+   "parts": 1,
+   "clone_parts": 0,
+   "ps2_kinds": [
+    1
+   ],
+   "golden_kinds": [
+    1
+   ],
+   "ps2_versions": [
+    210
+   ],
+   "golden_versions": [
+    210
+   ],
+   "ps2_adjunct_kinds": [
+    2
+   ],
+   "golden_adjunct_kinds": [
+    2
+   ],
+   "ps2_kind1_textures": [],
+   "golden_kind1_textures": [],
+   "ps2_model_head": null,
+   "golden_model_head": null
+  },
+  {
+   "index": 9,
+   "name": "_ICON10.EPL",
+   "class": "retuned-parameters",
+   "verdict": "builds",
+   "ps2_size": 624,
+   "ps2_sha256": "90b33d4fa4d48e110e50f2b2c8439477d978d075985ce226e56641823d770df4",
+   "golden_size": 640,
+   "golden_sha256": "a459f3d6a49e217485c18351e1be0074790389f619fa11a21c41d10f817a629e",
+   "common_prefix_bytes": 212,
+   "parts": 1,
+   "clone_parts": 0,
+   "ps2_kinds": [
+    5
+   ],
+   "golden_kinds": [
+    5
+   ],
+   "ps2_versions": [
+    210
+   ],
+   "golden_versions": [
+    210
+   ],
+   "ps2_adjunct_kinds": [
+    4
+   ],
+   "golden_adjunct_kinds": [
+    4
+   ],
+   "ps2_kind1_textures": [],
+   "golden_kind1_textures": [],
+   "ps2_model_head": null,
+   "golden_model_head": null
+  },
+  {
+   "index": 10,
+   "name": "_ICON11.EPL",
+   "class": "retuned-128px-texture",
+   "verdict": "builds",
+   "ps2_size": 10768,
+   "ps2_sha256": "28e61ef1dc7feee640130cf305ae63b0a1adeec463ada823087f640ab0efbb88",
+   "golden_size": 35360,
+   "golden_sha256": "a2b85ec8fd28435027137c00eb3db2613488890e426eb15950693e450ae3666e",
+   "common_prefix_bytes": 20,
+   "parts": 4,
+   "clone_parts": 0,
+   "ps2_kinds": [
+    1
+   ],
+   "golden_kinds": [
+    1
+   ],
+   "ps2_versions": [
+    210
+   ],
+   "golden_versions": [
+    210
+   ],
+   "ps2_adjunct_kinds": [
+    1
+   ],
+   "golden_adjunct_kinds": [
+    1
+   ],
+   "ps2_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "golden_kind1_textures": [
+    [
+     128,
+     128,
+     "0x14",
+     8320
+    ]
+   ],
+   "ps2_model_head": null,
+   "golden_model_head": null
+  },
+  {
+   "index": 11,
+   "name": "_ICON12.EPL",
+   "class": "identical-plus-16-byte-trailer",
+   "verdict": "builds",
+   "ps2_size": 13904,
+   "ps2_sha256": "87986af67aad43562b7992daf6dd2dbb53ac582f2d5b33a23b54ccd62f9dc254",
+   "golden_size": 13920,
+   "golden_sha256": "7c600dbf814ca52978843c10998ac5877290426bce5fc15b11d188ced6dc7655",
+   "common_prefix_bytes": 13904,
+   "parts": 5,
+   "clone_parts": 0,
+   "ps2_kinds": [
+    1
+   ],
+   "golden_kinds": [
+    1
+   ],
+   "ps2_versions": [
+    210
+   ],
+   "golden_versions": [
+    210
+   ],
+   "ps2_adjunct_kinds": [
+    2
+   ],
+   "golden_adjunct_kinds": [
+    2
+   ],
+   "ps2_kind1_textures": [],
+   "golden_kind1_textures": [],
+   "ps2_model_head": null,
+   "golden_model_head": null
+  },
+  {
+   "index": 12,
+   "name": "_ICON13.EPL",
+   "class": "identical-plus-16-byte-trailer",
+   "verdict": "builds",
+   "ps2_size": 2800,
+   "ps2_sha256": "00b0e78aa7ec568276a7986064d8556592b27083f800a9bda29890bd47362812",
+   "golden_size": 2816,
+   "golden_sha256": "4c470d96fa640beb21f4b5c5f69da7278816df340150539b19a6d282b58d3745",
+   "common_prefix_bytes": 2800,
+   "parts": 1,
+   "clone_parts": 0,
+   "ps2_kinds": [
+    1
+   ],
+   "golden_kinds": [
+    1
+   ],
+   "ps2_versions": [
+    210
+   ],
+   "golden_versions": [
+    210
+   ],
+   "ps2_adjunct_kinds": [
+    1
+   ],
+   "golden_adjunct_kinds": [
+    1
+   ],
+   "ps2_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "golden_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "ps2_model_head": null,
+   "golden_model_head": null
+  },
+  {
+   "index": 13,
+   "name": "_ICON14.EPL",
+   "class": "identical-plus-16-byte-trailer",
+   "verdict": "builds",
+   "ps2_size": 3184,
+   "ps2_sha256": "b8055c6dea6045c99cfc60d77a1a519f560f204f29a0a30577ecc12960f51350",
+   "golden_size": 3200,
+   "golden_sha256": "44511407c6c60dcb3fdffc2ea0b295f3e367373ad4e47fafb8f68ffbfa523742",
+   "common_prefix_bytes": 3184,
+   "parts": 3,
+   "clone_parts": 2,
+   "ps2_kinds": [
+    1
+   ],
+   "golden_kinds": [
+    1
+   ],
+   "ps2_versions": [
+    210
+   ],
+   "golden_versions": [
+    210
+   ],
+   "ps2_adjunct_kinds": [
+    1
+   ],
+   "golden_adjunct_kinds": [
+    1
+   ],
+   "ps2_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "golden_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "ps2_model_head": null,
+   "golden_model_head": null
+  },
+  {
+   "index": 14,
+   "name": "_ICON15.EPL",
+   "class": "identical-plus-16-byte-trailer",
+   "verdict": "builds",
+   "ps2_size": 3760,
+   "ps2_sha256": "9ba4cbb65fa351940b2c64c041237650f5931077ba1fca62476a20f21cb773e7",
+   "golden_size": 3776,
+   "golden_sha256": "f376c7bd0d6fd7aa6614093b86b47465f5ce418e4456293015687a845851c6c0",
+   "common_prefix_bytes": 3760,
+   "parts": 6,
+   "clone_parts": 5,
+   "ps2_kinds": [
+    1
+   ],
+   "golden_kinds": [
+    1
+   ],
+   "ps2_versions": [
+    210
+   ],
+   "golden_versions": [
+    210
+   ],
+   "ps2_adjunct_kinds": [
+    1
+   ],
+   "golden_adjunct_kinds": [
+    1
+   ],
+   "ps2_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "golden_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "ps2_model_head": null,
+   "golden_model_head": null
+  },
+  {
+   "index": 15,
+   "name": "_ICON16.EPL",
+   "class": "retuned-128px-texture",
+   "verdict": "builds",
+   "ps2_size": 2800,
+   "ps2_sha256": "7284375553feecb851f7e415d3619f2a29d117ddfdb7e67ef00f3b0b25720815",
+   "golden_size": 8960,
+   "golden_sha256": "749535ddb03ac80e9c173a4e2c4e011bb445ef4c3afea446d9327356e03e53e8",
+   "common_prefix_bytes": 240,
+   "parts": 1,
+   "clone_parts": 0,
+   "ps2_kinds": [
+    1
+   ],
+   "golden_kinds": [
+    1
+   ],
+   "ps2_versions": [
+    210
+   ],
+   "golden_versions": [
+    210
+   ],
+   "ps2_adjunct_kinds": [
+    1
+   ],
+   "golden_adjunct_kinds": [
+    1
+   ],
+   "ps2_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "golden_kind1_textures": [
+    [
+     128,
+     128,
+     "0x14",
+     8320
+    ]
+   ],
+   "ps2_model_head": null,
+   "golden_model_head": null
+  },
+  {
+   "index": 16,
+   "name": "_ICON17.EPL",
+   "class": "identical-plus-16-byte-trailer",
+   "verdict": "builds",
+   "ps2_size": 5392,
+   "ps2_sha256": "7e58274e9530098d948b367c68c0f0bc7197781357a21c4260a2ace5ef8e872b",
+   "golden_size": 5408,
+   "golden_sha256": "682ce6151e173a4e5d837be7324c60c7e5475112682d4f7734f32c2200316fa1",
+   "common_prefix_bytes": 5392,
+   "parts": 8,
+   "clone_parts": 4,
+   "ps2_kinds": [
+    1
+   ],
+   "golden_kinds": [
+    1
+   ],
+   "ps2_versions": [
+    210
+   ],
+   "golden_versions": [
+    210
+   ],
+   "ps2_adjunct_kinds": [
+    1
+   ],
+   "golden_adjunct_kinds": [
+    1
+   ],
+   "ps2_kind1_textures": [
+    [
+     32,
+     32,
+     "0x14",
+     640
+    ]
+   ],
+   "golden_kind1_textures": [
+    [
+     32,
+     32,
+     "0x14",
+     640
+    ]
+   ],
+   "ps2_model_head": null,
+   "golden_model_head": null
+  },
+  {
+   "index": 17,
+   "name": "_ICON18.EPL",
+   "class": "identical-plus-16-byte-trailer",
+   "verdict": "builds",
+   "ps2_size": 2800,
+   "ps2_sha256": "d700015b747f1a2ea70d8f4a02e1eda30eff604bd82ff63175a1890fa2705fe9",
+   "golden_size": 2816,
+   "golden_sha256": "ac6cae65586ea536872e38741e8d1b4f710faaa61209c23a54c2daf629f38528",
+   "common_prefix_bytes": 2800,
+   "parts": 1,
+   "clone_parts": 0,
+   "ps2_kinds": [
+    1
+   ],
+   "golden_kinds": [
+    1
+   ],
+   "ps2_versions": [
+    210
+   ],
+   "golden_versions": [
+    210
+   ],
+   "ps2_adjunct_kinds": [
+    1
+   ],
+   "golden_adjunct_kinds": [
+    1
+   ],
+   "ps2_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "golden_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "ps2_model_head": null,
+   "golden_model_head": null
+  },
+  {
+   "index": 18,
+   "name": "_ICON19.EPL",
+   "class": "identical-plus-16-byte-trailer",
+   "verdict": "builds",
+   "ps2_size": 10768,
+   "ps2_sha256": "a805849533dc43dc54f4bd50d87f13c3e5aa2af5f6e6dfc51efbd644870d4307",
+   "golden_size": 10784,
+   "golden_sha256": "1712a4d006ad15b02ac959902c2ea753f852832ec6d94c459ca0dd92b2f31ed1",
+   "common_prefix_bytes": 10768,
+   "parts": 4,
+   "clone_parts": 0,
+   "ps2_kinds": [
+    1
+   ],
+   "golden_kinds": [
+    1
+   ],
+   "ps2_versions": [
+    210
+   ],
+   "golden_versions": [
+    210
+   ],
+   "ps2_adjunct_kinds": [
+    1
+   ],
+   "golden_adjunct_kinds": [
+    1
+   ],
+   "ps2_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "golden_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "ps2_model_head": null,
+   "golden_model_head": null
+  },
+  {
+   "index": 19,
+   "name": "_ICON20.EPL",
+   "class": "identical",
+   "verdict": "builds",
+   "ps2_size": 11456,
+   "ps2_sha256": "3c36b0b747116189a73e67773c05f474611512d39db9f7a81c47ce562f40632e",
+   "golden_size": 11456,
+   "golden_sha256": "3c36b0b747116189a73e67773c05f474611512d39db9f7a81c47ce562f40632e",
+   "common_prefix_bytes": 11456,
+   "parts": 6,
+   "clone_parts": 1,
+   "ps2_kinds": [
+    1
+   ],
+   "golden_kinds": [
+    1
+   ],
+   "ps2_versions": [
+    210
+   ],
+   "golden_versions": [
+    210
+   ],
+   "ps2_adjunct_kinds": [
+    1,
+    4
+   ],
+   "golden_adjunct_kinds": [
+    1,
+    4
+   ],
+   "ps2_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "golden_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "ps2_model_head": null,
+   "golden_model_head": null
+  },
+  {
+   "index": 20,
+   "name": "_ICON21.EPL",
+   "class": "identical",
+   "verdict": "builds",
+   "ps2_size": 16768,
+   "ps2_sha256": "ca32d5e7033db22860116d6accd7983ace3ee5c840f8ef936f22566b987bca92",
+   "golden_size": 16768,
+   "golden_sha256": "ca32d5e7033db22860116d6accd7983ace3ee5c840f8ef936f22566b987bca92",
+   "common_prefix_bytes": 16768,
+   "parts": 8,
+   "clone_parts": 1,
+   "ps2_kinds": [
+    1
+   ],
+   "golden_kinds": [
+    1
+   ],
+   "ps2_versions": [
+    210
+   ],
+   "golden_versions": [
+    210
+   ],
+   "ps2_adjunct_kinds": [
+    1,
+    4
+   ],
+   "golden_adjunct_kinds": [
+    1,
+    4
+   ],
+   "ps2_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "golden_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "ps2_model_head": null,
+   "golden_model_head": null
+  },
+  {
+   "index": 21,
+   "name": "_ICON22.EPL",
+   "class": "model-gmo-v220",
+   "verdict": "unbuildable",
+   "ps2_size": 9248,
+   "ps2_sha256": "9f602a3791975c5af0d4fd0397f496553e0b129ddce56939dc34841c509ca81b",
+   "golden_size": 4448,
+   "golden_sha256": "d0d9ad27c09e15df5caccb17467b71e5b15ba39d20f2c325d4d445caa7aac979",
+   "common_prefix_bytes": 336,
+   "parts": 1,
+   "clone_parts": 0,
+   "ps2_kinds": [
+    26
+   ],
+   "golden_kinds": [
+    26
+   ],
+   "ps2_versions": [
+    210
+   ],
+   "golden_versions": [
+    220
+   ],
+   "ps2_adjunct_kinds": [
+    3
+   ],
+   "golden_adjunct_kinds": [
+    3
+   ],
+   "ps2_kind1_textures": [],
+   "golden_kind1_textures": [],
+   "ps2_model_head": "f000f0f002000000",
+   "golden_model_head": "4f4d472e30302e31"
+  },
+  {
+   "index": 22,
+   "name": "_ICON23.EPL",
+   "class": "identical-plus-16-byte-trailer",
+   "verdict": "builds",
+   "ps2_size": 7312,
+   "ps2_sha256": "e004c57891c76028c8ef9fc4162f2e968e18d06a57794b6916c74322ada930d2",
+   "golden_size": 7328,
+   "golden_sha256": "83a7d4ae49cc4d9237798ed7eb905ef31e237550537bd89f67cf5744fbf8d102",
+   "common_prefix_bytes": 7312,
+   "parts": 10,
+   "clone_parts": 7,
+   "ps2_kinds": [
+    1,
+    16
+   ],
+   "golden_kinds": [
+    1,
+    16
+   ],
+   "ps2_versions": [
+    210
+   ],
+   "golden_versions": [
+    210
+   ],
+   "ps2_adjunct_kinds": [
+    1,
+    4
+   ],
+   "golden_adjunct_kinds": [
+    1,
+    4
+   ],
+   "ps2_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "golden_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "ps2_model_head": null,
+   "golden_model_head": null
+  },
+  {
+   "index": 23,
+   "name": "_ICON24.EPL",
+   "class": "identical-plus-16-byte-trailer",
+   "verdict": "builds",
+   "ps2_size": 13424,
+   "ps2_sha256": "1d9be3f96a93e141e262f591d64133d8ab35312e281c789579e88e4ea4ee2c42",
+   "golden_size": 13440,
+   "golden_sha256": "91538d6b1c7770ad8a4b4a2c34556939c9c1e4f1fc1beede20f8ba87ac5d5e7a",
+   "common_prefix_bytes": 13424,
+   "parts": 5,
+   "clone_parts": 0,
+   "ps2_kinds": [
+    1
+   ],
+   "golden_kinds": [
+    1
+   ],
+   "ps2_versions": [
+    210
+   ],
+   "golden_versions": [
+    210
+   ],
+   "ps2_adjunct_kinds": [
+    1
+   ],
+   "golden_adjunct_kinds": [
+    1
+   ],
+   "ps2_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "golden_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "ps2_model_head": null,
+   "golden_model_head": null
+  },
+  {
+   "index": 24,
+   "name": "_ICON25.EPL",
+   "class": "retuned-128px-texture",
+   "verdict": "builds",
+   "ps2_size": 16080,
+   "ps2_sha256": "7eec28d26feaa4537cb9e8b29610f868e7a86c3ffc5ec6a8c612e276d8a33976",
+   "golden_size": 52960,
+   "golden_sha256": "5d8963dec880d512cc7453b46e2c0187e4113a21f82a431656472a48467951e5",
+   "common_prefix_bytes": 22,
+   "parts": 6,
+   "clone_parts": 0,
+   "ps2_kinds": [
+    1
+   ],
+   "golden_kinds": [
+    1
+   ],
+   "ps2_versions": [
+    210
+   ],
+   "golden_versions": [
+    210
+   ],
+   "ps2_adjunct_kinds": [
+    1
+   ],
+   "golden_adjunct_kinds": [
+    1
+   ],
+   "ps2_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "golden_kind1_textures": [
+    [
+     128,
+     128,
+     "0x14",
+     8320
+    ]
+   ],
+   "ps2_model_head": null,
+   "golden_model_head": null
+  },
+  {
+   "index": 25,
+   "name": "_ICON26.EPL",
+   "class": "identical-plus-16-byte-trailer",
+   "verdict": "builds",
+   "ps2_size": 2800,
+   "ps2_sha256": "56510f548ccc15cd459661ca14c2bb64ab0f5daff8cf5296a5806fadefcd9232",
+   "golden_size": 2816,
+   "golden_sha256": "37621fb4cae82626436d81fabdc9b4177905063ac5264703e7de25f58e06bad3",
+   "common_prefix_bytes": 2800,
+   "parts": 1,
+   "clone_parts": 0,
+   "ps2_kinds": [
+    1
+   ],
+   "golden_kinds": [
+    1
+   ],
+   "ps2_versions": [
+    210
+   ],
+   "golden_versions": [
+    210
+   ],
+   "ps2_adjunct_kinds": [
+    1
+   ],
+   "golden_adjunct_kinds": [
+    1
+   ],
+   "ps2_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "golden_kind1_textures": [
+    [
+     64,
+     64,
+     "0x14",
+     2176
+    ]
+   ],
+   "ps2_model_head": null,
+   "golden_model_head": null
+  }
+ ]
+}

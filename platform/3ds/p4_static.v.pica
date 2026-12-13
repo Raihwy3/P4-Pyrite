@@ -1,0 +1,31 @@
+; Cached object-space geometry with material colours and UVs baked by the CPU.
+.fvec projection[4]
+.fvec fog
+.fvec fogRange
+.bool useFog
+.constf k(0.0, 1.0, 0.0, 0.0)
+
+.out outpos position
+.out outclr color
+.out outuv texcoord0
+
+.proc main
+    dp4 r0.x, projection[0], v0
+    dp4 r0.y, projection[1], v0
+    dp4 r0.z, projection[2], v0
+    dp4 r0.w, projection[3], v0
+    mov outpos, r0
+    mov r1, v1
+    ifu useFog
+        add r2.x, fogRange.xxxx, -r0.wwww
+        mul r2.x, fogRange.yyyy, r2.xxxx
+        max r2.x, k.xxxx, r2.xxxx
+        min r2.x, k.yyyy, r2.xxxx
+        add r3.xyz, -fog, r1
+        mul r3.xyz, r3, r2.xxxx
+        add r1.xyz, fog, r3
+    .end
+    mov outclr, r1
+    mov outuv, v2
+    end
+.end

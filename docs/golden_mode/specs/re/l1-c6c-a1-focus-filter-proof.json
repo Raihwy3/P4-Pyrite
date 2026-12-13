@@ -1,0 +1,500 @@
+{
+  "proof_id": "L1-c6C-A1-fixed-focus-and-filter-topology-20261114",
+  "scope": "Only0063487c/20B,0063489c/20B,00714368/24B,00761180/4B exact A1C. Other camera and effect coefficients remain independently owned/undecided.",
+  "runtime_status": "pending-seam",
+  "source_pins": {
+    "steam_build": 10836033,
+    "steam_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+    "switch_mapped_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637",
+    "switch_nso_sha256": "854c7a1e33de1619abf009fa7f32b8c012960d685c8bf1bf99a92a6a4d0bda1c",
+    "ps2_elf_sha256": "f90675b8a38138ddb5dc5cdf641550f41800fcb86bb499c586073e964fb41836",
+    "ps2_decomp_revision": "18016afe6"
+  },
+  "method": "Positive complete typed selectors, actual consumer arguments and renderer topology; full data equality only corroborates structural correspondence. Static only; no.arch decoding or game execution.",
+  "rows": [
+    {
+      "address": "0x0063487c",
+      "size": 20,
+      "decision": "PROVEN",
+      "runtime_status": "pending-seam",
+      "ps2": {
+        "sha256": "f35cef444ec288dc3307d73fdd77b7a31d98ecf03919c9c591dc4855e28a97b3",
+        "readers": [
+          {
+            "function": "0x2240e0",
+            "name": "func_002240e0",
+            "file": "src/unplaced/unplaced_inferred_00223ed0.c"
+          }
+        ]
+      },
+      "source": {
+        "container": "P4G.exe",
+        "source_build": 10836033,
+        "section": ".xpdata",
+        "rva": "0xaf3244",
+        "raw_offset": 11475524,
+        "size": 12,
+        "sha256": "d1e427c4210484c958b681943f3cf5034738354db57486239a72400ab8115080",
+        "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+        "mapping_proven": true
+      },
+      "structural_correspondence": "Selected PS2 0x63487c is the three-float FOCUS argument of LookAtQuat, not the eye/camera position. Old2240e0 encounter and224450 skill choose this fixed focus on encounter0x215 after their history/reset, enemy-status/guard variant and party/target-class selection. Actual Native7e50 and80d0 independently match those selectors, list/record roles and reset-versus-curve lifecycle. Their fixed overrides pass eye6fe510/focus6fe51c and eye6fe528/focus6fe534 respectively to actual35da0. That helper subtracts focus-eye, normalizes, crosses the up vector and builds the look-at transform; the callers copy the FIRST eye argument to camera position. Ordinary Steam counterparts independently test encounter0x215:3878d/4372d and38c07/43ba7 load the selected respective focus into RDX, paired eye into R8 and up into R9 before7e9b0, then5007c0 quaternion conversion; position copies the separate eye. Both corresponding Steam copies of each three-float focus equal the independently typed Native span. No inference from coordinate similarity or an unrelated camera-vector label.",
+      "required_seams": [
+        "camera-fixed-focus:encounter:replace every old2240e0/224450 direct/computed/inlined alias and both Steam copies with the actual Golden encounter0x215 focus argument, keeping separate eye and up roles; no reinterpretation as eye",
+        "camera-fixed-focus:encounter:complete native history/state domain, party ordinal/enemy status/guard and target genus/class variants, special overrides, preset table stride/work layout, force reset versus quaternion/curve interpolation, duration, callback and lifetime route; no retained PS2-camera presentation",
+        "camera-fixed-focus:only12 live source bytes; old8 zero tail bytes are inert guest alignment, not the following Golden vector or permission to overrun guest storage"
+      ],
+      "switch": {
+        "container": "Switch 1.2 mapped NSO",
+        "address": "0x71006fe51c",
+        "size": 12,
+        "sha256": "d1e427c4210484c958b681943f3cf5034738354db57486239a72400ab8115080",
+        "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+      },
+      "steam_span_alternatives": [
+        {
+          "container": "P4G.exe",
+          "source_build": 10836033,
+          "section": ".xpdata",
+          "rva": "0xaf3244",
+          "raw_offset": 11475524,
+          "size": 12,
+          "sha256": "d1e427c4210484c958b681943f3cf5034738354db57486239a72400ab8115080",
+          "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+          "mapping_proven": true
+        },
+        {
+          "container": "P4G.exe",
+          "source_build": 10836033,
+          "section": ".xpdata",
+          "rva": "0xaf8474",
+          "raw_offset": 11496564,
+          "size": 12,
+          "sha256": "d1e427c4210484c958b681943f3cf5034738354db57486239a72400ab8115080",
+          "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+          "mapping_proven": true
+        }
+      ],
+      "golden_f32": [
+        -7.369999885559082,
+        60.0099983215332,
+        1764.8699951171875
+      ],
+      "golden_value_hex": "0ad7ebc03d0a7042d79bdc44",
+      "ps2_live_bytes": 12,
+      "ps2_alignment_tail_bytes": 8,
+      "native_selector": {
+        "entry": "0x7100007e50",
+        "kind": "encounter"
+      },
+      "native_look_at_reader": {
+        "container": "Switch 1.2 mapped NSO",
+        "address": "0x7100035da0",
+        "size": 320,
+        "sha256": "52cee11a6404a9cbed391cc3ec8ce292ac4caa5bd404a3be451dc1337e3c0170",
+        "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+      },
+      "steam_consumer_spans": [
+        {
+          "container": "P4G.exe",
+          "source_build": 10836033,
+          "section": ".shared",
+          "rva": "0x38669",
+          "raw_offset": 228457,
+          "size": 542,
+          "sha256": "0341cfce3f6dc12a1668044f7d40b470c71d34f1c03f2c9ad4031e3da70c75e1",
+          "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+          "mapping_proven": true
+        },
+        {
+          "container": "P4G.exe",
+          "source_build": 10836033,
+          "section": ".shared",
+          "rva": "0x43634",
+          "raw_offset": 273460,
+          "size": 499,
+          "sha256": "76f8611d766fc00642a2510fea47099884b59829906798c0d0f456a079e791d3",
+          "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+          "mapping_proven": true
+        }
+      ]
+    },
+    {
+      "address": "0x0063489c",
+      "size": 20,
+      "decision": "PROVEN",
+      "runtime_status": "pending-seam",
+      "ps2": {
+        "sha256": "00a353089a52a562209cb77c275ef4ff63dcf855775dfbb1095511c37683a4bb",
+        "readers": [
+          {
+            "function": "0x224450",
+            "name": "func_00224450",
+            "file": "src/unplaced/unplaced_inferred_00223ed0.c"
+          }
+        ]
+      },
+      "source": {
+        "container": "P4G.exe",
+        "source_build": 10836033,
+        "section": ".xpdata",
+        "rva": "0xaf322c",
+        "raw_offset": 11475500,
+        "size": 12,
+        "sha256": "3267edfc3894ece8d1b341157b0bf8ba879b7f3fb518ab881ecc53c250060590",
+        "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+        "mapping_proven": true
+      },
+      "structural_correspondence": "Selected PS2 0x63489c is the three-float FOCUS argument of LookAtQuat, not the eye/camera position. Old2240e0 encounter and224450 skill choose this fixed focus on encounter0x215 after their history/reset, enemy-status/guard variant and party/target-class selection. Actual Native7e50 and80d0 independently match those selectors, list/record roles and reset-versus-curve lifecycle. Their fixed overrides pass eye6fe510/focus6fe51c and eye6fe528/focus6fe534 respectively to actual35da0. That helper subtracts focus-eye, normalizes, crosses the up vector and builds the look-at transform; the callers copy the FIRST eye argument to camera position. Ordinary Steam counterparts independently test encounter0x215:3878d/4372d and38c07/43ba7 load the selected respective focus into RDX, paired eye into R8 and up into R9 before7e9b0, then5007c0 quaternion conversion; position copies the separate eye. Both corresponding Steam copies of each three-float focus equal the independently typed Native span. No inference from coordinate similarity or an unrelated camera-vector label.",
+      "required_seams": [
+        "camera-fixed-focus:skill:replace every old2240e0/224450 direct/computed/inlined alias and both Steam copies with the actual Golden encounter0x215 focus argument, keeping separate eye and up roles; no reinterpretation as eye",
+        "camera-fixed-focus:skill:complete native history/state domain, party ordinal/enemy status/guard and target genus/class variants, special overrides, preset table stride/work layout, force reset versus quaternion/curve interpolation, duration, callback and lifetime route; no retained PS2-camera presentation",
+        "camera-fixed-focus:only12 live source bytes; old8 zero tail bytes are inert guest alignment, not the following Golden vector or permission to overrun guest storage"
+      ],
+      "switch": {
+        "container": "Switch 1.2 mapped NSO",
+        "address": "0x71006fe534",
+        "size": 12,
+        "sha256": "3267edfc3894ece8d1b341157b0bf8ba879b7f3fb518ab881ecc53c250060590",
+        "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+      },
+      "steam_span_alternatives": [
+        {
+          "container": "P4G.exe",
+          "source_build": 10836033,
+          "section": ".xpdata",
+          "rva": "0xaf322c",
+          "raw_offset": 11475500,
+          "size": 12,
+          "sha256": "3267edfc3894ece8d1b341157b0bf8ba879b7f3fb518ab881ecc53c250060590",
+          "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+          "mapping_proven": true
+        },
+        {
+          "container": "P4G.exe",
+          "source_build": 10836033,
+          "section": ".xpdata",
+          "rva": "0xaf4ad4",
+          "raw_offset": 11481812,
+          "size": 12,
+          "sha256": "3267edfc3894ece8d1b341157b0bf8ba879b7f3fb518ab881ecc53c250060590",
+          "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+          "mapping_proven": true
+        }
+      ],
+      "golden_f32": [
+        -18.65999984741211,
+        560.510009765625,
+        1119.6400146484375
+      ],
+      "golden_value_hex": "ae4795c1a4200c447bf48b44",
+      "ps2_live_bytes": 12,
+      "ps2_alignment_tail_bytes": 8,
+      "native_selector": {
+        "entry": "0x71000080d0",
+        "kind": "skill"
+      },
+      "native_look_at_reader": {
+        "container": "Switch 1.2 mapped NSO",
+        "address": "0x7100035da0",
+        "size": 320,
+        "sha256": "52cee11a6404a9cbed391cc3ec8ce292ac4caa5bd404a3be451dc1337e3c0170",
+        "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+      },
+      "steam_consumer_spans": [
+        {
+          "container": "P4G.exe",
+          "source_build": 10836033,
+          "section": ".shared",
+          "rva": "0x38aad",
+          "raw_offset": 229549,
+          "size": 585,
+          "sha256": "23ca1016e32b2b7b87460a11c014954649fc50f89b21b2c9f3726dfe32db5b85",
+          "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+          "mapping_proven": true
+        },
+        {
+          "container": "P4G.exe",
+          "source_build": 10836033,
+          "section": ".shared",
+          "rva": "0x43a4d",
+          "raw_offset": 274509,
+          "size": 585,
+          "sha256": "f3792f3af6b02b0d941296ca86a565b2c7ba5a195558336c73f3eb2ee80a12cd",
+          "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+          "mapping_proven": true
+        }
+      ]
+    },
+    {
+      "address": "0x00714368",
+      "size": 24,
+      "decision": "PROVEN",
+      "runtime_status": "pending-seam",
+      "ps2": {
+        "sha256": "04e2c56d9bc2bbe0a0f5bb450234cd5c2a3e76aa595ca42d5a17977a0f9d3c6e",
+        "readers": [
+          {
+            "function": "0x4a8890",
+            "name": "mdlEffectDrawProjectedBillboard",
+            "file": "src/Graphics/Model/mdlEffect_inferred_004a7e30.c"
+          },
+          {
+            "function": "0x4a9590",
+            "name": "func_004a9590",
+            "file": "src/Graphics/Effect/effBlurFilter.c"
+          },
+          {
+            "function": "0x4a98d0",
+            "name": "func_004a98d0",
+            "file": "src/Graphics/Effect/effBlurFilter.c"
+          },
+          {
+            "function": "0x4aa460",
+            "name": "func_004aa460",
+            "file": "src/Graphics/Effect/effBlurFilter.c"
+          },
+          {
+            "function": "0x4aaa90",
+            "name": "func_004aaa90",
+            "file": "src/Graphics/Effect/effBlurFilter.c"
+          },
+          {
+            "function": "0x4aad30",
+            "name": "func_004aad30",
+            "file": "src/Graphics/Effect/effBlurFilter.c"
+          }
+        ]
+      },
+      "source": {
+        "container": "P4G.exe",
+        "source_build": 10836033,
+        "section": ".xpdata",
+        "rva": "0xb2c6f0",
+        "raw_offset": 11710192,
+        "size": 12,
+        "sha256": "4a16b824acb5d55f3f9fcaca42323d856db13089fdde0166ae1699c89a2710b0",
+        "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+        "mapping_proven": true
+      },
+      "structural_correspondence": "All six PS2 readers4a8890/4a9590/4a98d0/4aa460/4aaa90/4aad30 submit four vertices and six selected u16 indices. Positive Native counterpart3533c0 matches old4aaa90 on configuration pointer+28, alpha at+C3, RGBA+C0, rectangle corners+C8..D4, untextured state and actual3938d0(0,80019e,6,4,86f618,vertices,2,18hex). Native351250 incorporates old4a8440 offset-quad builder used by old4aa460: angle degrees to radians, sine/cosine radius UV offset, four rectangle corners, current raster dimensions, capture raster and native vertical flip before the same indexed draw. Ordinary Steam53de60 independently builds the packed-color rectangle from the corresponding fields, sets depth65535, and six word loads53df77/89/a6/cb/ff0/e015 read B2C6F0..FA to expand four24-byte vertices into six triangle vertices. Steam53d290/2ad/2ca/2ef/314/339 performs the same six-index expansion for the offset-quad path. The complete60-byte Steam bank independently equals Native86f618..86f654. Crucially it has30 indices: actual Native34fd60 also consumes all30 with8vertices in mode-1; the selected logical quad is only its first6. It is neither unrelated86f970 nor the different UI diagonal topology.",
+      "required_seams": [
+        "indexed-filter-quad:route all six old readers plus computed/inlined aliases through actual Golden four24-byte vertices/six-u16-index topology, native state/texture/capture/vertical-flip/depth/packed-color/render/lifetime behavior; no PS2 GS packet retention",
+        "indexed-filter-quad:seal full Golden30-u16 bank and preserve actual34fd60 mode-1 eight-vertex/thirty-index path as well as separate54-vertex ellipse modes and direct-fan mode0; never globally truncate the native bank to6",
+        "indexed-filter-quad:old12 zero tail bytes are inert guest alignment; no copying Golden suffix into old24-byte object; larger native bank is separately authored/bound and never guest-overruns"
+      ],
+      "switch": {
+        "container": "Switch 1.2 mapped NSO",
+        "address": "0x710086f618",
+        "size": 12,
+        "sha256": "4a16b824acb5d55f3f9fcaca42323d856db13089fdde0166ae1699c89a2710b0",
+        "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+      },
+      "golden_indices": [
+        0,
+        1,
+        2,
+        0,
+        2,
+        3
+      ],
+      "golden_complete_bank": {
+        "steam": {
+          "container": "P4G.exe",
+          "source_build": 10836033,
+          "section": ".xpdata",
+          "rva": "0xb2c6f0",
+          "raw_offset": 11710192,
+          "size": 60,
+          "sha256": "c5b68db18a193f8737b335c5af70fe43b56c123e141e229502de164479a51617",
+          "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+          "mapping_proven": true
+        },
+        "switch": {
+          "container": "Switch 1.2 mapped NSO",
+          "address": "0x710086f618",
+          "size": 60,
+          "sha256": "c5b68db18a193f8737b335c5af70fe43b56c123e141e229502de164479a51617",
+          "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+        },
+        "u16": [
+          0,
+          1,
+          2,
+          0,
+          2,
+          3,
+          0,
+          4,
+          5,
+          0,
+          5,
+          1,
+          1,
+          5,
+          6,
+          1,
+          6,
+          2,
+          2,
+          6,
+          7,
+          2,
+          7,
+          3,
+          3,
+          7,
+          4,
+          3,
+          4,
+          0
+        ]
+      },
+      "ps2_live_bytes": 12,
+      "ps2_alignment_tail_bytes": 12,
+      "native_reader_spans": [
+        {
+          "container": "Switch 1.2 mapped NSO",
+          "address": "0x7100351250",
+          "size": 416,
+          "sha256": "9fba3348e254a86574fe19574a32fc6f788e12cb1bc8dd786daefe667d4bdb0a",
+          "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+        },
+        {
+          "container": "Switch 1.2 mapped NSO",
+          "address": "0x71003533c0",
+          "size": 256,
+          "sha256": "6688645afe65fb791423978cfefbd496f9557f08506206a03891547966364b29",
+          "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+        }
+      ],
+      "native_additional_bank_reader": "0x710034fd60",
+      "steam_reader_spans": [
+        {
+          "container": "P4G.exe",
+          "source_build": 10836033,
+          "section": ".shared",
+          "rva": "0x53d290",
+          "raw_offset": 5490832,
+          "size": 240,
+          "sha256": "1116f7ccaec47a2ebaedc3b5386679914ddfd762498c1c69aa5819c5e03bbee3",
+          "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+          "mapping_proven": true
+        },
+        {
+          "container": "P4G.exe",
+          "source_build": 10836033,
+          "section": ".shared",
+          "rva": "0x53de60",
+          "raw_offset": 5493856,
+          "size": 508,
+          "sha256": "9c41616d23c53c69331243d17785cb226d77f24215b95a11dfd9848a05b38b8a",
+          "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+          "mapping_proven": true
+        }
+      ]
+    },
+    {
+      "address": "0x00761180",
+      "size": 4,
+      "decision": "PROVEN",
+      "runtime_status": "pending-seam",
+      "ps2": {
+        "sha256": "f9a3caf896d870d48527cae33ef20457ed504c174374500772bb36edf4e502a5",
+        "readers": [
+          {
+            "function": "0x48ec50",
+            "name": "func_0048ec50",
+            "file": "src/Graphics/Model/mdlEffect_inferred_0048ec50.c"
+          },
+          {
+            "function": "0x48f5f0",
+            "name": "func_0048f5f0",
+            "file": "src/Graphics/Model/mdlEffect_inferred_0048f5f0.c"
+          },
+          {
+            "function": "0x4a8440",
+            "name": "mdlEffectBuildOffsetQuad",
+            "file": "src/Graphics/Model/mdlEffect_inferred_004a7e30.c"
+          }
+        ]
+      },
+      "source": {
+        "container": "P4G.exe",
+        "source_build": 10836033,
+        "section": ".sdata",
+        "rva": "0x964ac0",
+        "raw_offset": 9844416,
+        "size": 4,
+        "sha256": "f9a3caf896d870d48527cae33ef20457ed504c174374500772bb36edf4e502a5",
+        "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+        "mapping_proven": true
+      },
+      "structural_correspondence": "All three old typed roles are positively paired. Old48ec50 cone emitter samples signed degree aperture, converts with selected factor, subtracts halfPI, constructs sin/cos cone direction and normalizes/transforms it; actual Native3573d0 does the corresponding lifetime/preroll/spawn/angleSpan/cone-variation/RNG/direction path and defines exact3c8efa35 at357798/35779c. Old48f5f0 Bezier emitter converts sampled degree aperture for axis rotation; actual Native357d50 corresponding Bezier particle path defines the same factor at3584f4/3584f8 before384500. Old4a8440 computes radius*sin/cos(angle*factor) UV offsets and screen-normalized bounds; actual Native351250 corresponding combined builder/render path defines exact factor at351268/35126c. Independently ordinary Steam cone588bb0 reads selected Golden span964ac0 at588eaf after RNG/aperture multiply, Bezier5896f0 reads it at589c7e before510b60 axis rotation, and the offset-quad path reads it at53d107 before its sine/cosine pair. This is typed consumer correspondence to one actual Steam data span, not an approximate mathematical replacement.",
+      "required_seams": [
+        "degree-to-radian:replace every direct/computed/inlined alias of old48ec50 cone,48f5f0 Bezier and4a8440 UV-offset quad with exact Golden3c8efa35 factor in those actual degree domains; no unrelated shared-literal reassignment",
+        "degree-to-radian:complete Golden emitter slot/parameter/timing/preroll/RNG/axis/direction/trail/native-render/lifetime and UV-quad raster-normalization/vertical-flip/packed-vertex routes; no old ABI or cosmetic retention; author constants without runtime NSO reads"
+      ],
+      "golden_u32": "0x3c8efa35",
+      "golden_f32": 0.01745329238474369,
+      "native_code_definitions": [
+        {
+          "container": "Switch 1.2 mapped NSO",
+          "address": "0x7100357798",
+          "size": 8,
+          "sha256": "6a7aba3d64a8175481e021330329fb6474aa91a2e1d33aba814a9a5137146ac5",
+          "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+        },
+        {
+          "container": "Switch 1.2 mapped NSO",
+          "address": "0x71003584f4",
+          "size": 8,
+          "sha256": "6a7aba3d64a8175481e021330329fb6474aa91a2e1d33aba814a9a5137146ac5",
+          "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+        },
+        {
+          "container": "Switch 1.2 mapped NSO",
+          "address": "0x7100351268",
+          "size": 8,
+          "sha256": "6a7aba3d64a8175481e021330329fb6474aa91a2e1d33aba814a9a5137146ac5",
+          "image_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637"
+        }
+      ],
+      "steam_code_reads": [
+        {
+          "container": "P4G.exe",
+          "source_build": 10836033,
+          "section": ".shared",
+          "rva": "0x588eaf",
+          "raw_offset": 5801135,
+          "size": 9,
+          "sha256": "ee02060a1e9ad80e518c58d13bc68b80faae66435aaa1ceb880866c96a30146a",
+          "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+          "mapping_proven": true
+        },
+        {
+          "container": "P4G.exe",
+          "source_build": 10836033,
+          "section": ".shared",
+          "rva": "0x589c7e",
+          "raw_offset": 5804670,
+          "size": 8,
+          "sha256": "570a16dadf6de0037eae315ac153ab013b3ad20f56a5c8ab4f75a9179398ef3b",
+          "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+          "mapping_proven": true
+        },
+        {
+          "container": "P4G.exe",
+          "source_build": 10836033,
+          "section": ".shared",
+          "rva": "0x53d107",
+          "raw_offset": 5490439,
+          "size": 8,
+          "sha256": "ca0d87e846cb79c8926044cc930b4dd6a8bd1ea1b276847207a8801ec605c5b3",
+          "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+          "mapping_proven": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "proof_id": "L1-c6-2-generic-quad-default-uv-20261113",
+  "class": "PROVEN",
+  "source_pins": {
+    "ps2_decomp_commit": "18016afe6",
+    "steam_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+    "switch_nso_sha256": "854c7a1e33de1619abf009fa7f32b8c012960d685c8bf1bf99a92a6a4d0bda1c",
+    "switch_mapped_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637",
+    "method": "Static ELF/data, ordinary Steam .shared/.sdata/.xpdata and decompressed NSO code/data only. No .arch decode, game execution or runtime binding."
+  },
+  "runtime_status": "pending-seam",
+  "scope": "Only0064e440/32B defaultUV for original generic textured quad366c70; no window profile or broad scalar ownership inferred.",
+  "admissions": [
+    {
+      "address": "0x0064e440",
+      "size": 32,
+      "class": "PROVEN",
+      "reason": "Complete32B defaultUV bank is directly loaded by actual positively paired Golden generic quad2e46f0. Ordered4xfloat2 fields and custom/default selection are proven by raw two-LDP def/use and the independent corner/matrix/winding/packet branch correspondence. Steam has three equal spans, not claimed unique; structural reader, not byte vote, is the proof.",
+      "golden": {
+        "kind": "ordered-float2-defaultUV",
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "switch_address": "0x710062ada8",
+        "size": 32,
+        "sha256": "57a4ad6a5dda1d1cb845be6039169c69a740bc7ee39cd385ffa082da7104b769",
+        "bytes_hex": "00000000000000000000803f00000000000000000000803f0000803f0000803f",
+        "steam_identical_value_corroboration": [
+          {
+            "section": ".xpdata",
+            "rva": "0xb05650",
+            "raw_offset": 11550288,
+            "size": 32,
+            "sha256": "57a4ad6a5dda1d1cb845be6039169c69a740bc7ee39cd385ffa082da7104b769"
+          },
+          {
+            "section": ".xpdata",
+            "rva": "0xbd8680",
+            "raw_offset": 12414592,
+            "size": 32,
+            "sha256": "57a4ad6a5dda1d1cb845be6039169c69a740bc7ee39cd385ffa082da7104b769"
+          },
+          {
+            "section": ".xpdata",
+            "rva": "0xbd86dc",
+            "raw_offset": 12414684,
+            "size": 32,
+            "sha256": "57a4ad6a5dda1d1cb845be6039169c69a740bc7ee39cd385ffa082da7104b769"
+          }
+        ],
+        "steam_reader_matched": false,
+        "admission_basis": "structural reader"
+      },
+      "old_consumers": [
+        {
+          "function": "0x366c70",
+          "name": "sflDataDrawTexturedQuad",
+          "file": "src/Main/Battle/Panel/sfl_data_inferred.c",
+          "line": 395,
+          "body": "// FUN_00366C70\n/* Draw a transformed textured quad, optionally rejecting the unwanted winding before submitting its sky vertices. The camera prefix supplies its near-plane scalar without importing SDK matrix tags. */\ns32 sflDataDrawTexturedQuad(s32 x, s32 y, f32 z, s32 width, s32 height, s32 rgb,\n                  s32 alpha, s32 mode, s16 centerX, s16 centerY,\n                  struct RwMatrixTag *matrix, s32 texture, f32 (*uv)[2])\n{\n    typedef struct {\n        RwV3d right;\n        u32 flags;\n        RwV3d up;\n        u32 pad1;\n        RwV3d at;\n        u32 pad2;\n        RwV3d pos;\n        u32 pad3;\n    } P4Matrix;\n    RwV3d transformed;\n    f32 points[4][2] = { 0.0f };\n    f32 defaultUv[4][2];\n    P4Vertex66C70 vertices[4];\n    P4Matrix identity;\n    s32 *src;\n    s32 *dst;\n    s32 lo;\n    s32 hi;\n    s32 count;\n    f32 depth;\n    f32 inverse;\n    u32 packed;\n    u32 r;\n    u32 g;\n    u32 b;\n    u32 a;\n    u32 i;\n    f32 cross;\n    f32 dx1;\n    f32 dy1;\n    f32 dx2;\n    f32 dy2;\n    u8 *table;\n\n    points[1][0] = (f32)width;\n    points[2][1] = (f32)height;\n    points[3][0] = points[1][0];\n    points[3][1] = points[2][1];\n    src = D_0064E440;\n    dst = (s32 *)defaultUv;\n    count = 4;\n    do {\n        lo = src[0];\n        hi = src[1];\n        src += 2;\n        count -= 1;\n        dst[0] = lo;\n        dst[1] = hi;\n        dst += 2;\n    } while (count > 0);\n    if (matrix == NULL) {\n        identity.right.x = identity.up.y = identity.at.z = 1.0f;\n        identity.right.y = identity.right.z = identity.up.x = 0.0f;\n        identity.up.z = identity.at.x = identity.at.y = 0.0f;\n        identity.pos.x = identity.pos.y = identity.pos.z = 0.0f;\n        identity.flags |= 0x20003;\n        matrix = (struct RwMatrixTag *)&identity;\n    }\n    if (uv == NULL) {\n        uv = defaultUv;\n    }\n    inverse = 1.0f / ((MdlEffectCamera *)kwlnGetCamera())->nearPlane;\n    depth = D_008872F8[0] - z;\n    packed = ((u32)rgb << 8) | (u32)alpha;\n    r = (packed >> 24) & 0xFF;\n    g = (packed >> 16) & 0xFF;\n    b = (packed >> 8) & 0xFF;\n    a = packed & 0xFF;\n    i = 0;\n    while (i < 4) {\n        u8 *point;\n        P4Vertex66C70 *vertex;\n\n        point = (u8 *)points + i * 8;\n        transformed.x = ((f32 *)point)[0] - (f32)centerX;\n        transformed.y = ((f32 *)point)[1] - (f32)centerY;\n        transformed.z = 0.0f;\n        func_003e4320(&transformed, &transformed, matrix);\n        transformed.x = transformed.x + (f32)x;\n        transformed.y = transformed.y + (f32)y;\n        vertex = &vertices[i];\n        vertex->x = transformed.x;\n        vertex->y = transformed.y;\n        vertex->z = depth;\n        vertex->r = (f32)r;\n        vertex->g = (f32)g;\n        vertex->b = (f32)b;\n        vertex->a = (f32)a;\n        vertex->u = uv[i][0];\n        vertex->v = uv[i][1];\n        vertex->w = inverse;\n        i++;\n    }\n    dx1 = vertices[1].x - vertices[0].x;\n    dy1 = vertices[1].y - vertices[0].y;\n    dx2 = vertices[2].x - vertices[0].x;\n    dy2 = vertices[2].y - vertices[0].y;\n    cross = dx1 * dy2 - dy1 * dx2;\n    if (mode & 2) {\n        if (cross <= 0.0f) {\n            return 0;\n        }\n    } else if ((mode & 4) && cross >= 0.0f) {\n        return 0;\n    }\n    if (mode & 1) {\n        table = (u8 *)D_00887300;\n        (*(P4RenderState66C70 *)table)(6, 1);\n        (*(P4RenderState66C70 *)table)(7, 2);\n        (*(P4RenderState66C70 *)table)(8, 1);\n        (*(P4RenderState66C70 *)table)(9, 2);\n        (*(P4RenderState66C70 *)table)(0xC, 1);\n        (*(P4RenderState66C70 *)table)(0xB, 6);\n        (*(P4RenderState66C70 *)table)(0xA, 5);\n        (*(P4RenderState66C70 *)table)(2, 4);\n        (*(P4RenderState66C70 *)table)(0xE, 0);\n        RpSkyRenderStateSet(3, 0x7000D);\n        RpSkyRenderStateSet(2, 0x44);\n    }\n    table = (u8 *)D_00887300;\n    (*(P4RenderState66C70 *)table)(1, texture);\n    D_00887310[0](4, vertices, 4);\n    (*(P4RenderState66C70 *)table)(1, 0);\n    return 1;\n}\n\n#pragma pop\n// Clears a persona panel state block: its id and the 0x18 bytes that follow.\n"
+        }
+      ],
+      "required_seams": [
+        "golden-native-driver:generic-textured-quad: Bind actual Golden2e46f0 four-corner producer and all old366c70 direct/inlined/translated/native aliases, including original1265a0/12b9a0/212270/252710/252a60/2566d0/256be0/2570f0/257900 caller families. Author exact full fourUV pairs from actual source; suppliedUV must override only when nonnull. Preserve signed centers, optional identity/matrix transform, native color byte packing and65535-depth, flag2/4 winding early-outs, actual state setup, real texture handle, textured3938d0(C000000,80019E,0,4,0,buf,2,24) versus untextured393ac0 path and return0/1. No old GPU pipeline/near-plane/PS2 default or callback-cast fallback. Caller resource, transforms and native render state still require qualification. Do not infer other32B arrays with same bytes are the selected primitive source."
+      ],
+      "runtime_status": "pending-seam",
+      "ps2_sha256": "57a4ad6a5dda1d1cb845be6039169c69a740bc7ee39cd385ffa082da7104b769"
+    }
+  ],
+  "positive_reader_correspondence": [
+    "Original366c70 constructs four local corners(0,0),(width,0),(0,height),(width,height), subtracts signed16 center, applies optional matrix with identity fallback, adds origin, selects suppliedUV or complete default bank, packs color and uses depth conversion. Native2e46f0 repeats these typed fields and their ordered publication to four24B UV/color/XYZ packet vertices.",
+    "Both original and native apply identical cross-product winding tests: flag2 rejects cross<=0, otherwise flag4 rejects cross>=0. Both optional state configuration and texture binding occur only after those geometry guards. Native explicitly selects textured3938d0 or untextured393ac0 according to texture!=0. These independent rare operation/branch/packet anchors identify the generic primitive, not merely a common unit square.",
+    "Native raw2e472c/4730 resolves actual62ada8; two LDPs2e4734 and2e4758 load exactly32B and stage fourUV pairs. Param13 customUV pointer overrides staged defaults. Exact complete default source is[(0,0),(1,0),(0,1),(1,1)]. Every ordered old default component has this typed new field counterpart.",
+    "Steam corroborates identical complete32B atB05650/BD8680/BD86DC; no unique global Steam span or matched Steam primitive reader is asserted. Admission rests on actual structural NSO reader and complete ordered field equivalence, not occurrence count or proximity to prior rounded frames."
+  ],
+  "native_source": {
+    "start": "0x71002e46f0",
+    "end_exclusive": "0x71002e4a40",
+    "sha256": "9b7860cb70a37894efab40217959b42fcf8a2dde023156a070f9d57ba6c08e29",
+    "bytes_hex": "ff8306d1ef3b106ded33116deb2b126de923136dfd7b14a9fd030591fc6f15a9fa6716a9f85f17a9f65718a9f44f19a9081ca04e4e00221e6000221e281a00d008a13691092940a9ba3f40f9a92b38a9b43740f9bbc34079f703072af303062af503052af903042a092141a9f603012af803002abfc31af8a90319f8a8ff39a9ae831abca0bb362de00f00bda0c31bbc940000b5e0430091f4430091c1500194ea3e00136b3f0013e003271e4d01221e0ce09f52ecefa8726c01221e8101271ea922192a2a7d1853aa1e08330903221e0b382c1e0f382d1e5f0300f1a80302d12a38281ea04302d1c802221e16019a9a287d08530a1d1033091d1812a14302d1e20314aa5501092abf8317b8af2f2e2d30650194a0076e2d2128281e0028291ee12b0c2de05f00bdc80240b9c2392d1ea04302d1a14302d1e85300b9c80640b9e20314aaa22f2e2dbf8317b8e8d70a2920650194a0076e2d2128281e0028291ee20f40bd42382c1ee12b0f2da04302d1a14302d1e07700bdc80a40b9e86b00b9c80e40b9e20314aaaf0b2e2dbf8317b8e8d70d290f650194a20f6e2d4228291e6328281ea007772d00382d1e21382c1ee28f00bde32b122dc81240b9e88300b9c81640b9a04302d1a14302d1e20314aae8d71029a0072e2dbf8317b8fd640194a0076e2d2128281ee28f4e2d0028291ee4974b2d4238241ee69f512dc438241e6338251ee538251ee12b152da0072e2de0a700bd4008251e6108241ec81a40b9e89b00b90038211ec81e40b9e8d71329d3000837f30010360820201eab000054e0031f2a340000140820201ea9ffff54b43b40f9930300362001805241008052145b0194c0008052e1031faa115b019400018052e1031faa0e5b019480018052210080520b5b01948000805221008052085b0194a000805221008052055b0194a0018052e1031faa025b019420008052e1870032ff5a019401098052e0031f2afc5a019440008052e10314aaf95a0194940100b4c13380520110a072e54301910080a152e2031f2a83008052e4031faa4600805207038052babb029405000014e14301910080a1528200805231bc029420008052e923536deb2b526ded33516def3b506df44f59a9f65758a9f85f57a9fa6756a9fc6f55a9fd7b54a9ff830691c0035fd6000000000000000000000000",
+    "decompilation": "\nunsigned long long\nFUN_71002e46f0(float param_1,int param_2,int param_3,int param_4,int param_5,int param_6,\n              unsigned int param_7,unsigned int param_8,short param_9,short param_10,unsigned char *param_11,\n              long param_12,unsigned long long *param_13)\n\n{\n  unsigned long long *puVar1;\n  unsigned int uVar2;\n  unsigned int uVar3;\n  float fVar4;\n  float fVar5;\n  float fVar6;\n  float fVar7;\n  float fVar8;\n  float fVar9;\n  unsigned char auStack_190 [64];\n  unsigned int uStack_150;\n  unsigned int uStack_14c;\n  unsigned int uStack_148;\n  float fStack_144;\n  float fStack_140;\n  float fStack_13c;\n  unsigned int uStack_138;\n  unsigned int uStack_134;\n  unsigned int uStack_130;\n  float fStack_12c;\n  float fStack_128;\n  float fStack_124;\n  unsigned int uStack_120;\n  unsigned int uStack_11c;\n  unsigned int uStack_118;\n  float fStack_114;\n  float fStack_110;\n  float fStack_10c;\n  unsigned int uStack_108;\n  unsigned int uStack_104;\n  unsigned int uStack_100;\n  float fStack_fc;\n  float fStack_f8;\n  float fStack_f4;\n  float fStack_f0;\n  float fStack_ec;\n  unsigned int uStack_e8;\n  long long uStack_e0;\n  unsigned long long uStack_d8;\n  unsigned long long uStack_d0;\n  unsigned long long uStack_c8;\n  unsigned long long uStack_c0;\n  float fStack_b8;\n  unsigned long long uStack_b4;\n  float fStack_ac;\n  float fStack_a8;\n  float fStack_a4;\n  \n  fVar9 = (float)param_4;\n  fVar4 = (float)param_5;\n  uStack_e0 = 0;\n  uStack_d8 = 0x3f800000;\n  uStack_b4 = 0;\n  uStack_d0 = 0x3f80000000000000;\n  uStack_c8 = 0x3f8000003f800000;\n  uStack_c0 = 0;\n  fStack_b8 = fVar9;\n  fStack_ac = fVar4;\n  fStack_a8 = fVar9;\n  fStack_a4 = fVar4;\n  if (param_11 == (unsigned char *)0x0) {\n    param_11 = auStack_190;\n    func_0x007100338a90(auStack_190);\n  }\n  fVar8 = (float)(int)param_9;\n  fVar7 = (float)(int)param_10;\n  uVar3 = param_7 | (param_6 << 8);\n  fVar6 = (float)param_2;\n  param_1 = 65535.0f - param_1;\n  fVar5 = (float)param_3;\n  puVar1 = &uStack_e0;\n  if (param_13 != (unsigned long long *)0x0) {\n    puVar1 = param_13;\n  }\n  uVar2 = uVar3 >> 8;\n  uVar3 = (param_7 << 0x18) | (uVar3 >> 0x18) | ((uVar2 & 0xff) << 0x10) | (uVar2 & 0xff00);\n  uStack_e8 = 0;\n  fStack_f0 = 0.0f - fVar8;\n  fStack_ec = 0.0f - fVar7;\n  func_0x00710033dcc0(&fStack_f0,&fStack_f0,param_11);\n  fStack_140 = fStack_ec + fVar5;\n  fStack_144 = fStack_f0 + fVar6;\n  uStack_150 = *(unsigned int *)puVar1;\n  fStack_f0 = fVar9 - fVar8;\n  uStack_14c = *(unsigned int *)((long)puVar1 + 4);\n  uStack_e8 = 0;\n  uStack_148 = uVar3;\n  fStack_13c = param_1;\n  fStack_ec = 0.0f - fVar7;\n  func_0x00710033dcc0(&fStack_f0,&fStack_f0,param_11);\n  fStack_128 = fStack_ec + fVar5;\n  fStack_12c = fStack_f0 + fVar6;\n  fStack_ec = fVar4 - fVar7;\n  uStack_138 = *(unsigned int *)(puVar1 + 1);\n  uStack_134 = *(unsigned int *)((long)puVar1 + 0xc);\n  uStack_e8 = 0;\n  uStack_130 = uVar3;\n  fStack_124 = param_1;\n  fStack_f0 = 0.0f - fVar8;\n  func_0x00710033dcc0(&fStack_f0,&fStack_f0,param_11);\n  fStack_114 = fStack_f0 + fVar6;\n  fStack_110 = fStack_ec + fVar5;\n  fStack_f0 = fStack_a8 - fVar8;\n  fStack_ec = fStack_a4 - fVar7;\n  uStack_120 = *(unsigned int *)(puVar1 + 2);\n  uStack_11c = *(unsigned int *)((long)puVar1 + 0x14);\n  uStack_e8 = 0;\n  uStack_118 = uVar3;\n  fStack_10c = param_1;\n  func_0x00710033dcc0(&fStack_f0,&fStack_f0,param_11);\n  fStack_f8 = fStack_ec + fVar5;\n  fStack_fc = fStack_f0 + fVar6;\n  uStack_108 = *(unsigned int *)(puVar1 + 3);\n  fVar4 = (fStack_12c - fStack_144) * (fStack_110 - fStack_140) -\n          (fStack_128 - fStack_140) * (fStack_114 - fStack_144);\n  uStack_104 = *(unsigned int *)((long)puVar1 + 0x1c);\n  if (((param_8 >> 1) & 1) == 0) {\n    if ((((param_8 >> 2) & 1) != 0) && (0.0f <= fVar4)) {\n      return 0;\n    }\n  }\n  else if (fVar4 <= 0.0f) {\n    return 0;\n  }\n  uStack_100 = uVar3;\n  fStack_f4 = param_1;\n  fStack_f0 = fStack_fc;\n  fStack_ec = fStack_f8;\n  if ((param_8 & 1) != 0) {\n    FUN_710033b5a0(9,2);\n    FUN_710033b5a0(6,0);\n    FUN_710033b5a0(8,0);\n    FUN_710033b5a0(0xc,1);\n    FUN_710033b5a0(4,1);\n    FUN_710033b5a0(5,1);\n    FUN_710033b5a0(0xd,0);\n    FUN_710033b5a0(1,0x30003);\n    FUN_710033b5a0(0,0x48);\n  }\n  FUN_710033b5a0(2,param_12);\n  if (param_12 != 0) {\n    FUN_71003938d0(0xc000000,0x80019e,0,4,0,&uStack_150,2,0x18);\n  }\n  else {\n    func_0x007100393ac0(0xc000000,&uStack_150,4);\n  }\n  return 1;\n}\n\n"
+  },
+  "required_seams": [
+    "golden-native-driver:generic-textured-quad: Bind actual Golden2e46f0 four-corner producer and all old366c70 direct/inlined/translated/native aliases, including original1265a0/12b9a0/212270/252710/252a60/2566d0/256be0/2570f0/257900 caller families. Author exact full fourUV pairs from actual source; suppliedUV must override only when nonnull. Preserve signed centers, optional identity/matrix transform, native color byte packing and65535-depth, flag2/4 winding early-outs, actual state setup, real texture handle, textured3938d0(C000000,80019E,0,4,0,buf,2,24) versus untextured393ac0 path and return0/1. No old GPU pipeline/near-plane/PS2 default or callback-cast fallback. Caller resource, transforms and native render state still require qualification. Do not infer other32B arrays with same bytes are the selected primitive source."
+  ]
+}

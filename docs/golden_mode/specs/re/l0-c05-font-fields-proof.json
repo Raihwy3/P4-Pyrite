@@ -1,0 +1,1079 @@
+{
+  "proof_id": "L0-C05-font-resource-message-log-fields-20261113",
+  "scope": "C05",
+  "admissions": [
+    {
+      "address": "0x0063bc10",
+      "size": 16,
+      "class": "PROVEN",
+      "source": {
+        "kind": "semantic-cstring",
+        "supplier": "golden-native-driver:font-resource-key",
+        "steam": {
+          "kind": "loose-file",
+          "path": "P4G.exe",
+          "chain": [],
+          "section": ".sdata",
+          "container_size": 436027328,
+          "container_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+          "offset": 9710760,
+          "rva": 9715880,
+          "length": 21,
+          "sha256": "c953d4690bf2409502621b07fa40be00699f9fa83e228fa3feab48e52d994cde"
+        },
+        "logical_type": "complete style0 font-file request key",
+        "storage_policy": "Native resource-key namespace;21-byte full key must not overflow16-byte old object. Do not keep the old path suffix as runtime fallback."
+      },
+      "ps2_sha256": "3b9dd44f4e53c447fc03c00cd8ad54ca87259a7f0961e8c75d8c49f3894fd70c",
+      "ps2_readers": [
+        {
+          "file": "src/frFont.c",
+          "line": 468,
+          "file_sha256": "06820f0995f4a008ef4648f9b4caf6f43772cfbb838b6c75d1ba887a34ecfe6c",
+          "function": "0x00271860",
+          "name": "func_00271860"
+        }
+      ],
+      "structural_correspondence": "Old frFontLoadTables271860 lazily acquires the selected name, synchronously waits, resolves payload and calls frFontSlotLoad(0,NULL,payload), then snapshots defaults. Actual native initialization2cce70 calls2ccc90(0,system/font/font0.fnt);2ccc90 lazily checks style request, resident-resolves398470, otherwise397d20/wait398080 and re-resolves, then passes(style,NULL,payload) to2ccd40. Actual ordinary Steam44f1a0 and44fb10 perform same resident/request/wait/re-resolve route with full key9440a8, and44f3d1 is an additional inlined key user. Complete key identity/slot0/request lifecycle, not basename similarity, establishes this changed field. Nine old slots become17native; this proof does not qualify old FNT parser/layout globally.",
+      "positive_evidence": {
+        "native": [
+          {
+            "platform": "Switch1.2-static-witness",
+            "rva": "0x2ccc90",
+            "size": 176,
+            "sha256": "a9e3cd38d1b56f947cfb1d219d37606daf11831ef56be3168865f21e5399b62d"
+          },
+          {
+            "platform": "Switch1.2-static-witness",
+            "rva": "0x2cce70",
+            "size": 2416,
+            "sha256": "ab8ea5afe4251887a1b9a81391f254a8dfd603bef069f104bdf79a5bf3e7976c"
+          }
+        ],
+        "steam": [
+          {
+            "function_rva": "0x44f1a0",
+            "size": 172,
+            "section": ".shared",
+            "sha256": "c0f9500bd56a8cac458a354758e757176207fe784168e3f4a9479e3508b164f0"
+          },
+          {
+            "code_span_rva": "0x44fb10",
+            "size": 154,
+            "sha256": "52fc9f8ac4720db3a214148663d59554c005a6e655c5a70e5cbcb267c67c51bc",
+            "scope": "startup inline resource-load prefix through actual style0/null-header/payload parse call; not claimed complete enclosing startup function"
+          }
+        ],
+        "steam_style0_parser_calls": [
+          "0x44f235 ->44f9b0(0,NULL,payload)",
+          "0x44fba5 ->44f9b0(0,NULL,payload)"
+        ]
+      },
+      "required_seams": [
+        "golden-native-driver:font-resource-key",
+        "font-key:full-Steam-system/font/font0.fnt-native-key-space-no-old-partition-overflow",
+        "font-key:real-style0-resident-request-wait-adopt-lifetime-and-all-inline-users",
+        "font-key:preserve-native17-style-and-decoder-ownership-not-old9-slot-buffer-copy"
+      ],
+      "runtime_status": "pending-seam"
+    },
+    {
+      "address": "0x0063bc50",
+      "size": 40,
+      "class": "PROVEN",
+      "source": {
+        "kind": "loose-file",
+        "path": "P4G.exe",
+        "chain": [],
+        "section": ".sdata",
+        "container_size": 436027328,
+        "container_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+        "offset": 9710784,
+        "length": 40,
+        "sha256": "e56dfaea2c9a423d93128a456c144894c557f5af016228ef33964dd83099f769",
+        "rva": 9715904
+      },
+      "ps2_sha256": "e56dfaea2c9a423d93128a456c144894c557f5af016228ef33964dd83099f769",
+      "ps2_readers": [
+        {
+          "file": "src/frFont.c",
+          "line": 815,
+          "file_sha256": "06820f0995f4a008ef4648f9b4caf6f43772cfbb838b6c75d1ba887a34ecfe6c",
+          "function": "0x00272170",
+          "name": "func_00272170"
+        }
+      ],
+      "structural_correspondence": "Actual old272170 pops a text glyph node from free list, increments used count, and passes this complete message to kAssertFailAt on NULL before character/style/color/raster metric initialization. Actual native2ce300 has the same glyph-node pool pop2dd390/increment/NULL guard, then passes exact same full40-byte message asx0 to3499a0 withowning frFont.c x1 andline6b2 at2ce7d0..2ce7e4. Raw instructions independently establish message ABI despite worker bad-data warnings on impossible NULL continuation. Unique complete Steam9440c0 string supplies every selected byte. The actual native text/locale/glyph pipeline differs; nooldnode-layout or forcedabort behavior is inferred.",
+      "positive_evidence": {
+        "native_producer": {
+          "platform": "Switch1.2-static-witness",
+          "rva": "0x2ce300",
+          "size": 1312,
+          "sha256": "f084a6b3e3cd64583f05499beb329c1b5f7fb67de92702378f8645c4175c4120"
+        },
+        "message_guard": {
+          "platform": "Switch1.2-static-witness",
+          "rva": "0x2ce7d0",
+          "size": 24,
+          "sha256": "3378f8e38b5fad5a504249e8958be7a1547182fad80a159360177a6c78cf5011"
+        },
+        "steam_source": {
+          "kind": "loose-file",
+          "path": "P4G.exe",
+          "chain": [],
+          "section": ".sdata",
+          "container_size": 436027328,
+          "container_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+          "offset": 9710784,
+          "rva": 9715904,
+          "length": 40,
+          "sha256": "e56dfaea2c9a423d93128a456c144894c557f5af016228ef33964dd83099f769"
+        }
+      },
+      "required_seams": [
+        "font-text-overflow:actual-native-text-node-free-list-null-message-operand",
+        "font-text-overflow:hash-verified-complete40-byte-Steam-message",
+        "font-text-overflow:real-Golden-message-file-line-ABI-no-invented-logging-abort-or-old-node-layout"
+      ],
+      "runtime_status": "pending-seam"
+    },
+    {
+      "address": "0x0063bb00",
+      "size": 64,
+      "class": "D10c",
+      "ps2_sha256": "dce68d2c8d8f655c533f2ddaf02a65db01ae3d6dda6ad29d1227897f331cc470",
+      "ps2_readers": [
+        {
+          "file": "src/frFont.c",
+          "line": 468,
+          "file_sha256": "06820f0995f4a008ef4648f9b4caf6f43772cfbb838b6c75d1ba887a34ecfe6c",
+          "function": "0x00271860",
+          "name": "func_00271860"
+        }
+      ],
+      "structural_correspondence": "Old271860 prints this legacy already-allocated-style warning before its lazy first-font load. Actual complete native2cce70 initializes all17 native style slots, conditionally reuses/allocates real font buffers, loads actual defaultstyle0 through2ccc90 and publishes native default state; there is no old style-warning argument/log call in this complete positive replacement stage. The actual request/style/readiness path remains required; this is not permission to skip loading on repeated initialization.",
+      "positive_evidence": {
+        "complete_native_producer": {
+          "platform": "Switch1.2-static-witness",
+          "rva": "0x2cce70",
+          "size": 2416,
+          "sha256": "ab8ea5afe4251887a1b9a81391f254a8dfd603bef069f104bdf79a5bf3e7976c"
+        },
+        "native_literal_matches": 0,
+        "steam_literal_absence": [
+          {
+            "section": ".shared",
+            "offset": 1536,
+            "length": 8934912,
+            "matches": 0
+          },
+          {
+            "section": ".sdata",
+            "offset": 8936448,
+            "length": 1674240,
+            "matches": 0
+          },
+          {
+            "section": ".xpdata",
+            "offset": 10610688,
+            "length": 1810944,
+            "matches": 0
+          },
+          {
+            "section": ".edata",
+            "offset": 12421632,
+            "length": 512,
+            "matches": 0
+          },
+          {
+            "section": ".ecode",
+            "offset": 12422144,
+            "length": 1024,
+            "matches": 0
+          },
+          {
+            "section": ".sbss",
+            "offset": 12423168,
+            "length": 28160,
+            "matches": 0
+          },
+          {
+            "section": ".link",
+            "offset": 12451328,
+            "length": 3584,
+            "matches": 0
+          },
+          {
+            "section": ".debug",
+            "offset": 12454912,
+            "length": 271360,
+            "matches": 0
+          },
+          {
+            "section": ".xcode",
+            "offset": 12726272,
+            "length": 512,
+            "matches": 0
+          },
+          {
+            "section": ".didata",
+            "offset": 435519488,
+            "length": 7680,
+            "matches": 0
+          },
+          {
+            "section": ".reloc",
+            "offset": 435527168,
+            "length": 512,
+            "matches": 0
+          },
+          {
+            "section": ".rsrc",
+            "offset": 435527680,
+            "length": 512,
+            "matches": 0
+          },
+          {
+            "section": ".text1",
+            "offset": 435528192,
+            "length": 512,
+            "matches": 0
+          },
+          {
+            "section": ".udata",
+            "offset": 435528704,
+            "length": 11776,
+            "matches": 0
+          },
+          {
+            "section": ".text",
+            "offset": 435540480,
+            "length": 25600,
+            "matches": 0
+          },
+          {
+            "section": ".rdata",
+            "offset": 435566080,
+            "length": 450560,
+            "matches": 0
+          }
+        ],
+        "absence_limit": "Only corroboration of positive paired protocol replacement; not missing-string-only retirement."
+      },
+      "required_seams": [
+        "font-native-lifecycle:full-real-style-load-parse-release-and-native17-style-domain",
+        "font-native-lifecycle:retire-only-old-format-field-not-resources-validation-or-readiness",
+        "font-native-lifecycle:all-direct-native-inline-translated-users-of-old-log-format"
+      ],
+      "runtime_status": "pending-seam"
+    },
+    {
+      "address": "0x0063bb80",
+      "size": 48,
+      "class": "D10c",
+      "ps2_sha256": "263a3424c6cbbbe5ee82510f64689da2bc42ab374a0e2396fd0c8acb97138845",
+      "ps2_readers": [
+        {
+          "file": "src/frFont.c",
+          "line": 411,
+          "file_sha256": "06820f0995f4a008ef4648f9b4caf6f43772cfbb838b6c75d1ba887a34ecfe6c",
+          "function": "0x002716b0",
+          "name": "func_002716b0"
+        }
+      ],
+      "structural_correspondence": "Old2716b0 emits this address/table-offset/glyph-count printf after parsing metric chunks and before publishing glyph storage. Actual complete native2ccd40 has the same headerfallback, stylevalidation, variable metric-chunk parsing and glyph-offset publication; its only outgoing calls are349960/3499a0 assertion ABIs. It positively omits that progress-log field, not the font parsing or validation. The corresponding style-message proof is already in L1c6c UI resource proof.",
+      "positive_evidence": {
+        "complete_native_producer": {
+          "platform": "Switch1.2-static-witness",
+          "rva": "0x2ccd40",
+          "size": 288,
+          "sha256": "bb7ae9f5af701a2ac822d9031ed302f19653f0da1ee310b275de294919a21694"
+        },
+        "native_literal_matches": 0,
+        "steam_literal_absence": [
+          {
+            "section": ".shared",
+            "offset": 1536,
+            "length": 8934912,
+            "matches": 0
+          },
+          {
+            "section": ".sdata",
+            "offset": 8936448,
+            "length": 1674240,
+            "matches": 0
+          },
+          {
+            "section": ".xpdata",
+            "offset": 10610688,
+            "length": 1810944,
+            "matches": 0
+          },
+          {
+            "section": ".edata",
+            "offset": 12421632,
+            "length": 512,
+            "matches": 0
+          },
+          {
+            "section": ".ecode",
+            "offset": 12422144,
+            "length": 1024,
+            "matches": 0
+          },
+          {
+            "section": ".sbss",
+            "offset": 12423168,
+            "length": 28160,
+            "matches": 0
+          },
+          {
+            "section": ".link",
+            "offset": 12451328,
+            "length": 3584,
+            "matches": 0
+          },
+          {
+            "section": ".debug",
+            "offset": 12454912,
+            "length": 271360,
+            "matches": 0
+          },
+          {
+            "section": ".xcode",
+            "offset": 12726272,
+            "length": 512,
+            "matches": 0
+          },
+          {
+            "section": ".didata",
+            "offset": 435519488,
+            "length": 7680,
+            "matches": 0
+          },
+          {
+            "section": ".reloc",
+            "offset": 435527168,
+            "length": 512,
+            "matches": 0
+          },
+          {
+            "section": ".rsrc",
+            "offset": 435527680,
+            "length": 512,
+            "matches": 0
+          },
+          {
+            "section": ".text1",
+            "offset": 435528192,
+            "length": 512,
+            "matches": 0
+          },
+          {
+            "section": ".udata",
+            "offset": 435528704,
+            "length": 11776,
+            "matches": 0
+          },
+          {
+            "section": ".text",
+            "offset": 435540480,
+            "length": 25600,
+            "matches": 0
+          },
+          {
+            "section": ".rdata",
+            "offset": 435566080,
+            "length": 450560,
+            "matches": 0
+          }
+        ],
+        "absence_limit": "Only corroboration of positive paired protocol replacement; not missing-string-only retirement."
+      },
+      "required_seams": [
+        "font-native-lifecycle:full-real-style-load-parse-release-and-native17-style-domain",
+        "font-native-lifecycle:retire-only-old-format-field-not-resources-validation-or-readiness",
+        "font-native-lifecycle:all-direct-native-inline-translated-users-of-old-log-format"
+      ],
+      "runtime_status": "pending-seam"
+    },
+    {
+      "address": "0x0063bbf0",
+      "size": 32,
+      "class": "D10c",
+      "ps2_sha256": "681461a59900a677e0f151f76bcc16d57ce3a460c6c1b34a0c85703f1d68ab45",
+      "ps2_readers": [
+        {
+          "file": "src/frFont.c",
+          "line": 517,
+          "file_sha256": "06820f0995f4a008ef4648f9b4caf6f43772cfbb838b6c75d1ba887a34ecfe6c",
+          "function": "0x00271a40",
+          "name": "func_00271a40"
+        }
+      ],
+      "structural_correspondence": "Old271a40 prints styleNo after each directory handle release. Actual complete corresponding native2cd9d0 replaces nine-index loop with17explicit native-style releases, clears object/request handles and releases both font buffers/backend/raster storage. Its complete call set contains request release397cd0 and owned dealloc/cache functions, not a formatted style-release log. Positive teardown proof is already in L1c6c font-native-render proof; all17 actual releases remain mandatory.",
+      "positive_evidence": {
+        "complete_native_producer": {
+          "platform": "Switch1.2-static-witness",
+          "rva": "0x2cd9d0",
+          "size": 960,
+          "sha256": "26b5b381121a7cf68b06e1c7a8e9039822cf3bee38ae128d3e2a80dfea4e6a3d"
+        },
+        "native_literal_matches": 0,
+        "steam_literal_absence": [
+          {
+            "section": ".shared",
+            "offset": 1536,
+            "length": 8934912,
+            "matches": 0
+          },
+          {
+            "section": ".sdata",
+            "offset": 8936448,
+            "length": 1674240,
+            "matches": 0
+          },
+          {
+            "section": ".xpdata",
+            "offset": 10610688,
+            "length": 1810944,
+            "matches": 0
+          },
+          {
+            "section": ".edata",
+            "offset": 12421632,
+            "length": 512,
+            "matches": 0
+          },
+          {
+            "section": ".ecode",
+            "offset": 12422144,
+            "length": 1024,
+            "matches": 0
+          },
+          {
+            "section": ".sbss",
+            "offset": 12423168,
+            "length": 28160,
+            "matches": 0
+          },
+          {
+            "section": ".link",
+            "offset": 12451328,
+            "length": 3584,
+            "matches": 0
+          },
+          {
+            "section": ".debug",
+            "offset": 12454912,
+            "length": 271360,
+            "matches": 0
+          },
+          {
+            "section": ".xcode",
+            "offset": 12726272,
+            "length": 512,
+            "matches": 0
+          },
+          {
+            "section": ".didata",
+            "offset": 435519488,
+            "length": 7680,
+            "matches": 0
+          },
+          {
+            "section": ".reloc",
+            "offset": 435527168,
+            "length": 512,
+            "matches": 0
+          },
+          {
+            "section": ".rsrc",
+            "offset": 435527680,
+            "length": 512,
+            "matches": 0
+          },
+          {
+            "section": ".text1",
+            "offset": 435528192,
+            "length": 512,
+            "matches": 0
+          },
+          {
+            "section": ".udata",
+            "offset": 435528704,
+            "length": 11776,
+            "matches": 0
+          },
+          {
+            "section": ".text",
+            "offset": 435540480,
+            "length": 25600,
+            "matches": 0
+          },
+          {
+            "section": ".rdata",
+            "offset": 435566080,
+            "length": 450560,
+            "matches": 0
+          }
+        ],
+        "absence_limit": "Only corroboration of positive paired protocol replacement; not missing-string-only retirement."
+      },
+      "required_seams": [
+        "font-native-lifecycle:full-real-style-load-parse-release-and-native17-style-domain",
+        "font-native-lifecycle:retire-only-old-format-field-not-resources-validation-or-readiness",
+        "font-native-lifecycle:all-direct-native-inline-translated-users-of-old-log-format"
+      ],
+      "runtime_status": "pending-seam"
+    },
+    {
+      "address": "0x00763830",
+      "size": 8,
+      "class": "D10c",
+      "ps2_sha256": "03ab91834d212ad6962ddfafc8ba107d89613f750829c975e7b47e45c328b4c5",
+      "old_readers": [
+        {
+          "file": "src/frFont.c",
+          "line": 468,
+          "file_sha256": "06820f0995f4a008ef4648f9b4caf6f43772cfbb838b6c75d1ba887a34ecfe6c",
+          "function": "0x00271860",
+          "name": "func_00271860"
+        }
+      ],
+      "structural_correspondence": "Old271860 has one use of the complete8-byte printf field763830: func00440b68(format,frFont.c,0x265) directly before lazy defaultfont directory request/wait/resolve. Entire actual ordinarySteam44F1A0..44F24C is its corresponding first-use font request operation: resident4EB170,request4EA890,statusC wait,re-resolve4EB170 and style0 payload parser44F9B0. It contains no oldformat/source-line printf call or argument. Complete NSO2CCC90..2CCD40 independently has the same cached resident/request/wait/resolve/style0parser lifecycle. Existing complete native2CCE70 initializer proves real17-style defaults remain. This positively replaces the exact legacy request/log ABI,not a missing-xref or cosmetic exemption.",
+      "required_seams": [
+        "golden-font-request-log: remove the exact oldprintf %s %d field when routing every271860 first-use/defaultfont loader path through actual Golden resident lookup,qualified request/wait/re-resolve and real17-style font initialization. No oldconsole progress wrapper or fabricated success/readiness.",
+        "golden-font-request-contract: preserve real source-file assertions and actual release ABI where present;39D420 is observed RET,not permission to suppress realerrors. Do not retire fonts,font parsing,cache allocation,readiness or source-site metadata."
+      ],
+      "runtime_status": "pending-seam"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "semantic-cstring",
+      "supplier": "golden-native-driver:font-resource-key",
+      "steam": {
+        "kind": "loose-file",
+        "path": "P4G.exe",
+        "chain": [],
+        "section": ".sdata",
+        "container_size": 436027328,
+        "container_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+        "offset": 9710760,
+        "rva": 9715880,
+        "length": 21,
+        "sha256": "c953d4690bf2409502621b07fa40be00699f9fa83e228fa3feab48e52d994cde"
+      },
+      "logical_type": "complete style0 font-file request key",
+      "storage_policy": "Native resource-key namespace;21-byte full key must not overflow16-byte old object. Do not keep the old path suffix as runtime fallback."
+    },
+    {
+      "kind": "loose-file",
+      "path": "P4G.exe",
+      "chain": [],
+      "section": ".sdata",
+      "container_size": 436027328,
+      "container_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+      "offset": 9710784,
+      "rva": 9715904,
+      "length": 40,
+      "sha256": "e56dfaea2c9a423d93128a456c144894c557f5af016228ef33964dd83099f769"
+    },
+    {
+      "steam_build": 10836033,
+      "steam_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+      "switch_version": "1.2",
+      "switch_mapped_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637",
+      "switch_nso_sha256": "854c7a1e33de1619abf009fa7f32b8c012960d685c8bf1bf99a92a6a4d0bda1c",
+      "ps2_elf_sha256": "f90675b8a38138ddb5dc5cdf641550f41800fcb86bb499c586073e964fb41836",
+      "ps2_decomp_revision": "18016afe6"
+    },
+    {
+      "kind": "complete-positive-font-request-ABI-replacement",
+      "Steam_image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+      "NSO_mapped_sha256": "3ca371347fed826c5e8d110cbbe7388ca894bee185fa8db0abdb75dc36805637",
+      "bodies": [
+        {
+          "platform": "Steam",
+          "start": "0x44f1a0",
+          "end_exclusive": "0x44f24c",
+          "sha256": "c0f9500bd56a8cac458a354758e757176207fe784168e3f4a9479e3508b164f0",
+          "instructions": [
+            {
+              "pc": "0x44f1a0",
+              "mnemonic": "sub",
+              "operands": "rsp, 0x38"
+            },
+            {
+              "pc": "0x44f1a4",
+              "mnemonic": "mov",
+              "operands": "rax, qword ptr [rip + 0x5d3905]"
+            },
+            {
+              "pc": "0x44f1ab",
+              "mnemonic": "xor",
+              "operands": "rax, rsp"
+            },
+            {
+              "pc": "0x44f1ae",
+              "mnemonic": "mov",
+              "operands": "qword ptr [rsp + 0x28], rax"
+            },
+            {
+              "pc": "0x44f1b3",
+              "mnemonic": "lea",
+              "operands": "rcx, [rip + 0x1e060914]"
+            },
+            {
+              "pc": "0x44f1ba",
+              "mnemonic": "call",
+              "operands": "0x881a04"
+            },
+            {
+              "pc": "0x44f1bf",
+              "mnemonic": "cmp",
+              "operands": "qword ptr [rip + 0x4daf229], 0"
+            },
+            {
+              "pc": "0x44f1c7",
+              "mnemonic": "jne",
+              "operands": "0x44f23a"
+            },
+            {
+              "pc": "0x44f1c9",
+              "mnemonic": "lea",
+              "operands": "rdx, [rsp + 0x20]"
+            },
+            {
+              "pc": "0x44f1ce",
+              "mnemonic": "lea",
+              "operands": "rcx, [rip + 0x4f4ed3]"
+            },
+            {
+              "pc": "0x44f1d5",
+              "mnemonic": "call",
+              "operands": "0x4eb170"
+            },
+            {
+              "pc": "0x44f1da",
+              "mnemonic": "test",
+              "operands": "rax, rax"
+            },
+            {
+              "pc": "0x44f1dd",
+              "mnemonic": "jne",
+              "operands": "0x44f22e"
+            },
+            {
+              "pc": "0x44f1df",
+              "mnemonic": "xor",
+              "operands": "edx, edx"
+            },
+            {
+              "pc": "0x44f1e1",
+              "mnemonic": "mov",
+              "operands": "qword ptr [rsp + 0x30], rbx"
+            },
+            {
+              "pc": "0x44f1e6",
+              "mnemonic": "lea",
+              "operands": "rcx, [rip + 0x4f4ebb]"
+            },
+            {
+              "pc": "0x44f1ed",
+              "mnemonic": "call",
+              "operands": "0x4ea890"
+            },
+            {
+              "pc": "0x44f1f2",
+              "mnemonic": "mov",
+              "operands": "rbx, rax"
+            },
+            {
+              "pc": "0x44f1f5",
+              "mnemonic": "mov",
+              "operands": "qword ptr [rip + 0x4daf1f4], rax"
+            },
+            {
+              "pc": "0x44f1fc",
+              "mnemonic": "nop",
+              "operands": "dword ptr [rax]"
+            },
+            {
+              "pc": "0x44f200",
+              "mnemonic": "cmp",
+              "operands": "dword ptr [rbx + 4], 0xc"
+            },
+            {
+              "pc": "0x44f204",
+              "mnemonic": "je",
+              "operands": "0x44f218"
+            },
+            {
+              "pc": "0x44f206",
+              "mnemonic": "xor",
+              "operands": "edx, edx"
+            },
+            {
+              "pc": "0x44f208",
+              "mnemonic": "lea",
+              "operands": "ecx, [rdx + 5]"
+            },
+            {
+              "pc": "0x44f20b",
+              "mnemonic": "call",
+              "operands": "qword ptr [rip + 0x43805f]"
+            },
+            {
+              "pc": "0x44f211",
+              "mnemonic": "call",
+              "operands": "0x51d3a0"
+            },
+            {
+              "pc": "0x44f216",
+              "mnemonic": "jmp",
+              "operands": "0x44f200"
+            },
+            {
+              "pc": "0x44f218",
+              "mnemonic": "lea",
+              "operands": "rdx, [rsp + 0x20]"
+            },
+            {
+              "pc": "0x44f21d",
+              "mnemonic": "lea",
+              "operands": "rcx, [rip + 0x4f4e84]"
+            },
+            {
+              "pc": "0x44f224",
+              "mnemonic": "call",
+              "operands": "0x4eb170"
+            },
+            {
+              "pc": "0x44f229",
+              "mnemonic": "mov",
+              "operands": "rbx, qword ptr [rsp + 0x30]"
+            },
+            {
+              "pc": "0x44f22e",
+              "mnemonic": "mov",
+              "operands": "r8, rax"
+            },
+            {
+              "pc": "0x44f231",
+              "mnemonic": "xor",
+              "operands": "edx, edx"
+            },
+            {
+              "pc": "0x44f233",
+              "mnemonic": "xor",
+              "operands": "ecx, ecx"
+            },
+            {
+              "pc": "0x44f235",
+              "mnemonic": "call",
+              "operands": "0x44f9b0"
+            },
+            {
+              "pc": "0x44f23a",
+              "mnemonic": "mov",
+              "operands": "rcx, qword ptr [rsp + 0x28]"
+            },
+            {
+              "pc": "0x44f23f",
+              "mnemonic": "xor",
+              "operands": "rcx, rsp"
+            },
+            {
+              "pc": "0x44f242",
+              "mnemonic": "call",
+              "operands": "0x823510"
+            },
+            {
+              "pc": "0x44f247",
+              "mnemonic": "add",
+              "operands": "rsp, 0x38"
+            },
+            {
+              "pc": "0x44f24b",
+              "mnemonic": "ret",
+              "operands": ""
+            }
+          ]
+        },
+        {
+          "platform": "NSO",
+          "start": "0x2ccc90",
+          "end_exclusive": "0x2ccd40",
+          "sha256": "a9e3cd38d1b56f947cfb1d219d37606daf11831ef56be3168865f21e5399b62d",
+          "instructions": [
+            {
+              "pc": "0x2ccc90",
+              "mnemonic": "sub",
+              "operands": "sp, sp, #0x40"
+            },
+            {
+              "pc": "0x2ccc94",
+              "mnemonic": "stp",
+              "operands": "x29, x30, [sp, #0x10]"
+            },
+            {
+              "pc": "0x2ccc98",
+              "mnemonic": "add",
+              "operands": "x29, sp, #0x10"
+            },
+            {
+              "pc": "0x2ccc9c",
+              "mnemonic": "stp",
+              "operands": "x22, x21, [sp, #0x20]"
+            },
+            {
+              "pc": "0x2ccca0",
+              "mnemonic": "stp",
+              "operands": "x20, x19, [sp, #0x30]"
+            },
+            {
+              "pc": "0x2ccca4",
+              "mnemonic": "adrp",
+              "operands": "x8, #0x4a82000"
+            },
+            {
+              "pc": "0x2ccca8",
+              "mnemonic": "add",
+              "operands": "x8, x8, #0x868"
+            },
+            {
+              "pc": "0x2cccac",
+              "mnemonic": "add",
+              "operands": "x21, x8, w0, uxtb #3"
+            },
+            {
+              "pc": "0x2cccb0",
+              "mnemonic": "ldr",
+              "operands": "x8, [x21, #0x578]"
+            },
+            {
+              "pc": "0x2cccb4",
+              "mnemonic": "cbnz",
+              "operands": "x8, #0x2ccd2c"
+            },
+            {
+              "pc": "0x2cccb8",
+              "mnemonic": "mov",
+              "operands": "x20, x1"
+            },
+            {
+              "pc": "0x2cccbc",
+              "mnemonic": "mov",
+              "operands": "w19, w0"
+            },
+            {
+              "pc": "0x2cccc0",
+              "mnemonic": "sub",
+              "operands": "x1, x29, #4"
+            },
+            {
+              "pc": "0x2cccc4",
+              "mnemonic": "mov",
+              "operands": "x0, x20"
+            },
+            {
+              "pc": "0x2cccc8",
+              "mnemonic": "bl",
+              "operands": "#0x398470"
+            },
+            {
+              "pc": "0x2ccccc",
+              "mnemonic": "mov",
+              "operands": "x2, x0"
+            },
+            {
+              "pc": "0x2cccd0",
+              "mnemonic": "cbnz",
+              "operands": "x0, #0x2ccd20"
+            },
+            {
+              "pc": "0x2cccd4",
+              "mnemonic": "mov",
+              "operands": "x0, x20"
+            },
+            {
+              "pc": "0x2cccd8",
+              "mnemonic": "mov",
+              "operands": "w1, wzr"
+            },
+            {
+              "pc": "0x2cccdc",
+              "mnemonic": "add",
+              "operands": "x22, x21, #0x578"
+            },
+            {
+              "pc": "0x2ccce0",
+              "mnemonic": "bl",
+              "operands": "#0x397d20"
+            },
+            {
+              "pc": "0x2ccce4",
+              "mnemonic": "mov",
+              "operands": "x21, x0"
+            },
+            {
+              "pc": "0x2ccce8",
+              "mnemonic": "str",
+              "operands": "x0, [x22]"
+            },
+            {
+              "pc": "0x2cccec",
+              "mnemonic": "bl",
+              "operands": "#0x398080"
+            },
+            {
+              "pc": "0x2cccf0",
+              "mnemonic": "cbnz",
+              "operands": "w0, #0x2ccd10"
+            },
+            {
+              "pc": "0x2cccf4",
+              "mnemonic": "mov",
+              "operands": "w22, #0x1388"
+            },
+            {
+              "pc": "0x2cccf8",
+              "mnemonic": "mov",
+              "operands": "w0, w22"
+            },
+            {
+              "pc": "0x2cccfc",
+              "mnemonic": "bl",
+              "operands": "#0x32c100"
+            },
+            {
+              "pc": "0x2ccd00",
+              "mnemonic": "bl",
+              "operands": "#0x3a4450"
+            },
+            {
+              "pc": "0x2ccd04",
+              "mnemonic": "mov",
+              "operands": "x0, x21"
+            },
+            {
+              "pc": "0x2ccd08",
+              "mnemonic": "bl",
+              "operands": "#0x398080"
+            },
+            {
+              "pc": "0x2ccd0c",
+              "mnemonic": "cbz",
+              "operands": "w0, #0x2cccf8"
+            },
+            {
+              "pc": "0x2ccd10",
+              "mnemonic": "sub",
+              "operands": "x1, x29, #4"
+            },
+            {
+              "pc": "0x2ccd14",
+              "mnemonic": "mov",
+              "operands": "x0, x20"
+            },
+            {
+              "pc": "0x2ccd18",
+              "mnemonic": "bl",
+              "operands": "#0x398470"
+            },
+            {
+              "pc": "0x2ccd1c",
+              "mnemonic": "mov",
+              "operands": "x2, x0"
+            },
+            {
+              "pc": "0x2ccd20",
+              "mnemonic": "mov",
+              "operands": "w0, w19"
+            },
+            {
+              "pc": "0x2ccd24",
+              "mnemonic": "mov",
+              "operands": "x1, xzr"
+            },
+            {
+              "pc": "0x2ccd28",
+              "mnemonic": "bl",
+              "operands": "#0x2ccd40"
+            },
+            {
+              "pc": "0x2ccd2c",
+              "mnemonic": "ldp",
+              "operands": "x20, x19, [sp, #0x30]"
+            },
+            {
+              "pc": "0x2ccd30",
+              "mnemonic": "ldp",
+              "operands": "x22, x21, [sp, #0x20]"
+            },
+            {
+              "pc": "0x2ccd34",
+              "mnemonic": "ldp",
+              "operands": "x29, x30, [sp, #0x10]"
+            },
+            {
+              "pc": "0x2ccd38",
+              "mnemonic": "add",
+              "operands": "sp, sp, #0x40"
+            },
+            {
+              "pc": "0x2ccd3c",
+              "mnemonic": "ret",
+              "operands": ""
+            }
+          ]
+        }
+      ],
+      "release_source_site_body": {
+        "start": "0x39d420",
+        "size": 4,
+        "instruction": "RET",
+        "sha256": "110f46b5b35c069160560c6ad6786f647dd44e8760a52a46fc22dbbcd7630b91"
+      }
+    }
+  ],
+  "reader_correspondence": [
+    "Old frFontLoadTables271860 lazily acquires the selected name, synchronously waits, resolves payload and calls frFontSlotLoad(0,NULL,payload), then snapshots defaults. Actual native initialization2cce70 calls2ccc90(0,system/font/font0.fnt);2ccc90 lazily checks style request, resident-resolves398470, otherwise397d20/wait398080 and re-resolves, then passes(style,NULL,payload) to2ccd40. Actual ordinary Steam44f1a0 and44fb10 perform same resident/request/wait/re-resolve route with full key9440a8, and44f3d1 is an additional inlined key user. Complete key identity/slot0/request lifecycle, not basename similarity, establishes this changed field. Nine old slots become17native; this proof does not qualify old FNT parser/layout globally.",
+    "Actual old272170 pops a text glyph node from free list, increments used count, and passes this complete message to kAssertFailAt on NULL before character/style/color/raster metric initialization. Actual native2ce300 has the same glyph-node pool pop2dd390/increment/NULL guard, then passes exact same full40-byte message asx0 to3499a0 withowning frFont.c x1 andline6b2 at2ce7d0..2ce7e4. Raw instructions independently establish message ABI despite worker bad-data warnings on impossible NULL continuation. Unique complete Steam9440c0 string supplies every selected byte. The actual native text/locale/glyph pipeline differs; nooldnode-layout or forcedabort behavior is inferred.",
+    "Old271860 prints this legacy already-allocated-style warning before its lazy first-font load. Actual complete native2cce70 initializes all17 native style slots, conditionally reuses/allocates real font buffers, loads actual defaultstyle0 through2ccc90 and publishes native default state; there is no old style-warning argument/log call in this complete positive replacement stage. The actual request/style/readiness path remains required; this is not permission to skip loading on repeated initialization.",
+    "Old2716b0 emits this address/table-offset/glyph-count printf after parsing metric chunks and before publishing glyph storage. Actual complete native2ccd40 has the same headerfallback, stylevalidation, variable metric-chunk parsing and glyph-offset publication; its only outgoing calls are349960/3499a0 assertion ABIs. It positively omits that progress-log field, not the font parsing or validation. The corresponding style-message proof is already in L1c6c UI resource proof.",
+    "Old271a40 prints styleNo after each directory handle release. Actual complete corresponding native2cd9d0 replaces nine-index loop with17explicit native-style releases, clears object/request handles and releases both font buffers/backend/raster storage. Its complete call set contains request release397cd0 and owned dealloc/cache functions, not a formatted style-release log. Positive teardown proof is already in L1c6c font-native-render proof; all17 actual releases remain mandatory.",
+    "Old271860 has one use of the complete8-byte printf field763830: func00440b68(format,frFont.c,0x265) directly before lazy defaultfont directory request/wait/resolve. Entire actual ordinarySteam44F1A0..44F24C is its corresponding first-use font request operation: resident4EB170,request4EA890,statusC wait,re-resolve4EB170 and style0 payload parser44F9B0. It contains no oldformat/source-line printf call or argument. Complete NSO2CCC90..2CCD40 independently has the same cached resident/request/wait/resolve/style0parser lifecycle. Existing complete native2CCE70 initializer proves real17-style defaults remain. This positively replaces the exact legacy request/log ABI,not a missing-xref or cosmetic exemption."
+  ],
+  "supporting_proofs": [
+    {
+      "path": "docs/golden_mode/specs/re/l1-c6c-ui-resource-proof.json",
+      "sha256": "825f84de7328c186731a2d731372963dd25670ab97c201c7d0bf59a5d14407ce",
+      "row": "0x0063bb40"
+    },
+    {
+      "path": "docs/golden_mode/specs/re/l1-c6c-font-native-render-proof.json",
+      "sha256": "fa9641b40e5098918df050d6f16227827f92b320480abc7190d478e37d0a7a70",
+      "row": "0x0063bbb0"
+    }
+  ],
+  "worker_receipts": [
+    {
+      "address": "0x2cce70",
+      "exit": 0,
+      "sha256": "8b7e701b1443464de68eb602bbb670a08de6f2eae1ebdb21d386c472a8fbbd60"
+    },
+    {
+      "address": "0x2ce300",
+      "exit": 0,
+      "sha256": "8955fa5acc1bb02a9f1430f01ce875e1fcd73c70b985c64744ed51b9218fc8fe"
+    }
+  ],
+  "exclusions": [
+    "Steam .arch never decoded or used as source",
+    "No font payload decoder or complete old/new glyph-layout equivalence claimed"
+  ],
+  "runtime_status": "pending-seam"
+}

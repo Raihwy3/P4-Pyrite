@@ -1,0 +1,1150 @@
+{
+  "schema": 1,
+  "proof_id": "L1-c12-four-key-curve-thirds",
+  "decision": "PROVEN",
+  "runtime_status": "pending-seam",
+  "source_boundary": "Original ELF/pinned18016afe6 C reader plus ordinary Steam10836033 .shared/.sdata only; no .arch decoding, game/NSO execution, byte-similarity admission or function-match/runtime claim.",
+  "source_pins": {
+    "steam_build": 10836033,
+    "steam_image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+    "original_source_pin": "18016afe6",
+    "ordinary_owners": {
+      "0x7c930": {
+        "start": "0x7c930",
+        "end": "0x7cb0c",
+        "size": 476,
+        "sha256": "04e9a6236c3bf2c0a8a37b70ba4387e8e0aa70265fd7f6574245334c89f41361",
+        "unwind_fragments": [
+          [
+            "0x7c930",
+            "0x7c945"
+          ],
+          [
+            "0x7c945",
+            "0x7ca5c"
+          ],
+          [
+            "0x7ca5c",
+            "0x7cb0c"
+          ]
+        ]
+      },
+      "0x7c6d0": {
+        "start": "0x7c6d0",
+        "end": "0x7c7cd",
+        "size": 253,
+        "sha256": "5ca18662b7c69d7b86d5eb4d4c95bfe9379c6ef64401a74380ccb0a6089268d8",
+        "unwind_fragments": [
+          [
+            "0x7c6d0",
+            "0x7c7cd"
+          ]
+        ]
+      },
+      "0x7c7d0": {
+        "start": "0x7c7d0",
+        "end": "0x7c8e0",
+        "size": 272,
+        "sha256": "6d8e40ab399e7255d6c71756cc6caafe34ce15e50e91bf07992ca38092a3228a",
+        "unwind_fragments": [
+          [
+            "0x7c7d0",
+            "0x7c8e0"
+          ]
+        ]
+      }
+    }
+  },
+  "structural_correspondence": "Original1bac20 seeds four28B XYZ/quaternion pose keys: endpoint, GP7611b0 interpolation, GP7611b8 interpolation, endpoint. Actual original1bad38/1bad3c and1bae20/1bae24 load these GP words and call1ba790. Complete ordinary Steam7c930..7cb0c seeds the same ordered four roles, with actual MOVSS XMM3 sources964bf8/964c80 and two calls7c6d0. Typed parameter flow through XYZ*(1-t)/t and quaternion cache/interpolation establishes the operands, not fraction byte similarity. Native seeder initializes mode1 rather than accepting old mode argument; no whole-function equivalence claimed.",
+  "original_reader": {
+    "source": "<decomp>/src/Battle/btlMain.c:1283-1451",
+    "function": "0x1bac20",
+    "actual_gp_loads_and_calls": [
+      {
+        "address": "0x1bad38",
+        "bytes": "c0808cc7",
+        "op": "lwc1 $f12, -0x7f40($gp)"
+      },
+      {
+        "address": "0x1bad3c",
+        "bytes": "e4e9060c",
+        "op": "jal 0x1ba790"
+      },
+      {
+        "address": "0x1bae20",
+        "bytes": "c8808cc7",
+        "op": "lwc1 $f12, -0x7f38($gp)"
+      },
+      {
+        "address": "0x1bae24",
+        "bytes": "e4e9060c",
+        "op": "jal 0x1ba790"
+      }
+    ],
+    "pose_layout": "3f32 XYZ +4f32 quaternion,28B; first/interior/interior/last, capacity4; original caller suppliesmode"
+  },
+  "native_contract": {
+    "builder": "0x7c930..0x7cb0c,476B with all3unwind fragments",
+    "fractions": [
+      {
+        "rva": "0x7c980",
+        "source": "0x964bf8",
+        "call": "0x7c993"
+      },
+      {
+        "rva": "0x7ca34",
+        "source": "0x964c80",
+        "call": "0x7ca47"
+      }
+    ],
+    "key_append": "7c97b first endpoint through7c7d0; two bounded interior inserts;7cb07 tail-jumps7c7d0 with actual last endpoint. Each key stores XYZ at+4 and quaternion at+10hex, stride1chex. Ring count+76 and write-index+78 remain boundedby4.",
+    "mode_delta": "Native7c962/7c96d explicitly initializesmode1. This is a genuine Golden constructor difference; do not assume the original caller-supplied mode argument survives.",
+    "interpolation": "Native7c705 preserves fractionXMM3 inXMM9;7c733..7c77a computes XYZ using t and1-t.7c780 prepares quaternion cache4fff10 fromactual endpoints+12;7c78a/7c79f supplies samefraction to500370. Distinct translation/quaternion input fields and actual cache lifetime must be preserved.",
+    "related_source": "l1-shared-sine-polynomial-proof.json qualifies six scalar operands in actual cache4fff10; not a blanket proof of helper/caller behavior."
+  },
+  "builder_instructions": [
+    {
+      "rva": "0x7c930",
+      "bytes": "48895c2410",
+      "op": "mov qword ptr [rsp + 0x10], rbx"
+    },
+    {
+      "rva": "0x7c935",
+      "bytes": "48896c2418",
+      "op": "mov qword ptr [rsp + 0x18], rbp"
+    },
+    {
+      "rva": "0x7c93a",
+      "bytes": "56",
+      "op": "push rsi"
+    },
+    {
+      "rva": "0x7c93b",
+      "bytes": "57",
+      "op": "push rdi"
+    },
+    {
+      "rva": "0x7c93c",
+      "bytes": "4156",
+      "op": "push r14"
+    },
+    {
+      "rva": "0x7c93e",
+      "bytes": "4883ec40",
+      "op": "sub rsp, 0x40"
+    },
+    {
+      "rva": "0x7c942",
+      "bytes": "488bd9",
+      "op": "mov rbx, rcx"
+    },
+    {
+      "rva": "0x7c945",
+      "bytes": "4c897c2460",
+      "op": "mov qword ptr [rsp + 0x60], r15"
+    },
+    {
+      "rva": "0x7c94a",
+      "bytes": "488d0d7d31431e",
+      "op": "lea rcx, [rip + 0x1e43317d]"
+    },
+    {
+      "rva": "0x7c951",
+      "bytes": "498be8",
+      "op": "mov rbp, r8"
+    },
+    {
+      "rva": "0x7c954",
+      "bytes": "4c8bfa",
+      "op": "mov r15, rdx"
+    },
+    {
+      "rva": "0x7c957",
+      "bytes": "e8a8508000",
+      "op": "call 0x881a04"
+    },
+    {
+      "rva": "0x7c95c",
+      "bytes": "33f6",
+      "op": "xor esi, esi"
+    },
+    {
+      "rva": "0x7c95e",
+      "bytes": "4d8d470c",
+      "op": "lea r8, [r15 + 0xc]"
+    },
+    {
+      "rva": "0x7c962",
+      "bytes": "b801000000",
+      "op": "mov eax, 1"
+    },
+    {
+      "rva": "0x7c967",
+      "bytes": "897374",
+      "op": "mov dword ptr [rbx + 0x74], esi"
+    },
+    {
+      "rva": "0x7c96a",
+      "bytes": "498bd7",
+      "op": "mov rdx, r15"
+    },
+    {
+      "rva": "0x7c96d",
+      "bytes": "668903",
+      "op": "mov word ptr [rbx], ax"
+    },
+    {
+      "rva": "0x7c970",
+      "bytes": "488bcb",
+      "op": "mov rcx, rbx"
+    },
+    {
+      "rva": "0x7c973",
+      "bytes": "66897378",
+      "op": "mov word ptr [rbx + 0x78], si"
+    },
+    {
+      "rva": "0x7c977",
+      "bytes": "4889737c",
+      "op": "mov qword ptr [rbx + 0x7c], rsi"
+    },
+    {
+      "rva": "0x7c97b",
+      "bytes": "e850feffff",
+      "op": "call 0x7c7d0"
+    },
+    {
+      "rva": "0x7c980",
+      "bytes": "f30f101d70828e00",
+      "op": "movss xmm3, dword ptr [rip + 0x8e8270]"
+    },
+    {
+      "rva": "0x7c988",
+      "bytes": "488d4c2420",
+      "op": "lea rcx, [rsp + 0x20]"
+    },
+    {
+      "rva": "0x7c98d",
+      "bytes": "4c8bc5",
+      "op": "mov r8, rbp"
+    },
+    {
+      "rva": "0x7c990",
+      "bytes": "498bd7",
+      "op": "mov rdx, r15"
+    },
+    {
+      "rva": "0x7c993",
+      "bytes": "e838fdffff",
+      "op": "call 0x7c6d0"
+    },
+    {
+      "rva": "0x7c998",
+      "bytes": "66837b7604",
+      "op": "cmp word ptr [rbx + 0x76], 4"
+    },
+    {
+      "rva": "0x7c99d",
+      "bytes": "0f8391000000",
+      "op": "jae 0x7ca34"
+    },
+    {
+      "rva": "0x7c9a3",
+      "bytes": "0fb77b78",
+      "op": "movzx edi, word ptr [rbx + 0x78]"
+    },
+    {
+      "rva": "0x7c9a7",
+      "bytes": "f20f104c2420",
+      "op": "movsd xmm1, qword ptr [rsp + 0x20]"
+    },
+    {
+      "rva": "0x7c9ad",
+      "bytes": "448bc7",
+      "op": "mov r8d, edi"
+    },
+    {
+      "rva": "0x7c9b0",
+      "bytes": "448b542428",
+      "op": "mov r10d, dword ptr [rsp + 0x28]"
+    },
+    {
+      "rva": "0x7c9b5",
+      "bytes": "4c6bf71c",
+      "op": "imul r14, rdi, 0x1c"
+    },
+    {
+      "rva": "0x7c9b9",
+      "bytes": "f2410f114c1e04",
+      "op": "movsd qword ptr [r14 + rbx + 4], xmm1"
+    },
+    {
+      "rva": "0x7c9c0",
+      "bytes": "4589541e0c",
+      "op": "mov dword ptr [r14 + rbx + 0xc], r10d"
+    },
+    {
+      "rva": "0x7c9c5",
+      "bytes": "f60301",
+      "op": "test byte ptr [rbx], 1"
+    },
+    {
+      "rva": "0x7c9c8",
+      "bytes": "754a",
+      "op": "jne 0x7ca14"
+    },
+    {
+      "rva": "0x7c9ca",
+      "bytes": "488b8b98000000",
+      "op": "mov rcx, qword ptr [rbx + 0x98]"
+    },
+    {
+      "rva": "0x7c9d1",
+      "bytes": "440fb7cf",
+      "op": "movzx r9d, di"
+    },
+    {
+      "rva": "0x7c9d5",
+      "bytes": "8b5114",
+      "op": "mov edx, dword ptr [rcx + 0x14]"
+    },
+    {
+      "rva": "0x7c9d8",
+      "bytes": "83ea01",
+      "op": "sub edx, 1"
+    },
+    {
+      "rva": "0x7c9db",
+      "bytes": "7411",
+      "op": "je 0x7c9ee"
+    },
+    {
+      "rva": "0x7c9dd",
+      "bytes": "83fa01",
+      "op": "cmp edx, 1"
+    },
+    {
+      "rva": "0x7c9e0",
+      "bytes": "7404",
+      "op": "je 0x7c9e6"
+    },
+    {
+      "rva": "0x7c9e2",
+      "bytes": "8bc6",
+      "op": "mov eax, esi"
+    },
+    {
+      "rva": "0x7c9e4",
+      "bytes": "eb0e",
+      "op": "jmp 0x7c9f4"
+    },
+    {
+      "rva": "0x7c9e6",
+      "bytes": "8b4110",
+      "op": "mov eax, dword ptr [rcx + 0x10]"
+    },
+    {
+      "rva": "0x7c9e9",
+      "bytes": "83e803",
+      "op": "sub eax, 3"
+    },
+    {
+      "rva": "0x7c9ec",
+      "bytes": "eb06",
+      "op": "jmp 0x7c9f4"
+    },
+    {
+      "rva": "0x7c9ee",
+      "bytes": "8b4110",
+      "op": "mov eax, dword ptr [rcx + 0x10]"
+    },
+    {
+      "rva": "0x7c9f1",
+      "bytes": "83e802",
+      "op": "sub eax, 2"
+    },
+    {
+      "rva": "0x7c9f4",
+      "bytes": "443bc8",
+      "op": "cmp r9d, eax"
+    },
+    {
+      "rva": "0x7c9f7",
+      "bytes": "7d1b",
+      "op": "jge 0x7ca14"
+    },
+    {
+      "rva": "0x7c9f9",
+      "bytes": "488b4120",
+      "op": "mov rax, qword ptr [rcx + 0x20]"
+    },
+    {
+      "rva": "0x7c9fd",
+      "bytes": "4b8d1440",
+      "op": "lea rdx, [r8 + r8*2]"
+    },
+    {
+      "rva": "0x7ca01",
+      "bytes": "f20f110c90",
+      "op": "movsd qword ptr [rax + rdx*4], xmm1"
+    },
+    {
+      "rva": "0x7ca06",
+      "bytes": "4489549008",
+      "op": "mov dword ptr [rax + rdx*4 + 8], r10d"
+    },
+    {
+      "rva": "0x7ca0b",
+      "bytes": "488b5120",
+      "op": "mov rdx, qword ptr [rcx + 0x20]"
+    },
+    {
+      "rva": "0x7ca0f",
+      "bytes": "e8ac5a4900",
+      "op": "call 0x5124c0"
+    },
+    {
+      "rva": "0x7ca14",
+      "bytes": "0f1044242c",
+      "op": "movups xmm0, xmmword ptr [rsp + 0x2c]"
+    },
+    {
+      "rva": "0x7ca19",
+      "bytes": "66ffc7",
+      "op": "inc di"
+    },
+    {
+      "rva": "0x7ca1c",
+      "bytes": "8bc6",
+      "op": "mov eax, esi"
+    },
+    {
+      "rva": "0x7ca1e",
+      "bytes": "6683ff04",
+      "op": "cmp di, 4"
+    },
+    {
+      "rva": "0x7ca22",
+      "bytes": "410f11441e10",
+      "op": "movups xmmword ptr [r14 + rbx + 0x10], xmm0"
+    },
+    {
+      "rva": "0x7ca28",
+      "bytes": "660f42c7",
+      "op": "cmovb ax, di"
+    },
+    {
+      "rva": "0x7ca2c",
+      "bytes": "66ff4376",
+      "op": "inc word ptr [rbx + 0x76]"
+    },
+    {
+      "rva": "0x7ca30",
+      "bytes": "66894378",
+      "op": "mov word ptr [rbx + 0x78], ax"
+    },
+    {
+      "rva": "0x7ca34",
+      "bytes": "f30f101d44828e00",
+      "op": "movss xmm3, dword ptr [rip + 0x8e8244]"
+    },
+    {
+      "rva": "0x7ca3c",
+      "bytes": "488d4c2420",
+      "op": "lea rcx, [rsp + 0x20]"
+    },
+    {
+      "rva": "0x7ca41",
+      "bytes": "4c8bc5",
+      "op": "mov r8, rbp"
+    },
+    {
+      "rva": "0x7ca44",
+      "bytes": "498bd7",
+      "op": "mov rdx, r15"
+    },
+    {
+      "rva": "0x7ca47",
+      "bytes": "e884fcffff",
+      "op": "call 0x7c6d0"
+    },
+    {
+      "rva": "0x7ca4c",
+      "bytes": "66837b7604",
+      "op": "cmp word ptr [rbx + 0x76], 4"
+    },
+    {
+      "rva": "0x7ca51",
+      "bytes": "4c8b7c2460",
+      "op": "mov r15, qword ptr [rsp + 0x60]"
+    },
+    {
+      "rva": "0x7ca56",
+      "bytes": "0f838f000000",
+      "op": "jae 0x7caeb"
+    },
+    {
+      "rva": "0x7ca5c",
+      "bytes": "0fb77b78",
+      "op": "movzx edi, word ptr [rbx + 0x78]"
+    },
+    {
+      "rva": "0x7ca60",
+      "bytes": "f20f104c2420",
+      "op": "movsd xmm1, qword ptr [rsp + 0x20]"
+    },
+    {
+      "rva": "0x7ca66",
+      "bytes": "448bc7",
+      "op": "mov r8d, edi"
+    },
+    {
+      "rva": "0x7ca69",
+      "bytes": "448b542428",
+      "op": "mov r10d, dword ptr [rsp + 0x28]"
+    },
+    {
+      "rva": "0x7ca6e",
+      "bytes": "4c6bf71c",
+      "op": "imul r14, rdi, 0x1c"
+    },
+    {
+      "rva": "0x7ca72",
+      "bytes": "f2410f114c1e04",
+      "op": "movsd qword ptr [r14 + rbx + 4], xmm1"
+    },
+    {
+      "rva": "0x7ca79",
+      "bytes": "4589541e0c",
+      "op": "mov dword ptr [r14 + rbx + 0xc], r10d"
+    },
+    {
+      "rva": "0x7ca7e",
+      "bytes": "f60301",
+      "op": "test byte ptr [rbx], 1"
+    },
+    {
+      "rva": "0x7ca81",
+      "bytes": "754a",
+      "op": "jne 0x7cacd"
+    },
+    {
+      "rva": "0x7ca83",
+      "bytes": "488b8b98000000",
+      "op": "mov rcx, qword ptr [rbx + 0x98]"
+    },
+    {
+      "rva": "0x7ca8a",
+      "bytes": "440fb7cf",
+      "op": "movzx r9d, di"
+    },
+    {
+      "rva": "0x7ca8e",
+      "bytes": "8b5114",
+      "op": "mov edx, dword ptr [rcx + 0x14]"
+    },
+    {
+      "rva": "0x7ca91",
+      "bytes": "83ea01",
+      "op": "sub edx, 1"
+    },
+    {
+      "rva": "0x7ca94",
+      "bytes": "7411",
+      "op": "je 0x7caa7"
+    },
+    {
+      "rva": "0x7ca96",
+      "bytes": "83fa01",
+      "op": "cmp edx, 1"
+    },
+    {
+      "rva": "0x7ca99",
+      "bytes": "7404",
+      "op": "je 0x7ca9f"
+    },
+    {
+      "rva": "0x7ca9b",
+      "bytes": "8bc6",
+      "op": "mov eax, esi"
+    },
+    {
+      "rva": "0x7ca9d",
+      "bytes": "eb0e",
+      "op": "jmp 0x7caad"
+    },
+    {
+      "rva": "0x7ca9f",
+      "bytes": "8b4110",
+      "op": "mov eax, dword ptr [rcx + 0x10]"
+    },
+    {
+      "rva": "0x7caa2",
+      "bytes": "83e803",
+      "op": "sub eax, 3"
+    },
+    {
+      "rva": "0x7caa5",
+      "bytes": "eb06",
+      "op": "jmp 0x7caad"
+    },
+    {
+      "rva": "0x7caa7",
+      "bytes": "8b4110",
+      "op": "mov eax, dword ptr [rcx + 0x10]"
+    },
+    {
+      "rva": "0x7caaa",
+      "bytes": "83e802",
+      "op": "sub eax, 2"
+    },
+    {
+      "rva": "0x7caad",
+      "bytes": "443bc8",
+      "op": "cmp r9d, eax"
+    },
+    {
+      "rva": "0x7cab0",
+      "bytes": "7d1b",
+      "op": "jge 0x7cacd"
+    },
+    {
+      "rva": "0x7cab2",
+      "bytes": "488b4120",
+      "op": "mov rax, qword ptr [rcx + 0x20]"
+    },
+    {
+      "rva": "0x7cab6",
+      "bytes": "4b8d1440",
+      "op": "lea rdx, [r8 + r8*2]"
+    },
+    {
+      "rva": "0x7caba",
+      "bytes": "f20f110c90",
+      "op": "movsd qword ptr [rax + rdx*4], xmm1"
+    },
+    {
+      "rva": "0x7cabf",
+      "bytes": "4489549008",
+      "op": "mov dword ptr [rax + rdx*4 + 8], r10d"
+    },
+    {
+      "rva": "0x7cac4",
+      "bytes": "488b5120",
+      "op": "mov rdx, qword ptr [rcx + 0x20]"
+    },
+    {
+      "rva": "0x7cac8",
+      "bytes": "e8f3594900",
+      "op": "call 0x5124c0"
+    },
+    {
+      "rva": "0x7cacd",
+      "bytes": "0f1044242c",
+      "op": "movups xmm0, xmmword ptr [rsp + 0x2c]"
+    },
+    {
+      "rva": "0x7cad2",
+      "bytes": "66ffc7",
+      "op": "inc di"
+    },
+    {
+      "rva": "0x7cad5",
+      "bytes": "6683ff04",
+      "op": "cmp di, 4"
+    },
+    {
+      "rva": "0x7cad9",
+      "bytes": "410f11441e10",
+      "op": "movups xmmword ptr [r14 + rbx + 0x10], xmm0"
+    },
+    {
+      "rva": "0x7cadf",
+      "bytes": "660f42f7",
+      "op": "cmovb si, di"
+    },
+    {
+      "rva": "0x7cae3",
+      "bytes": "66ff4376",
+      "op": "inc word ptr [rbx + 0x76]"
+    },
+    {
+      "rva": "0x7cae7",
+      "bytes": "66897378",
+      "op": "mov word ptr [rbx + 0x78], si"
+    },
+    {
+      "rva": "0x7caeb",
+      "bytes": "4c8d450c",
+      "op": "lea r8, [rbp + 0xc]"
+    },
+    {
+      "rva": "0x7caef",
+      "bytes": "488bd5",
+      "op": "mov rdx, rbp"
+    },
+    {
+      "rva": "0x7caf2",
+      "bytes": "488bcb",
+      "op": "mov rcx, rbx"
+    },
+    {
+      "rva": "0x7caf5",
+      "bytes": "488b5c2468",
+      "op": "mov rbx, qword ptr [rsp + 0x68]"
+    },
+    {
+      "rva": "0x7cafa",
+      "bytes": "488b6c2470",
+      "op": "mov rbp, qword ptr [rsp + 0x70]"
+    },
+    {
+      "rva": "0x7caff",
+      "bytes": "4883c440",
+      "op": "add rsp, 0x40"
+    },
+    {
+      "rva": "0x7cb03",
+      "bytes": "415e",
+      "op": "pop r14"
+    },
+    {
+      "rva": "0x7cb05",
+      "bytes": "5f",
+      "op": "pop rdi"
+    },
+    {
+      "rva": "0x7cb06",
+      "bytes": "5e",
+      "op": "pop rsi"
+    },
+    {
+      "rva": "0x7cb07",
+      "bytes": "e9c4fcffff",
+      "op": "jmp 0x7c7d0"
+    }
+  ],
+  "blend_instructions": [
+    {
+      "rva": "0x7c6d0",
+      "bytes": "488bc4",
+      "op": "mov rax, rsp"
+    },
+    {
+      "rva": "0x7c6d3",
+      "bytes": "48895808",
+      "op": "mov qword ptr [rax + 8], rbx"
+    },
+    {
+      "rva": "0x7c6d7",
+      "bytes": "48897010",
+      "op": "mov qword ptr [rax + 0x10], rsi"
+    },
+    {
+      "rva": "0x7c6db",
+      "bytes": "57",
+      "op": "push rdi"
+    },
+    {
+      "rva": "0x7c6dc",
+      "bytes": "4881eca0000000",
+      "op": "sub rsp, 0xa0"
+    },
+    {
+      "rva": "0x7c6e3",
+      "bytes": "0f2970e8",
+      "op": "movaps xmmword ptr [rax - 0x18], xmm6"
+    },
+    {
+      "rva": "0x7c6e7",
+      "bytes": "488bf1",
+      "op": "mov rsi, rcx"
+    },
+    {
+      "rva": "0x7c6ea",
+      "bytes": "0f2978d8",
+      "op": "movaps xmmword ptr [rax - 0x28], xmm7"
+    },
+    {
+      "rva": "0x7c6ee",
+      "bytes": "488d0dd933431e",
+      "op": "lea rcx, [rip + 0x1e4333d9]"
+    },
+    {
+      "rva": "0x7c6f5",
+      "bytes": "440f2940c8",
+      "op": "movaps xmmword ptr [rax - 0x38], xmm8"
+    },
+    {
+      "rva": "0x7c6fa",
+      "bytes": "498bd8",
+      "op": "mov rbx, r8"
+    },
+    {
+      "rva": "0x7c6fd",
+      "bytes": "440f2948b8",
+      "op": "movaps xmmword ptr [rax - 0x48], xmm9"
+    },
+    {
+      "rva": "0x7c702",
+      "bytes": "488bfa",
+      "op": "mov rdi, rdx"
+    },
+    {
+      "rva": "0x7c705",
+      "bytes": "440f28cb",
+      "op": "movaps xmm9, xmm3"
+    },
+    {
+      "rva": "0x7c709",
+      "bytes": "e8f6528000",
+      "op": "call 0x881a04"
+    },
+    {
+      "rva": "0x7c70e",
+      "bytes": "f30f106704",
+      "op": "movss xmm4, dword ptr [rdi + 4]"
+    },
+    {
+      "rva": "0x7c713",
+      "bytes": "4c8d442430",
+      "op": "lea r8, [rsp + 0x30]"
+    },
+    {
+      "rva": "0x7c718",
+      "bytes": "f30f107708",
+      "op": "movss xmm6, dword ptr [rdi + 8]"
+    },
+    {
+      "rva": "0x7c71d",
+      "bytes": "488d530c",
+      "op": "lea rdx, [rbx + 0xc]"
+    },
+    {
+      "rva": "0x7c721",
+      "bytes": "f30f106b04",
+      "op": "movss xmm5, dword ptr [rbx + 4]"
+    },
+    {
+      "rva": "0x7c726",
+      "bytes": "488d4f0c",
+      "op": "lea rcx, [rdi + 0xc]"
+    },
+    {
+      "rva": "0x7c72a",
+      "bytes": "f30f107b08",
+      "op": "movss xmm7, dword ptr [rbx + 8]"
+    },
+    {
+      "rva": "0x7c72f",
+      "bytes": "410f28c1",
+      "op": "movaps xmm0, xmm9"
+    },
+    {
+      "rva": "0x7c733",
+      "bytes": "f30f5903",
+      "op": "mulss xmm0, dword ptr [rbx]"
+    },
+    {
+      "rva": "0x7c737",
+      "bytes": "f3440f1005cc858e00",
+      "op": "movss xmm8, dword ptr [rip + 0x8e85cc]"
+    },
+    {
+      "rva": "0x7c740",
+      "bytes": "f3450f5cc1",
+      "op": "subss xmm8, xmm9"
+    },
+    {
+      "rva": "0x7c745",
+      "bytes": "f3410f59e9",
+      "op": "mulss xmm5, xmm9"
+    },
+    {
+      "rva": "0x7c74a",
+      "bytes": "f3410f59f9",
+      "op": "mulss xmm7, xmm9"
+    },
+    {
+      "rva": "0x7c74f",
+      "bytes": "410f28c8",
+      "op": "movaps xmm1, xmm8"
+    },
+    {
+      "rva": "0x7c753",
+      "bytes": "410f28d0",
+      "op": "movaps xmm2, xmm8"
+    },
+    {
+      "rva": "0x7c757",
+      "bytes": "f30f590f",
+      "op": "mulss xmm1, dword ptr [rdi]"
+    },
+    {
+      "rva": "0x7c75b",
+      "bytes": "f30f59d4",
+      "op": "mulss xmm2, xmm4"
+    },
+    {
+      "rva": "0x7c75f",
+      "bytes": "f30f58c8",
+      "op": "addss xmm1, xmm0"
+    },
+    {
+      "rva": "0x7c763",
+      "bytes": "f3440f59c6",
+      "op": "mulss xmm8, xmm6"
+    },
+    {
+      "rva": "0x7c768",
+      "bytes": "f30f58d5",
+      "op": "addss xmm2, xmm5"
+    },
+    {
+      "rva": "0x7c76c",
+      "bytes": "f3440f58c7",
+      "op": "addss xmm8, xmm7"
+    },
+    {
+      "rva": "0x7c771",
+      "bytes": "f30f110e",
+      "op": "movss dword ptr [rsi], xmm1"
+    },
+    {
+      "rva": "0x7c775",
+      "bytes": "f30f115604",
+      "op": "movss dword ptr [rsi + 4], xmm2"
+    },
+    {
+      "rva": "0x7c77a",
+      "bytes": "f3440f114608",
+      "op": "movss dword ptr [rsi + 8], xmm8"
+    },
+    {
+      "rva": "0x7c780",
+      "bytes": "e88b374800",
+      "op": "call 0x4fff10"
+    },
+    {
+      "rva": "0x7c785",
+      "bytes": "488d442430",
+      "op": "lea rax, [rsp + 0x30]"
+    },
+    {
+      "rva": "0x7c78a",
+      "bytes": "410f28d9",
+      "op": "movaps xmm3, xmm9"
+    },
+    {
+      "rva": "0x7c78e",
+      "bytes": "488d4e0c",
+      "op": "lea rcx, [rsi + 0xc]"
+    },
+    {
+      "rva": "0x7c792",
+      "bytes": "4889442420",
+      "op": "mov qword ptr [rsp + 0x20], rax"
+    },
+    {
+      "rva": "0x7c797",
+      "bytes": "4c8d430c",
+      "op": "lea r8, [rbx + 0xc]"
+    },
+    {
+      "rva": "0x7c79b",
+      "bytes": "488d570c",
+      "op": "lea rdx, [rdi + 0xc]"
+    },
+    {
+      "rva": "0x7c79f",
+      "bytes": "e8cc3b4800",
+      "op": "call 0x500370"
+    },
+    {
+      "rva": "0x7c7a4",
+      "bytes": "4c8d9c24a0000000",
+      "op": "lea r11, [rsp + 0xa0]"
+    },
+    {
+      "rva": "0x7c7ac",
+      "bytes": "498b5b10",
+      "op": "mov rbx, qword ptr [r11 + 0x10]"
+    },
+    {
+      "rva": "0x7c7b0",
+      "bytes": "498b7318",
+      "op": "mov rsi, qword ptr [r11 + 0x18]"
+    },
+    {
+      "rva": "0x7c7b4",
+      "bytes": "410f2873f0",
+      "op": "movaps xmm6, xmmword ptr [r11 - 0x10]"
+    },
+    {
+      "rva": "0x7c7b9",
+      "bytes": "410f287be0",
+      "op": "movaps xmm7, xmmword ptr [r11 - 0x20]"
+    },
+    {
+      "rva": "0x7c7be",
+      "bytes": "450f2843d0",
+      "op": "movaps xmm8, xmmword ptr [r11 - 0x30]"
+    },
+    {
+      "rva": "0x7c7c3",
+      "bytes": "450f284bc0",
+      "op": "movaps xmm9, xmmword ptr [r11 - 0x40]"
+    },
+    {
+      "rva": "0x7c7c8",
+      "bytes": "498be3",
+      "op": "mov rsp, r11"
+    },
+    {
+      "rva": "0x7c7cb",
+      "bytes": "5f",
+      "op": "pop rdi"
+    },
+    {
+      "rva": "0x7c7cc",
+      "bytes": "c3",
+      "op": "ret "
+    }
+  ],
+  "source_verification": {
+    "script": "<scratch>/GoldenRE-notes/l1/l1c12_thirds_proof.py",
+    "observed_result": "exit0 CURVE_THIRDS_SOURCE_PASS2",
+    "checks": "Pinned full Steam hash, both original exact GP loads and1ba790 calls; both native actual XMM3 RIP operands and7c6d0 calls; full476/253/272B owner hashes/completeunwind fragments; real capacity4/stride28/mode1/endpoint append and actual fraction flow into translation and cached quaternion interpolation; exact4B payload/section/RVA/raw/hash for each source."
+  },
+  "objects": {
+    "0x007611b0": {
+      "address": "0x007611b0",
+      "size": 4,
+      "decision": "PROVEN",
+      "role": "one-third first interior pose key",
+      "value_hex": "abaaaa3e",
+      "f32_value": 0.3333333432674408,
+      "source": {
+        "container": "P4G.exe",
+        "source_build": 10836033,
+        "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+        "rva": "0x964bf8",
+        "raw_offset": 9844728,
+        "section": ".sdata",
+        "size": 4,
+        "sha256": "74777d619667e6e4446ced0f1b2757da66086196bacecd1c7d029af0d558a630",
+        "hex": "abaaaa3e",
+        "kind": "f32-interior-pose-key-fraction",
+        "mapping_proven": true,
+        "proof": "l1-battle-curve-thirds-proof.json#/objects/0x007611b0"
+      },
+      "ps2_observed_aliases": [
+        "func_001bac20",
+        "mdlEffectAdvanceRibbon"
+      ],
+      "ps2_reader_census": [
+        {
+          "function": "0x1bac20",
+          "name": "func_001bac20",
+          "file": "src/Battle/btlMain.c",
+          "line": 1283
+        },
+        {
+          "function": "0x494740",
+          "name": "mdlEffectAdvanceRibbon",
+          "file": "src/Graphics/Model/mdlEffect_inferred_00494740.c",
+          "line": 55
+        }
+      ],
+      "required_seams": [
+        {
+          "owner": "Actual Golden one-third first interior pose key coefficient and all GP aliases",
+          "requirement": "Supply exact4-byte f32 bitsabaaaa3e from pinned Steam.sdata0x964bf8 for0x007611b0 and every listed guest/native/inlined alias. Preserve the rounded binary32 value; do not author truncated decimal constants, substitute mathematically exact rational arithmetic or globally patch unrelated equal-number literals. No PS2 numeric fallback; qualify every actual alias before runtime closure."
+        },
+        {
+          "owner": "Real endpoint poses and native four-key curve state",
+          "requirement": "Use real first/last XYZ+quaternion poses and valid non-null seeding inputs. Preserve native first/interior1/interior2/last order, count<4 guards,28B key records, ring count+76/write-index+78 and real native curve/work-list lifetime. Specific native7c930 initializes mode1 and clears+74,+78,+7c/+80; do not retain the old caller-selected seeder mode or force mode1 across other curve paths. Actual optional position/orientation append guards and mode-bit/work-list updates remain native behavior; no dummy identity pose, zero position, full count or discarded keys."
+        },
+        {
+          "owner": "Translation/quaternion interpolation and remaining curve/ribbon consumers",
+          "requirement": "Bind actual native7c6d0 interpolation: XYZ=first*(1-t)+last*t in observed f32 order; real quaternion endpoints+12, native cache4fff10 and fraction-bearing500370. Preserve sign/linear cache, precision/rounding, timing/pose/model state and packet/render lifetime. This source-value proof does not qualify every cache/helper implementation. Other observed camera, battle curve and ribbon aliases require their actual live control points/tangent/side/width/time producers and native evaluation, not unchanged-PS2 arithmetic or synthetic input fallbacks."
+        }
+      ]
+    },
+    "0x007611b8": {
+      "address": "0x007611b8",
+      "size": 4,
+      "decision": "PROVEN",
+      "role": "two-thirds second interior pose key",
+      "value_hex": "abaa2a3f",
+      "f32_value": 0.6666666865348816,
+      "source": {
+        "container": "P4G.exe",
+        "source_build": 10836033,
+        "image_sha256": "0f327c7669e6cac72aaf355181b1e51edd12fee4d71709fc1802dbf0da70546e",
+        "rva": "0x964c80",
+        "raw_offset": 9844864,
+        "section": ".sdata",
+        "size": 4,
+        "sha256": "aeb82ac4087106d84b7036e0988d977b3599ed88aedeb897e09c0c31738ba904",
+        "hex": "abaa2a3f",
+        "kind": "f32-interior-pose-key-fraction",
+        "mapping_proven": true,
+        "proof": "l1-battle-curve-thirds-proof.json#/objects/0x007611b8"
+      },
+      "ps2_observed_aliases": [
+        "func_001bac20",
+        "func_001baff0",
+        "func_001bbd80",
+        "func_001bc980",
+        "mdlEffectAdvanceRibbon"
+      ],
+      "ps2_reader_census": [
+        {
+          "function": "0x1bac20",
+          "name": "func_001bac20",
+          "file": "src/Battle/btlMain.c",
+          "line": 1283
+        },
+        {
+          "function": "0x1baff0",
+          "name": "func_001baff0",
+          "file": "src/Battle/btlMain.c",
+          "line": 1457
+        },
+        {
+          "function": "0x1bbd80",
+          "name": "func_001bbd80",
+          "file": "src/Battle/btlMain.c",
+          "line": 2053
+        },
+        {
+          "function": "0x1bc980",
+          "name": "func_001bc980",
+          "file": "src/Battle/btlCamera_inferred_001bc980.c",
+          "line": 116
+        },
+        {
+          "function": "0x494740",
+          "name": "mdlEffectAdvanceRibbon",
+          "file": "src/Graphics/Model/mdlEffect_inferred_00494740.c",
+          "line": 55
+        }
+      ],
+      "required_seams": [
+        {
+          "owner": "Actual Golden two-thirds second interior pose key coefficient and all GP aliases",
+          "requirement": "Supply exact4-byte f32 bitsabaa2a3f from pinned Steam.sdata0x964c80 for0x007611b8 and every listed guest/native/inlined alias. Preserve the rounded binary32 value; do not author truncated decimal constants, substitute mathematically exact rational arithmetic or globally patch unrelated equal-number literals. No PS2 numeric fallback; qualify every actual alias before runtime closure."
+        },
+        {
+          "owner": "Real endpoint poses and native four-key curve state",
+          "requirement": "Use real first/last XYZ+quaternion poses and valid non-null seeding inputs. Preserve native first/interior1/interior2/last order, count<4 guards,28B key records, ring count+76/write-index+78 and real native curve/work-list lifetime. Specific native7c930 initializes mode1 and clears+74,+78,+7c/+80; do not retain the old caller-selected seeder mode or force mode1 across other curve paths. Actual optional position/orientation append guards and mode-bit/work-list updates remain native behavior; no dummy identity pose, zero position, full count or discarded keys."
+        },
+        {
+          "owner": "Translation/quaternion interpolation and remaining curve/ribbon consumers",
+          "requirement": "Bind actual native7c6d0 interpolation: XYZ=first*(1-t)+last*t in observed f32 order; real quaternion endpoints+12, native cache4fff10 and fraction-bearing500370. Preserve sign/linear cache, precision/rounding, timing/pose/model state and packet/render lifetime. This source-value proof does not qualify every cache/helper implementation. Other observed camera, battle curve and ribbon aliases require their actual live control points/tangent/side/width/time producers and native evaluation, not unchanged-PS2 arithmetic or synthetic input fallbacks."
+        }
+      ]
+    }
+  }
+}

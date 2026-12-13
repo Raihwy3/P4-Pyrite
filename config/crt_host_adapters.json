@@ -1,0 +1,1823 @@
+{
+  "version": 1,
+  "sources": {
+    "src/cri/adxi_rpc.c": {
+      "reason": "Native sound-backend diagnostics only: fprintf/stderr results are ignored; guest transport and sample counters do not read formatted bytes or stream status. Opt-in PROF spans use the host clock, thread identity and environment only for ignored diagnostic records; no timing, parser or stream result enters RPC buffers or guest state. The common span helper restores native errno and Windows LastError on every initialized/active return, including outside the logging window. Diagnostic caller pairs include actual Win64, Linux ELF64 and Linux i386 time64 clock boundaries observed in batch24210; no unexercised ABI closure is inferred.",
+      "calls": {
+        "__error": ["func_004258b0", "p4adxi_pump", "p4pc_prof_span_begin"],
+        "__stderrp": ["func_004258b0", "p4adxi_pump", "rna_cmd", "sj_cmd", "sjx_cmd"],
+        "GetCurrentThreadId": ["func_004258b0", "p4adxi_pump"],
+        "GetLastError": ["func_004258b0", "p4adxi_pump", "p4pc_prof_span_begin"],
+        "QueryPerformanceCounter": ["func_004258b0", "p4adxi_pump", "p4pc_prof_span_begin"],
+        "QueryPerformanceFrequency": ["func_004258b0", "p4adxi_pump", "p4pc_prof_span_begin"],
+        "SetLastError": ["func_004258b0", "p4adxi_pump", "p4pc_prof_span_begin"],
+        "_errno": ["func_004258b0", "p4adxi_pump", "p4pc_prof_span_begin"],
+        "__errno_location": ["func_004258b0", "p4adxi_pump", "p4pc_prof_span_begin"],
+        "__errno": ["func_004258b0", "p4adxi_pump", "p4pc_prof_span_begin"],
+        "clock_gettime": ["func_004258b0", "p4adxi_pump", "p4pc_prof_span_begin"],
+        "__clock_gettime64": ["func_004258b0", "p4adxi_pump", "p4pc_prof_span_begin"],
+        "pthread_self": ["func_004258b0", "p4adxi_pump"],
+        "getenv": ["p4pc_prof_span_begin"],
+        "strtoull": ["p4pc_prof_span_begin"],
+        "__acrt_iob_func": [
+          "func_004258b0",
+          "p4adxi_pump",
+          "log_bad",
+          "rna_cmd",
+          "sj_cmd",
+          "sjx_cmd"
+        ],
+        "fprintf": [
+          "func_004258b0",
+          "p4adxi_pump",
+          "rna_cmd",
+          "sj_cmd",
+          "sjx_cmd",
+          "log_bad"
+        ],
+        "memcpy": [
+          "func_004258b0"
+        ],
+        "memset": [
+          "p4adxi_reset"
+        ],
+        "stderr": [
+          "func_004258b0",
+          "p4adxi_pump",
+          "rna_cmd",
+          "sj_cmd",
+          "sjx_cmd"
+        ]
+      }
+    },
+    "src/crt.c": {
+      "reason": "Host process startup/shutdown, opt-in FPU diagnostics and environment selection before guest entry; no host pointer, formatter result or comparison magnitude enters game state.",
+      "calls": {
+        "__stderrp": ["func_0043dc60", "game_main", "p4pc_kernel_pre_init", "p4pc_start"],
+        "__acrt_iob_func": [
+          "func_0043dc60",
+          "game_main",
+          "p4pc_kernel_pre_init",
+          "p4pc_start"
+        ],
+        "exit": [
+          "func_0043dc60",
+          "game_main",
+          "p4pc_start"
+        ],
+        "fprintf": [
+          "func_0043dc60",
+          "game_main",
+          "p4pc_start"
+        ],
+        "fwrite": [
+          "p4pc_kernel_pre_init",
+          "p4pc_start"
+        ],
+        "getenv": [
+          "p4pc_kernel_pre_init"
+        ],
+        "memset": [
+          "p4pc_kernel_pre_init"
+        ],
+        "stderr": [
+          "func_0043dc60",
+          "game_main",
+          "p4pc_kernel_pre_init",
+          "p4pc_start"
+        ],
+        "strcmp": [
+          "p4pc_kernel_pre_init"
+        ]
+      }
+    },
+    "src/platform/golden/golden_debug.c": {
+      "reason": "Golden host admission diagnostics only. snprintf writes bounded host-owned refusal buffers; its numeric return and formatted bytes never compute guest state or game parser results. Invalid metadata, forbidden byte ranges and excluded dispatch fail closed. The static invalid helper may inline into each public admission boundary.",
+      "calls": {
+        "snprintf": ["invalid", "row_refusal", "p4_golden_debug_validate", "p4_golden_debug_row_access", "p4_golden_debug_omit_fixup", "p4_golden_debug_dispatch"]
+      }
+    },
+    "src/platform/golden/golden_debug_runtime.c": {
+      "reason": "Golden-only fatal admission before excluded guest bodies or side effects. snprintf produces a bounded host-owned refusal diagnostic; fprintf/fwrite and native stderr report it, and exit(2) terminates rather than returning a fabricated game result. PS2 mode returns before policy lookup or diagnostics. The immutable guard-census comparison and atomic publication use no host CRT-derived game values.",
+      "calls": {
+        "snprintf": ["p4_golden_debug_controls_ready", "p4_golden_debug_require_entry"],
+        "fprintf": ["p4_golden_debug_require_entry"],
+        "fwrite": ["p4_golden_debug_require_entry"],
+        "stderr": ["p4_golden_debug_require_entry"],
+        "__stderrp": ["p4_golden_debug_require_entry"],
+        "__acrt_iob_func": ["p4_golden_debug_require_entry"],
+        "exit": ["p4_golden_debug_require_entry"]
+      }
+    },
+    "src/image.c": {
+      "reason": "Host image loading and trap diagnostics: successful file reads copy the user-selected ELF bytes verbatim into RAM; bounded retail segment offsets fit signed 32-bit long. The loader's stream-status and errno calls only retry interrupted transfers or reject EOF/I/O errors; they do not calculate guest CRT values. I/O/error text controls host admission or fatal diagnostics, not a game parser or computed game value. Guest RAM mapping returns status and an explicit native failure description; map_ram never converts errno. Remaining errno and strerror calls are fatal file-reader diagnostics. Win32 fail_why obtains only native stderr through __acrt_iob_func; p4pc_load_composed_image may inline its fatal allocation exit. Compiler-emitted fwrite supplies only fixed host diagnostics. Trap configuration compares only equality with the external environment literal 1; no strcmp magnitude or guest value is consumed. p4pc_load_composed_image invokes only the trusted core image composer and writes host-only provider/refusal diagnostics: fprintf, compiler-emitted fwrite and native stderr accessors supply no game value or asset bytes. Android android.jiKFILzAig additionally observes p4pc_apply_patches inlining the fatal malformed/partial-overlap fixup refusal: fprintf and stderr report its bounded host diagnostic, and exit(2) terminates before a forbidden target read/write; no formatted value enters guest state.",
+      "calls": {
+        "__error": ["fail", "read_at"],
+        "__stderrp": ["fail", "fail_why", "p4pc_load_composed_image", "p4pc_load_image", "p4pc_trap_args", "report_traps"],
+        "__errno": ["fail_read", "p4pc_load_image", "read_at"],
+        "__acrt_iob_func": [
+          "fail",
+          "fail_why",
+          "p4pc_load_composed_image",
+          "p4pc_load_image",
+          "p4pc_trap_args",
+          "report_traps"
+        ],
+        "_errno": [
+          "fail",
+          "read_at"
+        ],
+        "__errno_location": [
+          "fail",
+          "fail_read",
+          "p4pc_load_image",
+          "read_at"
+        ],
+        "abort": [
+          "p4pc_trap_args"
+        ],
+        "atexit": [
+          "p4pc_trap_configure"
+        ],
+        "clearerr": [
+          "read_at"
+        ],
+        "exit": [
+          "fail",
+          "fail_read",
+          "fail_why",
+          "p4pc_apply_patches",
+          "p4pc_load_composed_image",
+          "p4pc_load_image"
+        ],
+        "fclose": [
+          "p4pc_load_image"
+        ],
+        "feof": [
+          "fail_read",
+          "read_at"
+        ],
+        "ferror": [
+          "fail_read",
+          "read_at"
+        ],
+        "fprintf": [
+          "fail",
+          "fail_read",
+          "fail_why",
+          "map_ram",
+          "p4pc_apply_patches",
+          "p4pc_load_composed_image",
+          "p4pc_load_image",
+          "p4pc_trap_args",
+          "report_traps"
+        ],
+        "fread": [
+          "p4pc_load_image",
+          "read_at"
+        ],
+        "fseek": [
+          "p4pc_load_image",
+          "read_at"
+        ],
+        "fwrite": [
+          "map_ee_regs",
+          "p4pc_load_composed_image",
+          "p4pc_load_image",
+          "p4pc_trap_args"
+        ],
+        "getenv": [
+          "p4pc_trap_configure"
+        ],
+        "stderr": [
+          "fail",
+          "fail_read",
+          "fail_why",
+          "map_ee_regs",
+          "map_ram",
+          "p4pc_apply_patches",
+          "p4pc_load_composed_image",
+          "p4pc_load_image",
+          "p4pc_trap_args",
+          "report_traps"
+        ],
+        "strcmp": [
+          "p4pc_trap_args",
+          "p4pc_trap_configure"
+        ],
+        "strerror": [
+          "fail",
+          "fail_read",
+          "p4pc_load_image"
+        ]
+      }
+    },
+    "src/movie/adx_dec.c": {
+      "reason": "Native FFmpeg decoder object, PCM/input queues and mutex storage; allocation addresses remain in native P4Adx fields and are never guest addresses. Guest-facing audio consumes decoded sample bytes, not CRT pointer ordering. Opt-in PROF span clocks/thread IDs/environment bounds feed only ignored host stderr records, never decoded PCM, guest state or decoder decisions; native errno and Windows LastError are restored on all initialized/active helper exits. Diagnostic caller pairs include actual Win64, Linux ELF64 and Linux i386 time64 clock boundaries observed in batch24210, not inferred permissions for other ABIs.",
+      "calls": {
+        "__error": ["p4pc_prof_span_begin", "p4pc_prof_span_end"],
+        "__stderrp": ["p4pc_prof_span_end"],
+        "GetCurrentThreadId": ["p4pc_prof_span_end"],
+        "GetLastError": ["p4pc_prof_span_begin", "p4pc_prof_span_end"],
+        "QueryPerformanceCounter": ["p4pc_prof_span_begin", "p4pc_prof_span_end"],
+        "QueryPerformanceFrequency": ["p4pc_prof_span_begin", "p4pc_prof_span_end"],
+        "SetLastError": ["p4pc_prof_span_begin", "p4pc_prof_span_end"],
+        "__acrt_iob_func": ["p4pc_prof_span_end"],
+        "_errno": ["p4pc_prof_span_begin", "p4pc_prof_span_end"],
+        "__errno_location": ["p4adx_feed", "p4adx_pull", "p4pc_prof_span_begin", "p4pc_prof_span_end"],
+        "__errno": ["p4adx_feed", "p4adx_pull", "p4pc_prof_span_begin", "p4pc_prof_span_end"],
+        "clock_gettime": ["p4adx_feed", "p4adx_pull", "p4pc_prof_span_begin", "p4pc_prof_span_end"],
+        "__clock_gettime64": ["p4adx_feed", "p4adx_pull", "p4pc_prof_span_begin", "p4pc_prof_span_end"],
+        "pthread_self": ["p4adx_feed", "p4adx_pull", "p4pc_prof_span_end"],
+        "stderr": ["p4adx_feed", "p4adx_pull", "p4pc_prof_span_end"],
+        "fprintf": ["p4adx_feed", "p4adx_pull", "p4pc_prof_span_end"],
+        "getenv": ["p4pc_prof_span_begin"],
+        "strtoull": ["p4pc_prof_span_begin"],
+        "av_channel_layout_default": [
+          "open_decoder"
+        ],
+        "av_frame_alloc": [
+          "open_decoder"
+        ],
+        "av_frame_free": [
+          "p4adx_close"
+        ],
+        "av_frame_unref": [
+          "p4adx_feed"
+        ],
+        "av_mallocz": [
+          "open_decoder"
+        ],
+        "av_new_packet": [
+          "p4adx_feed"
+        ],
+        "av_packet_alloc": [
+          "open_decoder"
+        ],
+        "av_packet_free": [
+          "p4adx_close"
+        ],
+        "av_packet_unref": [
+          "p4adx_feed"
+        ],
+        "avcodec_alloc_context3": [
+          "open_decoder"
+        ],
+        "avcodec_find_decoder": [
+          "open_decoder"
+        ],
+        "avcodec_free_context": [
+          "p4adx_close"
+        ],
+        "avcodec_open2": [
+          "open_decoder"
+        ],
+        "avcodec_receive_frame": [
+          "p4adx_feed"
+        ],
+        "avcodec_send_packet": [
+          "p4adx_feed"
+        ],
+        "calloc": [
+          "p4adx_open"
+        ],
+        "free": [
+          "p4adx_close"
+        ],
+        "memcpy": [
+          "open_decoder",
+          "p4adx_feed",
+          "p4adx_pull"
+        ],
+        "memmove": [
+          "p4adx_feed",
+          "p4adx_pull"
+        ],
+        "pthread_mutex_destroy": [
+          "p4adx_close"
+        ],
+        "pthread_mutex_init": [
+          "p4adx_open"
+        ],
+        "pthread_mutex_lock": [
+          "p4adx_available",
+          "p4adx_feed",
+          "p4adx_pull",
+          "p4adx_total"
+        ],
+        "pthread_mutex_unlock": [
+          "p4adx_available",
+          "p4adx_feed",
+          "p4adx_pull",
+          "p4adx_total"
+        ],
+        "realloc": [
+          "p4adx_feed"
+        ]
+      }
+    },
+    "src/movie/mpeg2_dec.c": {
+      "reason": "Native FFmpeg contexts, frame queues and MPEG/IPU scratch storage only. Addresses remain native decoder state; guest frame data is copied bytewise through the separate guest-buffer seam.",
+      "calls": {
+        "av_frame_alloc": [
+          "drain",
+          "p4mpeg2_open"
+        ],
+        "av_frame_clone": [
+          "p4mpeg2_frame_hold"
+        ],
+        "av_frame_free": [
+          "p4mpeg2_close",
+          "p4mpeg2_frame_release",
+          "p4mpeg2_receive",
+          "p4mpeg2_reset"
+        ],
+        "av_frame_move_ref": [
+          "drain"
+        ],
+        "av_new_packet": [
+          "p4mpeg2_send_unit"
+        ],
+        "av_packet_alloc": [
+          "p4mpeg2_open"
+        ],
+        "av_packet_free": [
+          "p4mpeg2_close"
+        ],
+        "av_packet_unref": [
+          "p4mpeg2_send_unit"
+        ],
+        "av_parser_close": [
+          "p4mpeg2_close"
+        ],
+        "av_parser_init": [
+          "p4mpeg2_open"
+        ],
+        "av_parser_parse2": [
+          "p4mpeg2_feed",
+          "p4mpeg2_flush"
+        ],
+        "avcodec_alloc_context3": [
+          "p4mpeg2_open"
+        ],
+        "avcodec_find_decoder": [
+          "p4mpeg2_open"
+        ],
+        "avcodec_flush_buffers": [
+          "p4mpeg2_end_sequence",
+          "p4mpeg2_reset"
+        ],
+        "avcodec_free_context": [
+          "p4mpeg2_close"
+        ],
+        "avcodec_open2": [
+          "p4mpeg2_open"
+        ],
+        "avcodec_receive_frame": [
+          "drain"
+        ],
+        "avcodec_send_packet": [
+          "p4mpeg2_end_sequence",
+          "p4mpeg2_feed",
+          "p4mpeg2_flush",
+          "p4mpeg2_send_unit"
+        ],
+        "calloc": [
+          "p4mpeg2_open"
+        ],
+        "free": [
+          "p4mpeg2_build_yuv_table",
+          "p4mpeg2_close"
+        ],
+        "malloc": [
+          "p4mpeg2_build_yuv_table"
+        ],
+        "memcpy": [
+          "p4mpeg2_send_unit"
+        ],
+        "memmove": [
+          "p4mpeg2_receive"
+        ],
+        "realloc": [
+          "drain",
+          "p4mpeg2_to_ipu_rgb32"
+        ],
+        "sws_freeContext": [
+          "p4mpeg2_close",
+          "p4mpeg2_to_rgba"
+        ],
+        "sws_getCachedContext": [
+          "p4mpeg2_frame_to_rgba_ipu",
+          "p4mpeg2_to_ipu_rgb32"
+        ],
+        "sws_getCoefficients": [
+          "p4mpeg2_frame_to_rgba_ipu",
+          "p4mpeg2_to_ipu_rgb32",
+          "p4mpeg2_to_rgba"
+        ],
+        "sws_getContext": [
+          "p4mpeg2_to_rgba"
+        ],
+        "sws_scale": [
+          "p4mpeg2_frame_to_rgba_ipu",
+          "p4mpeg2_to_ipu_rgb32",
+          "p4mpeg2_to_rgba"
+        ],
+        "sws_setColorspaceDetails": [
+          "p4mpeg2_frame_to_rgba_ipu",
+          "p4mpeg2_to_ipu_rgb32",
+          "p4mpeg2_to_rgba"
+        ]
+      }
+    },
+    "src/movie/sfd_demux.c": {
+      "reason": "Native demultiplexer object and byte queue; addresses remain native VFS/decoder bookkeeping, never guest heap words.",
+      "calls": {
+        "calloc": [
+          "sfd_demux_open"
+        ],
+        "free": [
+          "sfd_demux_close",
+          "sfd_demux_open"
+        ],
+        "malloc": [
+          "sfd_demux_open"
+        ],
+        "memmove": [
+          "ensure"
+        ]
+      }
+    },
+    "src/movie/movie_upload.c": {
+      "reason": "Native RGBA fallback scratch, environment setting and retained Android colour-table diagnostics; realloc addresses stay in the native static buffer, not guest decoder state.",
+      "calls": {
+        "fprintf": [
+          "gpu_convert"
+        ],
+        "fwrite": [
+          "gpu_convert"
+        ],
+        "getenv": [
+          "gpu_convert"
+        ],
+        "memset": [
+          "p4pc_movie_upload"
+        ],
+        "realloc": [
+          "p4pc_movie_upload"
+        ],
+        "stderr": [
+          "gpu_convert"
+        ]
+      }
+    },
+    "src/movie/mwply.c": {
+      "reason": "Native decoder handles, temporary tiled frames and diagnostic paths; guest p->buf uses p4pc_heap_realloc, not host realloc. Temporary host bytes are copied to that guest buffer, then freed; no host pointer/order or formatting result escapes. Bionic's pass_object_size snprintf helper delegates those same native paths/diagnostics to vsnprintf; its destination remains native. Pattern-init memset in ply_open_stream fills only native alt[300] with 0xff before bounded snprintf; retained ELF32 disassembly proves the stack destination and 300-byte span. Golden-only token/lifetime synchronization and bounded native basename work are reviewed per exact caller/symbol pair in docs/golden_mode/movies.md#reviewed-adapter-crt-pairs; these grants do not change the PS2 branch.",
+      "calls": {
+        "vsnprintf": ["_ZL8snprintfPcU17pass_object_size1mPKcz"],
+        "fopen": [
+          "p4pc_mwply_get_cur_frm"
+        ],
+        "fflush": [
+          "p4pc_mwply_get_cur_frm"
+        ],
+        "fopen64": [
+          "p4pc_mwply_get_cur_frm"
+        ],
+        "fprintf": [
+          "p4pc_mwply_get_cur_frm"
+        ],
+        "free": [
+          "p4pc_mwply_fill_tiled"
+        ],
+        "getenv": [
+          "p4pc_movie_start",
+          "p4pc_mwply_get_cur_frm",
+          "tiled_buffers"
+        ],
+        "malloc": [
+          "p4pc_mwply_fill_tiled"
+        ],
+        "memcpy": [
+          "p4pc_mwply_fill_tiled",
+          "ply_open_stream"
+        ],
+        "memset": [
+          "func_00509268",
+          "func_005097e8",
+          "p4pc_mwply_get_cur_frm",
+          "ply_open_stream"
+        ],
+        "pthread_mutex_lock": [
+          "movie_time",
+          "p4pc_movie_audio_current",
+          "p4pc_movie_audio_format",
+          "p4pc_movie_audio_played",
+          "p4pc_movie_audio_pull",
+          "p4pc_mwply_get_cur_frm",
+          "ply_close_stream",
+          "ply_open_stream"
+        ],
+        "pthread_mutex_unlock": [
+          "movie_time",
+          "p4pc_movie_audio_current",
+          "p4pc_movie_audio_format",
+          "p4pc_movie_audio_played",
+          "p4pc_movie_audio_pull",
+          "p4pc_mwply_get_cur_frm",
+          "ply_close_stream",
+          "ply_open_stream"
+        ],
+        "snprintf": [
+          "p4pc_movie_start",
+          "ply_open_stream"
+        ],
+        "strcmp": [
+          "p4pc_movie_start"
+        ],
+        "strcspn": [
+          "ply_open_stream"
+        ]
+      }
+    },
+    "src/movie/sfmpvp.c": {
+      "reason": "Native MPEG unit assembly scratch only; Work objects and guest video buffers use the guest heap, and P4_H2G stores only those guest allocations. Host realloc addresses remain in unit/unit_cap.",
+      "calls": {
+        "__moddi3": [
+          "SFMPVP_DecodeFrmSj",
+          "viBufAddDMA",
+          "viBufRestartDMA"
+        ],
+        "free": [
+          "SFMPVP_DecodeFrmSj"
+        ],
+        "memcpy": [
+          "SFMPVP_DecodeFrmSj",
+          "copy2area",
+          "sfmpvp_PutVibuf"
+        ],
+        "realloc": [
+          "SFMPVP_DecodeFrmSj"
+        ]
+      }
+    },
+    "src/render/p4gl_atomic.c": {
+      "reason": "Native mesh/index/range/scratch arrays and ignored GL diagnostics. Guest lights/textures are read by address; host allocations populate native mesh caches and never guest allocation slots. Bionic strlen/snprintf-family helpers operate on the same valid native shader/cache names and native diagnostic buffers; no result enters guest fields.",
+      "calls": {
+        "__stderrp": ["p4gl_atomic_draw"],
+        "__vsnprintf_chk": ["_ZL8snprintfPcU17pass_object_size1mPKcz"],
+        "__acrt_iob_func": [
+          "p4gl_atomic_draw"
+        ],
+        "calloc": [
+          "p4gl_atomic_draw"
+        ],
+        "fprintf": [
+          "p4gl_atomic_draw"
+        ],
+        "free": [
+          "p4gl_atomic_context_lost",
+          "p4gl_atomic_draw",
+          "skin_upload"
+        ],
+        "fwrite": [
+          "p4gl_atomic_draw"
+        ],
+        "malloc": [
+          "p4gl_atomic_draw",
+          "skin_upload"
+        ],
+        "memcpy": [
+          "p4gl_atomic_draw",
+          "skin_upload",
+          "d_flush"
+        ],
+        "memset": [
+          "bind_material",
+          "p4gl_atomic_context_lost",
+          "p4gl_atomic_draw"
+        ],
+        "snprintf": [
+          "bind_material",
+          "p4gl_atomic_draw"
+        ],
+        "stderr": [
+          "p4gl_atomic_draw"
+        ],
+        "strlen": [
+          "bind_material",
+          "p4gl_atomic_draw"
+        ]
+      }
+    },
+    "src/render/p4gl_camera.c": {
+      "reason": "Ignored native renderer diagnostics and fatal unsupported-camera handling only; no formatted bytes/counts become guest camera values.",
+      "calls": {
+        "__stderrp": ["p4gl_aspect_camera_begin", "p4gl_aspect_camera_end", "p4gl_camera_object_matrix", "p4gl_camera_projection", "scene_fov_log"],
+        "__acrt_iob_func": [
+          "p4gl_aspect_camera_begin",
+          "p4gl_aspect_camera_end",
+          "p4gl_camera_object_matrix",
+          "p4gl_camera_projection",
+          "scene_fov_log"
+        ],
+        "abort": [
+          "p4gl_aspect_camera_begin",
+          "p4gl_aspect_camera_end"
+        ],
+        "fprintf": [
+          "p4gl_camera_object_matrix",
+          "p4gl_camera_projection",
+          "scene_fov_log"
+        ],
+        "fwrite": [
+          "p4gl_aspect_camera_begin",
+          "p4gl_aspect_camera_end"
+        ],
+        "getenv": ["scene_fov_log"],
+        "stderr": [
+          "p4gl_aspect_camera_begin",
+          "p4gl_aspect_camera_end",
+          "p4gl_camera_object_matrix",
+          "p4gl_camera_projection",
+          "scene_fov_log"
+        ]
+      }
+    },
+    "src/render/p4gl_context.c": {
+      "reason": "p4gl_comparison_evidence (from p4gl_comparison_evidence.h) writes the scene-comparison evidence observation to a host file named by P4PC_COMPARISON_EVIDENCE: host getenv/atof/strtod, FILE access and formatting of the native MAD result only; no guest value is read or written. Native SDL/context, presentation, capture paths and host-only renderer settings. Parsers affect presentation controls, not guest numeric fields. resolutionAdjust uses strcmp and compiler-emitted bcmp/memcmp only for equality against fixed resolution strings, so comparison magnitude is never observed. Capture storage and formatter results remain native; guest RAM is read only for requested dumps. Android internal-storage lookup selects only the host PNG capture directory, and its error path prints/exits on the host. Bionic's pass_object_size formatter retains those same native destinations. Retained ELF32 pattern-init memset sites in p4gl_context_present fill only inlined captureFrame path[512]/dpath[512] and captureWindow path[600] native stack buffers with 0xff before bounded formatting and host file/PNG output. The no-device early return also causes O2 to outline captureWindow, swapWindow and p4gl_api_explicit: captureWindow frees only capturePixels' host malloc storage and formats a native path; PNG failure diagnostics/exit, SDL swap/error queries and API environment selection remain the same host boundaries. p4gl_context_open_device, the RenderWare device's OPEN, only prints the failure, shows it in a message box on a player's run and exits on the host when no GL context opens. dynresConfigure and dynresFrame (video.dynamic, off by default) read P4PC_DYNRES_MS with getenv/atof and only print the render-scale changes; the scale they select sizes the host render target and no guest value.",
+      "calls": {
+        "dlsym": ["swapWindow"],
+        "dlopen": ["swapWindow"],
+        "SDL_EGL_GetProcAddress": ["swapWindow"],
+        "__stderrp": ["applySettings", "capturePixels", "captureWindow", "context_recover", "p4gl_context_open", "p4gl_context_open_device", "p4gl_context_present", "setSwapInterval", "dynresConfigure", "dynresFrame"],
+        "SDL_GetAndroidInternalStoragePath": ["writeCapturePng"],
+        "__vsnprintf_chk": ["_ZL8snprintfPcU17pass_object_size1mPKcz"],
+        "__acrt_iob_func": [
+          "applySettings",
+          "capturePixels",
+          "captureWindow",
+          "context_recover",
+          "p4gl_context_open",
+          "p4gl_context_open_device",
+          "p4gl_context_present",
+          "setSwapInterval",
+          "dynresConfigure",
+          "dynresFrame"
+        ],
+        "atof": [
+          "p4gl_context_present",
+          "p4gl_comparison_evidence",
+          "dynresConfigure"
+        ],
+        "atoi": [
+          "p4gl_context_open",
+          "p4gl_context_present"
+        ],
+        "fopen": [
+          "p4gl_context_present",
+          "p4gl_comparison_evidence"
+        ],
+        "sscanf": [
+          "p4gl_context_present"
+        ],
+        "bcmp": [
+          "resolutionAdjust"
+        ],
+        "memcmp": ["resolutionAdjust"],
+        "SDL_Delay": [
+          "settingsPresent"
+        ],
+        "SDL_GL_CreateContext": [
+          "context_recover",
+          "p4gl_context_open"
+        ],
+        "SDL_GL_DestroyContext": [
+          "context_recover",
+          "p4gl_context_close",
+          "p4gl_context_open"
+        ],
+        "SDL_GL_GetCurrentContext": [
+          "context_recover",
+          "p4gl_context_is_current",
+          "p4gl_device_ready"
+        ],
+        "SDL_GL_GetProcAddress": [
+          "p4gl_context_present"
+        ],
+        "SDL_GL_MakeCurrent": [
+          "context_recover",
+          "p4gl_context_open",
+          "swapWindow"
+        ],
+        "SDL_GL_ResetAttributes": [
+          "p4gl_context_open"
+        ],
+        "SDL_GL_SetAttribute": [
+          "p4gl_api_set_attributes_desktop",
+          "p4gl_context_open"
+        ],
+        "SDL_GL_SetSwapInterval": [
+          "setSwapInterval"
+        ],
+        "SDL_GL_SwapWindow": [
+          "p4gl_context_present",
+          "settingsPresent",
+          "swapWindow"
+        ],
+        "SDL_GetCurrentDisplayMode": [
+          "setSwapInterval"
+        ],
+        "SDL_GetDisplayForWindow": [
+          "setSwapInterval"
+        ],
+        "SDL_GetError": [
+          "applySettings",
+          "context_recover",
+          "p4gl_context_open",
+          "p4gl_context_present",
+          "settingsPresent",
+          "swapWindow"
+        ],
+        "SDL_GetWindowFlags": [
+          "applySettings",
+          "p4gl_context_present",
+          "settingsPresent"
+        ],
+        "SDL_GetWindowSize": [
+          "applySettings"
+        ],
+        "SDL_GetWindowSizeInPixels": [
+          "p4gl_context_menu_bounds",
+          "p4gl_context_open",
+          "p4gl_context_present",
+          "renderSize",
+          "settingsPresent",
+          "updateAspect"
+        ],
+        "SDL_MinimizeWindow": [
+          "p4gl_context_present"
+        ],
+        "SDL_ResetHint": [
+          "p4gl_api_set_attributes_desktop",
+          "p4gl_context_open"
+        ],
+        "SDL_RestoreWindow": [
+          "p4gl_context_present"
+        ],
+        "SDL_SetHint": [
+          "p4gl_context_open"
+        ],
+        "SDL_SetWindowFullscreen": [
+          "applySettings",
+          "p4gl_context_present"
+        ],
+        "SDL_SetWindowResizable": [
+          "applySettings"
+        ],
+        "SDL_SetWindowSize": [
+          "applySettings",
+          "p4gl_context_present"
+        ],
+        "SDL_ShowSimpleMessageBox": [
+          "p4gl_context_open_device"
+        ],
+        "SDL_setenv_unsafe": [
+          "p4gl_context_open"
+        ],
+        "__isoc99_sscanf": [
+          "p4gl_context_present"
+        ],
+        "fputs": ["p4gl_comparison_evidence"],
+        "exit": [
+          "captureWindow",
+          "p4gl_context_open_device",
+          "p4gl_context_present",
+          "settingsPresent",
+          "writeCapturePng"
+        ],
+        "fclose": [
+          "p4gl_context_present",
+          "p4gl_comparison_evidence"
+        ],
+        "fflush": [
+          "p4gl_context_present"
+        ],
+        "fopen64": [
+          "p4gl_context_present",
+          "p4gl_comparison_evidence"
+        ],
+        "fprintf": [
+          "applySettings",
+          "capturePixels",
+          "captureWindow",
+          "context_recover",
+          "p4gl_context_open",
+          "p4gl_context_open_device",
+          "p4gl_context_present",
+          "setSwapInterval",
+          "writeCapturePng",
+          "p4gl_comparison_evidence",
+          "dynresConfigure",
+          "dynresFrame"
+        ],
+        "free": [
+          "capturePixels",
+          "captureWindow",
+          "p4gl_context_present"
+        ],
+        "fwrite": [
+          "context_recover",
+          "p4gl_context_open",
+          "p4gl_context_open_device",
+          "p4gl_context_present",
+          "settingsPresent",
+          "p4gl_comparison_evidence"
+        ],
+        "getenv": [
+          "applySettings",
+          "p4gl_api_explicit",
+          "p4gl_api_wants_es",
+          "p4gl_context_open",
+          "p4gl_context_present",
+          "setSwapInterval",
+          "p4gl_comparison_evidence",
+          "dynresConfigure",
+          "dynresFrame"
+        ],
+        "malloc": [
+          "capturePixels"
+        ],
+        "memcpy": [
+          "capturePixels"
+        ],
+        "memset": [
+          "captureWindow",
+          "p4gl_context_present"
+        ],
+        "snprintf": [
+          "aspectFormat",
+          "captureWindow",
+          "movieFitFormat",
+          "p4gl_context_capture_next",
+          "p4gl_context_present",
+          "resolutionAdjust"
+        ],
+        "stderr": [
+          "applySettings",
+          "capturePixels",
+          "captureWindow",
+          "context_recover",
+          "p4gl_context_open",
+          "p4gl_context_open_device",
+          "p4gl_context_present",
+          "setSwapInterval",
+          "settingsPresent",
+          "writeCapturePng",
+          "dynresConfigure",
+          "dynresFrame"
+        ],
+        "strchr": [
+          "p4gl_context_present"
+        ],
+        "strcmp": [
+          "p4gl_api_wants_es",
+          "p4gl_context_open"
+        ],
+        "strncmp": [
+          "p4gl_context_present"
+        ],
+        "strstr": [
+          "p4gl_context_present",
+          "settingsPresent",
+          "swapWindow"
+        ],
+        "strtod": [
+          "p4gl_context_present",
+          "p4gl_comparison_evidence",
+          "dynresConfigure"
+        ],
+        "strtol": [
+          "p4gl_context_open",
+          "p4gl_context_present"
+        ],
+        "strtoul": [
+          "p4gl_context_present"
+        ]
+      }
+    },
+    "src/render/p4gl_device.c": {
+      "reason": "Native GL-device fatal diagnostics only; stream counts do not return to game state.",
+      "calls": {
+        "__stderrp": ["p4gl_std_unassigned"],
+        "__acrt_iob_func": [
+          "p4gl_std_unassigned"
+        ],
+        "abort": [
+          "p4gl_std_unassigned"
+        ],
+        "fwrite": [
+          "p4gl_std_unassigned"
+        ],
+        "stderr": [
+          "p4gl_std_unassigned"
+        ]
+      }
+    },
+    "src/render/p4gl_gl.c": {
+      "reason": "Native GL capability strings, shader configuration and host diagnostics. sscanf reads driver version or bounded host gate-file tokens; no retail input uses this parser. Bionic checked strchr/strlen read the same bounded native gate-file strings, and its snprintf wrapper writes only native shader diagnostics. Pattern-init memset in p4gl_gl_compile_shader fills native GLchar log[1024]; the same bounded stack buffer goes to GetShaderInfoLog. Compiler-emitted bcmp compares native cached GL state for equality, never exposing its magnitude to guest state. Observed232164a4 Win64 draw/buffer/clear/copy/blit/flush/readback/error wrapper fprintf calls record opt-in elapsed API time only; stream results never control GL calls, return values or pixels. The5913dc4a Linux ELF64 fopen64 boundary in p4gl_gl_load opens only that operator-selected diagnostic CSV. The program binary cache (p4gl_gl_build_program, progcache_store, progcache_prune_entry) reads, writes and removes only driver program binaries and their temporary files in the shadercache folder of the preferences directory, hashes native shader text, and logs native build times; no guest data reaches it. The startup probe cache (probe_cache_begin, probe_cache_end) reads and writes one small results file of the same folder (the driver's probe results: rounding, edge rule, window sRGB) and logs native probe timings. Pattern-init and zero-init memset in probe_cache_end fills its native file[] and tmp[] stack buffers (the auto-init=pattern and auto-init=zero builds of logic64-init emit the call; the default build does not).",
+      "calls": {
+        "free": ["p4gl_gl_build_program", "progcache_store"],
+        "malloc": ["p4gl_gl_build_program", "progcache_store"],
+        "SDL_WriteIO": ["p4gl_gl_build_program", "progcache_store", "probe_cache_end"],
+        "SDL_RenamePath": ["p4gl_gl_build_program", "progcache_store", "probe_cache_end"],
+        "SDL_IOFromFile": ["p4gl_gl_build_program", "progcache_store", "probe_cache_end"],
+        "SDL_CloseIO": ["p4gl_gl_build_program", "progcache_store", "probe_cache_end"],
+        "SDL_RemovePath": ["p4gl_gl_build_program", "progcache_prune_entry", "progcache_store", "probe_cache_begin", "probe_cache_end"],
+        "SDL_LoadFile": ["p4gl_gl_build_program", "probe_cache_begin"],
+        "SDL_GetTicksNS": ["p4gl_gl_build_program", "probe_now"],
+        "SDL_GetPrefPath": ["p4gl_gl_build_program", "probe_cache_begin"],
+        "SDL_free": ["p4gl_gl_build_program", "probe_cache_begin"],
+        "SDL_EnumerateDirectory": ["p4gl_gl_build_program"],
+        "SDL_CreateDirectory": ["p4gl_gl_build_program", "probe_cache_begin"],
+        "__stderrp": [
+          "caps_scan",
+          "context_probe",
+          "p4gl_gate_limit",
+          "p4gl_gl_build_program",
+          "p4gl_gl_compile_shader",
+          "p4gl_gl_load",
+          "p4gl_gl_stats_report",
+          "probe_cache_end",
+          "probe_edge_rule",
+          "probe_output_rounding",
+          "xBlitFramebuffer",
+          "xClear",
+          "xCopyTexSubImage2D",
+          "xDrawArrays",
+          "xDrawArraysInstanced",
+          "xDrawElements",
+          "xTexImage2D",
+          "xTexSubImage2D"
+        ],
+        "__strchr_chk": ["p4gl_gate_limit"],
+        "__vsnprintf_chk": ["_ZL8snprintfPcU17pass_object_size1mPKcz"],
+        "__acrt_iob_func": [
+          "caps_scan",
+          "context_probe",
+          "p4gl_gate_limit",
+          "p4gl_gl_build_program",
+          "p4gl_gl_compile_shader",
+          "p4gl_gl_load",
+          "p4gl_gl_stats_report",
+          "probe_cache_end",
+          "probe_edge_rule",
+          "probe_output_rounding",
+          "xBlitFramebuffer",
+          "xClear",
+          "xCopyTexSubImage2D",
+          "xDrawArrays",
+          "xDrawArraysInstanced",
+          "xDrawElements",
+          "xTexImage2D",
+          "xTexSubImage2D"
+        ],
+        "fflush": ["p4gl_gl_stats_report"],
+        "fopen": [
+          "p4gl_gate_limit",
+          "p4gl_gl_load"
+        ],
+        "sscanf": [
+          "p4gl_gate_limit",
+          "p4gl_gl_load"
+        ],
+        "SDL_GL_GetProcAddress": [
+          "p4gl_gl_load"
+        ],
+        "SDL_strcasecmp": [
+          "p4gl_gl_load"
+        ],
+        "__isoc99_sscanf": [
+          "p4gl_gate_limit",
+          "p4gl_gl_load"
+        ],
+        "exit": [
+          "p4gl_gl_load"
+        ],
+        "fclose": [
+          "p4gl_gate_limit"
+        ],
+        "fgets": [
+          "p4gl_gate_limit"
+        ],
+        "fopen64": [
+          "p4gl_gate_limit",
+          "p4gl_gl_load"
+        ],
+        "fprintf": [
+          "cBlitFramebuffer",
+          "cBufferData",
+          "cClear",
+          "cCompileShader",
+          "cCopyTexSubImage2D",
+          "cDrawArrays",
+          "cDrawArraysInstanced",
+          "cDrawElements",
+          "cFlush",
+          "cGetError",
+          "cLinkProgram",
+          "cReadPixels",
+          "cTexImage2D",
+          "cTexSubImage2D",
+          "caps_scan",
+          "context_probe",
+          "p4gl_gate_limit",
+          "p4gl_gl_build_program",
+          "p4gl_gl_compile_shader",
+          "p4gl_gl_hitch_api",
+          "p4gl_gl_load",
+          "p4gl_gl_stats_report",
+          "probe_cache_end",
+          "probe_edge_rule",
+          "probe_output_rounding",
+          "xBlitFramebuffer",
+          "xClear",
+          "xCopyTexSubImage2D",
+          "xDrawArrays",
+          "xDrawArraysInstanced",
+          "xDrawElements",
+          "xTexImage2D",
+          "xTexSubImage2D"
+        ],
+        "fwrite": [
+          "p4gl_gl_load"
+        ],
+        "getenv": [
+          "p4gl_gate_limit",
+          "p4gl_gl_opt_in",
+          "p4gl_gl_build_program",
+          "p4gl_gl_feature",
+          "p4gl_gl_load",
+          "p4gl_gl_prepare_draw",
+          "probe_cache_begin",
+          "probe_output_rounding"
+        ],
+        "memcpy": ["p4gl_gl_build_program", "p4gl_gl_build_program_defs"],
+        "memset": [
+          "p4gl_gl_build_program",
+          "p4gl_gl_compile_shader",
+          "p4gl_gl_context_reset",
+          "p4gl_gl_load",
+          "probe_cache_begin",
+          "probe_cache_end",
+          "progcache_prune_entry",
+          "progcache_store",
+          "wLinkProgram"
+        ],
+        "memcmp": ["probe_cache_begin"],
+        "bcmp": ["probe_cache_begin"],
+        "setvbuf": ["p4gl_gl_load"],
+        "snprintf": [
+          "p4gl_gate_limit",
+          "p4gl_gl_build_program",
+          "p4gl_gl_load",
+          "probe_cache_begin",
+          "probe_cache_end",
+          "progcache_prune_entry",
+          "progcache_store"
+        ],
+        "stderr": [
+          "caps_scan",
+          "context_probe",
+          "p4gl_gate_limit",
+          "p4gl_gl_build_program",
+          "p4gl_gl_compile_shader",
+          "p4gl_gl_load",
+          "p4gl_gl_stats_report",
+          "probe_cache_end",
+          "probe_edge_rule",
+          "probe_output_rounding",
+          "xBlitFramebuffer",
+          "xClear",
+          "xCopyTexSubImage2D",
+          "xDrawArrays",
+          "xDrawArraysInstanced",
+          "xDrawElements",
+          "xTexImage2D",
+          "xTexSubImage2D"
+        ],
+        "strchr": [
+          "p4gl_gate_limit"
+        ],
+        "strcmp": [
+          "caps_scan",
+          "context_probe",
+          "p4gl_gate_limit",
+          "p4gl_gl_load",
+          "probe_cache_begin",
+          "probe_output_rounding"
+        ],
+        "strlen": [
+          "p4gl_gate_limit",
+          "p4gl_gl_build_program",
+          "p4gl_gl_load",
+          "probe_cache_begin",
+          "progcache_driver_prefix"
+        ],
+        "strncmp": ["p4gl_gl_load", "progcache_prune_entry"]
+      }
+    },
+    "src/render/p4gl_im2d.c": {
+      "reason": "Native vertex/index/shader assembly storage and diagnostic strings only. Layout-stack diagnostics/abort enforce a port-only scope invariant; no result returns to game state. floorf is exact finite-binary32 floor for native cell recognition (not an approximate transcendental); it writes only native CellCandidate bounds. No host allocation pointer or formatter output is written into guest vertices. Bionic checked strlen and pass_object_size formatting are the same native shader/diagnostic operations, not game formatting.",
+      "calls": {
+        "__stderrp": ["cell_build", "func_0040c0f0", "func_0040d0a0", "im2d_draw", "layout_log", "link_program", "p4gl_layout_begin", "p4gl_layout_end", "p4gl_layout_push", "p4gl_layout_queue_begin", "p4gl_movie_draw", "p4gl_texture_bind_sampler", "p4gl_title_photo_draw", "im2d_prepare_texture"],
+        "__vsnprintf_chk": ["_ZL8snprintfPcU17pass_object_size1mPKcz"],
+        "__acrt_iob_func": [
+          "cell_build",
+          "func_0040c0f0",
+          "func_0040d0a0",
+          "im2d_draw",
+          "layout_log",
+          "link_program",
+          "p4gl_layout_begin",
+          "p4gl_layout_end",
+          "p4gl_layout_push",
+          "p4gl_layout_queue_begin",
+          "p4gl_movie_draw",
+          "p4gl_texture_bind_sampler",
+          "p4gl_title_photo_draw",
+          "im2d_prepare_texture"
+        ],
+        "SDL_GetWindowSizeInPixels": [
+          "p4gl_target_pixel_size"
+        ],
+        "abort": [
+          "p4gl_layout_begin",
+          "p4gl_layout_end",
+          "p4gl_layout_push",
+          "p4gl_layout_queue_begin",
+          "p4gl_title_photo_draw"
+        ],
+        "floorf": [
+          "cell_rectangle"
+        ],
+        "fprintf": [
+          "func_0040c0f0",
+          "func_0040d0a0",
+          "layout_log",
+          "p4gl_movie_draw",
+          "im2d_draw",
+          "im2d_prepare_texture"
+        ],
+        "free": [
+          "build_variant_program",
+          "compile_stage",
+          "im2d_draw",
+          "p4gl_im2d_context_lost",
+          "select_program"
+        ],
+        "fwrite": [
+          "cell_build",
+          "im2d_draw",
+          "link_program",
+          "p4gl_layout_begin",
+          "p4gl_layout_end",
+          "p4gl_layout_push",
+          "p4gl_layout_queue_begin",
+          "p4gl_texture_bind_sampler",
+          "p4gl_title_photo_draw",
+          "im2d_prepare_texture"
+        ],
+        "getenv": ["layout_force", "layout_log"],
+        "malloc": [
+          "build_variant_program",
+          "compile_stage",
+          "im2d_draw",
+          "select_program",
+          "stage_text"
+        ],
+        "memcpy": ["build_variant_program", "compile_stage", "im2d_draw", "stage_text"],
+        "memset": [
+          "p4gl_im2d_context_lost"
+        ],
+        "realloc": [
+          "cell_append_rect",
+          "cell_append_triangle",
+          "im2d_draw"
+        ],
+        "snprintf": ["build_variant_program", "im2d_draw", "layout_log", "select_program"],
+        "stderr": [
+          "cell_build",
+          "func_0040c0f0",
+          "func_0040d0a0",
+          "im2d_draw",
+          "layout_log",
+          "link_program",
+          "p4gl_layout_begin",
+          "p4gl_layout_end",
+          "p4gl_layout_push",
+          "p4gl_layout_queue_begin",
+          "p4gl_movie_draw",
+          "p4gl_texture_bind_sampler",
+          "p4gl_title_photo_draw",
+          "im2d_prepare_texture"
+        ],
+        "strstr": ["build_variant_program", "date_fragment_source"],
+        "strlen": [
+          "build_variant_program",
+          "compile_stage",
+          "im2d_draw",
+          "select_program",
+          "stage_text"
+        ]
+      }
+    },
+    "src/render/p4gl_im3d.c": {
+      "reason": "Native clip/line/index arrays and ignored renderer diagnostics; their addresses remain native caches.",
+      "calls": {
+        "__stderrp": ["draw_common", "p4gl_clip_draw_triangles", "p4gl_im3d_draw", "p4gl_im3d_transform"],
+        "__acrt_iob_func": [
+          "draw_common",
+          "p4gl_clip_draw_triangles",
+          "p4gl_im3d_draw",
+          "p4gl_im3d_transform"
+        ],
+        "fprintf": [
+          "p4gl_clip_draw_triangles",
+          "p4gl_im3d_draw",
+          "p4gl_im3d_transform"
+        ],
+        "fwrite": [
+          "draw_common",
+          "p4gl_im3d_transform"
+        ],
+        "realloc": [
+          "draw_common",
+          "p4gl_im3d_transform"
+        ],
+        "stderr": [
+          "draw_common",
+          "p4gl_clip_draw_triangles",
+          "p4gl_im3d_draw",
+          "p4gl_im3d_transform"
+        ]
+      }
+    },
+    "src/render/p4gl_image.c": {
+      "reason": "Byte copies only; guest-visible image storage is allocated by the guest heap seam.",
+      "calls": {
+        "memcpy": [
+          "_rwSkyRasterSetImage",
+          "func_00407ff0"
+        ]
+      }
+    },
+    "src/render/p4gl_native.c": {
+      "reason": "Native texture decode/palette/swizzle scratch; data is uploaded/copied into separately owned raster storage, never exposed as a guest allocation address. Pattern-init memset in func_003fd940 fills only native palette[256*4] with 0xff; retained ELF32 disassembly proves the 1024-byte stack span subsequently passed to p4gl_nativetex_decode.",
+      "calls": {
+        "__stderrp": ["func_003fd940", "rasterFail"],
+        "__acrt_iob_func": [
+          "func_003fd940",
+          "rasterFail"
+        ],
+        "fprintf": [
+          "func_003fd940",
+          "rasterFail"
+        ],
+        "free": [
+          "func_003fd940"
+        ],
+        "fwrite": [
+          "func_003fd940"
+        ],
+        "malloc": [
+          "func_003fd940"
+        ],
+        "memcpy": [
+          "func_003fd940"
+        ],
+        "memset": [
+          "func_003fd940"
+        ],
+        "stderr": [
+          "func_003fd940",
+          "rasterFail"
+        ]
+      }
+    },
+    "src/render/p4gl_nativetex.c": {
+      "reason": "Native swizzle inversion/padding scratch; allocation addresses are local temporaries and are freed before return.",
+      "calls": {
+        "free": [
+          "p4gl_nativetex_decode",
+          "unswizzle4"
+        ],
+        "malloc": [
+          "p4gl_nativetex_decode",
+          "unswizzle4"
+        ],
+        "memcpy": [
+          "p4gl_nativetex_decode",
+          "p4gl_nativetex_decode_ct32"
+        ],
+        "memset": [
+          "p4gl_nativetex_decode",
+          "unswizzle4"
+        ]
+      }
+    },
+    "src/render/p4gl_profile.c": {
+      "reason": "Opt-in native GPU timestamp-query diagnostics only. calloc/free own the host GpuTrace/query-bank bookkeeping, never guest allocation slots; strcmp compares a driver extension name with a fixed native literal. SDL counters, native uint64 counter division (__udivdi3 on i386) and resolved GL entry points are observer inputs only. atexit registers a host-only CSV tail receipt which makes no GL calls. stdio accesses an operator-selected native CSV file or ignored stderr diagnostics; no pointer, clock, formatted text or return value is written into guest state. Entries name actual optimized ELF32/ELF64/COFF64 object callers, including inlined clock/status helpers; fopen64 in p4gl_profile_init is observed in5913dc4a Linux ELF64.",
+      "calls": {
+        "__stderrp": ["p4gl_profile_init"],
+        "SDL_GL_GetProcAddress": ["p4gl_profile_init"],
+        "SDL_GetPerformanceCounter": ["p4gl_profile_frame_end", "p4gl_profile_now_ns", "p4gl_profile_touch"],
+        "SDL_GetPerformanceFrequency": ["p4gl_profile_frame_end", "p4gl_profile_now_ns", "p4gl_profile_touch"],
+        "__acrt_iob_func": ["p4gl_profile_init"],
+        "__udivdi3": ["p4gl_profile_frame_end", "p4gl_profile_now_ns", "p4gl_profile_touch"],
+        "atexit": ["p4gl_profile_init"],
+        "calloc": ["p4gl_profile_init"],
+        "fclose": ["p4gl_profile_close", "p4gl_profile_init", "trace_exit"],
+        "fflush": ["p4gl_profile_frame_end", "p4gl_profile_init"],
+        "fopen": ["p4gl_profile_init"],
+        "fopen64": ["p4gl_profile_init"],
+        "fprintf": ["consume", "p4gl_profile_close", "p4gl_profile_frame_end", "p4gl_profile_init", "trace_exit"],
+        "free": ["p4gl_profile_close", "p4gl_profile_init"],
+        "fwrite": ["p4gl_profile_init"],
+        "getenv": ["p4gl_profile_init"],
+        "setvbuf": ["p4gl_profile_init"],
+        "stderr": ["p4gl_profile_init"],
+        "strcmp": ["p4gl_profile_init"]
+      }
+    },
+    "src/render/p4gl_ptank.c": {
+      "reason": "Native expanded quad/index arrays and ignored diagnostics only. Rotation uses retail float sinf/cosf; no host transcendental or allocation address contributes to guest state.",
+      "calls": {
+        "__stderrp": ["p4gl_ptank_draw"],
+        "__acrt_iob_func": [
+          "p4gl_ptank_draw"
+        ],
+        "fprintf": [
+          "p4gl_ptank_draw"
+        ],
+        "fwrite": [
+          "p4gl_ptank_draw"
+        ],
+        "realloc": [
+          "ensure_capacity"
+        ],
+        "stderr": [
+          "p4gl_ptank_draw"
+        ]
+      }
+    },
+    "src/render/p4gl_raster.c": {
+      "reason": "Host calloc/malloc allocate temporary blank/RGBA upload bytes only. Guest palette and cpPixels allocations use p4pc_heap_calloc; P4_H2G stores those guest pointers, never the temporary host buffers.",
+      "calls": {
+        "__stderrp": ["func_003f98a0", "targetPrepare", "uploadRaster"],
+        "__acrt_iob_func": [
+          "func_003f98a0",
+          "targetPrepare",
+          "uploadRaster"
+        ],
+        "calloc": [
+          "p4gl_raster_image_texture",
+          "uploadRgba8"
+        ],
+        "fprintf": [
+          "func_003f98a0",
+          "targetPrepare",
+          "uploadRaster"
+        ],
+        "free": [
+          "p4gl_raster_image_texture",
+          "uploadRaster",
+          "uploadRgba8"
+        ],
+        "malloc": [
+          "uploadRaster"
+        ],
+        "memset": [
+          "uploadRaster"
+        ],
+        "stderr": [
+          "func_003f98a0",
+          "targetPrepare",
+          "uploadRaster"
+        ]
+      }
+    },
+    "src/render/p4gl_readback.c": {
+      "reason": "Host capture/reference-image storage and file I/O only; readback/comparison results are native diagnostics, not guest game inputs.",
+      "calls": {
+        "__stderrp": ["p4gl_readback_configure_checked", "p4gl_readback_rgba", "p4gl_readback_target_create", "p4gl_reference_mad"],
+        "__acrt_iob_func": [
+          "p4gl_readback_configure_checked",
+          "p4gl_readback_rgba",
+          "p4gl_readback_target_create",
+          "p4gl_reference_mad"
+        ],
+        "fopen": [
+          "p4gl_reference_mad"
+        ],
+        "fclose": [
+          "p4gl_reference_mad"
+        ],
+        "fopen64": [
+          "p4gl_reference_mad"
+        ],
+        "fprintf": [
+          "p4gl_readback_configure_checked",
+          "p4gl_readback_rgba",
+          "p4gl_readback_target_create",
+          "p4gl_reference_mad"
+        ],
+        "fread": [
+          "p4gl_reference_mad"
+        ],
+        "free": [
+          "p4gl_readback_rgba",
+          "p4gl_reference_mad"
+        ],
+        "fseek": [
+          "p4gl_reference_mad"
+        ],
+        "ftell": [
+          "p4gl_reference_mad"
+        ],
+        "malloc": [
+          "p4gl_readback_rgba",
+          "p4gl_reference_mad"
+        ],
+        "memcpy": [
+          "p4gl_readback_rgba"
+        ],
+        "stderr": [
+          "p4gl_readback_configure_checked",
+          "p4gl_readback_rgba",
+          "p4gl_readback_target_create",
+          "p4gl_reference_mad"
+        ]
+      }
+    },
+    "src/render/p4gl_rt.c": {
+      "reason": "Render thread command stream (docs/platform/render_thread.md): host-only GL driver call replay. SDL thread, mutex, condition and GL window calls own the thread and context; calloc/malloc/free own native command chunks and the call records storage, never guest allocation slots; memset/memmove clear and compact those native buffers; strstr reads the window system error text; getenv reads the P4PC_RENDER_THREAD* switches; atexit/exit end the thread with the process or on out-of-memory; stderr/fprintf/fwrite are ignored diagnostics; the optional GPU frame timer (ft_*, off unless video.dynamic asks) resolves its query entry points with SDL_GL_GetProcAddress and hands the last frame time to the game thread through SDL atomic integers, a host-only measurement. Nothing read here, returned or written into guest state; the thread only replays GL calls the game thread already made.",
+      "calls": {
+        "dlsym": ["surface_bind"],
+        "dlopen": ["surface_bind"],
+        "SDL_EGL_GetProcAddress": ["surface_bind"],
+        "SDL_GL_GetProcAddress": ["ft_init"],
+        "SDL_AddAtomicInt": ["ft_poll"],
+        "realloc": ["merge_draw_run"],
+        "SDL_BroadcastCondition": [
+          "p4gl_rt_stop",
+          "p4gl_rt_stop_at_exit",
+          "render_main",
+          "rpc_exec"
+        ],
+        "SDL_CreateCondition": ["start_common", "sync_init"],
+        "SDL_CreateMutex": ["start_common", "sync_init"],
+        "SDL_CreateThreadRuntime": ["start_thread"],
+        "SDL_GL_GetCurrentContext": ["p4gl_rt_start"],
+        "SDL_GL_MakeCurrent": [
+          "surface_bind",
+          "p4gl_rt_start",
+          "p4gl_rt_stop",
+          "render_main"
+        ],
+        "SDL_GL_SetSwapInterval": ["exec_chunk", "render_main"],
+        "SDL_GL_SwapWindow": ["do_swap", "render_main"],
+        "SDL_GetAtomicInt": ["rpc", "ft_chunk_begin", "ft_close", "ft_frame_end", "p4gl_rt_gpu_timer_read", "render_main"],
+        "SDL_GetError": ["do_swap", "render_main"],
+        "SDL_GetTicksNS": [
+          "chunk_acquire",
+          "do_swap",
+          "exec_chunk",
+          "p4gl_rt_frame_end",
+          "render_main",
+          "rpc"
+        ],
+        "SDL_LockMutex": [
+          "chunk_acquire",
+          "exec_chunk",
+          "gen_names",
+          "p4gl_rt_frame_end",
+          "p4gl_rt_stop",
+          "p4gl_rt_stop_at_exit",
+          "pool_refill",
+          "rec",
+          "render_main",
+          "rpc",
+          "rpc_exec",
+          "start_thread",
+          "submit_cur"
+        ],
+        "SDL_SetAtomicInt": ["render_main", "rpc", "rpc_exec", "ft_close", "ft_fail", "ft_poll", "p4gl_rt_gpu_timer_enable"],
+        "SDL_SetCurrentThreadPriority": ["render_main"],
+        "SDL_SignalCondition": [
+          "gen_names",
+          "p4gl_rt_frame_end",
+          "p4gl_rt_stop",
+          "rec",
+          "rpc",
+          "submit_cur"
+        ],
+        "SDL_UnlockMutex": [
+          "chunk_acquire",
+          "exec_chunk",
+          "gen_names",
+          "p4gl_rt_frame_end",
+          "p4gl_rt_stop",
+          "p4gl_rt_stop_at_exit",
+          "pool_refill",
+          "rec",
+          "render_main",
+          "rpc",
+          "rpc_exec",
+          "start_thread",
+          "submit_cur"
+        ],
+        "SDL_WaitCondition": ["render_main", "start_thread"],
+        "SDL_WaitConditionTimeout": ["chunk_acquire", "p4gl_rt_frame_end", "rpc"],
+        "SDL_WaitThread": ["p4gl_rt_stop", "p4gl_rt_stop_at_exit", "start_thread"],
+        "SDL_getenv": ["p4gl_rt_wanted", "render_main", "start_common", "ft_init"],
+        "__acrt_iob_func": [
+          "chunk_acquire",
+          "exec_chunk",
+          "merge_draw_run",
+          "p4gl_rt_frame_end",
+          "p4gl_rt_start",
+          "p4gl_rt_wanted",
+          "rpc",
+          "ft_fail",
+          "ft_frame_end",
+          "surface_bind",
+          "do_swap"
+        ],
+        "__stderrp": [
+          "chunk_acquire",
+          "exec_chunk",
+          "merge_draw_run",
+          "p4gl_rt_frame_end",
+          "p4gl_rt_start",
+          "p4gl_rt_wanted",
+          "rpc",
+          "ft_fail",
+          "ft_frame_end",
+          "surface_bind",
+          "do_swap"
+        ],
+        "_beginthreadex": ["start_thread"],
+        "_endthreadex": ["start_thread"],
+        "atexit": ["start_thread"],
+        "calloc": ["chunk_acquire", "start_common", "sync_init"],
+        "exit": ["chunk_acquire"],
+        "fprintf": [
+          "chunk_acquire",
+          "exec_chunk",
+          "merge_draw_run",
+          "p4gl_rt_frame_end",
+          "p4gl_rt_start",
+          "p4gl_rt_wanted",
+          "ft_fail",
+          "ft_frame_end",
+          "surface_bind",
+          "do_swap"
+        ],
+        "fputc": [
+          "chunk_acquire",
+          "p4gl_rt_frame_end",
+          "p4gl_rt_start",
+          "p4gl_rt_wanted",
+          "rpc"
+        ],
+        "fputs": [
+          "chunk_acquire",
+          "p4gl_rt_frame_end",
+          "p4gl_rt_start",
+          "p4gl_rt_wanted",
+          "rpc"
+        ],
+        "free": [
+          "chunk_acquire",
+          "render_main",
+          "start_common",
+          "sync_init"
+        ],
+        "fwrite": [
+          "chunk_acquire",
+          "p4gl_rt_frame_end",
+          "p4gl_rt_start",
+          "p4gl_rt_wanted",
+          "rpc",
+          "surface_bind"
+        ],
+        "malloc": ["chunk_acquire", "start_common", "sync_init"],
+        "memcpy": ["merge_draw_run", "pool_refill", "rec"],
+        "memmove": ["pool_refill"],
+        "memset": ["p4gl_rt_frame_end", "p4gl_rt_install", "rec", "start_common", "ft_close"],
+        "stderr": [
+          "chunk_acquire",
+          "exec_chunk",
+          "merge_draw_run",
+          "p4gl_rt_frame_end",
+          "p4gl_rt_start",
+          "p4gl_rt_wanted",
+          "rpc",
+          "ft_fail",
+          "ft_frame_end",
+          "surface_bind",
+          "do_swap"
+        ],
+        "strstr": ["do_swap"]
+      }
+    },
+    "src/render/p4gl_state.c": {
+      "reason": "Native draw logging, capture controls and host-authored environment ranges only. String/parser/formatter results select or describe native diagnostics, never retail parser results. Bionic's pass_object_size snprintf helper writes that same native draw-log buffer through checked vsnprintf. Pattern-init memset in p4gl_drawlog fills only native line[1024] with 0xff; retained ELF32 disassembly shows the same stack buffer passed to bounded snprintf and the native draw-line logger.",
+      "calls": {
+        "__stderrp": ["p4gl_drawlog", "p4gl_gs_alpha_apply", "p4gl_gs_log_draw"],
+        "__vsnprintf_chk": ["_ZL8snprintfPcU17pass_object_size1mPKcz"],
+        "__acrt_iob_func": [
+          "p4gl_drawlog",
+          "p4gl_gs_alpha_apply",
+          "p4gl_gs_log_draw"
+        ],
+        "atoi": [
+          "drawlog_parse",
+          "p4gl_drawlog"
+        ],
+        "fprintf": [
+          "p4gl_drawlog",
+          "p4gl_gs_alpha_apply",
+          "p4gl_gs_log_draw"
+        ],
+        "fputs": [
+          "p4gl_drawlog"
+        ],
+        "getenv": [
+          "drawlog_parse",
+          "p4gl_drawlog",
+          "p4gl_gs_log_on",
+          "p4gl_gs_skip"
+        ],
+        "memset": [
+          "p4gl_drawlog"
+        ],
+        "snprintf": [
+          "p4gl_drawlog"
+        ],
+        "stderr": [
+          "p4gl_drawlog",
+          "p4gl_gs_alpha_apply",
+          "p4gl_gs_log_draw"
+        ],
+        "strchr": [
+          "drawlog_parse",
+          "p4gl_drawlog"
+        ],
+        "strcmp": [
+          "drawlog_parse",
+          "p4gl_drawlog"
+        ],
+        "strtol": [
+          "drawlog_parse",
+          "p4gl_drawlog",
+          "p4gl_gs_skip"
+        ],
+        "strtoul": [
+          "p4gl_gs_log_on"
+        ]
+      }
+    },
+    "src/render/p4gl_yuv.c": {
+      "reason": "Ignored native YUV-renderer diagnostics only.",
+      "calls": {
+        "__stderrp": ["p4gl_raster_set_yuv420"],
+        "__acrt_iob_func": [
+          "p4gl_raster_set_yuv420"
+        ],
+        "fprintf": [
+          "p4gl_yuv_table_rows"
+        ],
+        "fwrite": [
+          "p4gl_raster_set_yuv420",
+          "p4gl_yuv_table_rows"
+        ],
+        "stderr": [
+          "p4gl_raster_set_yuv420",
+          "p4gl_yuv_table_rows"
+        ]
+      }
+    },
+    "src/render/p4tmx.c": {
+      "reason": "Native TMX decode/upload scratch; allocation addresses are not guest object fields. Pattern-init memset in p4tmx_decode fills only native pal[256*4] with 0xff; retained ELF32 disassembly proves the 1024-byte stack span used by subsequent indexed palette writes.",
+      "calls": {
+        "free": [
+          "p4tmx_free"
+        ],
+        "memset": [
+          "p4tmx_decode"
+        ],
+        "malloc": [
+          "p4tmx_decode"
+        ]
+      }
+    },
+    "src/viewer/p4png.c": {
+      "reason": "Native PNG output scratch and host output FILE operations; pixel bytes are read from capture storage and no CRT result is a game value.",
+      "calls": {
+        "fopen": [
+          "p4png_write_rgba"
+        ],
+        "fclose": [
+          "p4png_write_rgba"
+        ],
+        "fopen64": [
+          "p4png_write_rgba"
+        ],
+        "free": [
+          "p4png_write_rgba"
+        ],
+        "fwrite": [
+          "p4png_chunk_begin",
+          "p4png_chunk_end",
+          "p4png_deflate_put",
+          "p4png_put",
+          "p4png_write_rgba"
+        ],
+        "malloc": [
+          "p4png_write_rgba"
+        ],
+        "memcpy": [
+          "p4png_feed"
+        ]
+      }
+    },
+    "src/loader.c": {
+      "reason": "Host bootstrap diagnostics only; the user-selected retail image and explicit command-line arguments are external inputs, not computed CRT game values. UCRT FILE access supplies those diagnostic streams; compiler-emitted __main performs native process constructor initialization, not a game CRT computation. Retained ELF32 pattern-init disassembly proves both main memset sites fill only the native elf[1100] executable-path stack buffer with 0xff; the no-argument branch passes that same span to bounded p4iso_prepare before host image loading, never to guest RAM. --help (usage) prints fixed usage text and the program name from argv[0] to stdout and returns before any image, disc or settings access.",
+      "calls": {
+        "__stderrp": ["main"],
+        "__stdoutp": ["main", "usage"],
+        "__acrt_iob_func": ["main", "usage"],
+        "__main": ["main"],
+        "fprintf": ["main", "p4pc_main", "usage"],
+        "memset": ["main"],
+        "stderr": ["main", "p4pc_main"],
+        "stdout": ["main", "p4pc_main", "usage"]
+      }
+    },
+    "src/viewer/p4pc_viewer.c": {
+      "reason": "p4gl_comparison_evidence (from p4gl_comparison_evidence.h) writes the scene-comparison evidence observation to a host file named by P4PC_COMPARISON_EVIDENCE: host getenv/atof/strtod, FILE access and formatting of the native MAD result only; no guest value is read or written. Standalone developer model-viewer frontend: host capture names, diagnostics and native draw-window/MAD controls only. Numeric values entering guest fields, dates, player/camera coordinates or guest-frame counts use the retail parsers; the synthetic camera's radius uses retail sqrtf. AArch64 frame_camera zeroes its native Bounds stack object and inlines f32_at as three four-byte copies from the guest camera view window into native stack floats. Host malloc is restricted to native input/capture scratch; bytes may be copied into guest allocations, never host pointers. Explicit main pairs cover the same operations when i386 inlines viewer_main. UCRT FILE access serves those same diagnostics, and compiler-emitted __main initializes the native process constructors. UCRT atoi/atof are only the existing native draw-window and MAD controls; fopen opens the same host viewer input as glibc fopen64.",
+      "calls": {
+        "__stderrp": ["frame_camera", "main", "make_ptank", "render_golden", "viewer_main", "write_frame"],
+        "__acrt_iob_func": ["frame_camera", "main", "make_ptank", "render_golden", "viewer_main", "write_frame"],
+        "__main": ["main"],
+        "__vsnprintf_chk": ["_ZL8snprintfPcU17pass_object_size1mPKcz"],
+        "atof": ["write_frame", "p4gl_comparison_evidence"],
+        "atoi": ["drawWindow"],
+        "fputs": ["p4gl_comparison_evidence"],
+        "exit": ["viewer_entry"],
+        "fclose": ["main", "viewer_main", "p4gl_comparison_evidence"],
+        "fopen": ["main", "viewer_main", "p4gl_comparison_evidence"],
+        "fopen64": ["main", "viewer_main", "p4gl_comparison_evidence"],
+        "fprintf": ["frame_camera", "main", "make_ptank", "p4pc_viewer_main", "render_golden", "viewer_main", "write_frame", "p4gl_comparison_evidence"],
+        "free": ["main", "viewer_main", "write_frame"],
+        "fwrite": ["main", "viewer_main", "p4gl_comparison_evidence"],
+        "getenv": ["drawWindow", "main", "viewer_main", "write_frame", "p4gl_comparison_evidence"],
+        "malloc": ["main", "viewer_main", "write_frame"],
+        "memcpy": ["bounds_atomic", "frame_camera", "main", "make_ptank", "ptr_at", "viewer_main"],
+        "memset": ["frame_camera", "main", "viewer_main"],
+        "snprintf": ["main", "viewer_main"],
+        "stderr": ["frame_camera", "main", "make_ptank", "p4pc_viewer_main", "render_golden", "viewer_main", "write_frame"],
+        "strchr": ["main", "viewer_main"],
+        "strcmp": ["main", "viewer_main"],
+        "strncmp": ["main", "viewer_main"],
+        "strtod": ["write_frame", "p4gl_comparison_evidence"],
+        "strtol": ["drawWindow"]
+      }
+    },
+    "src/movie/p4pc_sfdview.c": {
+      "reason": "Standalone movie-inspection frontend, never called by the game: host CLI parsing, directory listing, captures and diagnostics only. Win32 main's atoi parses only external argv frame-count/step controls (clamped before use), never a guest numeric field. __acrt_iob_func supplies native diagnostic FILE streams; compiler-emitted __main initializes native process constructors before that standalone frontend, not game CRT state.",
+      "calls": {
+        "__acrt_iob_func": ["main"],
+        "__main": ["main"],
+        "atoi": ["main"],
+        "fprintf": ["main"],
+        "free": ["list_dir", "main"],
+        "fwrite": ["main"],
+        "getenv": ["main"],
+        "memset": ["main"],
+        "printf": ["list_dir", "main"],
+        "putchar": ["main"],
+        "realloc": ["list_dir", "main"],
+        "snprintf": ["list_dir", "main"],
+        "stderr": ["main"],
+        "strcasecmp": ["list_dir"],
+        "strcmp": ["main"],
+        "strlen": ["list_dir"],
+        "strrchr": ["list_dir"],
+        "strtol": ["main"]
+      }
+    }
+  }
+}
