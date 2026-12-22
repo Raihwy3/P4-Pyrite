@@ -459,8 +459,9 @@ static void battle_tilted_pill(Canvas b, float cx, float cy, float hw, float hh,
 static void battle(Canvas dst)
 {
     enum {
-        BG=0x1c1a16, PILL=0x222021, CARD=0x211d15, RIM=0x605645,
-        BYELLOW=0xffee2e, BORANGE=0xef9b17, LOCKED=0x8c8760, PYRITE_LOCKED=0x766c58
+        BG=0x1c1a16, PILL=0x222021, BYELLOW=0xffee2e, BORANGE=0xef9b17, LOCKED=0x8c8760,
+        PYRITE_YELLOW=0xFFEB35, PYRITE_ORANGE=0xff8e12, PYRITE_AMBER=0xffac20,
+        PYRITE_RIM=0x5d5036, PYRITE_LOCKED=0xb6ac96
     };
     const int wheel = visible.mode == TOUCH_BATTLE;
     const int pyrite = p4_3ds_pyrite_ui();
@@ -470,13 +471,13 @@ static void battle(Canvas dst)
     };
 
     if (pyrite) {
-        /* Pyrite UI palette: warm dialogue gradient backdrop + dark warm-brown
-         * command card framed by yellow/orange accents (matching dialogue/calendar). */
+        /* Pyrite UI dialogue-box colour style: keep the warm golden-brown
+         * dialogue gradient as the main surface, framed with the dialogue
+         * box's PANEL_YELLOW (0xFFEB35) and amber-orange (0xff8e12) accents. */
         touch_ui_dialogue_gradient(dst);
-        ring(dst, 160, 134, 152, 3, BORANGE);
-        ring(dst, 160, 134, 149, 2, BYELLOW);
-        ring(dst, 160, 134, 146, 146, CARD);
-        ring(dst, 160, 134, 140, 1, RIM);
+        ring(dst, 160, 134, 152, 3, PYRITE_ORANGE);
+        ring(dst, 160, 134, 149, 2, PYRITE_YELLOW);
+        ring(dst, 160, 134, 146, 1, PYRITE_RIM);
     } else {
         /* Classic Persona 4 yellow command disc on a clean dark battle backdrop. */
         box(dst, (Rect){0, 0, 320, 240}, 0, BG);
@@ -486,17 +487,17 @@ static void battle(Canvas dst)
         ring(dst, 160, 134, 139, 1, BORANGE);
     }
 
-    /* Top header matching the Save Point / Calendar rounded badge. */
-    battle_tilted_pill(dst, 146.f, 17.5f, 142.f, 9.5f, 4.5f, 0.024f, BYELLOW);
-    battle_tilted_pill(dst, 160.f, 18.0f, 142.f, 9.5f, 4.5f, 0.012f, BORANGE);
+    /* Top header matching the Save Point / Calendar / Dialogue accent sheets. */
+    battle_tilted_pill(dst, 146.f, 17.5f, 142.f, 9.5f, 4.5f, 0.024f, pyrite ? PYRITE_YELLOW : BYELLOW);
+    battle_tilted_pill(dst, 160.f, 18.0f, 142.f, 9.5f, 4.5f, 0.012f, pyrite ? PYRITE_ORANGE : BORANGE);
     box(dst, (Rect){12, 7, 296, 21}, 5, PILL);
-    label(dst, 12, 17, 296, 18, 1, BYELLOW, wheel ? "COMMAND" : "SELECTION");
+    label(dst, 12, 17, 296, 18, 1, pyrite ? PYRITE_YELLOW : BYELLOW, wheel ? "COMMAND" : "SELECTION");
 
     if (!wheel) {
-        ring(dst, 160, 135, 48, 3, BORANGE);
-        ring(dst, 160, 135, 42, 42, pyrite ? CARD : PILL);
-        if (pyrite) ring(dst, 160, 135, 41, 1, RIM);
-        label(dst, 124, 135, 72, 18, 1, BYELLOW, visible.title);
+        ring(dst, 160, 135, 48, 3, pyrite ? PYRITE_ORANGE : BORANGE);
+        if (pyrite) ring(dst, 160, 135, 45, 2, PYRITE_YELLOW);
+        ring(dst, 160, 135, 42, 42, PILL);
+        label(dst, 124, 135, 72, 18, 1, pyrite ? PYRITE_YELLOW : BYELLOW, visible.title);
     }
 
     const int focus = highlighted >= 0 ? highlighted : visible.selected;
@@ -510,8 +511,8 @@ static void battle(Canvas dst)
             int px = x - pw / 2, py = y - ph / 2;
             if (pyrite) {
                 battle_tilted_pill(dst, (float)x + 1.5f, (float)y + 1.5f,
-                                   pw * 0.5f, ph * 0.5f - 0.5f, ph * 0.5f - 1.f, 0.05f, BORANGE);
-                box(dst, (Rect){px, py, pw, ph}, ph / 2, enabled ? BYELLOW : PILL);
+                                   pw * 0.5f, ph * 0.5f - 0.5f, ph * 0.5f - 1.f, 0.05f, PYRITE_ORANGE);
+                box(dst, (Rect){px, py, pw, ph}, ph / 2, enabled ? PYRITE_YELLOW : PILL);
                 if (wheel) arrow(dst, px + 14, y, 1, 5, enabled ? INK : PYRITE_LOCKED);
                 label(dst, px + (wheel ? 20 : 8), y, pw - (wheel ? 28 : 16), 24, 1,
                       enabled ? INK : PYRITE_LOCKED, names[id - 36]);
@@ -524,10 +525,13 @@ static void battle(Canvas dst)
                       enabled ? BYELLOW : LOCKED, names[id - 36]);
             }
         } else if (enabled) {
-            if (pyrite)
+            if (pyrite) {
+                /* Subtle dark shadow + crisp PAPER text on the warm golden-brown face. */
+                label(dst, r.x + 16, y + 1, r.w - 30, 24, 1, PYRITE_RIM, names[id - 36]);
                 label(dst, r.x + 15, y, r.w - 30, 24, 1, PAPER, names[id - 36]);
-            else
+            } else {
                 camp_word(dst, id, x - camp_rects[id][2] / 2, y);
+            }
         } else {
             label(dst, r.x + 15, y, r.w - 30, 24, 1, pyrite ? PYRITE_LOCKED : LOCKED, names[id - 36]);
         }
