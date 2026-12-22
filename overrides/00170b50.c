@@ -16,7 +16,12 @@ s32 FldCampTriggerTest(u8 *task)
         return 0;
     }
     shortcut = p4_settings_native_field_request((u32)task, 1);
+#ifdef __3DS__
+    extern s32 p4_3ds_menu_requested(u32 owner);
+    if (p4_3ds_menu_requested((u32)task) || (D_008C024E[0] & 0x10) || shortcut) {
+#else
     if ((D_008C024E[0] & 0x10) || shortcut) {
+#endif
         ((FldEventWork *)work)->state = 0;
         return 1;
     }

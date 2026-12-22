@@ -37,6 +37,13 @@ int main(int argc, char **argv) {
   for(size_t j=0;j<slots[k].n;j++)assert(slots[k].p[j]==slots[k].value);
   heap_raw_free(slots[k].p);
  }
- assert(s_3ds_live_segs==1 && s_3ds_free_bitmap);
+ assert(s_3ds_live_segs==2 && s_3ds_free_bitmap);
+ /* Verify allocations beyond the primary 16 MiB heap spill into the extra 12 MiB region. */
+ void *big1 = heap_raw_malloc(15u * 1024u * 1024u);
+ void *big2 = heap_raw_malloc(10u * 1024u * 1024u);
+ assert(big1 && big2);
+ heap_raw_free(big1);
+ heap_raw_free(big2);
+ assert(s_3ds_live_segs==2 && s_3ds_free_bitmap);
  free(p4_guest_base);return 0;
 }

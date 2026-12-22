@@ -1,26 +1,21 @@
 # P4PyriteCTR: New 3DS bring-up build
 
-This experimental native port runs the USA PS2 release of Persona 4
-(`SLUS_217.82`) on New Nintendo 3DS and New Nintendo 2DS systems. Rendering,
-stereo stability and end-to-end playability on hardware remain under test.
+This is an experimental native port of the USA PS2 Persona 4 executable
+(`SLUS_217.82`). It is **not yet qualified as playable**. The build and host
+regressions pass; the new renderer still needs a visual and gameplay check in
+Azahar or on a New 3DS. No frame-rate, battle-completion or save-round-trip claim
+is made by the host tests.
 
 ## Build and prepare
-
-A clean source build currently stops at the decompilation mirror contract check.
-If you already have a `.3dsx` build, follow the [SD installation steps](../../README.md#installation-on-new-nintendo-3ds).
 
 Install devkitARM, libctru, citro3d and the devkitPro tools (including `picasso` and
 `3dsxtool`), plus Clang, Python, make and an archive downloader (curl or Python). From the repository root:
 
 ```sh
-git submodule update --init --recursive
-git -C decomp apply "$PWD/platform/3ds/decomp.patch"
 P4PC_JOBS=1 python3 platform/3ds/build_3ds.py --stage all -j 4
+python3 platform/3ds/check_host.py
 python3 platform/3ds/prepare_sd.py '/path/to/your/Persona 4 USA.iso' /path/to/output/P4PyriteCTR
 ```
-
-Apply the bundled patch once to the pinned `decomp` checkout. It contains the
-native 3DS changes to the retail code mirror.
 
 `P4PC_JOBS=1` keeps the mirror's contract checks serial, including in sandboxes
 where Python 3.14's forkserver sockets are unavailable. The 3DS compilation still
@@ -52,11 +47,11 @@ The runtime also accepts an unsplit `SLUS-21782.iso` in an emulator's SD folder.
 The preparation tool refuses existing game output and leaves saves alone.
 Do not rename, omit or change the size of the numbered parts.
 
-Open **Config → Graphics → Display Mode** to choose 400×240 native,
-800×240 wide 2D where supported, or 800×480 supersampling. Changes apply
-when Config closes. At native resolution, a 3D-capable model follows the
-physical slider. Videos, wide 2D and supersampled frames display in 2D.
-The **Stereo 3D** page adjusts strength, autofocus, convergence, pop-out and HUD depth.
+Set `P4_3DS_SSAA=1` when running the build command to try native 2×2
+supersampling. It renders 3D and UI into an 800×480 target and averages samples
+on the transfer to the 400×240 LCD. It uses four times the render-target memory
+and increases GPU work. If the larger target cannot be allocated, the build
+falls back to 400×240.
 
 Loose replacement files go in `SD:/3ds/P4PyriteCTR/mods/` and mirror the
 game's file paths. Put compatible portrait replacements in `mods/DATA/BUSTUP/`
@@ -87,10 +82,47 @@ Music, sound effects, voices and movie ADX audio share the 48 kHz stereo mixer.
 A confirms, B cancels, X is Triangle/menu, Y is Square. L/R map to L1/R1;
 ZL/ZR map to L2/R2. The Circle Pad and C-Stick map to the two PS2 sticks.
 D-pad retains its usual role. Select opens Config during field movement.
+Start opens the TV forecast. Press Start, B or Close forecast to dismiss it.
+
+The default lower screen uses the original prompt, cursor and stacked Load
+Game, New Game and Config sprites from the disc. Tap a command or use the
+D-pad and A. B returns to the prompt.
+
+Enable **Config → UI → Violet Title** for the animated stars and triangular
+touch layout. New Game is on the left, Load Game on the right and Config
+below. Both styles use the original logo. The choice persists in
+`violet-title.cfg` and takes effect when the title menu next opens.
+
+Config → UI → Pyrite UI is on by default. Turn it off to restore the PS2
+field HUD lettering, dialogue box, animations and text positions. The
+touchscreen history and reply controls work in both styles. Both HUDs
+use the original animated stripes, blue gradient and weather sprites.
+The choice is saved in `pyrite-ui.cfg` and is independent of Violet Title.
+The game controls when weather and the room name appear.
+
+In town, the lower screen shows the protagonist, date, money, playtime,
+social stats and six upcoming days of weather. Two symbols on a day show
+a change in weather from left to right. Tap the forecast to open the TV
+forecast, even when the story locks the menu. In dungeon fields the level
+and equipped Persona return. Tap the graph for Status or the Persona strip
+for Persona when the menu is available. SELECT opens Config. In Config,
+tap ON or OFF directly, or tap the option name to toggle it. In the
+X menu, the D-pad and touchscreen share the highlighted command and help text.
+Hold a row to preview it, then lift to open it. S.Link appears when unlocked.
+Quest opens the quest log through System, so Back from the log returns to
+System. Use the arrows to adjust values and choose Confirm at
+the Config root to apply changes. Slide off a button before lifting to cancel.
+Use the physical controls inside submenus without a touch panel.
+
 Config uses the game's own menu and groups options into Graphics, Controls,
-UI, Gameplay and Stereo 3D. Dialogue smoothing is in Graphics.
+UI and Gameplay. Dialogue Smoothing is in Graphics.
 Tap a choice row on the lower screen to select and confirm it. Tap the lower
-screen when the dialogue advance indicator is visible to continue.
+screen when the orange advance ring appears.
+
+In battle, tap an available command while the command wheel is open.
+Grey commands are unavailable. In battle lists, read the entries on top and
+tap Previous, Next, Confirm or Back below. Use the physical controls for
+target selection.
 
 1. Check that the title is visible and responds to A, B and the D-pad.
 2. Start a new game and advance dialogue; FMVs should play with sound; Start retains the game's normal skip behavior.
@@ -98,7 +130,7 @@ screen when the dialogue advance indicator is visible to continue.
 4. Check an early battle, then save at a save point. Restart and load that save.
 5. Retain `p4pyrite.log` and `p4pyrite_out.log` from the app folder if anything fails.
 
-The bottom screen shows controls and startup/exit errors. The test build stops at
+The bottom screen stays black during videos. The test build stops at
 unimplemented retail calls so the log identifies the first blocker.
 
 ## Current implementation and limits
@@ -152,8 +184,6 @@ Run `python3 platform/3ds/check_media.py --iso /path/to/your/Persona4.iso`
 for the movie decoder and mixer tests (host FFmpeg development libraries needed).
 The retail test checks all 480 frames of P4CT019.SFD and its complete non-silent
 48 kHz stereo ADX stream. These checks do not prove physical DSP output.
-
-The host test runner currently needs updated platform mocks for the latest renderer.
 
 The host checks execute production geometry, texture/submission and split-disc
 code under AddressSanitizer and UndefinedBehaviorSanitizer. They cover material
@@ -214,3 +244,10 @@ checks compare fast skinning against the reference, stress guest allocation,
 and verify streaming-buffer recycling. Direct VFP math shortcuts in the VU0/RW
 helpers trade some PS2 floating-point edge behavior for speed; their whole-game
 visual and behavioral equivalence is not established by these checks.
+
+`dist/P4BrassCTR-video-recovery.3dsx` was made by removing the startup
+instruction that forces heap checking on.
+All other bytes match the preserved newer executable. Normal source startup
+also leaves heap checking opt-in. The reported overwrite remains unresolved;
+this recovery has not yet been boot-tested in Azahar Plus. It includes the
+user build's video changes, rather than the older menu-tested fallback.

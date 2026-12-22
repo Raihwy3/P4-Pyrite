@@ -24,6 +24,9 @@ typedef struct SfdPacket {
 
 /* Opens a path in the port VFS. Returns NULL if it does not open. */
 SfdDemux *sfd_demux_open(const char *path);
+#ifdef __3DS__
+int sfd_demux_is_override(const SfdDemux *d);
+#endif
 /* Next PES packet: 1 packet, 0 at the end of the stream (see sfd_demux_failed).
  * Pack, system and padding packets are consumed silently. */
 int sfd_demux_next(SfdDemux *d, SfdPacket *out);

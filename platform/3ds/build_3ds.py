@@ -188,7 +188,18 @@ PORT_BASE_SRCS = [
     "platform/3ds/gl_stub_3ds.c",
     "platform/3ds/main_3ds.c",
     "platform/3ds/settings_3ds.c",
+    "platform/3ds/touch_ui.c",
 ]
+
+HOT_O3_SOURCES = {
+    "platform/3ds/citro3d_p4.c",
+    "platform/3ds/geometry_3ds.c",
+    "platform/3ds/audio_ndsp_3ds.c",
+    "src/render/p4gl_atomic.c",
+    "src/render/p4gl_im2d.c",
+    "src/render/p4gl_raster.c",
+    "src/platform/sound/p4snd_mixer.c",
+}
 
 
 def fingerprint(paths, options=()):
@@ -207,7 +218,8 @@ def mirror_fingerprint():
 
 
 def compile_fingerprint(clang, opt):
-    paths = [Path(__file__)]
+    paths = [Path(__file__), ROOT / "platform/3ds/touch_font.py", ROOT / "platform/3ds/p4pyrite_font.json",
+             ROOT / "platform/3ds/field_hud.rgba.z", ROOT / "platform/3ds/lcd_type.json"]
     paths.extend((ROOT / "include").rglob("*.h"))
     paths.extend((ROOT / "src").rglob("*.h"))
     paths.extend((GEN / "decomp/include").rglob("*.h"))
@@ -216,7 +228,7 @@ def compile_fingerprint(clang, opt):
     paths.extend((ROOT / "platform/3ds").rglob("*.h"))
     paths.extend((ROOT / "tools/port64").rglob("*.py"))
     version = subprocess.check_output([clang, "--version"], text=True)
-    return fingerprint(paths, (TARGET_FLAGS, port_common_inc_def_flags(), opt, version))
+    return fingerprint(paths, (TARGET_FLAGS, port_common_inc_def_flags(), opt, sorted(HOT_O3_SOURCES), version))
 
 
 def get_port_sources():
@@ -288,6 +300,7 @@ def port_common_inc_def_flags():
         "-DP4_PC=1",
         "-DP4SND_HEADLESS=1",
         "-DP4PC_GLES=1",
+        f"-I{BUILD}",
         f"-I{FFMPEG / 'include'}",
         f"-I{OPENDSP / 'include'}",
         f"-I{ROOT / 'include'}",
@@ -450,7 +463,7 @@ def stage_port(jobs, clang, opt):
     PORT_OUT.mkdir(parents=True, exist_ok=True)
     shaders = [
         ROOT / f"platform/3ds/{name}.v.pica"
-        for name in ("p4_im2d", "p4_atomic", "p4_clip", "p4_static", "p4_upscale", "p4_stereo")
+        for name in ("p4_im2d", "p4_atomic", "p4_clip", "p4_static", "p4_upscale", "p4_stereo", "p4_stereo_clip")
     ]
     for shader in shaders:
         name = shader.name.split('.')[0]
@@ -482,7 +495,11 @@ def stage_port(jobs, clang, opt):
     for s in srcs:
         src_path = ROOT / s
         obj_path = PORT_OUT / (s + ".o")
-        if fresh or not obj_path.exists() or obj_path.stat().st_mtime < max(src_path.stat().st_mtime, headers_mtime, shader_mtime):
+        source_mtime = src_path.stat().st_mtime
+        if s == "platform/3ds/touch_ui.c":
+            for include in ("lcd_dashboard.inc", "lcd_dialogue.inc"):
+                source_mtime = max(source_mtime, src_path.with_name(include).stat().st_mtime)
+        if fresh or not obj_path.exists() or obj_path.stat().st_mtime < max(source_mtime, headers_mtime, shader_mtime):
             todo.append((s, src_path, obj_path))
 
     t0 = time.time()
@@ -495,6 +512,8 @@ def stage_port(jobs, clang, opt):
         extra = []
         if not s.startswith("third_party/") and not s.startswith("platform/3ds/"):
             extra += ["-include", "p4pc/compat.h"]
+        if s in HOT_O3_SOURCES:
+            extra += []
         cmd = [clang, *common_flags, *extra, "-c", str(src_path), "-o", str(obj_path)]
         rc, stdout, stderr = run_step(cmd)
         return s, rc, stdout, stderr
@@ -600,7 +619,23 @@ def stage_link(clang, opt):
         sys.stderr.write(out + err)
         sys.exit(rc)
 
-    rc, out, err = run_step([str(TOOLS_BIN / "3dsxtool"), str(elf), str(dsx)])
+    smdh = BUILD / "P4PyriteCTR.smdh"
+    icon = ROOT / "platform/3ds/icon.png"
+    dsx_cmd = [str(TOOLS_BIN / "3dsxtool"), str(elf), str(dsx)]
+    if icon.exists():
+        rc, out, err = run_step([
+            str(TOOLS_BIN / "smdhtool"), "--create",
+            "P4PyriteCTR",
+            "Persona 4 port for New Nintendo 3DS",
+            "Raihwy3",
+            str(icon),
+            str(smdh),
+        ])
+        if rc != 0:
+            sys.stderr.write(out + err)
+            sys.exit(rc)
+        dsx_cmd.append(f"--smdh={smdh}")
+    rc, out, err = run_step(dsx_cmd)
     if rc != 0:
         sys.stderr.write(out + err)
         sys.exit(rc)
@@ -634,6 +669,8 @@ def main():
         units = units[:a.limit]
 
     if a.stage in ("abi", "port", "link", "all"):
+        from touch_font import build_font
+        build_font(BUILD / "touch_font.h")
         stage_media(a.jobs)
 
     if a.stage in ("abi", "all"):

@@ -160,6 +160,9 @@ void sfd_demux_close(SfdDemux *d) {
     free(d);
 }
 
+#ifdef __3DS__
+int sfd_demux_is_override(const SfdDemux *d) { return d && vfs_is_override(d->fd); }
+#endif
 int sfd_demux_is_mpeg2(const SfdDemux *d) { return d->mpeg2; }
 int sfd_demux_failed(const SfdDemux *d) { return d->failed; }
 int sfd_demux_mux_rate(const SfdDemux *d) { return d->mux_rate; }

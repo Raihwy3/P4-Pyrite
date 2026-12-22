@@ -173,6 +173,24 @@ static int edge_cases(void)
         memset(output,0,sizeof output);
         p4gl_skin_verts_fast(output+1,44,input+1,NULL,weights,&index,bones,1,1,1);
         if (memcmp(scalar,output+1,sizeof scalar)) return 1;
+        /* Prepared single-bone unit weights (PS2 offset in bits 2..9) match untagged scalar. */
+        float tagged[8] = {bitsf(0x3F800000u | 12u), 0.0f, 0.0f, 0.0f,
+                           bitsf(0x3F000000u | 8u), bitsf(0x3F000000u | 4u), 0.0f, 0.0f};
+        float raw2[8] = {1.0f, 0.0f, 0.0f, 0.0f, tagged[4], tagged[5], 0.0f, 0.0f};
+        float pos2[6] = {1.5f, -2.25f, 3.75f, -0.5f, 4.0f, 1.25f};
+        float nrm2[6] = {0.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f};
+        uint32_t idx2[2] = {0u, 0u};
+        float b2[1][16] = {{1,0,0,0, 0,1,0,0, 0,0,1,0, 5,-3,2,1}};
+        float outRef[22] = {0}, outPrep[22] = {0};
+        unsigned rigid = 0;
+        p4gl_skin_verts_scalar((void *)outRef, 44, (void *)pos2, (void *)nrm2, raw2, idx2, b2, 1, 2, 1);
+        p4gl_skin_verts_fast_prepared((void *)outPrep, 44, (void *)pos2, (void *)nrm2, tagged, idx2, b2, 1, 2, 1, 1, &rigid);
+        if (rigid != 1u || memcmp(outRef, outPrep, sizeof outRef) != 0) return 1;
+        /* Non-multiple-of-4 low bits must NOT match prepared unit weights. */
+        float nonMult4[4] = {bitsf(0x3F800000u | 1u), 0.0f, 0.0f, 0.0f};
+        rigid = 99;
+        p4gl_skin_verts_fast_prepared((void *)outPrep, 44, (void *)pos2, (void *)nrm2, nonMult4, idx2, b2, 1, 1, 1, 1, &rigid);
+        if (rigid != 0u) return 1;
     }
     mode_nearest();
     return 0;

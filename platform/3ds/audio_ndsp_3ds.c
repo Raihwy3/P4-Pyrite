@@ -25,6 +25,12 @@ static int s_ndsp_ok;
 static int s_opendsp;
 static LightEvent s_audio_ready;
 static unsigned s_audio_submitted, s_audio_empty, s_audio_long_gaps, s_audio_max_refill_us;
+
+void p4_3ds_audio_diag_counts(unsigned *empty, unsigned *long_gaps)
+{
+    if (empty) *empty = s_audio_empty;
+    if (long_gaps) *long_gaps = s_audio_long_gaps;
+}
 static u32 s_audio_initial_drops;
 
 static void audio_ready_callback(void *arg)

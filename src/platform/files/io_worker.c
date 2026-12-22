@@ -24,6 +24,7 @@ struct P4IoJob {
     int done; /* guarded by the mutex */
 #ifdef __3DS__
     int from_vfs, fd, budgeted, discarded, playback;
+    size_t transferred;
 #endif
     struct P4IoJob *next;
 };
@@ -34,6 +35,7 @@ static P4IoJob *sHead, *sTail;
 static int sState; /* 0: not started, 1: running, -1: cannot start */
 static int sEnabled = -1;
 static unsigned long long sQueued, sReady, sWaitNs;
+static void queue_job(P4IoJob *job, int priority);
 #ifdef __3DS__
 static Thread sNativeThread;
 static size_t sVfsBytes;
@@ -70,11 +72,17 @@ static __attribute__((noinline)) int SDLCALL io_main(void *unused)
 #endif
         SDL_UnlockMutex(sMutex);
 #ifdef __3DS__
+        /* Bound how long one bulk load holds the mounted disc lock and let
+         * queued voice and music reads run before the remainder. */
+        size_t bytes = job->n - job->transferred;
+        if (!job->playback && bytes > 64u * 1024u) bytes = 64u * 1024u;
+        const long long offset = job->offset + (long long)job->transferred;
+        uint8_t *destination = job->data + job->transferred;
         if (job->from_vfs) {
-            job->result = vfs_seek(job->fd, job->offset, SEEK_SET) == job->offset &&
-                          vfs_read(job->fd, job->data, (int)job->n) == (int)job->n ? 0 : -1;
+            job->result = vfs_seek(job->fd, offset, SEEK_SET) == offset &&
+                          vfs_read(job->fd, destination, (int)bytes) == (int)bytes ? 0 : -1;
         } else {
-            job->result = iso_read_at(job->fp, job->offset, job->data, job->n);
+            job->result = iso_read_at(job->fp, offset, destination, bytes);
         }
 #else
         job->result = p4_os_pread(job->fp, job->data, job->n, job->offset) == 0 ? 0 : -1;
@@ -84,6 +92,14 @@ static __attribute__((noinline)) int SDLCALL io_main(void *unused)
         if (job->discarded) {
             release_job(job);
             continue;
+        }
+        if (!job->result) {
+            job->transferred += bytes;
+            if (job->transferred < job->n) {
+                /* Resume ahead of later bulk requests, after playback. */
+                queue_job(job, 1);
+                continue;
+            }
         }
 #endif
         job->done = 1;
@@ -183,16 +199,14 @@ static P4IoJob *allocate_job(long long offset, size_t n)
     return job;
 }
 
-static P4IoJob *enqueue_job(P4IoJob *job, int priority)
+/* The caller holds sMutex. */
+static void queue_job(P4IoJob *job, int priority)
 {
-    SDL_LockMutex(sMutex);
-#ifdef __3DS__
-    job->playback = priority;
-#endif
+    job->next = NULL;
     if (priority && sHead != NULL) {
         P4IoJob **next = &sHead;
 #ifdef __3DS__
-        /* Preserve FIFO among playback reads, ahead of queued scene I/O. */
+        /* Insert after queued playback without interrupting its FIFO order. */
         while (*next && (*next)->playback)
             next = &(*next)->next;
 #endif
@@ -204,6 +218,15 @@ static P4IoJob *enqueue_job(P4IoJob *job, int priority)
         else sHead = job;
         sTail = job;
     }
+}
+
+static P4IoJob *enqueue_job(P4IoJob *job, int priority)
+{
+    SDL_LockMutex(sMutex);
+#ifdef __3DS__
+    job->playback = priority;
+#endif
+    queue_job(job, priority);
     sQueued++;
     SDL_SignalCondition(sCond);
     SDL_UnlockMutex(sMutex);

@@ -21,8 +21,48 @@
 #include "p4pc/content_source.h"
 #include "p4pc/ps2_libc.h"
 #ifdef __3DS__
+#include <3ds.h>
+#include "../../platform/3ds/rain_3ds.h"
 #include "../../platform/3ds/citro3d_p4.h"
 #endif
+
+/* Temporary RGBA conversion scratch buffer. On 3DS the host malloc() heap only
+ * has ~15 MiB left after the 64 MiB guest block and 4 MiB coroutine stack, so
+ * heavy rooms can fill geometry CPU caches and fail a 512 KiB portrait convert.
+ * Clear disposable geometry caches first, then fall back to linear RAM. */
+static uint8_t *allocTempRgba(size_t bytes, int zero, int *used_linear)
+{
+    *used_linear = 0;
+    uint8_t *p = zero ? calloc(1u, bytes) : malloc(bytes);
+#ifdef __3DS__
+    if (p == NULL) {
+        p4_3ds_geometry_clear_caches();
+        p = zero ? calloc(1u, bytes) : malloc(bytes);
+    }
+    if (p == NULL) {
+        p = (uint8_t *)linearAlloc(bytes);
+        if (p != NULL) {
+            if (zero) memset(p, 0, bytes);
+            *used_linear = 1;
+        }
+    }
+#endif
+    return p;
+}
+
+static void freeTempRgba(uint8_t *p, int used_linear)
+{
+    if (p == NULL) return;
+#ifdef __3DS__
+    if (used_linear) {
+        linearFree(p);
+        return;
+    }
+#else
+    (void)used_linear;
+#endif
+    free(p);
+}
 
 /* Raster type (cType) and flag bits from rwcore.h:1249 and :1257. */
 #define P4_RASTER_TYPE_MASK 0x07u
@@ -448,9 +488,10 @@ static void uploadRgba8(RasterSlot *s, int32_t w, int32_t h, const uint8_t *rgba
             p4gl_glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, rgba);
             return;
         }
-        uint8_t *blank = calloc((size_t)pw * (size_t)ph, 4u);
+        int blank_linear = 0;
+        uint8_t *blank = allocTempRgba((size_t)pw * (size_t)ph * 4u, 1, &blank_linear);
         p4gl_glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, pw, ph, 0, GL_RGBA, GL_UNSIGNED_BYTE, blank);
-        free(blank);
+        freeTempRgba(blank, blank_linear);
     } else {
         p4gl_glBindTexture(GL_TEXTURE_2D, s->texture);
     }
@@ -508,15 +549,18 @@ static int uploadRaster(P4RwRaster *r, RasterSlot *s)
         return 0;
     }
     const size_t count = (size_t)r->width * (size_t)r->height * 4u;
-    uint8_t *rgba = malloc(count);
+    int rgba_linear = 0;
+    uint8_t *rgba = allocTempRgba(count, 0, &rgba_linear);
     uint8_t alphaLo, alphaHi;
     if (rgba == NULL) {
         fprintf(stderr, "p4gl: out of memory converting a %dx%d raster\n", r->width, r->height);
+        fflush(stderr);
         return 1;
     }
     convertToRgba8(r, s->pixels, rgba, &alphaLo, &alphaHi);
     if (p4_texture_dump_active()) captureRaster(r,s,rgba);
 #ifdef __3DS__
+    p4_3ds_filter_rain(rgba, r->width, r->height, &alphaLo, alphaHi);
     if (s->portrait && s->texture)
         citro3d_p4_tex_upload(s->texture, r->width, r->height, rgba);
     else
@@ -527,7 +571,7 @@ static int uploadRaster(P4RwRaster *r, RasterSlot *s)
     if (s->portrait) p4_3ds_filter_portrait(r);
 #endif
     noteAlphaRange(r, s, alphaLo, alphaHi);
-    free(rgba);
+    freeTempRgba(rgba, rgba_linear);
     return 0;
 }
 
@@ -684,13 +728,14 @@ uint32_t p4gl_raster_image_texture(P4RwRaster *r)
             uploadRgba8(s, r->width, r->height, NULL);
             return s->texture;
         }
-        uint8_t *blank = calloc((size_t)r->width * (size_t)r->height, 4u);
+        int blank_linear = 0;
+        uint8_t *blank = allocTempRgba((size_t)r->width * (size_t)r->height * 4u, 1, &blank_linear);
 
         if (blank == NULL) {
             return 0;
         }
         uploadRgba8(s, r->width, r->height, blank);
-        free(blank);
+        freeTempRgba(blank, blank_linear);
     }
     return s->texture;
 }
@@ -726,6 +771,8 @@ int32_t func_003f98a0(void *pOut, void *pInOut, int32_t flags)
             uint8_t *pal = p4pc_heap_calloc(entries, 4u);
 
             if (pal == NULL) {
+                fprintf(stderr, "p4gl: RASTERCREATE palette OOM (%u entries)\n", (unsigned)entries);
+                fflush(stderr);
                 return 0;
             }
             r->palette = P4_H2G(pal);
@@ -745,6 +792,9 @@ int32_t func_003f98a0(void *pOut, void *pInOut, int32_t flags)
     }
     s->pixels = p4pc_heap_calloc((size_t)stride, (size_t)r->height);
     if (s->pixels == NULL) {
+        fprintf(stderr, "p4gl: RASTERCREATE pixels OOM (%dx%d stride=%d)\n",
+                (int)r->width, (int)r->height, (int)stride);
+        fflush(stderr);
         s->state = P4_SLOT_DEAD;
         s->key = NULL;
         return 0;

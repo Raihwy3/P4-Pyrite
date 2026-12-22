@@ -12,6 +12,7 @@ s32 cmpSystemMenuUpdate(u32 *phase, s32 *active, u8 *work)
     s32 inputResult;
     s16 selection;
     s32 shortcut;
+    s32 tapped = -1;
     f32 alpha;
 
     /* Cases jump to a shared finish label instead of returning early, which follows the retail
@@ -47,14 +48,21 @@ s32 cmpSystemMenuUpdate(u32 *phase, s32 *active, u8 *work)
         }
         goto finish;
     case 4:
+#ifdef __3DS__
+        {
+            extern s32 p4_3ds_system_touch(u32 owner, s32 selected);
+            tapped = p4_3ds_system_touch((u32)work, ((RadarMenuWork *)work)->selectedHeader);
+        }
+#endif
         shortcut = p4_settings_native_system_route((u32)work,
             (D_008C024E[0] & 0x20) == 0);
-        if (D_008C024E[0] & 0x20) {
+        if (tapped == -2 || (D_008C024E[0] & 0x20)) {
             cmpSystemSetMode(work, resultFlag);
             *phase = 2;
             nLineSelectSet(0x1E);
             sdkSndStartStream(0, 2, 0, 4);
-        } else if (shortcut || (D_008C024E[0] & 0x40)) {
+        } else if (tapped >= 0 || shortcut || (D_008C024E[0] & 0x40)) {
+            if (tapped >= 0) cmpSystemSetSelection(work, 0, tapped);
             if (shortcut) cmpSystemSetSelection(work, 0, 1);
             selection = ((RadarMenuWork *)work)->selectedHeader;
             switch (selection) {

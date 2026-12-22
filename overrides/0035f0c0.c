@@ -63,6 +63,10 @@ s32 cmpConfigStepInput(u32 *phase, s32 *active, u8 *configWork)
         /* fall through: process input as soon as the Config panel becomes ready */
     case 4:
         if (pc != NULL) {
+#ifdef __3DS__
+            extern void p4_3ds_config_touch(u32 owner);
+            p4_3ds_config_touch((u32)configWork);
+#endif
             s32 touchRow = pc->touchRow;
             s32 touchActivate = pc->activate;
             s32 direction = pc->direction;

@@ -30,6 +30,21 @@ s32 FldEvent_TriggerUpdate(u8 *task)
     }
     switch (((FldEventWork *)h)->mode) {
     case 0:
+#ifdef __3DS__
+        {
+            extern s32 p4_3ds_forecast_open(void);
+            extern void p4_3ds_open_forecast(void *parent);
+            extern s32 p4_3ds_forecast_requested(u32 owner);
+            /* This override replaces the entire field dispatcher, including
+             * the 3DS TV shortcut. Keep movement blocked until the child exits. */
+            if (p4_3ds_forecast_open()) break;
+            if (!((FldEventWork *)h)->eventPending &&
+                ((D_008C024E[0] & 0x800) || p4_3ds_forecast_requested((u32)task))) {
+                p4_3ds_open_forecast(task);
+                break;
+            }
+        }
+#endif
         for (i = 0; i < ((((FldEventWork *)h)->eventPending != 0) ? 1 : 0xB); i++) {
             if (((s32 (*)(u8 *))D_005F17D0[i * 2])(task) == 1) {
                 ((FldEventWork *)h)->unknown0c = i;

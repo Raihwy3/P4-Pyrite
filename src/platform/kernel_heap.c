@@ -405,6 +405,21 @@ static void seg_3ds_init(void) {
     s_3ds_segs[idx].phys_prev = -1;
     s_3ds_segs[idx].phys_next = -1;
     seg_free_insert(idx);
+#if defined(P4_GUEST64)
+    /* Use the upper 12 MiB of the already-allocated 64 MiB guest block
+     * (0x03400000..0x04000000; gport is capped at 0x03400000 on 3DS) so
+     * raster shadow buffers do not exhaust the 22 MiB PS2 retail heap. */
+    if (heap_end <= 0x03400000u && P4_GUEST_SIZE > 0x03400000u) {
+        int16_t extra = seg_alloc_node();
+        if (extra >= 0) {
+            s_3ds_segs[extra].addr = 0x03400000u;
+            s_3ds_segs[extra].size = (P4_GUEST_SIZE - 0x03400000u) & ~15u;
+            s_3ds_segs[extra].phys_prev = -1;
+            s_3ds_segs[extra].phys_next = -1;
+            seg_free_insert(extra);
+        }
+    }
+#endif
     s_3ds_inited = 1;
 }
 
@@ -437,6 +452,7 @@ static void *heap_raw_malloc(size_t size) {
     }
     if (chosen < 0) {
         fprintf(stderr, "p4pc: 3DS guest heap OOM size=0x%zx (segs=%d)\n", size, s_3ds_live_segs);
+        fflush(stderr);
         return NULL;
     }
 
@@ -460,7 +476,7 @@ static void *heap_raw_malloc(size_t size) {
     }
     seg_hash_insert(chosen);
     uint32_t end_g = addr + seg->size;
-    if (end_g > P4_G32(0x0070c5d4u)) P4_G32(0x0070c5d4u) = end_g;
+    if (end_g <= heap_end && end_g > P4_G32(0x0070c5d4u)) P4_G32(0x0070c5d4u) = end_g;
     void *p = P4_G2H(addr);
     heap_trace_alloc("malloc", p, size);
     return p;

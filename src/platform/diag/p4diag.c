@@ -1121,8 +1121,11 @@ static void on_frame(unsigned flip)
 #ifdef __3DS__
     extern void p4_3ds_frame_phase_times(double ms[2]);
     extern void p4_3ds_frame_render_times(double ms[4]);
-    double phase_ms[2];
+    extern void p4_3ds_frame_io_times(double ms[5], unsigned counts[3]);
+    double phase_ms[2], io_ms[5];
+    unsigned io_counts[3];
     p4_3ds_frame_phase_times(phase_ms);
+    p4_3ds_frame_io_times(io_ms, io_counts);
 #endif
 
     if (!D.display_done) {
@@ -1147,9 +1150,11 @@ static void on_frame(unsigned flip)
 #ifdef __3DS__
                 double render_ms[4];
                 p4_3ds_frame_render_times(render_ms);
-                say("hitch t=%.1fs area=\"%s\": %.0fms (load/sprites=%.1f sound=%.1f mesh=%.1f GPU wait=%.1f upload=%.1f sleep=%.1f)",
+                say("hitch t=%.1fs area=\"%s\": %.0fms (load/sprites=%.1f sound=%.1f mesh=%.1f GPU wait=%.1f upload=%.1f sleep=%.1f | stat=%.1f(%u) adxf=%.1f(%uK) iso_lock=%.1f iso_rd=%.1f(%uK) present=%.1f)",
                     seconds(now), area, (double)dt / 1e6, phase_ms[0], phase_ms[1],
-                    render_ms[0], render_ms[1], render_ms[2], render_ms[3]);
+                    render_ms[0], render_ms[1], render_ms[2], render_ms[3],
+                    io_ms[0], io_counts[0], io_ms[1], io_counts[1] / 1024u,
+                    io_ms[2], io_ms[3], io_counts[2] / 1024u, io_ms[4]);
 #else
                 say("hitch t=%.1fs area=\"%s\": one flip took %.0f ms, %.0f ms of it game-thread CPU", seconds(now), area, (double)dt / 1e6, (double)busy / 1e6);
 #endif

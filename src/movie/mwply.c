@@ -40,6 +40,9 @@
 #include "adx_dec.h"
 #include "mpeg2_dec.h"
 #include "mwply.h"
+#ifdef __3DS__
+#include "../../platform/3ds/movie_aspect.h"
+#endif
 #include "sfd_demux.h"
 #include "p4pc/game_mode.h"
 #include "p4pc/golden_movie.h"
@@ -74,6 +77,9 @@ _Static_assert(offsetof(Crprm, wksize) == 0x1c, "MWSFD_CRPRM.wksize offset");
 
 typedef struct MwPly {
     int used;
+#ifdef __3DS__
+    P4MovieLayout layout;
+#endif
     Crprm prm;
     int stat;
     int loop;               /* loop player: restart at the end */
@@ -221,6 +227,11 @@ const P4MovieReplay *p4pc_movie_replay;
 static MwPly *g_audio_ply;
 
 #ifdef __3DS__
+P4MovieLayout p4_3ds_movie_layout(void)
+{
+    return g_audio_ply ? g_audio_ply->layout : MOVIE_PADDED_448;
+}
+
 int p4pc_movie_is_active(void)
 {
     for (int i = 0; i < MAX_PLAYERS; ++i) {
@@ -333,6 +344,9 @@ static int ply_open_stream(MwPly *p) {
         snprintf(alt, sizeof alt, "DATA/%s", up);
         p->dm = sfd_demux_open(alt);
     }
+#ifdef __3DS__
+    p->layout = p4_3ds_movie_source(up, sfd_demux_is_override(p->dm));
+#endif
     p->dec = p4mpeg2_open();
     p->adx = p4adx_open();
     if (p->adx) p4adx_set_limit(p->adx, 48000 * 10);

@@ -57,6 +57,7 @@ void p4pc_adxf_cancel(P4AdxfHandle *h);
 void func_004c7260(int command, int phase, int a, int b, int c);
 int func_004c7238(int bytes);
 int func_004c7340(unsigned int ptid, void *ptinfo);
+int p4pc_adxf_stat_name(const char *name, const void *blob, char *out, size_t cap, long long *size);
 int p4pc_adxf_resolve_name(const char *name, const void *blob, char *out, size_t cap);
 int p4pc_adxf_open_named(const char *name, const void *blob, long long *size);
 void *func_004c8770(const char *fname, void *dir, int start, int length);

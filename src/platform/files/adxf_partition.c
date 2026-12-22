@@ -31,6 +31,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef __3DS__
+#include <3ds.h>
+#endif
 
 #include "p4pc/gmem.h"
 #include "p4pc/lockstep_disc.h"
@@ -274,12 +277,19 @@ static int format_adxf_path(const char *name, const void *blob, char *out, size_
     return length < 0 || (size_t)length >= cap ? -1 : 0;
 }
 
-int p4pc_adxf_resolve_name(const char *name, const void *blob, char *out, size_t cap)
+int p4pc_adxf_stat_name(const char *name, const void *blob, char *out, size_t cap, long long *size)
 {
-    long long size = 0;
+    long long local_size = 0;
     int isDir = 0;
     if (format_adxf_path(name, blob, out, cap) != 0) return -1;
-    return vfs_stat(out, &isDir, &size) == 0 && !isDir ? 0 : -1;
+    if (vfs_stat(out, &isDir, &local_size) != 0 || isDir) return -1;
+    if (size) *size = local_size;
+    return 0;
+}
+
+int p4pc_adxf_resolve_name(const char *name, const void *blob, char *out, size_t cap)
+{
+    return p4pc_adxf_stat_name(name, blob, out, cap, NULL);
 }
 
 int p4pc_adxf_open_named(const char *name, const void *blob, long long *size)
@@ -464,6 +474,10 @@ int p4pc_adxf_read(P4AdxfHandle *h, int sectors, void *buffer)
     if (want < avail) {
         avail = want;
     }
+#ifdef __3DS__
+    extern void p4_3ds_hitch_add_adxf(uint64_t ticks, unsigned bytes);
+    const uint64_t adxf_t0 = svcGetSystemTick();
+#endif
     vfs_seek(h->fd, h->base + h->pos, 0);
     while (got < avail) {
         int n = vfs_read(h->fd, (unsigned char *)buffer + got, (int)(avail - got));
@@ -473,6 +487,9 @@ int p4pc_adxf_read(P4AdxfHandle *h, int sectors, void *buffer)
         }
         got += n;
     }
+#ifdef __3DS__
+    p4_3ds_hitch_add_adxf(svcGetSystemTick() - adxf_t0, (unsigned)got);
+#endif
     if (got < avail) {
         h->stat = ADXF_STAT_ERROR;
         return ADXF_ERR_FATAL;

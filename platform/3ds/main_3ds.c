@@ -6,11 +6,12 @@
 #include <sys/stat.h>
 #include "citro3d_p4.h"
 #include "disc_3ds.h"
+#include "touch_ui.h"
+#include "vfs.h"
 #include "p4pc/guest.h"
 #include "p4pc/image.h"
 #include "p4pc/os.h"
 #include "p4pc/settings_native.h"
-#include "vfs.h"
 
 extern void p4_3ds_audio_stop(void);
 extern void p4gl_context_close(void);
@@ -35,6 +36,8 @@ static const struct { int low, high, step; } stereo_range[P4_STEREO_COUNT] = {
 static int stereo_options[P4_STEREO_COUNT] = {100, 1, 100, 100, 50};
 static int stereo_dirty;
 static char display_mode_path[96];
+static char movie_aspect_path[96];
+static int movie_fill;
 #if defined(P4_3DS_SSAA) && P4_3DS_SSAA
 static P4DisplayMode display_mode = P4_DISPLAY_SSAA;
 #else
@@ -117,6 +120,18 @@ int p4_3ds_dialogue_smoothing_set(int enabled)
     return 0;
 }
 
+int p4_3ds_movie_fill(void)
+{
+    return movie_fill;
+}
+
+int p4_3ds_movie_fill_set(int fill)
+{
+    if (write_setting(movie_aspect_path, !!fill)) return -1;
+    movie_fill = !!fill;
+    return 0;
+}
+
 int p4_3ds_display_mode(void)
 {
     return display_mode;
@@ -158,6 +173,36 @@ int p4_3ds_stereo_save(void)
     return 0;
 }
 
+static char pyrite_ui_path[96];
+static int pyrite_ui = 1;
+
+int p4_3ds_pyrite_ui(void)
+{
+    return pyrite_ui;
+}
+
+int p4_3ds_pyrite_ui_set(int enabled)
+{
+    if (write_setting(pyrite_ui_path, enabled)) return -1;
+    pyrite_ui = enabled;
+    return 0;
+}
+
+static char violet_title_path[96];
+static int violet_title;
+
+int p4_3ds_violet_title(void)
+{
+    return violet_title;
+}
+
+int p4_3ds_violet_title_set(int enabled)
+{
+    if (write_setting(violet_title_path, enabled)) return -1;
+    violet_title = enabled;
+    return 0;
+}
+
 enum { TITLE_TEXTURE_WIDTH = 256, TITLE_TEXTURE_HEIGHT = 128, TITLE_PALETTE_BYTES = 1024 };
 
 typedef struct {
@@ -184,6 +229,11 @@ int p4_3ds_title_touch(int prompt)
         !p4_3ds_touch_point(&x, &y))
         return -1;
 
+    if (violet_title) {
+        const int hit = touch_ui_title_hit(prompt, x, y);
+        if (hit >= 0) p4_3ds_touch_consume();
+        return hit;
+    }
     for (unsigned row = 0; row < (prompt ? 1u : 3u); ++row) {
         const BottomTitleSprite *sprite = &title_sprites[prompt ? 4 : row];
         const unsigned width = sprite->right - sprite->left;
@@ -267,7 +317,7 @@ int p4_3ds_bottom_title(int selection, int white, int prompt, int cursor)
 {
     static int loaded;
     title_seen = 1;
-    if ((selection >= 0 || prompt > 0) && loaded == 0) {
+    if (!violet_title && (selection >= 0 || prompt > 0) && loaded == 0) {
         const int fd = vfs_open("title/title.bin", 0);
         loaded = -1;
         if (fd >= 0) {
@@ -276,11 +326,12 @@ int p4_3ds_bottom_title(int selection, int white, int prompt, int cursor)
         }
         if (loaded < 0) fprintf(stderr, "[P4PyriteCTR] title sprites unavailable for bottom screen\n");
     }
-    title_selection = loaded == 1 ? selection : -1;
+    const int ready = violet_title || loaded == 1;
+    title_selection = ready ? selection : -1;
     title_cursor = cursor < 0 ? 0 : cursor > 110 ? 110 : cursor;
     title_white = white;
-    title_prompt = loaded == 1 ? prompt : 0;
-    return loaded == 1;
+    title_prompt = ready ? prompt : 0;
+    return ready;
 }
 
 static void bottom_title_sprite(u8 *bottom, unsigned pitch, unsigned columns, unsigned center,
@@ -312,15 +363,28 @@ u32 p4_3ds_bottom_game_color(void)
 
 void p4_3ds_bottom_set_movie(int active, int rendered)
 {
-    static int last_active = -1, last_selection = -1, last_white, last_prompt, last_cursor;
+    static int last_active = -1, last_selection = -1, last_white, last_prompt, last_cursor, last_pulse;
     static u32 last_fill;
+    static int last_gradient;
     const int selection = active ? -1 : title_selection;
-    const int cursor = selection < 0 ? 0 : title_cursor;
     const int white = active ? 0 : title_white;
     const int prompt = active ? 0 : title_prompt;
-    const u32 fill = active ? 0 : p4_3ds_bottom_game_color();
+    const int cursor = selection < 0 ? 0 : title_cursor;
+    static int title_age, phase;
+    if (!violet_title || selection < 0 || rendered) title_age = phase = 0;
+    else {
+        if (title_age < 10) ++title_age;
+        phase = (phase+1)%30;
+    }
+    const int reveal = title_age*255/10;
+    const int pulse = (phase<15 ? phase : 30-phase)/4;
+    const u32 fill = active ? 0 : title_seen && violet_title ?
+        touch_ui_title_color(reveal) : p4_3ds_bottom_game_color();
     visible_title_buttons = !rendered && selection >= 0 && selection < 3;
     visible_title_prompt = !rendered && !visible_title_buttons && prompt * (255 - white) / 255 > 0;
+    const int page_changed = touch_ui_commit(active || rendered || visible_title_buttons || visible_title_prompt);
+    const int gradient = !active && !title_seen && !white && pyrite_ui &&
+                         fill == 0x423C2B && !touch_ui_full_frame();
     /* Each title draw renews its content for the current frame. */
     title_seen = title_white = title_prompt = 0;
     title_selection = -1;
@@ -328,8 +392,9 @@ void p4_3ds_bottom_set_movie(int active, int rendered)
         last_active = -1;
         return;
     }
-    if (active == last_active && selection == last_selection && white == last_white &&
-        prompt == last_prompt && cursor == last_cursor && fill == last_fill)
+    if (!page_changed && active == last_active && selection == last_selection && white == last_white &&
+        prompt == last_prompt && fill == last_fill && gradient == last_gradient &&
+        last_cursor == cursor && last_pulse == pulse)
         return;
 
     citro3d_p4_wait_bottom_transfer();
@@ -340,26 +405,37 @@ void p4_3ds_bottom_set_movie(int active, int rendered)
     const unsigned blue = b + (255 - b) * white / 255;
     const unsigned green = g + (255 - g) * white / 255;
     const unsigned red = r + (255 - r) * white / 255;
-    for (size_t pixel = 0; pixel < pixels; ++pixel) {
+    const int draw_gradient = gradient && width == 240 && height == 320;
+    if (draw_gradient) touch_ui_dialogue_gradient(bottom);
+    const size_t clear_pixels = (touch_ui_full_frame() || draw_gradient) ? 0 : pixels;
+    for (size_t pixel = 0; pixel < clear_pixels; ++pixel) {
         bottom[3 * pixel] = blue;
         bottom[3 * pixel + 1] = green;
         bottom[3 * pixel + 2] = red;
     }
-    if (selection >= 0 && selection < 3) {
-        bottom_title_sprite(bottom, width, height, width / 2 - 55 + cursor, 3, 255);
-        for (unsigned row = 0; row < 3; ++row)
-            bottom_title_sprite(bottom, width, height, width / 2 - 55 + row * 55, row, 255);
-    } else if (prompt > 0) {
-        bottom_title_sprite(bottom, width, height, width / 2, 4, prompt * (255 - white) / 255);
+    if (width == 240 && height == 320) {
+        if (violet_title && (visible_title_buttons || visible_title_prompt)) {
+            touch_ui_title_render(bottom,selection,cursor,prompt,white,reveal,pulse);
+        } else if (visible_title_buttons) {
+            bottom_title_sprite(bottom, width, height, width / 2 - 55 + cursor, 3, 255);
+            for (unsigned row = 0; row < 3; ++row)
+                bottom_title_sprite(bottom, width, height, width / 2 - 55 + row * 55, row, 255);
+        } else if (visible_title_prompt) {
+            bottom_title_sprite(bottom, width, height, width / 2, 4, prompt * (255 - white) / 255);
+        } else {
+            touch_ui_render(bottom);
+        }
     }
+    last_cursor = cursor;
+    last_pulse = pulse;
     GSPGPU_FlushDataCache(bottom, pixels * 3);
     gfxScreenSwapBuffers(GFX_BOTTOM, false);
     last_active = active;
     last_selection = selection;
     last_white = white;
     last_prompt = prompt;
-    last_cursor = cursor;
     last_fill = fill;
+    last_gradient = gradient;
 }
 
 int main(int argc, char **argv)
@@ -401,11 +477,29 @@ int main(int argc, char **argv)
         free_camera = fgetc(camera_config) == '1';
         fclose(camera_config);
     }
+    snprintf(pyrite_ui_path, sizeof pyrite_ui_path, "%s/pyrite-ui.cfg", app_dir);
+    FILE *ui_config = fopen(pyrite_ui_path, "rb");
+    if (ui_config) {
+        pyrite_ui = fgetc(ui_config) != '0';
+        fclose(ui_config);
+    }
+    snprintf(violet_title_path, sizeof violet_title_path, "%s/violet-title.cfg", app_dir);
+    FILE *title_config = fopen(violet_title_path, "rb");
+    if (title_config) {
+        violet_title = fgetc(title_config) == '1';
+        fclose(title_config);
+    }
     snprintf(dialogue_smoothing_path, sizeof dialogue_smoothing_path, "%s/dialogue-smoothing.cfg", app_dir);
     FILE *smoothing_config = fopen(dialogue_smoothing_path, "rb");
     if (smoothing_config) {
         dialogue_smoothing = fgetc(smoothing_config) != '0';
         fclose(smoothing_config);
+    }
+    snprintf(movie_aspect_path, sizeof movie_aspect_path, "%s/movie-aspect.cfg", app_dir);
+    FILE *movie_config = fopen(movie_aspect_path, "rb");
+    if (movie_config) {
+        movie_fill = fgetc(movie_config) == '1';
+        fclose(movie_config);
     }
     snprintf(display_mode_path, sizeof display_mode_path, "%s/display-mode.cfg", app_dir);
     FILE *display_config = fopen(display_mode_path, "rb");
@@ -446,8 +540,12 @@ int main(int argc, char **argv)
     }
 
     printf("P4PyriteCTR - Persona 4 New 3DS Port\n");
-    fprintf(stderr, "[P4PyriteCTR] boot start (New 3DS 804MHz + L2, heap=%u MiB linear=%u MiB)\n",
+    fprintf(stderr, "[P4PyriteCTR] boot start (build %s %s, New 3DS 804MHz + L2, heap=%u MiB linear=%u MiB)\n",
+            __DATE__, __TIME__,
             (unsigned)(envGetHeapSize() >> 20), (unsigned)(envGetLinearHeapSize() >> 20));
+    fprintf(stderr, "[P4PyriteCTR] settings display=%d pyrite_ui=%d violet=%d smooth=%d freecam=%d movie_fill=%d stereo=%d/%d/%d/%d/%d\n",
+            display_mode, pyrite_ui, violet_title, dialogue_smoothing, free_camera, movie_fill,
+            stereo_options[0], stereo_options[1], stereo_options[2], stereo_options[3], stereo_options[4]);
     hidScanInput();
     const u32 launch_keys = hidKeysHeld();
     if (launch_keys & KEY_L) {
@@ -479,6 +577,7 @@ int main(int argc, char **argv)
     snprintf(elf_path, sizeof elf_path, "%s/SLUS_217.82", app_dir);
     printf("ELF: %s\nISO: %s\n", elf_path, getenv("P4PC_ISO"));
     fprintf(stderr, "[P4PyriteCTR] ELF=%s ISO=%s\n", elf_path, getenv("P4PC_ISO"));
+    fflush(stderr);
 
     char *game_argv[] = { "P4PyriteCTR", elf_path, NULL };
     int rc;

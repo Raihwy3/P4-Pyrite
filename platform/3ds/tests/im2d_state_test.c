@@ -17,6 +17,11 @@ void citro3d_p4_tex_upload(GLuint id,int w,int h,const uint8_t *rgba) {(void)id;
 void citro3d_p4_tex_sub_upload(GLuint id,int x,int y,int w,int h,const uint8_t *rgba) {(void)id;(void)x;(void)y;(void)w;(void)h;(void)rgba;}
 void citro3d_p4_tex_delete(GLuint id) {(void)id;}
 void citro3d_p4_wait_gpu(void) {}
+int citro3d_p4_native_mesh_enabled(void) { return 0; }
+size_t citro3d_p4_reclaim_static_meshes(void) { return 0; }
+int citro3d_p4_stereo_autofocus(void) { return 0; }
+void citro3d_p4_stereo_camera(float near_clip, float far_clip, float focus_depth) { (void)near_clip;(void)far_clip;(void)focus_depth; }
+float citro3d_p4_clip_horizontal_scale(void) { return 1.0f; }
 void p4gl_readback_virtual_size(uint32_t *w,uint32_t *h) {*w=640;*h=448;}
 SDL_Window *p4pc_pad_sdl_window(void) {return NULL;}
 int p4_battle_sim_renderless;
@@ -26,6 +31,16 @@ static P4C3dDrawState recorded[4];static int calls;
 void citro3d_p4_im2d_draw(GLenum mode,const P4Sky2Vertex *v,int32_t n,const uint16_t *ix,int32_t ni,GLuint tex,const P4C3dDrawState *state) {
  (void)mode;(void)v;(void)n;(void)ix;(void)ni;(void)tex;
  assert(calls<4);recorded[calls++]=*state;
+}
+void citro3d_p4_im2d_alpha_passes(GLenum mode,const P4Sky2Vertex *v,int32_t n,const uint16_t *ix,int32_t ni,GLuint tex,const P4C3dDrawState *state,int fail) {
+ P4C3dDrawState pass=*state;
+ citro3d_p4_im2d_draw(mode,v,n,ix,ni,tex,&pass);
+ if(!fail) return;
+ pass.alphaInvert=1;
+ if(fail==1) pass.zwrite=0;
+ else if(fail==2) pass.colorMaskDisabled=15;
+ else if(fail==3) pass.colorMaskDisabled|=8u;
+ citro3d_p4_im2d_draw(mode,v,n,ix,ni,tex,&pass);
 }
 int main(void) {
  P4Sky2Vertex vertices[3]={0};

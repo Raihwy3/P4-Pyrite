@@ -16,6 +16,7 @@
  *   [4..7] RX, RY, LX, LY   [8..19] pressure, order in pad_sdl.h */
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "pad_sdl.h"
@@ -155,8 +156,16 @@ int32_t func_00430630(int32_t port, int32_t slot, int8_t *actuator)
 static void tracePad(uint16_t buttons)
 {
     if (!sLastValid || buttons != sLastButtons) {
+#ifdef __3DS__
+        static int verbose = -1;
+        if (verbose < 0) {
+            const char *env = getenv("P4PC_3DS_TRACE_VERBOSE");
+            verbose = env && env[0] == '1';
+        }
+        if (verbose)
+            fprintf(stderr, "p4pc pad: port0 buttons 0x%04x\n", (unsigned)buttons);
+#else
         fprintf(stderr, "p4pc pad: port0 buttons 0x%04x\n", (unsigned)buttons);
-#ifndef __3DS__
         fflush(stderr);
 #endif
         sLastButtons = buttons;

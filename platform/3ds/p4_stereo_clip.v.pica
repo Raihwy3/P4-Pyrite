@@ -1,0 +1,23 @@
+; CPU-projected geometry already has material lighting and fog baked into v1.
+.fvec stereo
+.constf depth(0.0, 0.0, -0.5, -0.5)
+
+.out outpos position
+.out outclr color
+.out outuv texcoord0
+
+.proc main
+    dp4 r0.z, depth, v0
+    mul r1.x, stereo.xxxx, r0.zzzz
+    mul r1.y, stereo.yyyy, v0.wwww
+    add r1.x, r1.xxxx, r1.yyyy
+    mul r1.y, stereo.zzzz, v0.wwww
+    max r1.x, r1.xxxx, -r1.yyyy
+    min r1.x, r1.xxxx, r1.yyyy
+    mov outpos.xw, v0.yyyw
+    add outpos.y, -v0.xxxx, r1.xxxx
+    mov outpos.z, r0.zzzz
+    mov outclr, v1
+    mov outuv, v2
+    end
+.end

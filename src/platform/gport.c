@@ -12,6 +12,11 @@
 #ifdef P4_GUEST64
 
 #define GPORT_BASE 0x03000000u
+#ifdef __3DS__
+#define GPORT_LIMIT 0x03400000u /* upper 12 MiB reserved for 3DS guest heap overflow */
+#else
+#define GPORT_LIMIT P4_GUEST_SIZE
+#endif
 
 uint32_t p4_gport_alloc(uint32_t size, uint32_t align)
 {
@@ -22,7 +27,7 @@ uint32_t p4_gport_alloc(uint32_t size, uint32_t align)
         align = 16u;
     }
     at = (next + align - 1u) & ~(align - 1u);
-    if (p4_guest_init() != 0 || at < next || at >= P4_GUEST_SIZE || size > P4_GUEST_SIZE - at) {
+    if (p4_guest_init() != 0 || at < next || at >= GPORT_LIMIT || size > GPORT_LIMIT - at) {
         return 0;
     }
     next = at + size;

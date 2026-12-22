@@ -19,6 +19,53 @@ static int s_frame_phase;
 static uint64_t s_frame_phase_start;
 static uint64_t s_frame_phase_ticks[2];
 
+static uint64_t s_hitch_stat_ticks, s_hitch_adxf_ticks;
+static uint64_t s_hitch_iso_lock_ticks, s_hitch_iso_read_ticks, s_hitch_present_ticks;
+static unsigned s_hitch_stat_calls, s_hitch_adxf_bytes, s_hitch_iso_bytes;
+
+void p4_3ds_hitch_add_stat(uint64_t ticks)
+{
+    if (threadGetCurrent() != NULL) return;
+    s_hitch_stat_ticks += ticks;
+    ++s_hitch_stat_calls;
+}
+
+void p4_3ds_hitch_add_adxf(uint64_t ticks, unsigned bytes)
+{
+    if (threadGetCurrent() != NULL) return;
+    s_hitch_adxf_ticks += ticks;
+    s_hitch_adxf_bytes += bytes;
+}
+
+void p4_3ds_hitch_add_iso(uint64_t lock_ticks, uint64_t read_ticks, unsigned bytes)
+{
+    if (threadGetCurrent() != NULL) return;
+    s_hitch_iso_lock_ticks += lock_ticks;
+    s_hitch_iso_read_ticks += read_ticks;
+    s_hitch_iso_bytes += bytes;
+}
+
+void p4_3ds_hitch_add_present(uint64_t ticks)
+{
+    s_hitch_present_ticks += ticks;
+}
+
+void p4_3ds_frame_io_times(double ms[5], unsigned counts[3])
+{
+    const double scale = 1000.0 / SYSCLOCK_ARM11;
+    ms[0] = s_hitch_stat_ticks * scale;
+    ms[1] = s_hitch_adxf_ticks * scale;
+    ms[2] = s_hitch_iso_lock_ticks * scale;
+    ms[3] = s_hitch_iso_read_ticks * scale;
+    ms[4] = s_hitch_present_ticks * scale;
+    counts[0] = s_hitch_stat_calls;
+    counts[1] = s_hitch_adxf_bytes;
+    counts[2] = s_hitch_iso_bytes;
+    s_hitch_stat_ticks = s_hitch_adxf_ticks = 0;
+    s_hitch_iso_lock_ticks = s_hitch_iso_read_ticks = s_hitch_present_ticks = 0;
+    s_hitch_stat_calls = s_hitch_adxf_bytes = s_hitch_iso_bytes = 0;
+}
+
 void p4_3ds_frame_phase(int phase)
 {
     const uint64_t now = svcGetSystemTick();
@@ -356,6 +403,22 @@ int p4_os_list_dir(const char *path, void (*visit)(const char *name, void *user)
     return 0;
 }
 
+int p4_3ds_list_dir_typed(const char *path, void (*visit)(const char *name, int is_dir, void *user), void *user)
+{
+    DIR *d = opendir(path);
+    struct dirent *e;
+    if (!d) return -1;
+    while ((e = readdir(d)) != NULL) {
+        if (!visit) continue;
+        int is_dir = -1;
+        if (e->d_type == DT_DIR) is_dir = 1;
+        else if (e->d_type == DT_REG) is_dir = 0;
+        visit(e->d_name, is_dir, user);
+    }
+    closedir(d);
+    return 0;
+}
+
 int p4_os_list_dir_utf8(const char *path, void (*visit)(const char *name, void *user), void *user)
 {
     return p4_os_list_dir(path, visit, user);
@@ -402,3 +465,5 @@ FILE *p4_os_fopen_rb(const char *path)
     }
     return p4_3ds_disc_open(path);
 }
+
+

@@ -53,11 +53,9 @@ void func_004f2408(void)
 int func_004f2460(const char *fname)
 {
     char path[512];
-    int isDir = 0;
     long long size = 0;
 
-    if (fname == NULL || p4pc_adxf_resolve_name(fname, NULL, path, sizeof path) != 0
-        || vfs_stat(path, &isDir, &size) != 0 || isDir) {
+    if (fname == NULL || p4pc_adxf_stat_name(fname, NULL, path, sizeof path, &size) != 0) {
         return -1;
     }
     return (int)size;

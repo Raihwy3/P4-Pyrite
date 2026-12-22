@@ -335,6 +335,11 @@ int p4gl_ptank_draw(void *atomic)
         rgba_to_float((const uint8_t *)material + P4_MATERIAL_COLOR, params.color);
         if (texture != NULL) {
             params.raster = P4_H2G(ptr_at(texture, P4_TEXTURE_RASTER));
+#ifdef __3DS__
+            /* FldRainUpdate selects linear filtering directly on RwTexture. */
+            if (platFlags == 0 && (flags & 0xffffu) == 0xau)
+                params.sampler = (uint32_t)i32_at(texture, 80); /* filterAddressing */
+#endif
         }
     }
 

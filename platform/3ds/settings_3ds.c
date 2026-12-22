@@ -1,6 +1,7 @@
 #include "p4pc/gmem.h"
 #include "p4pc/settings_native.h"
 #include "citro3d_p4.h"
+#include "touch_ui.h"
 #include <stddef.h>
 #include <stdio.h>
 #include <string.h>
@@ -26,8 +27,9 @@ extern uint32_t frFontExCreateText(float x, float y, float depth, int color, sig
 extern void frFontExFreeText(int32_t unused, uint32_t font);
 extern uint32_t frFontListRelease(uint32_t font);
 
+enum { GRAPHICS_DISPLAY, GRAPHICS_MOVIE };
 enum { GRAPHICS = 2, CONTROLS, UI, GAMEPLAY, STEREO };
-enum { DIALOGUE_SMOOTHING, FREE_CAMERA, TOGGLE_COUNT };
+enum { DIALOGUE_SMOOTHING, FREE_CAMERA, VIOLET_TITLE, PYRITE_UI, TOGGLE_COUNT };
 
 typedef struct {
     int kind, index;
@@ -49,9 +51,11 @@ static const Page pages[] = {
         {P4_SETTINGS_NATIVE_CHOICE, STEREO, "STEREO 3D", "Adjust 3D depth.\nUses native resolution.", "OPEN"},
         {P4_SETTINGS_NATIVE_CONFIRM, 6},
     }},
-    [GRAPHICS] = {"GRAPHICS", 2, {
+    [GRAPHICS] = {"GRAPHICS", 3, {
         {P4_SETTINGS_NATIVE_TOGGLE, DIALOGUE_SMOOTHING, "SMOOTHING", "Smooth dialogue edges\nand portraits."},
-        {P4_SETTINGS_NATIVE_VALUE, 0, "DISPLAY MODE"},
+        {P4_SETTINGS_NATIVE_VALUE, GRAPHICS_DISPLAY, "DISPLAY MODE"},
+        {P4_SETTINGS_NATIVE_VALUE, GRAPHICS_MOVIE, "MOVIE RATIO",
+         "16:9 shows full width.\n5:3 crops the sides."},
     }},
     [CONTROLS] = {"CONTROLS", 4, {
         {P4_SETTINGS_NATIVE_RETAIL, 5},
@@ -59,9 +63,11 @@ static const Page pages[] = {
         {P4_SETTINGS_NATIVE_RETAIL, 0},
         {P4_SETTINGS_NATIVE_INFO, 0, "CONFIG KEY", "Open Config while walking.", "SELECT"},
     }},
-    [UI] = {"UI", 2, {
+    [UI] = {"UI", 4, {
         {P4_SETTINGS_NATIVE_RETAIL, 2},
         {P4_SETTINGS_NATIVE_RETAIL, 3},
+        {P4_SETTINGS_NATIVE_TOGGLE, VIOLET_TITLE, "VIOLET TITLE", "Use the violet star menu.\nTurn off for the original."},
+        {P4_SETTINGS_NATIVE_TOGGLE, PYRITE_UI, "PYRITE UI", "Use Pyrite HUD and text\nboxes. Off uses PS2 style."},
     }},
     [GAMEPLAY] = {"GAMEPLAY", 2, {
         {P4_SETTINGS_NATIVE_RETAIL, 1},
@@ -114,7 +120,9 @@ static Config *config(void)
 int p4_settings_native_field_request(uint32_t task, int allowed)
 {
     launch_parent = 0;
-    if (!p4_3ds_take_config_press() || !allowed || owner) return 0;
+    const int pressed = p4_3ds_take_config_press();
+    if (!allowed || owner) return 0;
+    if (!touch_ui_field_config(task) && !pressed) return 0;
     launch_parent = task;
     return 1;
 }
@@ -140,6 +148,8 @@ int32_t p4_3ds_field_config_close(uint32_t task)
 
 static int read_toggle(int index)
 {
+    if (index == PYRITE_UI) return p4_3ds_pyrite_ui();
+    if (index == VIOLET_TITLE) return p4_3ds_violet_title();
     return index == DIALOGUE_SMOOTHING ? p4_3ds_dialogue_smoothing_enabled()
                                       : p4_3ds_free_camera_enabled();
 }
@@ -215,10 +225,15 @@ int p4_settings_native_active(void)
     return owner != 0;
 }
 
+static void draw_touch_page(uint32_t work);
+
 uint32_t p4_settings_native_state(uint32_t work, int refresh)
 {
     if (!owner || work != owner) return 0;
-    if (refresh) refresh_rows(config());
+    if (refresh) {
+        refresh_rows(config());
+        draw_touch_page(work);
+    }
     return storage_address;
 }
 
@@ -247,7 +262,9 @@ void p4_settings_native_activate(int slot, int direction)
         state->navigation = P4_SETTINGS_NATIVE_SWITCH;
         feedback = 1;
     } else if (row->kind == P4_SETTINGS_NATIVE_VALUE) {
-        if (state->view == GRAPHICS) {
+        if (state->view == GRAPHICS && row->index == GRAPHICS_MOVIE) {
+            feedback = p4_3ds_movie_fill_set(!p4_3ds_movie_fill()) == 0 ? 1 : 8;
+        } else if (state->view == GRAPHICS) {
             const int count = sizeof display_modes / sizeof display_modes[0];
             const int next = (display_index(menu->display_mode) + (direction < 0 ? -1 : 1) + count) % count;
             menu->display_mode = display_modes[next].mode;
@@ -260,7 +277,9 @@ void p4_settings_native_activate(int slot, int direction)
         const int before = read_toggle(row->index);
         const int after = direction ? direction < 0 : !before;
         if (before == after) return;
-        const int result = row->index == DIALOGUE_SMOOTHING
+        const int result = row->index == PYRITE_UI ? p4_3ds_pyrite_ui_set(after) :
+            row->index == VIOLET_TITLE ? p4_3ds_violet_title_set(after) :
+            row->index == DIALOGUE_SMOOTHING
             ? p4_3ds_dialogue_smoothing_set(after) : p4_3ds_free_camera_toggle();
         feedback = result == 0 ? 1 : 8;
         if (result == 0) {
@@ -328,26 +347,33 @@ void p4_settings_native_draw_label(float x, float y, uint32_t color, int row)
     draw_fitted(x - 8.0f, y, color, label, 8, 2, 192, &menu->label_fit[row]);
 }
 
-void p4_settings_native_draw_value(float x, float y, uint32_t color, int row)
+static const char *row_value(int row, char percent[8])
 {
     const Config *menu = config();
     const int view = menu->state.view;
     const Row *entry = &pages[view].rows[row];
     const char *value = entry->value;
-    char percent[8];
     if (entry->kind == P4_SETTINGS_NATIVE_VALUE) {
-        if (view == GRAPHICS) {
+        if (view == GRAPHICS && entry->index == GRAPHICS_MOVIE) {
+            value = p4_3ds_movie_fill() ? "5:3" : "16:9";
+        } else if (view == GRAPHICS) {
             value = display_modes[display_index(menu->display_mode)].value;
         } else {
             const int setting = p4_3ds_stereo_option(entry->index);
             if (entry->index == P4_STEREO_AUTO) value = setting ? "ON" : "OFF";
             else {
-                snprintf(percent, sizeof percent, "%u%%", (unsigned)setting);
+                snprintf(percent, 8, "%u%%", (unsigned)setting);
                 value = percent;
             }
         }
     }
-    draw_fitted(x, y, color, value, 8, 8, 96, &config()->value_fit[row]);
+    return value;
+}
+
+void p4_settings_native_draw_value(float x, float y, uint32_t color, int row)
+{
+    char percent[8];
+    draw_fitted(x, y, color, row_value(row, percent), 8, 8, 96, &config()->value_fit[row]);
 }
 
 void p4_settings_native_draw_help(float x, float y, uint32_t color, int row)
@@ -356,7 +382,7 @@ void p4_settings_native_draw_help(float x, float y, uint32_t color, int row)
     const int view = menu->state.view;
     const Row *entry = &pages[view].rows[row];
     const char *help = entry->help;
-    if (view == GRAPHICS && entry->kind == P4_SETTINGS_NATIVE_VALUE) {
+    if (view == GRAPHICS && entry->kind == P4_SETTINGS_NATIVE_VALUE && entry->index == GRAPHICS_DISPLAY) {
         if (menu->display_mode != p4_3ds_display_mode())
             help = "Applies when Config closes.";
         else
@@ -378,4 +404,53 @@ void p4_settings_native_draw_help(float x, float y, uint32_t color, int row)
     first[width] = '\0';
     draw_fitted(x, y - 9.0f, color, first, 6, 2, 360, &config()->help_fit[0]);
     draw_fitted(x, y + 9.0f, color, split + 1, 6, 2, 360, &config()->help_fit[1]);
+}
+
+/* Snapshot on the game's draw pass, after it applies inputs. This keeps the
+ * two LCDs in sync even when a page animates and skips the input phase. */
+static void draw_touch_page(uint32_t work)
+{
+    Config *menu = config();
+    P4SettingsNativeState *state = &menu->state;
+    const Page *page = pages + state->view;
+    TouchPanel panel = {.owner=work, .mode=TOUCH_CONFIG, .page=state->view,
+                        .selected=(int)P4_G32(work + 0x30), .count=state->count};
+    snprintf(panel.title, sizeof panel.title, "%s", page->title ? page->title : "Config");
+    for (int i = 0; i < state->count; ++i) {
+        const P4SettingsNativeRow *row = &state->rows[i];
+        TouchRow *out = &panel.rows[i];
+        const char *label = row->label ? P4_GPTR(char, row->label) : page->rows[i].label;
+        snprintf(out->label, sizeof out->label, "%s", label ? label : "");
+        if (row->kind == P4_SETTINGS_NATIVE_RETAIL || row->kind == P4_SETTINGS_NATIVE_TOGGLE) {
+            out->kind = TOUCH_SWITCH;
+            int on = row->kind == P4_SETTINGS_NATIVE_RETAIL
+                ? P4_G32(work + 0x48 + row->index * 4) != 0 : read_toggle(row->index);
+            if (row->kind == P4_SETTINGS_NATIVE_RETAIL && row->index == 2 && !P4_G32(work + 0x4C))
+                out->kind = TOUCH_INFO;
+            strcpy(out->value, on ? "ON" : "OFF");
+        } else if (row->kind == P4_SETTINGS_NATIVE_VALUE || row->kind == P4_SETTINGS_NATIVE_INFO) {
+            char percent[8];
+            out->kind = row->kind == P4_SETTINGS_NATIVE_INFO ? TOUCH_INFO : TOUCH_VALUE;
+            snprintf(out->value, sizeof out->value, "%s", row_value(i, percent));
+        } else if (row->kind == P4_SETTINGS_NATIVE_CONFIRM) out->kind = TOUCH_DONE;
+    }
+    touch_ui_panel(&panel);
+}
+
+/* Only the interactive phase consumes releases, using the game's own
+ * option setters, dependencies, sounds and save path. */
+void p4_3ds_config_touch(uint32_t work)
+{
+    if (!owner || owner != work) return;
+    P4SettingsNativeState *state = &config()->state;
+    /* A button press after a touchscreen choice must toggle normally. */
+    state->direction = 0;
+    if (state->navigation) return;
+    int direction = 0, activate = 0;
+    int row = touch_ui_config_hit(work, state->view, &direction, &activate);
+    if (row == TOUCH_BACK) state->back = 1;
+    if (row < 0 || row >= state->count) return;
+    state->touchRow = row;
+    state->direction = direction;
+    state->activate = activate;
 }

@@ -316,6 +316,7 @@ typedef struct P4ClipDrawParams {
     uint32_t test;      /* own: GS TEST register, for the alpha test */
     int zTest;          /* own: depth test */
     int zWrite;         /* own: depth write */
+    uint32_t sampler;   /* optional material filter/addressing, zero inherits render states */
 } P4ClipDrawParams;
 
 /* Draws indexed triangles from clip-space vertices with the Im3D program. Every index must be below

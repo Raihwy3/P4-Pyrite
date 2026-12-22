@@ -72,6 +72,10 @@ typedef struct P4AtomicVertex {
 } P4AtomicVertex;
 _Static_assert(sizeof(P4AtomicVertex) == 44, "P4AtomicVertex layout");
 
+#ifdef __3DS__
+#include "../../platform/3ds/school_lod_3ds.h"
+#endif
+
 typedef struct P4AtomicCacheEntry {
     int valid;
     uint32_t locked;
@@ -97,11 +101,23 @@ typedef struct P4AtomicCacheEntry {
     uint8_t *skinStatic, *skinSrc;
     uint8_t skinLit, skinHasUv, skinHasUv2, skinHasPrelit, skinStaticLo, skinStaticHi;
 #ifdef __3DS__
+    P4SchoolLod school;
     P4MeshStrip *strips;
     P4SkinPose skinPose;
     const void *skinPoseVerts, *skinPoseNormals, *skinPoseWeights, *skinPoseIndices;
     int32_t skinPoseCount;
     uint8_t skinPoseLit, skinPoseHasNrm, skinStaticVboReady;
+    uint8_t *skinLastNodes;
+    size_t skinLastNodesBytes;
+    float boundsLo[3], boundsHi[3];
+    uint8_t boundsValid;
+    float skinPad;
+    const void *skinPadVerts, *skinPadMats, *skinPadWeights, *skinPadIndices;
+    int32_t skinPadBones;
+    uint8_t skinPadValid;
+    const void *skinPrepGeom, *skinPrepSkin, *skinPrepWeights, *skinPrepIndices;
+    int32_t skinPrepCount, skinPrepBones;
+    uint8_t skinPrepValid, skinPrepared;
 #endif
     uint16_t hashNext; /* the next entry of this entry's hash chain, as index + 1 (0: the end), see cache_lookup_or_build */
 } P4AtomicCacheEntry;
@@ -513,6 +529,9 @@ static inline __attribute__((always_inline)) void cache_free_entry(P4AtomicCache
             free(e->strips);
         }
         p4_skin_pose_free(&e->skinPose);
+        free(e->skinLastNodes);
+        e->skinLastNodes = NULL;
+        e->skinLastNodesBytes = 0;
 #endif
     }
     memset(e, 0, sizeof *e);
@@ -559,6 +578,7 @@ void p4gl_atomic_context_lost(void)
             free(sCache[i].skinSrc);
 #ifdef __3DS__
             p4_skin_pose_free(&sCache[i].skinPose);
+            free(sCache[i].skinLastNodes);
 #endif
             free(sCache[i].ranges); /* the buffers went with the context: no glDeleteBuffers, the names are other objects' now */
         }
@@ -977,6 +997,34 @@ static int build_entry(P4AtomicCacheEntry *e, const P4GeomView *g)
         cursor[tris[t].bucket] = slot + 3u;
     }
 
+    uint32_t uploadVertices = (uint32_t)numVertices, uploadIndices = total;
+#ifdef __3DS__
+    e->boundsValid = 0;
+    if (numVertices > 0) {
+        int ok = 1;
+        for (unsigned axis = 0; axis < 3; ++axis) {
+            float lo = vertices[0].pos[axis], hi = lo;
+            for (int32_t vi = 0; vi < numVertices; ++vi) {
+                const float p = vertices[vi].pos[axis];
+                if (!(fabsf(p) <= 1.e18f)) { ok = 0; break; }
+                if (p < lo) lo = p;
+                if (p > hi) hi = p;
+            }
+            if (!ok) break;
+            e->boundsLo[axis] = lo;
+            e->boundsHi[axis] = hi;
+        }
+        e->boundsValid = (uint8_t)ok;
+    }
+    e->skinPadValid = 0;
+    e->school = (P4SchoolLod){0};
+    if (!g->mesh && numMaterials == 1 && ranges[1] == total) {
+        e->school = school_build(&vertices, &indices, uploadVertices, total);
+        uploadVertices += e->school.vertices;
+        uploadIndices += e->school.count;
+    }
+#endif
+
     if (sVaoOn < 0) {
         sVaoOn = p4gl_gl_feature("P4PC_ATOMIC_VAO");
     }
@@ -990,10 +1038,10 @@ static int build_entry(P4AtomicCacheEntry *e, const P4GeomView *g)
     }
     p4gl_glGenBuffers(2, buffers);
     p4gl_glBindBuffer(GL_ARRAY_BUFFER, buffers[0]);
-    p4gl_glBufferData(GL_ARRAY_BUFFER, (GLsizeiptr)numVertices * (GLsizeiptr)sizeof *vertices,
+    p4gl_glBufferData(GL_ARRAY_BUFFER, (GLsizeiptr)uploadVertices * (GLsizeiptr)sizeof *vertices,
                       vertices, GL_STATIC_DRAW);
     p4gl_glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, buffers[1]);
-    p4gl_glBufferData(GL_ELEMENT_ARRAY_BUFFER, (GLsizeiptr)total * (GLsizeiptr)sizeof *indices,
+    p4gl_glBufferData(GL_ELEMENT_ARRAY_BUFFER, (GLsizeiptr)uploadIndices * (GLsizeiptr)sizeof *indices,
                       indices, GL_STATIC_DRAW);
 
     if (vao != 0) {
@@ -1117,13 +1165,7 @@ static const void *hierarchy_of(const void *atomic)
 /* The static part of a skinned vertex (texture coordinates, colour) of the entry, kept while its sources are the bytes it was made from. */
 static inline __attribute__((always_inline)) int bytes_equal(const uint8_t *a, const uint8_t *b, size_t n)
 {
-    size_t i;
-    uint8_t diff = 0;
-
-    for (i = 0; i < n; i++) {
-        diff |= (uint8_t)(a[i] ^ b[i]);
-    }
-    return diff == 0;
+    return memcmp(a, b, n) == 0;
 }
 
 static inline __attribute__((always_inline)) int skin_static_current(const P4AtomicCacheEntry *e, int32_t numVertices, const uint8_t *uv, const uint8_t *uv2, const uint8_t *prelit, int lit)
@@ -1160,6 +1202,9 @@ static inline __attribute__((always_inline)) void skin_static_build(P4AtomicCach
         free(e->skinSrc);
 #ifdef __3DS__
         p4_skin_pose_free(&e->skinPose);
+        free(e->skinLastNodes);
+        e->skinLastNodes = NULL;
+        e->skinLastNodesBytes = 0;
 #endif
         e->skinStatic = e->skinSrc = NULL;
         return;
@@ -1207,28 +1252,134 @@ typedef struct {
     const float (*bones)[16];
     int32_t usable;
     int haveNormals;
+    int prepared;
+    unsigned rigid_count;
 } SkinJob;
+
+static int skin_weights_prepared_3ds(P4AtomicCacheEntry *e, const void *geometry, const void *skin,
+                                     const float *weights, const uint32_t *indices,
+                                     int32_t numVertices, int32_t numBones)
+{
+    if (e->skinPrepValid && e->skinPrepGeom == geometry && e->skinPrepSkin == skin &&
+        e->skinPrepWeights == weights && e->skinPrepIndices == indices &&
+        e->skinPrepCount == numVertices && e->skinPrepBones == numBones) {
+        return e->skinPrepared;
+    }
+    int ok = 0;
+    const uint32_t geomFlags = (uint32_t)i32_at(geometry, P4_GEOM_FLAGS);
+    if ((geomFlags & 0x1000000u) == 0 && numVertices > 0 && numBones > 0) {
+        const uint32_t c0 = (uint32_t)i32_at(skin, 0x1C);
+        const uint32_t c1 = (uint32_t)i32_at(skin, 0x20);
+        const uint32_t c2 = (uint32_t)i32_at(skin, 0x24);
+        const uint32_t c3 = (uint32_t)i32_at(skin, 0x28);
+        if ((uint64_t)c0 + c1 + c2 + c3 == (uint64_t)(uint32_t)numVertices) {
+            const uint32_t remapFlag = (uint32_t)i32_at(skin, 0x30);
+            const uint8_t *remap = remapFlag ? (const uint8_t *)ptr_at(skin, 0x38) : NULL;
+            if (!remapFlag || remap != NULL) {
+                ok = 1;
+                for (int32_t i = 0; i < numVertices; ++i) {
+                    const uint32_t bi = indices[i] & 0xFFu;
+                    if (bi >= (uint32_t)numBones) {
+                        ok = 0;
+                        break;
+                    }
+                    const uint32_t mapped = remap ? (uint32_t)remap[bi] : bi;
+                    const uint32_t expected = (mapped + 1u) * 4u;
+                    if (expected > 0x3FCu) {
+                        ok = 0;
+                        break;
+                    }
+                    uint32_t w0_bits;
+                    memcpy(&w0_bits, &weights[(size_t)i * 4u], sizeof w0_bits);
+                    if ((w0_bits & 0x3FFu) != expected) {
+                        ok = 0;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    e->skinPrepGeom = geometry;
+    e->skinPrepSkin = skin;
+    e->skinPrepWeights = weights;
+    e->skinPrepIndices = indices;
+    e->skinPrepCount = numVertices;
+    e->skinPrepBones = numBones;
+    e->skinPrepared = (uint8_t)ok;
+    e->skinPrepValid = 1;
+    return ok;
+}
 
 static void skin_slice(void *context, uint32_t first, uint32_t end)
 {
-    const SkinJob *job = context;
-    p4gl_skin_verts_fast(job->output + first * sizeof(P4AtomicVertex), sizeof(P4AtomicVertex),
+    SkinJob *job = context;
+    unsigned rigid = 0;
+    p4gl_skin_verts_fast_prepared(job->output + first * sizeof(P4AtomicVertex), sizeof(P4AtomicVertex),
                         job->verts + first * 12u, job->normals ? job->normals + first * 12u : NULL,
                         job->weights + first * 4u, job->indices + first,
-                        job->bones, job->usable, (int32_t)(end - first), job->haveNormals);
+                        job->bones, job->usable, (int32_t)(end - first), job->haveNormals,
+                        job->prepared, job->prepared ? &rigid : NULL);
+    if (rigid) __atomic_fetch_add(&job->rigid_count, rigid, __ATOMIC_RELAXED);
 }
 
 static void skin_verts_3ds(uint8_t *output, const uint8_t *verts, const uint8_t *normals,
                            const float *weights, const uint32_t *indices,
-                           const float (*bones)[16], int32_t usable, int32_t count, int haveNormals)
+                           const float (*bones)[16], int32_t usable, int32_t count,
+                           int haveNormals, int prepared)
 {
-    SkinJob job = {output, verts, normals, weights, indices, bones, usable, haveNormals};
-    if (count < 768) {
+    SkinJob job = {output, verts, normals, weights, indices, bones, usable, haveNormals, prepared, 0};
+    if (count < 512) {
         skin_slice(&job, 0, (uint32_t)count);
-    } else if (p4_3ds_parallel_work((uint32_t)count, 128, count < 1536 ? 1 : 2, skin_slice, &job) &&
+    } else if (p4_3ds_parallel_work((uint32_t)count, 128, count < 1280 ? 1 : 2, skin_slice, &job) &&
                p4_3ds_geometry_profile.sampling) {
         p4_3ds_geometry_profile.parallel_skin_vertices += (unsigned)count;
     }
+    if (p4_3ds_geometry_profile.sampling) {
+        p4_3ds_geometry_profile.skin_total_verts += (unsigned)count;
+        if (haveNormals) p4_3ds_geometry_profile.skin_rigid_nrm += job.rigid_count;
+        else p4_3ds_geometry_profile.skin_rigid_nonrm += job.rigid_count;
+    }
+}
+
+static void skin_pose_record_3ds(P4AtomicCacheEntry *e, const P4SkinPoseSpan poseSpans[P4_SKIN_POSE_SPANS],
+                                 const float *nodes, size_t boneBytes, int cachePose,
+                                 const void *verts, const void *normals, const void *weights,
+                                 const void *indices, int32_t numVertices, int lit, int haveNormals)
+{
+    if (cachePose) {
+        if (e->skinPose.data && e->skinPoseCount == numVertices &&
+            e->skinPoseVerts == verts && e->skinPoseNormals == normals &&
+            e->skinPoseWeights == weights && e->skinPoseIndices == indices &&
+            e->skinPoseLit == (uint8_t)lit && e->skinPoseHasNrm == (uint8_t)haveNormals &&
+            e->skinPose.size[0] == poseSpans[0].size &&
+            e->skinPose.size[1] == poseSpans[1].size &&
+            e->skinPose.size[6] == poseSpans[6].size) {
+            if (poseSpans[0].size) memcpy(e->skinPose.data, poseSpans[0].data, poseSpans[0].size);
+            return;
+        }
+        p4_skin_pose_store(&e->skinPose, poseSpans);
+        e->skinPoseVerts = verts;
+        e->skinPoseNormals = normals;
+        e->skinPoseWeights = weights;
+        e->skinPoseIndices = indices;
+        e->skinPoseCount = numVertices;
+        e->skinPoseLit = (uint8_t)lit;
+        e->skinPoseHasNrm = (uint8_t)haveNormals;
+        return;
+    }
+    if (e->skinPose.data) p4_skin_pose_free(&e->skinPose);
+    if (e->skinLastNodesBytes != boneBytes) {
+        uint8_t *grown = realloc(e->skinLastNodes, boneBytes);
+        if (!grown) {
+            free(e->skinLastNodes);
+            e->skinLastNodes = NULL;
+            e->skinLastNodesBytes = 0;
+            return;
+        }
+        e->skinLastNodes = grown;
+        e->skinLastNodesBytes = boneBytes;
+    }
+    memcpy(e->skinLastNodes, nodes, boneBytes);
 }
 #endif
 
@@ -1290,15 +1441,22 @@ static int skin_upload(P4AtomicCacheEntry *e, const void *geometry, const void *
         { indices, (size_t)numVertices * 4u },
         { e->skinStatic, useStatic ? (size_t)numVertices * P4_SKIN_STATIC_BYTES : 0 }
     };
-    if (useStatic && e->skinPoseCount == numVertices && e->skinPoseVerts == verts &&
+    float view[4][4], projection[16];
+    const int distantPose = useStatic && numVertices >= 128 && usable >= 4 &&
+        p4gl_camera_object_matrix(NULL, p4gl_camera_current(), view, projection) &&
+        p4_skin_distant(nodes, projection);
+    if (useStatic && e->skinStaticVboReady && e->skinPoseCount == numVertices && e->skinPoseVerts == verts &&
         e->skinPoseNormals == normals && e->skinPoseWeights == weights && e->skinPoseIndices == indices &&
         e->skinPoseLit == (uint8_t)lit && e->skinPoseHasNrm == (uint8_t)haveNormals &&
-        p4_skin_pose_matches(&e->skinPose, poseSpans)) {
+        (p4_skin_pose_matches(&e->skinPose, poseSpans) ||
+         (distantPose && p4_skin_small_motion(&e->skinPose, poseSpans, projection)))) {
         e->skinAlphaLo = e->skinStaticLo;
         e->skinAlphaHi = e->skinStaticHi;
         p4gl_glBindBuffer(GL_ARRAY_BUFFER, e->vbo);
         return 1;
     }
+    const int cachePose = distantPose || (useStatic && e->skinLastNodes != NULL &&
+        e->skinLastNodesBytes == boneBytes && memcmp(e->skinLastNodes, nodes, boneBytes) == 0);
 #endif
     if (sSkinSimd < 0) {
         sSkinSimd = P4GL_SKIN_SIMD && p4gl_gl_feature("P4PC_SKIN_SIMD"); /* 0: the scalar kernels (p4gl_skin.h), the same bits */
@@ -1312,6 +1470,7 @@ static int skin_upload(P4AtomicCacheEntry *e, const void *geometry, const void *
         p4gl_skin_bones_scalar(skinToBone, nodes, usable, bones);
     }
 #ifdef __3DS__
+    const int skinPrepared = skin_weights_prepared_3ds(e, geometry, skin, weights, indices, numVertices, numBones);
     if (useStatic && e->skinStaticVboReady) {
         extern void *p4_3ds_vbo_map_inplace(GLuint id, size_t size);
         extern void p4_3ds_vbo_flush_inplace(GLuint id, size_t size);
@@ -1319,19 +1478,13 @@ static int skin_upload(P4AtomicCacheEntry *e, const void *geometry, const void *
         void *inplace = p4_3ds_vbo_map_inplace(e->vbo, vboBytes);
         if (inplace != NULL) {
             skin_verts_3ds(inplace, verts, normals, weights, indices,
-                           (const float (*)[16])bones, usable, numVertices, haveNormals);
+                           (const float (*)[16])bones, usable, numVertices, haveNormals, skinPrepared);
             p4_3ds_vbo_flush_inplace(e->vbo, vboBytes);
             e->skinAlphaLo = e->skinStaticLo;
             e->skinAlphaHi = e->skinStaticHi;
             p4gl_glBindBuffer(GL_ARRAY_BUFFER, e->vbo);
-            p4_skin_pose_store(&e->skinPose, poseSpans);
-            e->skinPoseVerts = verts;
-            e->skinPoseNormals = normals;
-            e->skinPoseWeights = weights;
-            e->skinPoseIndices = indices;
-            e->skinPoseCount = numVertices;
-            e->skinPoseLit = (uint8_t)lit;
-            e->skinPoseHasNrm = (uint8_t)haveNormals;
+            skin_pose_record_3ds(e, poseSpans, nodes, boneBytes, cachePose,
+                                 verts, normals, weights, indices, numVertices, lit, haveNormals);
             return 1;
         }
     }
@@ -1352,7 +1505,7 @@ static int skin_upload(P4AtomicCacheEntry *e, const void *geometry, const void *
     {
 #ifdef __3DS__
         skin_verts_3ds((uint8_t *)scratch, verts, normals, weights, indices,
-                       (const float (*)[16])bones, usable, numVertices, haveNormals);
+                       (const float (*)[16])bones, usable, numVertices, haveNormals, skinPrepared);
 #else
         p4gl_skin_verts_fast((uint8_t *)scratch, sizeof *scratch, verts, normals, weights, indices, (const float (*)[16])bones, usable, numVertices, haveNormals);
 #endif
@@ -1385,14 +1538,8 @@ static int skin_upload(P4AtomicCacheEntry *e, const void *geometry, const void *
 #ifdef __3DS__
     if (useStatic) {
         e->skinStaticVboReady = 1;
-        p4_skin_pose_store(&e->skinPose, poseSpans);
-        e->skinPoseVerts = verts;
-        e->skinPoseNormals = normals;
-        e->skinPoseWeights = weights;
-        e->skinPoseIndices = indices;
-        e->skinPoseCount = numVertices;
-        e->skinPoseLit = (uint8_t)lit;
-        e->skinPoseHasNrm = (uint8_t)haveNormals;
+        skin_pose_record_3ds(e, poseSpans, nodes, boneBytes, cachePose,
+                             verts, normals, weights, indices, numVertices, lit, haveNormals);
     }
 #endif
     return 1;
@@ -1401,6 +1548,112 @@ static int skin_upload(P4AtomicCacheEntry *e, const void *geometry, const void *
 /* Upload MVP and the normal matrix (upper-left 3x3 of the camera-space object matrix, transposed
  * from the row-vector rotation). A NULL frame is the identity LTM. Returns 0 for a degenerate
  * camera (src/render/p4gl_camera.c). */
+#ifdef __3DS__
+static int aabb_outside_frustum_3ds(const float lo[3], const float hi[3], const float m[16])
+{
+    const float mag[3] = {
+        fmaxf(fabsf(lo[0]), fabsf(hi[0])),
+        fmaxf(fabsf(lo[1]), fabsf(hi[1])),
+        fmaxf(fabsf(lo[2]), fabsf(hi[2])),
+    };
+    const float hscale = citro3d_p4_clip_horizontal_scale();
+    for (unsigned axis = 0; axis < 3; ++axis) {
+        const float w_scale = axis == 0 ? hscale : 1.0f;
+        float error = w_scale * fabsf(m[15]) + fabsf(m[12 + axis]);
+        for (unsigned k = 0; k < 3; ++k)
+            error += mag[k] * (w_scale * fabsf(m[k * 4 + 3]) + fabsf(m[k * 4 + axis]));
+        const float cutoff = -1.e-4f * error - 1.e-6f;
+        for (int sign = -1; sign <= 1; sign += 2) {
+            float maximum = w_scale * m[15] + sign * m[12 + axis];
+            for (unsigned k = 0; k < 3; ++k) {
+                const float coeff = w_scale * m[k * 4 + 3] + sign * m[k * 4 + axis];
+                maximum += coeff * (coeff < 0.0f ? lo[k] : hi[k]);
+            }
+            if (maximum < cutoff) return 1;
+        }
+    }
+    return 0;
+}
+
+/* Conservative world-space AABB for a skinned character before CPU skinning:
+ * each vertex lies within skinPad * maxBoneScale of its influencing bone(s). */
+static int skin_outside_frustum_3ds(P4AtomicCacheEntry *e, const void *geometry, const void *morph,
+                                    const void *skin, const void *hier, const void *camera)
+{
+    const int32_t numVertices = i32_at(geometry, P4_GEOM_NUMVERTICES);
+    const int32_t numBones = i32_at(skin, P4_SKIN_NUMBONES);
+    const int32_t numNodes = i32_at(hier, P4_HANIM_NUMNODES);
+    const float *skinToBone = ptr_at(skin, P4_SKIN_MATRICES);
+    const uint32_t *indices = ptr_at(skin, P4_SKIN_INDICES);
+    const float *weights = ptr_at(skin, P4_SKIN_WEIGHTS);
+    const float *nodes = ptr_at(hier, P4_HANIM_MATRICES);
+    const uint8_t *verts = ptr_at(morph, P4_MORPH_VERTS);
+    if (numVertices <= 0 || numBones <= 0 || numNodes <= 0 ||
+        !skinToBone || !indices || !weights || !nodes || !verts)
+        return 0;
+    int32_t usable = numBones < numNodes ? numBones : numNodes;
+    if (usable > P4_MAX_BONES) usable = P4_MAX_BONES;
+
+    if (!e->skinPadValid || e->skinPadVerts != verts || e->skinPadMats != skinToBone ||
+        e->skinPadWeights != weights || e->skinPadIndices != indices || e->skinPadBones != usable) {
+        float maxR2 = 0.0f;
+        int ok = 1;
+        for (int32_t i = 0; i < numVertices; ++i) {
+            float p[3], w[4];
+            memcpy(p, verts + (size_t)i * 12u, 12);
+            memcpy(w, weights + 4 * i, sizeof w);
+            const uint32_t idx = indices[i];
+            float wsum = 0.0f;
+            for (int k = 0; k < 4; ++k) {
+                const uint32_t bi = (idx >> (8 * k)) & 0xFFu;
+                if (w[k] == 0.0f || (int32_t)bi >= usable) continue;
+                const float *m = skinToBone + 16 * bi;
+                const float lx = p[0] * m[0] + p[1] * m[4] + p[2] * m[8] + m[12];
+                const float ly = p[0] * m[1] + p[1] * m[5] + p[2] * m[9] + m[13];
+                const float lz = p[0] * m[2] + p[1] * m[6] + p[2] * m[10] + m[14];
+                const float r2 = lx * lx + ly * ly + lz * lz;
+                if (!(r2 <= 1.e12f)) { ok = 0; break; }
+                if (r2 > maxR2) maxR2 = r2;
+                wsum += w[k];
+            }
+            if (!ok || !(wsum > 0.0f)) { ok = 0; break; }
+        }
+        e->skinPadVerts = verts;
+        e->skinPadMats = skinToBone;
+        e->skinPadWeights = weights;
+        e->skinPadIndices = indices;
+        e->skinPadBones = usable;
+        e->skinPad = ok ? sqrtf(maxR2) + 1.0f : 0.0f;
+        e->skinPadValid = (uint8_t)ok;
+    }
+    if (!e->skinPadValid) return 0;
+
+    float lo[3] = {nodes[12], nodes[13], nodes[14]};
+    float hi[3] = {nodes[12], nodes[13], nodes[14]};
+    float maxScale2 = 0.0f;
+    for (int32_t b = 0; b < usable; ++b) {
+        const float *m = nodes + 16 * b;
+        for (unsigned k = 0; k < 3; ++k) {
+            const float p = m[12 + k];
+            if (!(fabsf(p) <= 1.e12f)) return 0;
+            if (p < lo[k]) lo[k] = p;
+            if (p > hi[k]) hi[k] = p;
+            const float s2 = m[k * 4] * m[k * 4] + m[k * 4 + 1] * m[k * 4 + 1] + m[k * 4 + 2] * m[k * 4 + 2];
+            if (!(s2 <= 1.e6f)) return 0;
+            if (s2 > maxScale2) maxScale2 = s2;
+        }
+    }
+    const float pad = e->skinPad * sqrtf(maxScale2 > 1.0f ? maxScale2 : 1.0f);
+    for (unsigned k = 0; k < 3; ++k) {
+        lo[k] -= pad;
+        hi[k] += pad;
+    }
+    float view[4][4], proj[16];
+    if (!p4gl_camera_object_matrix(NULL, camera, view, proj)) return 0;
+    return aabb_outside_frustum_3ds(lo, hi, proj);
+}
+#endif
+
 static int upload_transforms(const void *atomicFrame, const void *camera, float mvpCol[16])
 {
     const void *ltm = atomicFrame ? (const uint8_t *)atomicFrame + P4_FRAME_LTM : NULL;
@@ -2148,6 +2401,10 @@ int p4gl_atomic_draw(void *atomic)
 
         frame = ptr_at(atomic, P4_ATOMIC_PARENT);
 #ifdef __3DS__
+        if (skin != NULL && hier != NULL && p4gl_layout_model_scale() == 1.0f &&
+            skin_outside_frustum_3ds(e, geometry, morph, skin, hier, camera)) {
+            return 1;
+        }
         uint64_t skinStart = svcGetSystemTick();
 #endif
         if (skin != NULL && hier != NULL && skin_upload(e, geometry, morph, skin, hier)) {
@@ -2163,6 +2420,15 @@ int p4gl_atomic_draw(void *atomic)
         return 0;
     }
 
+#ifdef __3DS__
+    const int schoolDetail = e->school.count && !skinned && frame ?
+        school_detail(mvp, e->numVertices) : 0;
+    if (schoolDetail < 0) return 1;
+    if (!skinned && !e->school.count && e->boundsValid && p4gl_layout_model_scale() == 1.0f &&
+        aabb_outside_frustum_3ds(e->boundsLo, e->boundsHi, mvp)) {
+        return 1;
+    }
+#endif
     p4gl_glUseProgram(sProgram);
     memcpy(sD[18], kLightDir, sizeof kLightDir);
     sD[13][3] = (float)(sViewerLight && gv.normals != NULL);
@@ -2221,6 +2487,13 @@ int p4gl_atomic_draw(void *atomic)
     const int modelCanvas = p4gl_layout_model_scale() != 1.0f;
     for (b = 0; b <= (uint32_t)numMaterials; b++) {
         uint32_t count = e->ranges[2u * b + 1u];
+        uint32_t first = e->ranges[2u * b];
+#ifdef __3DS__
+        if (schoolDetail && count) {
+            first = count;
+            count = e->school.count;
+        }
+#endif
         const void *mat = NULL;
 
         if (count == 0) {
@@ -2305,6 +2578,7 @@ int p4gl_atomic_draw(void *atomic)
          * depth otherwise competes with the floor on the PICA depth path. */
         const void *shadow_texture = mat ? ptr_at(mat, P4_MATERIAL_TEXTURE) : NULL;
         const int velvet_shadow = shadow_texture &&
+            ((const char *)shadow_texture)[16] == 'f' &&
             !strncmp((const char *)shadow_texture + 16, "f008_003_kage", sizeof "f008_003_kage");
         if (velvet_shadow) {
             for (unsigned column = 0; column < 4; ++column) {
@@ -2340,13 +2614,13 @@ int p4gl_atomic_draw(void *atomic)
         if (!(cull & 1u)) {
             d_flush();
 #ifdef __3DS__
-            if (e->strips && b < (uint32_t)numMaterials && e->strips[b].indices) {
+            if (!schoolDetail && e->strips && b < (uint32_t)numMaterials && e->strips[b].indices) {
                 p4_3ds_atomic_strip_elements((GLsizei)count,
-                    (const void *)(uintptr_t)(e->ranges[2u * b] * sizeof(uint32_t)), sD, &e->strips[b]);
+                    (const void *)(uintptr_t)(first * sizeof(uint32_t)), sD, &e->strips[b]);
             } else
 #endif
             p4gl_glDrawElements(GL_TRIANGLES, (GLsizei)count, GL_UNSIGNED_INT,
-                                (const void *)(uintptr_t)(e->ranges[2u * b] * sizeof(uint32_t))); /* byte offset into the bound index buffer */
+                                (const void *)(uintptr_t)(first * sizeof(uint32_t))); /* byte offset into the bound index buffer */
         }
         if (fbOnly && !(cull & 2u)) {
             /* Failed FB_ONLY/RGB_ONLY fragments never write Z; RGB_ONLY also keeps Ad. */
@@ -2357,13 +2631,13 @@ int p4gl_atomic_draw(void *atomic)
                 p4gl_frame_mask_rgb_only();
             }
 #ifdef __3DS__
-            if (e->strips && b < (uint32_t)numMaterials && e->strips[b].indices && e->strips[b].ordered) {
+            if (!schoolDetail && e->strips && b < (uint32_t)numMaterials && e->strips[b].indices && e->strips[b].ordered) {
                 p4_3ds_atomic_strip_elements((GLsizei)count,
-                    (const void *)(uintptr_t)(e->ranges[2u * b] * sizeof(uint32_t)), sD, &e->strips[b]);
+                    (const void *)(uintptr_t)(first * sizeof(uint32_t)), sD, &e->strips[b]);
             } else
 #endif
             p4gl_glDrawElements(GL_TRIANGLES, (GLsizei)count, GL_UNSIGNED_INT,
-                                (const void *)(uintptr_t)(e->ranges[2u * b] * sizeof(uint32_t)));
+                                (const void *)(uintptr_t)(first * sizeof(uint32_t)));
             if (fbOnly == 3) {
                 p4gl_frame_mask_restore();
                 p4gl_frame_mask_apply();
@@ -2375,8 +2649,8 @@ int p4gl_atomic_draw(void *atomic)
         if (opaqueBlend) p4gl_glEnable(GL_BLEND);
 #endif
         if (mat != NULL) {
-            draw_dual_pass(mat, e->ranges[2u * b], count, fbOnly ? fbFunc : p4gl_sky_alpha_func());
-            draw_env_pass(mat, e->ranges[2u * b], count, fbOnly ? fbFunc : p4gl_sky_alpha_func());
+            draw_dual_pass(mat, first, count, fbOnly ? fbFunc : p4gl_sky_alpha_func());
+            draw_env_pass(mat, first, count, fbOnly ? fbFunc : p4gl_sky_alpha_func());
         }
 #ifdef __3DS__
         if (velvet_shadow) memcpy(sD[0], mvp, sizeof mvp);

@@ -21,6 +21,13 @@ s32 cmpMainTaskStep(u8 *unusedTask) {
     s32 commandOffset;
     u32 commandAddress;
     u8 inputState[0x30];
+#ifdef __3DS__
+    extern void p4_3ds_camp_begin(u32 owner);
+    extern s32 p4_3ds_camp_cursor(s32 physical, s32 count);
+    extern s32 p4_3ds_camp_select(s32 logical, s32 count);
+    extern void p4_3ds_camp_enter_system(u32 system);
+    extern s32 p4_3ds_camp_touch(u32 owner, s32 selected, s32 count, const u32 *ids, s32 ready);
+#endif
 
     work = iGpffffb1ec;
     menu = (CmpMainWork *)work;
@@ -30,6 +37,9 @@ s32 cmpMainTaskStep(u8 *unusedTask) {
     state = menu->state.value;
     switch (state) {
     case 0:
+#ifdef __3DS__
+        p4_3ds_camp_begin((u32)work);
+#endif
         *(s32 *)&menu->title.x = 0;
         *(s32 *)&menu->title.y = 0;
         menu->title.alpha = 0xFF;
@@ -44,10 +54,28 @@ s32 cmpMainTaskStep(u8 *unusedTask) {
         nLineSelectSet(1);
         p4_ui_overlay_context_begin(P4_UI_CONTEXT_CAMP);
         break;
-    case 2:
+    case 2: {
         menu->activeMenus = 1;
-        if ((titleSlotsSettled(work + 0x18) != 0) && (menu->activeMenus == 1)) {
+        const s32 settled = titleSlotsSettled(work + 0x18) != 0 && menu->activeMenus == 1;
+        s32 touched = -1;
+        s32 count = menu->title.slotCount;
+        s32 cursor = menu->title.selection;
+#ifdef __3DS__
+        /* Quest and System share the final retail task. Never hand a logical
+         * eighth index to the seven-slot animation or command arrays. */
+        cursor = p4_3ds_camp_cursor(cursor, count);
+        touched = p4_3ds_camp_touch((u32)work, cursor, count, menu->title.commandIds, settled);
+        ++count;
+#endif
+        if (settled) {
             s32 shortcut = 0;
+            if (touched >= 0 && touched < count) {
+#ifdef __3DS__
+                touched = p4_3ds_camp_select(touched, menu->title.slotCount);
+#endif
+                titleSelectSlot(work + 0x18, touched);
+                shortcut = 1;
+            }
             p4_mod_status_draw();
             p4_ui_overlay_draw(P4_UI_CONTEXT_CAMP);
             if (p4_settings_native_camp_route((u32)work)) {
@@ -86,6 +114,9 @@ s32 cmpMainTaskStep(u8 *unusedTask) {
                     datGridEffectCreate(0, iGpffff9cb4, 0x14, 8, 1, 2, 0xC7, 0xB1);
                     break;
                 case 6:
+#ifdef __3DS__
+                    p4_3ds_camp_enter_system((u32)(work + 0x9000));
+#endif
                     menu->nextState = 0xA;
                     break;
                 default:
@@ -95,7 +126,7 @@ s32 cmpMainTaskStep(u8 *unusedTask) {
                 titleSlotSetMode(work + 0x18, 3);
                 nLineSelectSet(2);
                 sdkSndStartStream(0, 2, 0, 3);
-            } else if ((D_008C024E[0] & 0x20) || (D_008C024E[0] & 0x10)) {
+            } else if (touched == -2 || (D_008C024E[0] & 0x20) || (D_008C024E[0] & 0x10)) {
                 titleSlotSetMode(work + 0x18, 3);
                 menu->state.signedValue = 3;
                 menu->nextState = 0xD;
@@ -103,15 +134,21 @@ s32 cmpMainTaskStep(u8 *unusedTask) {
                 nLineSelectSet(2);
                 sdkSndStartStream(0, 2, 0, 4);
             } else {
-                sdkListStateConfigure(&inputState, menu->title.slotCount, menu->title.slotCount,
-                              menu->title.selection, 0);
+                sdkListStateConfigure(&inputState, count, count, cursor, 0);
                 sdkListStateSetSecondaryMasks(&inputState, 0x4000, 0x1000, 0, 0);
                 if (sdkListStateHandleInput(&inputState) != 0) {
-                    titleSelectSlot(work + 0x18, ((SdkListState *)&inputState)->cursor);
+                    s32 next = ((SdkListState *)&inputState)->cursor;
+#ifdef __3DS__
+                    next = p4_3ds_camp_select(next, menu->title.slotCount);
+                    if (next == menu->title.selection)
+                        sdkSndStartStream(0, 1, 0, 0);
+#endif
+                    titleSelectSlot(work + 0x18, next);
                 }
             }
         }
         break;
+    }
     case 13:
         if ((titleSlotFramesElapsed(work + 0x18) != 0) && (menu->closingDone != 0)) {
             return -1;

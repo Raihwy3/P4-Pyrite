@@ -10,6 +10,8 @@
 #include <string.h>
 
 #include "citro3d_p4.h"
+#include "mesh_lod_3ds.h"
+#include "touch_ui.h"
 #include "p4pc/guest.h"
 #include "vendor/PICASR/fsr3ds.h"
 #include "../../build/3ds/p4_im2d_shbin.h"
@@ -18,20 +20,31 @@
 #include "../../build/3ds/p4_static_shbin.h"
 #include "../../build/3ds/p4_upscale_shbin.h"
 #include "../../build/3ds/p4_stereo_shbin.h"
+#include "../../build/3ds/p4_stereo_clip_shbin.h"
 
 uint64_t p4_3ds_mesh_ticks, p4_3ds_cache_ticks, p4_3ds_skin_ticks, p4_3ds_sleep_ticks;
 
 #define MAX_TEX_SLOTS 1024
 #define STREAM_BASE_VERTICES 32768
-#define STREAM_LARGE_VERTICES (2 * STREAM_BASE_VERTICES)
-#define STREAM_INDEX_CAPACITY (2 * STREAM_LARGE_VERTICES)
+#define STREAM_LARGE_VERTICES 81920
+#define STREAM_INDEX_MAX_VERTEX 65536
+#define STREAM_INDEX_CAPACITY (2 * STREAM_INDEX_MAX_VERTEX)
 
 typedef struct {
     float x, y, z, w;
     float r, g, b, a;
     float u, v;
 } C3dP4Vtx;
-_Static_assert(sizeof(C3dP4Vtx) == sizeof(P4ClipVertex), "packed mesh cache stride");
+_Static_assert(sizeof(C3dP4Vtx) == C3D_P4_PACKED_VERTEX_SIZE, "packed mesh cache stride");
+
+static inline void pack_clip_vtx(C3dP4Vtx * __restrict dst, const P4ClipVertex * __restrict src,
+                                 float us, float vs)
+{
+    dst->x = src->pos[0]; dst->y = src->pos[1]; dst->z = src->pos[2]; dst->w = src->pos[3];
+    dst->r = src->col[0]; dst->g = src->col[1]; dst->b = src->col[2]; dst->a = src->col[3];
+    dst->u = src->uv[0] * us;
+    dst->v = 1.0f - src->uv[1] * vs;
+}
 
 typedef struct {
     GLuint id;
@@ -44,6 +57,7 @@ typedef struct {
     int is_rgb565;
     int opaque;
     unsigned resident_mips;
+    int mip_mirror_in_linear;
     unsigned glyph_cell;
     int glyph;
     int portrait_filtered;
@@ -65,6 +79,9 @@ static DVLB_s *s_stereo_dvlb;
 static shaderProgram_s s_stereo_prog;
 static int s_stereo_projection, s_stereo_fog, s_stereo_fog_range;
 static int s_stereo_warp;
+static DVLB_s *s_stereo_clip_dvlb;
+static shaderProgram_s s_stereo_clip_prog;
+static int s_stereo_clip_warp;
 static C3D_RenderTarget *s_bottom;
 static C3D_RenderTarget *s_world_target;
 static C3dTexSlot s_world_texture;
@@ -101,8 +118,13 @@ static int s_static_projection, s_static_fog, s_static_fog_range, s_static_use_f
 static C3dP4Vtx *s_static_vbuf;
 static uint32_t s_static_pos, s_static_generation = 1;
 static int s_static_unavailable, s_static_indexed;
-enum { STATIC_BYTES = 2 * 1024 * 1024 };
+enum { STATIC_BYTES = 3 * 1024 * 1024 };
+static uint32_t s_static_capacity = STATIC_BYTES;
 static uint32_t s_static_index_begin = STATIC_BYTES;
+static unsigned s_static_draws_frame, s_static_full_misses_frame;
+enum { STATIC_LOD_BYTES = 256 * 1024, STATIC_LOD_REFS_PER_FRAME = 2 * LOD_MAX_REFS };
+static uint32_t s_static_lod_bytes, s_static_lod_frame, s_static_lod_refs;
+static uint16_t s_static_lod_indices[LOD_MAX_REFS];
 static unsigned s_static_index_draws, s_static_index_refs;
 static unsigned s_ui_draws_batched;
 static const C3dP4Vtx *s_stream_buffer;
@@ -141,15 +163,31 @@ static int s_field_ready, title_cpu_transform;
 static int s_station_fallback;
 static int s_station_frame_started;
 static int s_field_assets, s_compact_field_buffers;
-static int s_prepare_vram_textures, s_vram_textures;
-static int s_skip_field_mirrors;
+static int s_prepare_vram_textures, s_prepare_linear_mips, s_vram_textures;
+static int s_field_array_fallback;
+static int s_static_projection_enabled;
+static int s_vram_promote_enabled;
+static int s_dynres_enabled;
+static int s_bg_cache_enabled;
+static int s_diag_scissor;
+static int s_dynres_active;
+static unsigned s_dynres_high_streak, s_dynres_low_streak;
+static uint64_t s_bg_prefix_hash;
+static unsigned s_bg_prefix_draws;
+static unsigned s_stationary_streak, s_stationary_frames;
+static int s_test_field7; /* 0=safe, 1=vram, 2=static, 3=nocore1 */
+static int s_test_vram_only, s_test_static_only, s_test_nocore1;
+static unsigned s_test_trace_frames;
 enum { FIELD_FRAME_FIRST, FIELD_FRAME_PENDING, FIELD_FRAME_COMPLETE };
 static int s_field_first_frame;
 enum { FIELD_COPIES_PER_FRAME = 2 };
 static void *s_texture_staging[FIELD_COPIES_PER_FRAME];
 static unsigned s_texture_staging_count, s_field_copies, s_field_mip_textures;
-static size_t s_vram_texture_bytes, s_vram_mip_bytes;
+static size_t s_vram_texture_bytes, s_vram_mip_bytes, s_linear_mip_bytes;
 static size_t s_texture_spare_bytes;
+enum { RETIRED_PORTRAIT_LIMIT = 8 };
+static void *s_retired_portraits[RETIRED_PORTRAIT_LIMIT];
+static unsigned s_retired_portrait_count;
 static unsigned s_vram_draws, s_textured_scene_draws, s_mip_draws;
 static unsigned s_stream_slot, s_stream_capacity;
 static unsigned s_stream_rollovers, s_clear_barriers, s_resource_barriers;
@@ -226,7 +264,7 @@ static FrameCommand s_commands[MAX_FRAME_COMMANDS];
 static unsigned s_command_count;
 static void submit_commands(void);
 static void select_target(C3D_RenderTarget *target);
-static void release_vram_textures(void);
+static void release_texture_mirrors(void);
 static void release_glyph_atlas(void);
 static int indexed_range_fits(uint32_t vertices, uint32_t first_index, uint32_t indices);
 static uint32_t next_index_offset(const StreamState *stream, uint32_t count, int replayable);
@@ -234,30 +272,104 @@ static void record_indexed(const StreamState *stream, uint32_t first_index, uint
                            uint32_t vertices);
 
 static uint32_t s_vbuf_flushed;
+#define FRAME_STAT_WINDOW 120u
+static uint32_t s_frame_us[FRAME_STAT_WINDOW];
+static unsigned s_frame_stat_count;
+static uint64_t s_last_present_tick;
+static unsigned s_over_33ms, s_over_50ms;
+
+static int cmp_u32_asc(const void *a, const void *b)
+{
+    const uint32_t x = *(const uint32_t *)a, y = *(const uint32_t *)b;
+    return (x > y) - (x < y);
+}
+
+static void record_frame_timing(uint64_t now_tick)
+{
+    if (s_last_present_tick) {
+        const uint64_t dt = now_tick - s_last_present_tick;
+        const uint32_t us = (uint32_t)((dt * 1000000ull) / SYSCLOCK_ARM11);
+        if (s_frame_stat_count < FRAME_STAT_WINDOW) s_frame_us[s_frame_stat_count++] = us;
+        if (us > 33333u) ++s_over_33ms;
+        if (us > 50000u) ++s_over_50ms;
+    }
+    s_last_present_tick = now_tick;
+}
+
+static void dump_frame_timing_summary(unsigned frame_num)
+{
+    if (!s_frame_stat_count) return;
+    uint32_t sorted[FRAME_STAT_WINDOW];
+    const unsigned n = s_frame_stat_count;
+    memcpy(sorted, s_frame_us, n * sizeof(uint32_t));
+    qsort(sorted, n, sizeof(uint32_t), cmp_u32_asc);
+    const uint32_t p50 = sorted[n / 2u];
+    const uint32_t p95 = sorted[(n * 95u) / 100u < n ? (n * 95u) / 100u : n - 1u];
+    const uint32_t p99 = sorted[(n * 99u) / 100u < n ? (n * 99u) / 100u : n - 1u];
+    const uint32_t worst = sorted[n - 1u];
+    unsigned audio_empty = 0, audio_gaps = 0;
+#ifdef __3DS__
+    extern void p4_3ds_audio_diag_counts(unsigned *empty, unsigned *long_gaps);
+    p4_3ds_audio_diag_counts(&audio_empty, &audio_gaps);
+#endif
+    fprintf(stderr, "[P4PyriteCTR] perf window frame %u (n=%u field=%d fallback=%d med=%.2fms p95=%.2fms p99=%.2fms worst=%.2fms over33=%u over50=%u linear_free=%uKiB vram_free=%uKiB audio_gaps=%u/%u dynres=%d stationary=%u workers=%u)\n",
+            frame_num, n, citro3d_p4_current_field(), s_field_array_fallback,
+            p50 * 0.001, p95 * 0.001, p99 * 0.001, worst * 0.001,
+            s_over_33ms, s_over_50ms,
+            (unsigned)(linearSpaceFree() / 1024u), (unsigned)(vramSpaceFree() / 1024u),
+            audio_empty, audio_gaps, s_dynres_active, s_stationary_frames,
+            citro3d_p4_scene_worker_limit());
+    s_frame_stat_count = 0;
+    s_over_33ms = 0;
+    s_over_50ms = 0;
+    s_stationary_frames = 0;
+}
 void p4_3ds_trace_title(int state, uint16_t buttons)
 {
     static int previous = -1;
     if (state != previous || buttons) {
         fprintf(stderr, "[title] state=%d buttons=%04x\n", state, (unsigned)buttons);
     }
-    if (state == 0) s_field_ready = s_field_assets = s_station_fallback = s_skip_field_mirrors = 0;
+    if (state == 0)
+        s_field_ready = s_field_assets = s_station_fallback = s_field_array_fallback = 0;
     previous = state;
+}
+
+static int current_field = -1;
+
+int citro3d_p4_current_field(void)
+{
+    return current_field;
 }
 
 void citro3d_p4_set_field(int field, int room)
 {
+    current_field = field;
     /* The first outdoor station scene has repeatedly frozen after its
      * resources load. Keep it on the CPU-projected triangle path. */
     s_station_fallback = field == 17 && room == 3;
-    /* Room 8:2 got through its first render and stopped as mirroring began.
-     * Keep its textures in linear memory while using the normal mesh paths. */
-    s_skip_field_mirrors = s_station_fallback || (field == 8 && room == 2);
+    s_test_vram_only = (field == 7 && s_test_field7 == 1);
+    s_test_static_only = (field == 7 && s_test_field7 == 2);
+    s_test_nocore1 = (field == 7 && s_test_field7 == 3);
+    /* The static-cache / indexed-stream / VRAM-mirror path freezes on the
+     * first field frame on real New 3DS hardware across every tested field
+     * (17:3, 8:2, 7:*, 100:3). Keep all fields on the hardware-verified
+     * CPU-projected triangle-array path unless explicitly opted in. */
+    const char *static_opt = getenv("P4PC_3DS_STATIC_CACHE");
+    s_field_array_fallback = !(static_opt && static_opt[0] == '1') && !s_test_nocore1;
     s_station_frame_started = 0;
 }
 
-int citro3d_p4_scene_workers_enabled(void)
+unsigned citro3d_p4_scene_worker_limit(void)
 {
-    return !s_station_fallback;
+    static int env_workers = -1;
+    if (env_workers < 0) {
+        const char *v = getenv("P4PC_3DS_WORKERS");
+        env_workers = (v && (v[0] == '0' || v[0] == '1' || v[0] == '2')) ? (v[0] - '0') : -2;
+    }
+    if (env_workers >= 0) return (unsigned)env_workers;
+    /* Enable both core 2 and core 1 workers unless nocore1 is requested. */
+    return s_test_nocore1 ? 1 : 2;
 }
 
 static int field_cache_has_readers(void)
@@ -270,7 +382,7 @@ static int field_cache_has_readers(void)
             (stream->texture && (stream->texture->linear_data || stream->texture == &s_glyph_atlas)))
             return 1;
     }
-    if (s_vram_texture_bytes) {
+    if (s_vram_texture_bytes || s_linear_mip_bytes) {
         for (unsigned i = 0; i < MAX_TEX_SLOTS; ++i)
             if (s_texs[i].linear_data && s_texs[i].gpu_read_epoch == s_gpu_epoch) return 1;
     }
@@ -280,21 +392,30 @@ static int field_cache_has_readers(void)
 void citro3d_p4_field_ready(int ready)
 {
     s_field_assets = 1;
-    if (!ready && (s_static_vbuf || s_vram_texture_bytes || s_glyph_atlas.valid)) {
+    if (!ready && (s_static_vbuf || s_vram_texture_bytes || s_linear_mip_bytes || s_glyph_atlas.valid)) {
         /* Movie frames can retire all old field reads before the next room
          * starts. Only fence when this storage still has a reader. */
         if (field_cache_has_readers()) citro3d_p4_wait_gpu();
         else p4_3ds_geometry_fence();
-        release_vram_textures();
+        release_texture_mirrors();
         release_glyph_atlas();
         citro3d_p4_reclaim_static_meshes();
         s_static_read_epoch = 0;
     }
-    if (!ready) s_static_unavailable = 0;
+    if (!ready) {
+        s_static_unavailable = 0;
+        s_dynres_active = 0;
+        s_dynres_high_streak = s_dynres_low_streak = 0;
+        s_bg_prefix_draws = 0;
+        s_stationary_streak = 0;
+        p4_3ds_geometry_clear_caches();
+    }
     if (ready != s_field_ready) {
-        s_prepare_vram_textures = ready && s_vram_textures && !s_skip_field_mirrors;
+        s_prepare_vram_textures = ready && s_vram_textures && (!s_field_array_fallback || s_test_vram_only);
+        s_prepare_linear_mips = ready && s_vram_textures && s_field_array_fallback && !s_test_vram_only;
         s_field_first_frame = FIELD_FRAME_FIRST;
         s_field_copies = s_field_mip_textures = 0;
+        s_test_trace_frames = (ready && s_test_field7) ? 5u : 0u;
     }
     s_field_ready = ready;
 }
@@ -306,6 +427,7 @@ typedef struct {
     int count;
 } ChoiceTouch;
 
+static int lcd_replies;
 static ChoiceTouch choice_touch_pending, choice_touch_visible;
 static float choice_left, choice_top, choice_width, choice_height;
 
@@ -318,10 +440,16 @@ static const void *message_window(int handle)
     return guest_window && guest_window < P4_GUEST_SIZE ? P4_G2H(guest_window) : NULL;
 }
 
+void p4_3ds_choice_phase(int handle, int operation)
+{
+    if (s_choice_scope) lcd_replies = touch_ui_reply_phase(handle, operation);
+}
+
 void p4_3ds_choice_touch_rows(int handle, float left, float right,
                              float first_row, int count)
 {
     if (!s_choice_scope || count <= 0) return;
+    if (lcd_replies) return;
     choice_touch_pending = (ChoiceTouch){
         message_window(handle),
         (left - choice_left) * 320.0f / choice_width, choice_top,
@@ -334,6 +462,8 @@ int p4_3ds_choice_touch(const void *window)
 {
     extern int p4_3ds_touch_point(unsigned *x, unsigned *y);
     extern void p4_3ds_touch_consume(void);
+    int row_hit=touch_ui_reply_tap(window);
+    if(row_hit!=-2) return row_hit;
     const ChoiceTouch *hit = &choice_touch_visible;
     unsigned x, y;
 
@@ -360,12 +490,14 @@ static const void *dialogue_pending, *dialogue_visible;
 
 void p4_3ds_indicator_setup(int handle, float x, float y)
 {
+    if(handle>=0) touch_ui_log_ready(handle);
     indicator_setup = (DialogueIndicator){ .window = message_window(handle), .x = x, .y = y };
 }
 
 void p4_3ds_indicator_tag(const void *sprite)
 {
-    if (indicator_setup.x == 0.0f || indicator_count == sizeof indicator_queue / sizeof *indicator_queue)
+    if (!indicator_setup.window || indicator_setup.x == 0.0f ||
+        indicator_count == sizeof indicator_queue / sizeof *indicator_queue)
         return;
     indicator_queue[indicator_count] = indicator_setup;
     indicator_queue[indicator_count++].sprite = sprite;
@@ -390,6 +522,8 @@ int p4_3ds_dialogue_touch(const void *window)
     extern int p4_3ds_touch_point(unsigned *x, unsigned *y);
     extern void p4_3ds_touch_consume(void);
     unsigned x, y;
+    int log_hit=touch_ui_log_tap(window);
+    if(log_hit>=0) return log_hit;
     if (!window || window != dialogue_visible || !p4_3ds_touch_point(&x, &y) ||
         x >= 320 || y >= 240)
         return 0;
@@ -489,6 +623,7 @@ static void reset_stream(void)
 static void retire_texture_reads(void)
 {
     while (s_texture_staging_count) linearFree(s_texture_staging[--s_texture_staging_count]);
+    while (s_retired_portrait_count) linearFree(s_retired_portraits[--s_retired_portrait_count]);
     if (++s_gpu_epoch == 0) {
         s_gpu_epoch = 1;
         for (unsigned i = 0; i < MAX_TEX_SLOTS; ++i)
@@ -512,6 +647,18 @@ static void sync_gpu(void)
         s_queued_clear_commands = s_stereo_gx_entries = 0;
     }
     p4_3ds_geometry_fence();
+    /* Recycle the static PICA vertex pool when it is full of off-screen meshes
+     * from another part of the room (e.g. hallway -> classroom in f6:r6). */
+    if (s_static_vbuf && s_static_full_misses_frame >= 4u && s_static_draws_frame == 0u) {
+        s_static_pos = 0;
+        s_static_index_begin = s_static_capacity;
+        s_static_lod_bytes = 0;
+        if (++s_static_generation == 0) ++s_static_generation;
+        fprintf(stderr, "[P4PyriteCTR] static pool recycled for new view (misses=%u cap=%uKiB)\n",
+                s_static_full_misses_frame, s_static_capacity / 1024u);
+    }
+    s_static_draws_frame = 0;
+    s_static_full_misses_frame = 0;
     retire_texture_reads();
     s_bottom_transfer_pending = 0;
     s_vbuf_flushed = s_vbuf_pos;
@@ -914,26 +1061,39 @@ static void prepare_full_texture_write(C3dTexSlot *slot)
     texture_barrier();
 }
 
-/* Call after draining any queued reads of the mirror. The linear copy still
- * holds the original tiled pixels, including padding and alpha. */
-static void release_vram_texture(C3dTexSlot *slot)
+/* Call after draining any queued reads of the mirror. For VRAM mirrors the
+ * linear copy holds the original tiled pixels; for single-chain linear mips
+ * slot->tex.data already holds level 0 at offset 0. */
+static void release_texture_mirror(C3dTexSlot *slot)
 {
-    if (!slot->linear_data) return;
-    vramFree(slot->tex.data);
-    slot->tex.data = slot->linear_data;
-    slot->linear_data = NULL;
+    if (!slot->linear_data && !slot->mip_mirror_in_linear) return;
     const u32 base = (u32)texture_storage_size(slot);
     const u32 size = C3D_TexCalcTotalSize(base, slot->resident_mips);
-    s_vram_texture_bytes -= size;
-    s_vram_mip_bytes -= size - base;
+    if (slot->mip_mirror_in_linear) {
+        if (slot->linear_data) {
+            linearFree(slot->tex.data);
+            slot->tex.data = slot->linear_data;
+            slot->linear_data = NULL;
+            s_linear_mip_bytes -= size;
+        } else {
+            s_linear_mip_bytes -= size - base;
+        }
+        slot->mip_mirror_in_linear = 0;
+    } else {
+        vramFree(slot->tex.data);
+        s_vram_texture_bytes -= size;
+        s_vram_mip_bytes -= size - base;
+        slot->tex.data = slot->linear_data;
+        slot->linear_data = NULL;
+    }
     slot->resident_mips = slot->tex.maxLevel = 0;
     if (s_bound_texture == &slot->tex) bind_texture(&slot->tex);
 }
 
-static void release_vram_textures(void)
+static void release_texture_mirrors(void)
 {
-    if (!s_vram_texture_bytes) return;
-    for (unsigned i = 0; i < MAX_TEX_SLOTS; ++i) release_vram_texture(&s_texs[i]);
+    if (!s_vram_texture_bytes && !s_linear_mip_bytes) return;
+    for (unsigned i = 0; i < MAX_TEX_SLOTS; ++i) release_texture_mirror(&s_texs[i]);
 }
 
 static void flush_texture(C3dTexSlot *s, uint64_t started)
@@ -980,14 +1140,25 @@ static void set_texture_mips(C3dTexSlot *slot, unsigned levels)
 static void delete_texture(C3dTexSlot *slot)
 {
     release_glyph_cell(slot);
-    wait_texture_reads(slot);
+    /* Submitted draws already contain the address. Defer freeing portrait
+     * pixels until the normal queue fence, instead of blocking the dialogue. */
+    const int retire = slot->portrait_filtered && !slot->linear_data && !slot->spare_data &&
+        slot->gpu_read_epoch == s_gpu_epoch && s_retired_portrait_count < RETIRED_PORTRAIT_LIMIT &&
+        !has_queued_texture_reads(slot);
+    if (!retire) wait_texture_reads(slot);
     release_texture_spare(slot);
-    release_vram_texture(slot);
+    release_texture_mirror(slot);
     /* Citro3D keeps a pointer to the texture descriptor. Detach it before
      * returning its pixels to the allocator or resetting the descriptor. */
     if (s_bound_texture == &slot->tex)
         bind_texture(NULL);
-    C3D_TexDelete(&slot->tex);
+    if (retire) {
+        s_retired_portraits[s_retired_portrait_count++] = slot->tex.data;
+        slot->tex.data = NULL;
+        slot->gpu_read_epoch = 0;
+    } else {
+        C3D_TexDelete(&slot->tex);
+    }
     slot->portrait_filtered = 0;
     slot->valid = 0;
 }
@@ -1119,7 +1290,7 @@ void citro3d_p4_tex_upload(GLuint id, int w, int h, const uint8_t *rgba)
     } else {
         release_glyph_cell(s);
         prepare_full_texture_write(s);
-        release_vram_texture(s);
+        release_texture_mirror(s);
     }
 
     s->w = w;
@@ -1134,6 +1305,54 @@ void citro3d_p4_tex_upload(GLuint id, int w, int h, const uint8_t *rgba)
         swizzle_rgba8_to_pica(rgba, w, h, s->tex.data, pw, ph) :
         swizzle_compact(rgba, w, h, s->tex.data, pw, ph, format));
     flush_texture(s, started);
+}
+
+/* Immutable text masks. Keep IDs separate so entering the field doesn't
+ * require loading the root menu. Reload after renderer recreation. */
+typedef struct { GLuint id; unsigned retry_delay; } LabelSheet;
+
+static GLuint label_sheet(LabelSheet *sheet, const uint8_t *coverage, int height)
+{
+    if (!s_inited) return 0;
+    if (!sheet->id) p4gl_glGenTextures(1, &sheet->id);
+    if (find_tex(sheet->id, 0)) return sheet->id;
+    if (sheet->retry_delay) { --sheet->retry_delay; return 0; }
+    sheet->retry_delay = 60;
+
+    if (height == 128) {
+        /* Field HUD and stars already carry full RGBA. */
+        citro3d_p4_tex_upload(sheet->id, 256, height, coverage);
+    } else {
+        uint8_t *rgba = malloc(256 * height * 4);
+        if (!rgba) {
+            p4_3ds_geometry_clear_caches();
+            rgba = malloc(256 * height * 4);
+        }
+        if (!rgba) return 0;
+        for (int i = 0; i < 256 * height; ++i) {
+            unsigned v = coverage[i];
+            unsigned ink = v < 128 ? 255 : 255 - ((v - 128) * 210 + 63) / 127;
+            rgba[i*4] = rgba[i*4+1] = rgba[i*4+2] = ink;
+            rgba[i*4+3] = v < 128 ? v * 2 : 255;
+        }
+        citro3d_p4_tex_upload(sheet->id, 256, height, rgba);
+        free(rgba);
+    }
+    if (!find_tex(sheet->id, 0)) return 0;
+    sheet->retry_delay = 0;
+    return sheet->id;
+}
+
+GLuint citro3d_p4_camp_atlas(const uint8_t *coverage)
+{
+    static LabelSheet sheet;
+    return label_sheet(&sheet, coverage, 256);
+}
+
+GLuint citro3d_p4_hud_atlas(const uint8_t *coverage)
+{
+    static LabelSheet sheet;
+    return label_sheet(&sheet, coverage, 128);
 }
 
 void citro3d_p4_tex_sub_upload(GLuint id, int x, int y, int w, int h, const uint8_t *rgba)
@@ -1152,7 +1371,7 @@ void citro3d_p4_tex_sub_upload(GLuint id, int x, int y, int w, int h, const uint
     if (sx >= ex || sy >= ey) return;
     release_glyph_cell(s);
     wait_texture_reads(s);
-    release_vram_texture(s);
+    release_texture_mirror(s);
     uint64_t started = svcGetSystemTick();
     if (s->format != GPU_RGBA8) {
         C3D_Tex expanded;
@@ -1375,12 +1594,25 @@ static int apply_display_mode(void)
         C3D_RenderTargetSetOutput(NULL, GFX_TOP, GFX_LEFT, 0);
         if (s_stereo_slider) C3D_RenderTargetSetOutput(NULL, GFX_TOP, GFX_RIGHT, 0);
         p4_3ds_geometry_fence();
+    /* Recycle the static PICA vertex pool when it is full of off-screen meshes
+     * from another part of the room (e.g. hallway -> classroom in f6:r6). */
+    if (s_static_vbuf && s_static_full_misses_frame >= 4u && s_static_draws_frame == 0u) {
+        s_static_pos = 0;
+        s_static_index_begin = s_static_capacity;
+        s_static_lod_bytes = 0;
+        if (++s_static_generation == 0) ++s_static_generation;
+        fprintf(stderr, "[P4PyriteCTR] static pool recycled for new view (misses=%u cap=%uKiB)\n",
+                s_static_full_misses_frame, s_static_capacity / 1024u);
+    }
+    s_static_draws_frame = 0;
+    s_static_full_misses_frame = 0;
         retire_texture_reads();
         s_bottom_transfer_pending = 0;
-        release_vram_textures();
+        release_texture_mirrors();
         s_field_copies = s_field_mip_textures = 0;
-        s_prepare_vram_textures = s_field_ready && s_vram_textures && !s_skip_field_mirrors;
-        if (s_prepare_vram_textures) s_field_first_frame = FIELD_FRAME_FIRST;
+        s_prepare_vram_textures = s_field_ready && s_vram_textures && (!s_field_array_fallback || s_test_vram_only);
+        s_prepare_linear_mips = s_field_ready && s_vram_textures && s_field_array_fallback && !s_test_vram_only;
+        if (s_prepare_vram_textures || s_prepare_linear_mips) s_field_first_frame = FIELD_FRAME_FIRST;
         if (s_world_target) {
             C3D_RenderTargetDelete(s_world_target);
             C3D_TexDelete(&s_world_texture.tex);
@@ -1449,6 +1681,11 @@ void citro3d_p4_stereo_camera(float near_clip, float far_clip, float focus_depth
     s_stereo_w = relative_strength - strength / convergence;
 }
 
+float citro3d_p4_clip_horizontal_scale(void)
+{
+    return s_stereo_z > 0.0f ? 1.05f : 1.0f;
+}
+
 static void init_stereo_shader(void)
 {
     s_stereo_dvlb = DVLB_ParseFile((u32 *)p4_stereo_shbin, p4_stereo_shbin_size);
@@ -1468,6 +1705,30 @@ static void init_stereo_shader(void)
     s_stereo_dvlb = NULL;
 }
 
+static void init_stereo_clip_shader(void)
+{
+    s_stereo_clip_dvlb = DVLB_ParseFile((u32 *)p4_stereo_clip_shbin, p4_stereo_clip_shbin_size);
+    if (!s_stereo_clip_dvlb) return;
+    if (R_SUCCEEDED(shaderProgramInit(&s_stereo_clip_prog))) {
+        if (R_SUCCEEDED(shaderProgramSetVsh(&s_stereo_clip_prog, &s_stereo_clip_dvlb->DVLE[0]))) {
+            s_stereo_clip_warp = shaderInstanceGetUniformLocation(s_stereo_clip_prog.vertexShader, "stereo");
+            if (s_stereo_clip_warp >= 0) return;
+        }
+        shaderProgramFree(&s_stereo_clip_prog);
+    }
+    DVLB_Free(s_stereo_clip_dvlb);
+    s_stereo_clip_dvlb = NULL;
+}
+
+static int gpu_linear_span(const void *buffer, size_t bytes)
+{
+    const u32 first = osConvertVirtToPhys(buffer);
+    const u32 last = osConvertVirtToPhys((const uint8_t *)buffer + bytes - 1);
+    /* New 3DS extended FCRAM is valid when the buffer's offsets are rebased. */
+    return first >= 0x18000000u && !(first & 15u) && last <= 0x2fffffffu &&
+           last >= first && last - first == bytes - 1;
+}
+
 int citro3d_p4_init(void)
 {
     if (s_inited) return 0;
@@ -1479,7 +1740,31 @@ int citro3d_p4_init(void)
     s_compact_field_buffers = bandwidth && bandwidth[0] == '1';
     const char *vram_textures = getenv("P4PC_3DS_VRAM_TEXTURES");
     s_vram_textures = !vram_textures || vram_textures[0] != '0';
+    const char *static_proj = getenv("P4PC_3DS_STATIC_PROJECTION");
+    s_static_projection_enabled = !static_proj || static_proj[0] != '0';
+    const char *vram_promote = getenv("P4PC_3DS_VRAM_PROMOTE");
+    s_vram_promote_enabled = !vram_promote || vram_promote[0] != '0';
+    const char *dynres = getenv("P4PC_3DS_DYNRES");
+    s_dynres_enabled = dynres && dynres[0] == '1';
+    const char *bg_cache = getenv("P4PC_3DS_BG_CACHE");
+    s_bg_cache_enabled = !bg_cache || bg_cache[0] != '0';
+    const char *diag_scissor = getenv("P4PC_3DS_DIAG_SCISSOR");
+    s_diag_scissor = diag_scissor && diag_scissor[0] == '1';
+    s_dynres_active = 0;
+    s_dynres_high_streak = s_dynres_low_streak = 0;
+    s_bg_prefix_hash = 0;
+    s_bg_prefix_draws = s_stationary_streak = s_stationary_frames = 0;
+    fprintf(stderr, "[P4PyriteCTR] features static_proj=%d vram_promote=%d dynres=%d bg_cache=%d diag_scissor=%d workers=%u\n",
+            s_static_projection_enabled, s_vram_promote_enabled, s_dynres_enabled,
+            s_bg_cache_enabled, s_diag_scissor, citro3d_p4_scene_worker_limit());
+    const char *test_f7 = getenv("P4PC_3DS_TEST_FIELD7");
+    if (test_f7) {
+        if (!strcmp(test_f7, "vram")) s_test_field7 = 1;
+        else if (!strcmp(test_f7, "static")) s_test_field7 = 2;
+        else if (!strcmp(test_f7, "nocore1")) s_test_field7 = 3;
+    }
     s_prepare_vram_textures = s_vram_textures && s_field_ready;
+    s_prepare_linear_mips = 0;
     s_trace_upscale_complete = 0;
     init_stereo_shader();
     if (!apply_display_mode()) {
@@ -1502,6 +1787,7 @@ int citro3d_p4_init(void)
         if (s_clip_dvlb) {
             shaderProgramInit(&s_clip_prog);
             shaderProgramSetVsh(&s_clip_prog, &s_clip_dvlb->DVLE[0]);
+            if (s_stereo_dvlb) init_stereo_clip_shader();
         }
     }
     s_stream_program = &s_prog;
@@ -1566,10 +1852,7 @@ int citro3d_p4_init(void)
     s_streams[1] = s_streams[0] ? linearAlloc(arena_bytes) : NULL;
     s_clip_indices = indexed_requested && s_streams[1] != NULL;
     for (unsigned i = 0; s_clip_indices && i < 2; ++i) {
-        const u32 first = osConvertVirtToPhys(s_streams[i]);
-        const u32 last = osConvertVirtToPhys((uint8_t *)s_streams[i] + arena_bytes - 1);
-        if (first < 0x18000000u || last > 0x27ffffffu || last != first + arena_bytes - 1)
-            s_clip_indices = 0;
+        if (!gpu_linear_span(s_streams[i], arena_bytes)) s_clip_indices = 0;
     }
     if (indexed_requested && !s_clip_indices) {
         for (unsigned i = 0; i < 2; ++i) {
@@ -1611,6 +1894,7 @@ int citro3d_p4_init(void)
     fprintf(stderr, "[P4PyriteCTR] citro3d PICA200 initialized\n");
     fprintf(stderr, "[P4PyriteCTR] renderer title depth/AFAIL r2\n");
     fprintf(stderr, "[P4PyriteCTR] renderer GPU memory recovery r3\n");
+    fflush(stderr);
     return 0;
 }
 
@@ -1627,7 +1911,7 @@ void citro3d_p4_shutdown(void)
     if (s_right) C3D_RenderTargetSetOutput(NULL, GFX_TOP, GFX_RIGHT, 0);
     retire_texture_reads();
     if (s_bound_texture) bind_texture(NULL);
-    release_vram_textures();
+    release_texture_mirrors();
     if (s_world_target) {
         C3D_RenderTargetDelete(s_world_target);
         C3D_TexDelete(&s_world_texture.tex);
@@ -1661,6 +1945,7 @@ void citro3d_p4_shutdown(void)
     s_static_vbuf = NULL;
     s_static_pos = 0;
     s_static_index_begin = STATIC_BYTES;
+    s_static_lod_bytes = s_static_lod_refs = 0;
     s_static_unavailable = 0;
     s_stream_buffer = NULL;
     if (s_static_dvlb) {
@@ -1681,6 +1966,11 @@ void citro3d_p4_shutdown(void)
         shaderProgramFree(&s_stereo_prog);
         DVLB_Free(s_stereo_dvlb);
         s_stereo_dvlb = NULL;
+    }
+    if (s_stereo_clip_dvlb) {
+        shaderProgramFree(&s_stereo_clip_prog);
+        DVLB_Free(s_stereo_clip_dvlb);
+        s_stereo_clip_dvlb = NULL;
     }
     if (s_right) C3D_RenderTargetDelete(s_right);
     s_right = NULL;
@@ -1726,6 +2016,36 @@ static void begin_frame(u32 clear_color)
     s_bottom_transfer_pending = 0;
     retire_texture_reads();
     s_gpu_previous_ms = C3D_GetDrawingTime();
+    /* Stage 13: hysteresis-based adaptive world resolution (320x192 world,
+     * native 400x240 HUD/text/portraits) under sustained GPU overload in mono. */
+    if (!s_dynres_enabled || s_right || s_stereo_slider > 0.0f ||
+        s_display_actual != P4_DISPLAY_NATIVE || !s_field_ready ||
+        title_cpu_transform || s_field_first_frame != FIELD_FRAME_COMPLETE) {
+        s_dynres_active = 0;
+        s_dynres_high_streak = s_dynres_low_streak = 0;
+    } else if (!s_dynres_active) {
+        if (s_gpu_previous_ms > 34.0f) {
+            if (++s_dynres_high_streak >= 12u) {
+                s_dynres_active = 1;
+                s_dynres_high_streak = s_dynres_low_streak = 0;
+                fprintf(stderr, "[P4PyriteCTR] dynres engaged (320x192 world, native HUD) gpu=%.1fms\n",
+                        (double)s_gpu_previous_ms);
+            }
+        } else {
+            s_dynres_high_streak = 0;
+        }
+    } else {
+        if (s_gpu_previous_ms < 20.0f) {
+            if (++s_dynres_low_streak >= 45u) {
+                s_dynres_active = 0;
+                s_dynres_high_streak = s_dynres_low_streak = 0;
+                fprintf(stderr, "[P4PyriteCTR] dynres recovered (native 400x240) gpu=%.1fms\n",
+                        (double)s_gpu_previous_ms);
+            }
+        } else {
+            s_dynres_low_streak = 0;
+        }
+    }
     if (s_field_first_frame == FIELD_FRAME_PENDING) {
         s_field_first_frame = FIELD_FRAME_COMPLETE;
         fprintf(stderr, "[P4PyriteCTR] first field frame %u completed gpu=%.2fms\n",
@@ -1759,10 +2079,22 @@ static void begin_frame(u32 clear_color)
         s_vram_draws = s_textured_scene_draws = s_mip_draws = 0;
     }
     p4_3ds_geometry_fence();
+    /* Recycle the static PICA vertex pool when it is full of off-screen meshes
+     * from another part of the room (e.g. hallway -> classroom in f6:r6). */
+    if (s_static_vbuf && s_static_full_misses_frame >= 4u && s_static_draws_frame == 0u) {
+        s_static_pos = 0;
+        s_static_index_begin = s_static_capacity;
+        s_static_lod_bytes = 0;
+        if (++s_static_generation == 0) ++s_static_generation;
+        fprintf(stderr, "[P4PyriteCTR] static pool recycled for new view (misses=%u cap=%uKiB)\n",
+                s_static_full_misses_frame, s_static_capacity / 1024u);
+    }
+    s_static_draws_frame = 0;
+    s_static_full_misses_frame = 0;
     s_wait_ticks += svcGetSystemTick() - started;
     s_atomic_bound = 1;
-    bind_stream(s_stream_program == &s_static_prog || s_stream_program == &s_stereo_prog
-        ? &s_prog : s_stream_program, s_vbuf);
+    bind_stream(s_stream_program == &s_static_prog || s_stream_program == &s_stereo_prog ||
+        s_stream_program == &s_stereo_clip_prog ? &s_prog : s_stream_program, s_vbuf);
     const GPU_DEPTHBUF depth = s_compact_field_buffers && s_field_ready ?
         GPU_RB_DEPTH24 : GPU_RB_DEPTH24_STENCIL8;
     C3D_FrameBufDepth(&s_top->frameBuf, s_top->frameBuf.depthBuf, depth);
@@ -1806,6 +2138,7 @@ static void bind_stream(shaderProgram_s *program, const C3dP4Vtx *buffer)
     if (s_atomic_bound || s_stream_buffer != buffer) {
         C3D_BufInfo *buf = C3D_GetBufInfo();
         BufInfo_Init(buf);
+        buf->base_paddr = osConvertVirtToPhys(buffer) & ~15u;
         BufInfo_Add(buf, buffer, sizeof(C3dP4Vtx), 3, 0x210);
         s_stream_buffer = buffer;
     }
@@ -1830,6 +2163,13 @@ static void select_target(C3D_RenderTarget *target)
     if (s_active_target == target) return;
     C3D_FrameDrawOn(target);
     if (target == s_world_target) C3D_SetViewport(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
+#ifdef __3DS__
+    if (s_diag_scissor && (target == s_top || target == s_world_target)) {
+        const u32 w = target == s_world_target ? WORLD_WIDTH : 400u;
+        const u32 h = target == s_world_target ? WORLD_HEIGHT : 240u;
+        C3D_SetScissor(GPU_SCISSOR_NORMAL, h / 4u, w / 4u, (h * 3u) / 4u, (w * 3u) / 4u);
+    }
+#endif
     s_active_target = target;
 }
 
@@ -2154,8 +2494,9 @@ unavailable:
  * suffix can draw at native resolution after the colour resolve. */
 static unsigned scaled_world_end(unsigned first)
 {
-    /* Keep PICASR opt-in while tuning native scene and dialogue timing. */
-    if (s_right || s_display_actual != P4_DISPLAY_NATIVE || !s_picasr_enabled || s_station_fallback ||
+    /* Native by default; engages when PICASR is forced or Stage 13 dynres triggers. */
+    const int active = (s_picasr_enabled && !s_field_array_fallback) || s_dynres_active;
+    if (s_right || s_stereo_slider > 0.0f || s_display_actual != P4_DISPLAY_NATIVE || !active ||
         s_in_frame || !s_field_ready || title_cpu_transform) return 0;
     unsigned end = 0, refs = 0, clears = 0;
     for (unsigned i = first; i < s_command_count; ++i) {
@@ -2241,25 +2582,37 @@ static int ui_draws_disjoint(const UiDrawBounds *a, const UiDrawBounds *b)
 
 static void batch_top_screen_ui(void)
 {
-    enum { MAX_DRAWS = 192, LOOKAHEAD = 16, MIN_SAVED_DRAWS = 4 };
-    unsigned first = s_command_count;
-    while (first && s_command_count - first < MAX_DRAWS) {
-        const FrameCommand *cmd = &s_commands[first - 1];
+    enum { MAX_DRAWS = 384, LOOKAHEAD = 64, MIN_SAVED_DRAWS = 2 };
+    static uint16_t top_cmds[MAX_DRAWS], order[MAX_DRAWS], run_end[MAX_DRAWS];
+    static UiDrawBounds bounds[MAX_DRAWS];
+    static uint8_t removed[MAX_FRAME_COMMANDS];
+    unsigned top_count = 0;
+    unsigned scan = s_command_count;
+    while (scan && top_count < MAX_DRAWS) {
+        const FrameCommand *cmd = &s_commands[scan - 1];
+        if (cmd->stream.target == s_bottom) {
+            --scan;
+            continue;
+        }
         if (cmd->clear || cmd->strip || cmd->indexed || !cmd->count ||
             cmd->stream.target != s_top || cmd->stream.projection != PROJECTION_2D)
             break;
-        --first;
+        top_cmds[top_count++] = (uint16_t)(scan - 1);
+        --scan;
     }
-    const unsigned draws = s_command_count - first;
-    if (draws < 2 * MIN_SAVED_DRAWS) return;
+    if (top_count < 2 * MIN_SAVED_DRAWS) return;
+    for (unsigned l = 0, r = top_count - 1; l < r; ++l, --r) {
+        uint16_t tmp = top_cmds[l];
+        top_cmds[l] = top_cmds[r];
+        top_cmds[r] = tmp;
+    }
+    const unsigned suffix_start = top_cmds[0];
 
-    FrameCommand *commands = s_commands + first;
-    UiDrawBounds bounds[MAX_DRAWS];
-    uint16_t order[MAX_DRAWS], run_end[MAX_DRAWS];
-    for (unsigned i = 0; i < draws; ++i) {
-        const C3dP4Vtx *vertices = s_vbuf + commands[i].first;
+    for (unsigned i = 0; i < top_count; ++i) {
+        const FrameCommand *cmd = &s_commands[top_cmds[i]];
+        const C3dP4Vtx *vertices = s_vbuf + cmd->first;
         float left = vertices[0].x, right = left, top = vertices[0].y, bottom = top;
-        for (unsigned j = 0; j < commands[i].count; ++j) {
+        for (unsigned j = 0; j < cmd->count; ++j) {
             const float x = vertices[j].x, y = vertices[j].y;
             if (!(fabsf(x) <= 32768.0f && fabsf(y) <= 32768.0f)) return;
             if (x < left) left = x;
@@ -2273,13 +2626,13 @@ static void batch_top_screen_ui(void)
 
     uint32_t copy_vertices = 0;
     unsigned saved = 0;
-    for (unsigned i = 0; i < draws; i = run_end[i]) {
-        const FrameCommand *lead = &commands[order[i]];
+    for (unsigned i = 0; i < top_count; i = run_end[i]) {
+        const FrameCommand *lead = &s_commands[top_cmds[order[i]]];
         unsigned end = i + 1;
         uint32_t combined = lead->count;
-        for (unsigned j = end; j < draws && j - i <= LOOKAHEAD; ++j) {
+        for (unsigned j = end; j < top_count && j - i <= LOOKAHEAD; ++j) {
             const unsigned next = order[j];
-            const FrameCommand *cmd = &commands[next];
+            const FrameCommand *cmd = &s_commands[top_cmds[next]];
             if (combined + cmd->count >= STREAM_BASE_VERTICES ||
                 !can_merge_draw(lead, &cmd->stream, cmd->count, 0)) continue;
             unsigned k = end;
@@ -2299,39 +2652,167 @@ static void batch_top_screen_ui(void)
     if (saved < MIN_SAVED_DRAWS || copy_vertices > s_stream_capacity - s_vbuf_pos) return;
 
     /* Append the new runs so previously submitted draws and replay handles
-     * can still use their original vertex ranges. */
-    for (unsigned i = 0; i < draws; i = run_end[i]) {
+     * can still use their original vertex ranges, and preserve s_bottom draws/clears. */
+    memset(removed + suffix_start, 0, s_command_count - suffix_start);
+    for (unsigned i = 0; i < top_count; i = run_end[i]) {
         if (run_end[i] == i + 1) continue;
         const uint32_t start = s_vbuf_pos;
+        const uint16_t head_slot = top_cmds[order[i]];
         for (unsigned j = i; j < run_end[i]; ++j) {
-            FrameCommand *cmd = &commands[order[j]];
+            const uint16_t slot = top_cmds[order[j]];
+            FrameCommand *cmd = &s_commands[slot];
             memcpy(s_vbuf + s_vbuf_pos, s_vbuf + cmd->first, cmd->count * sizeof *s_vbuf);
             s_vbuf_pos += cmd->count;
-            cmd->count = 0;
+            if (j > i) removed[slot] = 1;
         }
-        commands[order[i]].first = start;
-        commands[order[i]].count = s_vbuf_pos - start;
+        s_commands[head_slot].first = start;
+        s_commands[head_slot].count = s_vbuf_pos - start;
     }
-    unsigned output = 0;
-    for (unsigned i = 0; i < draws; ++i) {
-        if (!commands[i].count) continue;
-        if (output != i) commands[output] = commands[i];
+    unsigned output = suffix_start;
+    for (unsigned i = suffix_start; i < s_command_count; ++i) {
+        if (removed[i]) continue;
+        if (output != i) s_commands[output] = s_commands[i];
         ++output;
     }
-    s_command_count = first + output;
+    s_command_count = output;
     if (p4_3ds_geometry_profile.sampling) s_ui_draws_batched += saved;
+}
+
+static unsigned box_channel(const uint16_t samples[4], unsigned shift, unsigned mask)
+{
+    unsigned sum = 2;
+    for (unsigned i = 0; i < 4; ++i) sum += (samples[i] >> shift) & mask;
+    return sum >> 2;
+}
+
+static void generate_compact_mips(C3D_Tex *tex, unsigned width, unsigned height,
+                                  GPU_TEXCOLOR format, unsigned base)
+{
+    uint8_t *source = tex->data;
+    unsigned level_size = base;
+    const unsigned stride = format == GPU_L8 ? 1 : 2;
+    for (unsigned level = 1; level <= tex->maxLevel; ++level) {
+        uint8_t *dest = source + level_size;
+        width >>= 1;
+        height >>= 1;
+        for (unsigned y = 0; y < height; ++y) {
+            for (unsigned x = 0; x < width; ++x) {
+                /* The four texels of an aligned 2x2 quad are adjacent in Morton order. */
+                const uint8_t *p = source + stride * tiled_pixel_offset(2*x, 2*y, width / 4);
+                uint8_t *out = dest + stride * tiled_pixel_offset(x, y, width / 8);
+                if (format == GPU_L8) {
+                    out[0] = (uint8_t)((p[0] + p[1] + p[2] + p[3] + 2) >> 2);
+                } else {
+                    uint16_t samples[4];
+                    for (unsigned i = 0; i < 4; ++i)
+                        samples[i] = (uint16_t)(p[2*i] | (p[2*i+1] << 8));
+                    const unsigned packed = format == GPU_RGBA4 ?
+                        (box_channel(samples, 12, 15) << 12) | (box_channel(samples, 8, 15) << 8) |
+                        (box_channel(samples, 4, 15) << 4) | 15 :
+                        (box_channel(samples, 11, 31) << 11) | (box_channel(samples, 6, 31) << 6) |
+                        (box_channel(samples, 1, 31) << 1) | 1;
+                    out[0] = (uint8_t)packed;
+                    out[1] = (uint8_t)(packed >> 8);
+                }
+            }
+        }
+        source = dest;
+        level_size >>= 2;
+    }
+}
+
+/* Alpha-weighted 2x2 box filter in PICA200 Morton order for non-opaque RGBA8
+ * textures (e.g. foliage and grass). Weighting RGB by alpha prevents transparent
+ * black texels from bleeding dark fringes into leaf edges while preserving alpha. */
+static void generate_rgba8_alpha_mips(C3D_Tex *tex, unsigned width, unsigned height, unsigned base)
+{
+    uint32_t *source = tex->data;
+    unsigned level_texels = base >> 2;
+    for (unsigned level = 1; level <= tex->maxLevel; ++level) {
+        uint32_t *dest = source + level_texels;
+        width >>= 1;
+        height >>= 1;
+        for (unsigned y = 0; y < height; ++y) {
+            for (unsigned x = 0; x < width; ++x) {
+                const uint32_t *q = source + tiled_pixel_offset(2 * x, 2 * y, width / 4);
+                unsigned a_sum = 0, r_sum = 0, g_sum = 0, b_sum = 0;
+                for (unsigned i = 0; i < 4; ++i) {
+                    const uint32_t p = q[i];
+                    const unsigned a = p & 0xffu;
+                    a_sum += a;
+                    r_sum += ((p >> 24) & 0xffu) * a;
+                    g_sum += ((p >> 16) & 0xffu) * a;
+                    b_sum += ((p >> 8) & 0xffu) * a;
+                }
+                const unsigned a_out = (a_sum + 2u) >> 2;
+                unsigned r_out, g_out, b_out;
+                if (a_sum) {
+                    const unsigned half = a_sum >> 1;
+                    r_out = (r_sum + half) / a_sum;
+                    g_out = (g_sum + half) / a_sum;
+                    b_out = (b_sum + half) / a_sum;
+                } else {
+                    unsigned ru = 2, gu = 2, bu = 2;
+                    for (unsigned i = 0; i < 4; ++i) {
+                        const uint32_t p = q[i];
+                        ru += (p >> 24) & 0xffu;
+                        gu += (p >> 16) & 0xffu;
+                        bu += (p >> 8) & 0xffu;
+                    }
+                    r_out = ru >> 2;
+                    g_out = gu >> 2;
+                    b_out = bu >> 2;
+                }
+                dest[tiled_pixel_offset(x, y, width / 8)] =
+                    (r_out << 24) | (g_out << 16) | (b_out << 8) | a_out;
+            }
+        }
+        source = dest;
+        level_texels >>= 2;
+    }
+}
+
+static int mip_level_count(const C3dTexSlot *slot)
+{
+    if (slot->glyph || slot->portrait_filtered ||
+        slot->w != slot->pw || slot->h != slot->ph ||
+        slot->format == GPU_LA8 || slot->is_rgb565) return 0;
+    if (!slot->opaque && slot->format != GPU_RGBA8) return 0;
+    const int levels = C3D_TexCalcMaxLevel(slot->pw, slot->ph);
+    return levels > 3 ? 3 : levels;
+}
+
+static void make_mip_chain(const C3dTexSlot *slot, void *data, u32 base, int levels)
+{
+    memcpy(data, slot->tex.data, base);
+    C3D_Tex tex = slot->tex;
+    tex.data = data;
+    tex.maxLevel = (u8)levels;
+    if (slot->format == GPU_RGBA8 && !slot->opaque)
+        generate_rgba8_alpha_mips(&tex, slot->pw, slot->ph, base);
+    else if (slot->format == GPU_RGB8 || slot->format == GPU_RGBA8)
+        C3D_TexGenerateMipmap(&tex, GPU_TEXFACE_2D);
+    else
+        generate_compact_mips(&tex, slot->pw, slot->ph, slot->format, base);
+    GSPGPU_FlushDataCache(data, C3D_TexCalcTotalSize(base, levels));
+}
+
+static void install_texture_mirror(C3dTexSlot *slot, void *mirror, int levels)
+{
+    slot->linear_data = slot->tex.data;
+    slot->tex.data = mirror;
+    slot->resident_mips = (unsigned)levels;
+    if (levels) C3D_TexSetFilterMipmap(&slot->tex, GPU_NEAREST);
+    if (s_bound_texture == &slot->tex) bind_texture(&slot->tex);
+    ++s_field_copies;
+    s_field_mip_textures += levels != 0;
 }
 
 static int queue_vram_texture(C3dTexSlot *slot, size_t mip_budget)
 {
     const u32 base = (u32)texture_storage_size(slot);
-    int levels = 0;
-    if (mip_budget && slot->opaque && slot->w == slot->pw && slot->h == slot->ph &&
-        (slot->format == GPU_RGB8 || slot->format == GPU_RGBA8)) {
-        levels = C3D_TexCalcMaxLevel(slot->pw, slot->ph);
-        if (levels > 2) levels = 2;
-        while (levels > 0 && C3D_TexCalcTotalSize(base, levels) - base > mip_budget) --levels;
-    }
+    int levels = mip_level_count(slot);
+    while (levels > 0 && C3D_TexCalcTotalSize(base, levels) - base > mip_budget) --levels;
 
     u32 size = C3D_TexCalcTotalSize(base, levels);
     void *mirror = vramAlloc(size);
@@ -2346,12 +2827,7 @@ static int queue_vram_texture(C3dTexSlot *slot, size_t mip_budget)
 
     const void *source = slot->tex.data;
     if (staging) {
-        memcpy(staging, source, base);
-        C3D_Tex staging_tex = slot->tex;
-        staging_tex.data = staging;
-        staging_tex.maxLevel = (u8)levels;
-        C3D_TexGenerateMipmap(&staging_tex, GPU_TEXFACE_2D);
-        GSPGPU_FlushDataCache(staging, size);
+        make_mip_chain(slot, staging, base, levels);
         source = staging;
     }
 
@@ -2365,22 +2841,40 @@ static int queue_vram_texture(C3dTexSlot *slot, size_t mip_budget)
     if (s_stereo_slider) ++s_stereo_gx_entries;
     if (staging) s_texture_staging[s_texture_staging_count++] = staging;
     slot->gpu_read_epoch = s_gpu_epoch;
-    slot->linear_data = slot->tex.data;
-    slot->tex.data = mirror;
-    slot->resident_mips = (unsigned)levels;
-    if (levels) C3D_TexSetFilterMipmap(&slot->tex, GPU_NEAREST);
-    if (s_bound_texture == &slot->tex) bind_texture(&slot->tex);
+    install_texture_mirror(slot, mirror, levels);
     s_vram_texture_bytes += size;
     s_vram_mip_bytes += size - base;
+    return 1;
+}
+
+static int install_linear_mips(C3dTexSlot *slot, u32 base, int levels)
+{
+    if (slot->resident_mips || slot->linear_data) return 0;
+    const u32 bytes = C3D_TexCalcTotalSize(base, levels);
+    void *mirror = linearAlloc(bytes);
+    if (!mirror) return 0;
+    make_mip_chain(slot, mirror, base, levels);
+    /* prepare_field_textures runs right after begin_frame() retired prior
+     * GPU readers, so the old level-0 allocation can be replaced in place
+     * without retaining a duplicate base copy in linear memory. */
+    void *old = slot->tex.data;
+    slot->tex.data = mirror;
+    linearFree(old);
+    slot->resident_mips = (unsigned)levels;
+    slot->mip_mirror_in_linear = 1;
+    C3D_TexSetFilterMipmap(&slot->tex, GPU_NEAREST);
+    if (s_bound_texture == &slot->tex) bind_texture(&slot->tex);
     ++s_field_copies;
     s_field_mip_textures += levels != 0;
+    s_linear_mip_bytes += bytes - base;
     return 1;
 }
 
 static void prepare_field_textures(void)
 {
     enum { BUDGET = 3 * 1024 * 1024, RESERVE = 1024 * 1024,
-           MIP_BUDGET = 256 * 1024, MAX_COPIES = 48 };
+           MIP_BUDGET = 256 * 1024, LINEAR_BUDGET = 2560 * 1024, MAX_COPIES = 48 };
+    const int linear = s_prepare_linear_mips;
 
     uint32_t weights[MAX_TEX_SLOTS] = {0};
     uint32_t textured_refs = 0;
@@ -2391,7 +2885,9 @@ static void prepare_field_textures(void)
             (cmd->stream.projection != PROJECTION_STATIC && cmd->stream.projection != PROJECTION_CLIP))
             continue;
         textured_refs += cmd->count;
-        if (!slot->linear_data) weights[slot - s_texs] += cmd->count;
+        if (!slot->linear_data && !slot->resident_mips &&
+            (!linear || (cmd->stream.texture_param & GPU_TEXTURE_MIN_FILTER(GPU_LINEAR))))
+            weights[slot - s_texs] += cmd->count;
     }
     if (textured_refs < 2048) return;
     if (s_field_first_frame == FIELD_FRAME_FIRST) {
@@ -2399,39 +2895,69 @@ static void prepare_field_textures(void)
         s_field_first_frame = FIELD_FRAME_PENDING;
         return;
     }
+    if (linear && s_field_first_frame != FIELD_FRAME_COMPLETE) return;
     const uint64_t started = svcGetSystemTick();
 
     /* Bound the GX work added to any one frame. Normal rendering works
      * from the original linear textures until each mirror is queued. */
     unsigned copied = 0;
-    while (copied < FIELD_COPIES_PER_FRAME && s_field_copies < MAX_COPIES) {
-        const size_t free = vramSpaceFree();
+    const unsigned copies_per_frame = linear ? 2 : FIELD_COPIES_PER_FRAME;
+    while (copied < copies_per_frame && s_field_copies < MAX_COPIES) {
+        const size_t free = linear ? 0 : vramSpaceFree();
         const size_t base_bytes = s_vram_texture_bytes - s_vram_mip_bytes;
-        if (free <= RESERVE || base_bytes >= BUDGET) break;
-        size_t available = BUDGET - base_bytes;
-        if (available > free - RESERVE) available = free - RESERVE;
+        if (!linear && (free <= RESERVE || base_bytes >= BUDGET)) break;
+        size_t available = linear ? LINEAR_BUDGET - s_linear_mip_bytes : BUDGET - base_bytes;
+        if (!linear && available > free - RESERVE) available = free - RESERVE;
         unsigned best = MAX_TEX_SLOTS;
         uint32_t best_weight = 0;
+        int levels = 0;
         for (unsigned i = 0; i < MAX_TEX_SLOTS; ++i) {
             if (weights[i] <= best_weight) continue;
             const size_t size = texture_storage_size(&s_texs[i]);
-            if (size >= 4096 && size <= available) {
+            const int candidate_levels = linear ? mip_level_count(&s_texs[i]) : 0;
+            if (size >= 4096 &&
+                (!linear ? (size <= available) :
+                 (size <= 256 * 1024 && candidate_levels > 0 &&
+                  C3D_TexCalcTotalSize(size, candidate_levels) - size <= available))) {
                 best = i;
                 best_weight = weights[i];
+                levels = candidate_levels;
             }
         }
         if (best == MAX_TEX_SLOTS) break;
 
         weights[best] = 0;
         C3dTexSlot *slot = &s_texs[best];
+        if (linear) {
+            /* Stage 9: selectively promote top-weighted immutable field textures
+             * into fast on-chip VRAM after the first frame retires, keeping a
+             * >= 1.0 MiB VRAM reserve for displays and transitions. */
+            enum { VRAM_SELECTIVE_BUDGET = 2816 * 1024, VRAM_SELECTIVE_RESERVE = 1024 * 1024 };
+            const size_t slot_base = texture_storage_size(slot);
+            const size_t vfree = s_vram_promote_enabled ? vramSpaceFree() : 0;
+            const size_t vbase = s_vram_texture_bytes - s_vram_mip_bytes;
+            if (s_vram_promote_enabled &&
+                vfree > VRAM_SELECTIVE_RESERVE + slot_base &&
+                vbase + slot_base <= VRAM_SELECTIVE_BUDGET) {
+                const size_t headroom = vfree - VRAM_SELECTIVE_RESERVE - slot_base;
+                const size_t remaining = MIP_BUDGET > s_vram_mip_bytes ? MIP_BUDGET - s_vram_mip_bytes : 0;
+                if (queue_vram_texture(slot, headroom < remaining ? headroom : remaining)) {
+                    ++copied;
+                    continue;
+                }
+            }
+            if (install_linear_mips(slot, slot_base, levels)) ++copied;
+            continue;
+        }
         const size_t headroom = free - RESERVE - texture_storage_size(slot);
         const size_t remaining = MIP_BUDGET - s_vram_mip_bytes;
         if (queue_vram_texture(slot, headroom < remaining ? headroom : remaining)) ++copied;
     }
-    if (copied < FIELD_COPIES_PER_FRAME || s_field_copies == MAX_COPIES) {
-        s_prepare_vram_textures = 0;
-        fprintf(stderr, "[P4PyriteCTR] field VRAM textures=%u bytes=%zu mip_textures=%u mip_bytes=%zu last_prepare=%.2fms\n",
-                s_field_copies, s_vram_texture_bytes, s_field_mip_textures, s_vram_mip_bytes,
+    if (copied < copies_per_frame || s_field_copies == MAX_COPIES) {
+        s_prepare_vram_textures = s_prepare_linear_mips = 0;
+        fprintf(stderr, "[P4PyriteCTR] field %s textures=%u bytes=%zu mip_textures=%u mip_bytes=%zu last_prepare=%.2fms\n",
+                linear ? "linear" : "VRAM", s_field_copies, linear ? s_linear_mip_bytes : s_vram_texture_bytes,
+                s_field_mip_textures, linear ? s_linear_mip_bytes : s_vram_mip_bytes,
                 (double)(svcGetSystemTick() - started) * 1000.0 / SYSCLOCK_ARM11);
     }
 }
@@ -2500,7 +3026,9 @@ static void submit_eye(unsigned first, unsigned world_end, int right_eye)
         if (i >= clip_end) {
             clip_end = i + 1;
             fast_clip = 0;
-            if (s_clip_dvlb && s_field_ready && !s_station_fallback && stream->projection == PROJECTION_CLIP) {
+            if (s_clip_dvlb && s_field_ready &&
+                (!s_field_array_fallback || s_field_first_frame == FIELD_FRAME_COMPLETE) &&
+                stream->projection == PROJECTION_CLIP) {
                 uint32_t refs = cmd->count;
                 while (clip_end < s_command_count && !s_commands[clip_end].clear &&
                        s_commands[clip_end].stream.projection == PROJECTION_CLIP)
@@ -2517,7 +3045,9 @@ static void submit_eye(unsigned first, unsigned world_end, int right_eye)
         const float stereo_z = warp_scene ? s_stereo_slider * stream->stereo_z : 0.0f;
         const float stereo_w = warp_scene ? s_stereo_slider * stream->stereo_w : s_stereo_hud;
         const float limit = warp_scene ? s_stereo_limit : 0.025f;
-        const int upload_warp = warp && (s_stream_program != &s_stereo_prog ||
+        const int stereo_clip = warp_scene && fast_clip && s_stereo_clip_dvlb;
+        shaderProgram_s *stereo_program = stereo_clip ? &s_stereo_clip_prog : &s_stereo_prog;
+        const int upload_warp = warp && (s_stream_program != stereo_program ||
             last_z != stereo_z || last_w != stereo_w || last_limit != limit);
         if (stream->projection == PROJECTION_STATIC) {
             shaderProgram_s *program = warp ? &s_stereo_prog : &s_static_prog;
@@ -2550,8 +3080,8 @@ static void submit_eye(unsigned first, unsigned world_end, int right_eye)
             if (p4_3ds_geometry_profile.sampling) s_static_refs += cmd->count;
         } else {
             static_uniforms = NULL;
-            bind_stream(warp ? &s_stereo_prog : fast_clip ? &s_clip_prog : &s_prog, s_vbuf);
-            if (warp) {
+            bind_stream(warp ? stereo_program : fast_clip ? &s_clip_prog : &s_prog, s_vbuf);
+            if (warp && !stereo_clip) {
                 const C3D_Mtx *projection = warp_scene ? &s_proj_clip : &s_proj_2d;
                 if (s_stream_projection != projection) {
                     C3D_FVUnifMtx4x4(GPU_VERTEX_SHADER, s_stereo_projection, projection);
@@ -2564,7 +3094,7 @@ static void submit_eye(unsigned first, unsigned world_end, int right_eye)
             last_z = stereo_z;
             last_w = stereo_w;
             last_limit = limit;
-            C3D_FVUnifSet(GPU_VERTEX_SHADER, s_stereo_warp,
+            C3D_FVUnifSet(GPU_VERTEX_SHADER, stereo_clip ? s_stereo_clip_warp : s_stereo_warp,
                           sign * stereo_z, sign * stereo_w, limit, 0);
         }
         if (!warp) {
@@ -2581,12 +3111,18 @@ static void submit_eye(unsigned first, unsigned world_end, int right_eye)
         C3dTexSlot *slot = stream->texture;
         if (slot) slot->gpu_read_epoch = s_gpu_epoch;
         if (stream->projection == PROJECTION_STATIC) s_static_read_epoch = s_gpu_epoch;
-        const unsigned mips = slot ? texture_mips_for_draw(slot, scene, stream->texture_param) : 0;
+        u32 draw_param = stream->texture_param;
+        /* Bound distant texture fetches on the station's linear-memory path.
+         * Magnification and draws with alpha keep their existing sampler. */
+        if (s_station_fallback && scene && slot && slot->opaque && !slot->resident_mips &&
+            slot->pw >= 64 && slot->ph >= 64)
+            draw_param &= ~GPU_TEXTURE_MIN_FILTER(GPU_LINEAR);
+        const unsigned mips = slot ? texture_mips_for_draw(slot, scene, draw_param) : 0;
         /* Citro3D records the descriptor immediately. Restore the game's
          * current sampler setting after recording this draw's GPU registers. */
         const u32 live_param = slot ? slot->tex.param : 0;
-        if (slot && live_param != stream->texture_param) {
-            slot->tex.param = stream->texture_param;
+        if (slot && live_param != draw_param) {
+            slot->tex.param = draw_param;
             bind_texture(&slot->tex);
         }
         if (slot) set_texture_mips(slot, mips);
@@ -2602,7 +3138,7 @@ static void submit_eye(unsigned first, unsigned world_end, int right_eye)
             }
         } else if (cmd->strip) C3D_DrawArrays(GPU_TRIANGLE_STRIP, cmd->first, cmd->count);
         else draw_stream(cmd->first, cmd->count);
-        if (slot && live_param != stream->texture_param) {
+        if (slot && live_param != draw_param) {
             slot->tex.param = live_param;
             bind_texture(&slot->tex);
         }
@@ -2611,7 +3147,7 @@ static void submit_eye(unsigned first, unsigned world_end, int right_eye)
             const unsigned pass = !scene ? PASS_2D : (stream->state.blend ? PASS_BLEND : PASS_OPAQUE);
             if (scene && slot) {
                 ++s_textured_scene_draws;
-                if (slot->linear_data) ++s_vram_draws;
+                if (slot->linear_data && !slot->mip_mirror_in_linear) ++s_vram_draws;
                 if (mips) ++s_mip_draws;
             }
             ++s_pass_work[pass].draws;
@@ -2626,12 +3162,46 @@ static void submit_queued_commands(int complete_frame)
 {
     if (!s_command_count) return;
     if (complete_frame && s_field_ready && !title_cpu_transform) batch_top_screen_ui();
+    if (complete_frame && s_bg_cache_enabled && s_field_ready && !title_cpu_transform && !s_stereo_slider) {
+        /* Stage 11: hash the opaque static/world prefix to measure consecutive
+         * stationary environment frames (e.g. fixed dialogue views). */
+        uint64_t h = 14695981039346656037ull;
+        unsigned env_draws = 0;
+        for (unsigned i = 0; i < s_command_count; ++i) {
+            const FrameCommand *c = &s_commands[i];
+            if (c->stream.target != s_top) continue;
+            if (c->clear) {
+                h = (h ^ c->clear_color) * 1099511628211ull;
+                continue;
+            }
+            if (c->stream.projection != PROJECTION_STATIC && c->stream.projection != PROJECTION_CLIP)
+                break;
+            if (c->stream.state.blend) break;
+            h = (h ^ (uint64_t)(uintptr_t)c->stream.texture ^ ((uint64_t)c->count << 32)) * 1099511628211ull;
+            if (c->stream.projection == PROJECTION_STATIC) {
+                const uint32_t *mp = (const uint32_t *)&c->projection[0][0];
+                for (unsigned k = 0; k < 16; ++k) h = (h ^ mp[k]) * 1099511628211ull;
+            }
+            ++env_draws;
+        }
+        if (env_draws >= 4u && env_draws == s_bg_prefix_draws && h == s_bg_prefix_hash) {
+            ++s_stationary_streak;
+            ++s_stationary_frames;
+        } else {
+            s_bg_prefix_hash = h;
+            s_bg_prefix_draws = env_draws;
+            s_stationary_streak = 0;
+        }
+    } else if (complete_frame) {
+        s_bg_prefix_draws = 0;
+        s_stationary_streak = 0;
+    }
     const unsigned first = s_field_ready && !title_cpu_transform && !s_in_frame && s_commands[0].clear &&
         s_commands[0].stream.target == s_top;
     const u32 clear = first && (s_commands[0].clear & C3D_CLEAR_COLOR) ?
         s_commands[0].clear_color : 0x000000FF;
     const unsigned world_end = complete_frame ? scaled_world_end(first) : 0;
-    const int prepare_textures = complete_frame && s_prepare_vram_textures &&
+    const int prepare_textures = complete_frame && (s_prepare_vram_textures || s_prepare_linear_mips) &&
         s_field_ready && !s_in_frame && !title_cpu_transform;
     if (s_station_fallback && s_field_ready && !s_station_frame_started) {
         for (unsigned i = first; i < s_command_count; ++i) {
@@ -2643,11 +3213,21 @@ static void submit_queued_commands(int complete_frame)
         }
     }
     begin_frame(clear);
+    if (s_test_trace_frames) {
+        fprintf(stderr, "[P4PyriteCTR] f7-trace frame %u: begin_frame ok (cmds=%u prep=%d vram=%zu static_pos=%u)\n",
+                s_frames + 1, s_command_count, prepare_textures, s_vram_texture_bytes, s_static_pos);
+        fflush(stderr);
+    }
     if (s_station_frame_started == 1) {
         s_station_frame_started = 2;
         s_field_first_frame = FIELD_FRAME_PENDING;
     }
     if (prepare_textures) prepare_field_textures();
+    if (s_test_trace_frames) {
+        fprintf(stderr, "[P4PyriteCTR] f7-trace frame %u: prepare ok (copies=%u vram=%zu)\n",
+                s_frames + 1, s_field_copies, s_vram_texture_bytes);
+        fflush(stderr);
+    }
     if (world_end) {
         C3D_RenderTargetClear(s_world_target, C3D_CLEAR_ALL, clear, 0xFFFFFF);
         ++s_queued_clear_commands;
@@ -2695,7 +3275,9 @@ static void draw_im2d_pass(GLenum mode, const P4Sky2Vertex *verts, int32_t numVe
     if (!s_streams[1]) ensure_frame();
     if ((s_choice_draw && !s_bottom_choice) || (indicator && !s_bottom_drawn)) {
         extern u32 p4_3ds_bottom_game_color(void);
-        queue_target_clear(s_bottom, C3D_CLEAR_ALL, (p4_3ds_bottom_game_color() << 8) | 0xFF);
+        u32 bg = p4_3ds_bottom_game_color();
+        if (bg == 0x423C2B && p4_3ds_pyrite_ui()) bg = 0x796846;
+        queue_target_clear(s_bottom, C3D_CLEAR_ALL, (bg << 8) | 0xFF);
         s_bottom_drawn = 1;
     }
     if (s_choice_draw) s_bottom_choice = 1;
@@ -2859,11 +3441,12 @@ static void draw_im2d(GLenum mode, const P4Sky2Vertex *verts, int32_t numVerts,
                      const uint16_t *indices, int32_t numIndices, GLuint texture,
                      const P4C3dDrawState *state, const P4C3dDrawState *failure)
 {
+    if (s_choice_draw && lcd_replies) return;
     if (s_dialogue_accent && s_inited && !s_choice_draw && !texture && verts && !indices &&
         mode == GL_TRIANGLE_STRIP && numVerts == 10 && draw_dialogue_accent(verts, state, failure))
         return;
     draw_im2d_pass(mode, verts, numVerts, indices, numIndices, texture, state, failure, NULL);
-    if (indicator_draw && !s_bottom_choice) {
+    if (indicator_draw && !s_bottom_choice && !touch_ui_log_active() && !lcd_replies) {
         draw_im2d_pass(mode, verts, numVerts, indices, numIndices, texture, state, failure, indicator_draw);
         s_on_bottom = 0;
     }
@@ -2928,6 +3511,8 @@ static void present_top_stereo(void)
 void citro3d_p4_present(void)
 {
     if (!s_inited) return;
+    extern void p4_3ds_hitch_add_present(uint64_t ticks);
+    const uint64_t present_t0 = svcGetSystemTick();
     submit_queued_commands(1);
     ensure_frame();
     if (s_bottom_drawn && !s_on_bottom) {
@@ -2938,6 +3523,11 @@ void citro3d_p4_present(void)
         select_target(s_bottom);
     }
     flush_vbuf();
+    if (s_test_trace_frames) {
+        fprintf(stderr, "[P4PyriteCTR] f7-trace frame %u: calling FrameEnd (draws=%u vbuf=%u)\n",
+                s_frames + 1, s_draws_this_frame, s_vbuf_pos);
+        fflush(stderr);
+    }
     if (s_frame_upscale == WORLD_SHARPEN && s_scaled_frames == 1) {
         fprintf(stderr, "[P4PyriteCTR] first PICASR frame %u submit\n", s_frames + 1);
         fflush(stderr);
@@ -2945,7 +3535,14 @@ void citro3d_p4_present(void)
     }
     if (s_stereo_slider && !s_bottom_drawn) present_top_stereo();
     else C3D_FrameEnd(GX_CMDLIST_FLUSH);
+    if (s_test_trace_frames) {
+        --s_test_trace_frames;
+        fprintf(stderr, "[P4PyriteCTR] f7-trace frame %u: FrameEnd ok\n", s_frames + 1);
+        fflush(stderr);
+    }
+    p4_3ds_hitch_add_present(svcGetSystemTick() - present_t0);
     s_bottom_transfer_pending = s_bottom_drawn;
+    lcd_replies=0;
     choice_touch_visible = s_bottom_choice ? choice_touch_pending : (ChoiceTouch){0};
     choice_touch_pending = (ChoiceTouch){0};
     dialogue_visible = s_bottom_choice ? NULL : dialogue_pending;
@@ -2960,12 +3557,13 @@ void citro3d_p4_present(void)
     }
     s_in_frame = 0;
     s_frames++;
+    record_frame_timing(svcGetSystemTick());
     if (p4_3ds_geometry_profile.sampling) {
         s_gpu_sample_frame = s_frames;
         s_gpu_upscale = s_frame_upscale;
     }
     s_frame_upscale = WORLD_NATIVE;
-    if (s_frames == 1 || (s_frames % 30) == 0) {
+    if (s_frames == 1 || (s_frames % 120) == 0) {
         const P4GeometryProfile *profile = &p4_3ds_geometry_profile;
         if (s_field_ready && s_compact_field_buffers) {
             size_t texture_saved = 0;
@@ -2999,13 +3597,17 @@ void citro3d_p4_present(void)
                 (double)p4_3ds_cache_ticks * 1000.0 / SYSCLOCK_ARM11,
                 (double)p4_3ds_skin_ticks * 1000.0 / SYSCLOCK_ARM11,
                 (double)p4_3ds_sleep_ticks * 1000.0 / SYSCLOCK_ARM11);
-        if (profile->transformed_vertices || profile->pack_ticks || profile->culled_materials) {
+        if (profile->transformed_vertices || profile->pack_ticks || profile->culled_materials ||
+            profile->lod_draws || profile->skin_total_verts) {
             const double ms = 1000.0 / SYSCLOCK_ARM11;
-            fprintf(stderr, "[P4PyriteCTR] geometry frame %u (vertices=%u reprojected=%u parallel_draws=%u skin_parallel=%u pack_parallel=%u pack_inside_refs=%u frustum_materials=%u frustum_indices=%u transform=%.2fms join_core2=%.2fms join_core1=%.2fms pack=%.2fms)\n",
+            fprintf(stderr, "[P4PyriteCTR] geometry frame %u (vertices=%u reprojected=%u parallel_draws=%u skin_parallel=%u skin_verts=%u skin_rigid=%u/%u pack_parallel=%u pack_inside_refs=%u frustum_materials=%u frustum_indices=%u lod_draws=%u lod_saved_refs=%u transform=%.2fms join_core2=%.2fms join_core1=%.2fms pack=%.2fms)\n",
                     s_frames, profile->transformed_vertices, profile->reprojected_vertices, profile->parallel_draws,
-                    profile->parallel_skin_vertices, profile->parallel_pack_triangles,
+                    profile->parallel_skin_vertices, profile->skin_total_verts,
+                    profile->skin_rigid_nrm, profile->skin_rigid_nonrm,
+                    profile->parallel_pack_triangles,
                     profile->inside_pack_refs,
                     profile->culled_materials, profile->culled_references,
+                    profile->lod_draws, profile->lod_saved_refs,
                     profile->transform_ticks * ms, profile->worker_wait_ticks[0] * ms,
                     profile->worker_wait_ticks[1] * ms, profile->pack_ticks * ms);
         }
@@ -3021,8 +3623,15 @@ void citro3d_p4_present(void)
             fprintf(stderr, "[P4PyriteCTR] alpha frame %u (draws_folded=%u vertices_reused=%u)\n",
                     s_frames, s_alpha_draws_folded, s_alpha_vertices_reused);
         }
+        dump_frame_timing_summary(s_frames);
+        p4_3ds_geometry_profile.lod_draws = p4_3ds_geometry_profile.lod_saved_refs = 0;
+        if (s_frames == 1) fflush(stderr);
     }
-    p4_3ds_geometry_profile = (P4GeometryProfile){.sampling = s_frames % 30 == 29};
+    p4_3ds_geometry_profile = (P4GeometryProfile){
+        .sampling = (s_frames % 120) == 119,
+        .lod_draws = p4_3ds_geometry_profile.lod_draws,
+        .lod_saved_refs = p4_3ds_geometry_profile.lod_saved_refs,
+    };
     s_hitch_mesh_ticks = p4_3ds_mesh_ticks;
     s_hitch_wait_ticks = s_wait_ticks + s_barrier_ticks;
     s_hitch_upload_ticks = s_upload_ticks;
@@ -3100,7 +3709,7 @@ static void clip_state(GLuint texture, const P4C3dDrawState *state, float *us, f
 static unsigned clip_planes(const float p[4])
 {
     const float w = p[3];
-    const float horizontal = s_stereo_z > 0.0f ? w * 1.05f : w;
+    const float horizontal = w * citro3d_p4_clip_horizontal_scale();
     return (p[0] < -horizontal) | ((p[0] > horizontal) << 1) |
            ((p[1] < -w) << 2) | ((p[1] > w) << 3) |
            ((p[2] < -w) << 4) | ((p[2] > w) << 5);
@@ -3126,8 +3735,10 @@ static uint16_t s_clip_index_map[CLIP_PACK_CAPACITY];
 
 static int indexed_range_fits(uint32_t vertices, uint32_t first_index, uint32_t indices)
 {
-    return s_clip_indices && s_field_ready && !s_station_fallback && !title_cpu_transform &&
+    return s_clip_indices && s_field_ready && !s_field_array_fallback && !title_cpu_transform &&
            indices < STREAM_BASE_VERTICES &&
+           s_vbuf_pos <= STREAM_INDEX_MAX_VERTEX &&
+           vertices <= STREAM_INDEX_MAX_VERTEX - s_vbuf_pos &&
            vertices <= s_stream_capacity - s_vbuf_pos &&
            first_index <= STREAM_INDEX_CAPACITY && indices <= STREAM_INDEX_CAPACITY - first_index;
 }
@@ -3231,45 +3842,54 @@ typedef struct {
 static void pack_triangle_groups(void *context, uint32_t first_group, uint32_t end_group)
 {
     const TrianglePackJob *job = context;
+    const uint32_t * __restrict indices = job->indices;
+    C3dP4Vtx * __restrict base_out = job->output;
+    const uint32_t base_idx = job->first;
+    const uint32_t total = job->count;
+    const uint32_t group_size = job->group_size;
+    uint16_t * __restrict written = job->written;
+    const int all_inside = job->all_inside;
+    const C3dP4Vtx * __restrict pack = s_clip_pack;
+    const uint8_t * __restrict codes = s_clip_pack_codes;
     for (uint32_t group = first_group; group < end_group; ++group) {
-        const uint32_t first = group * job->group_size;
-        const uint32_t limit = first + job->group_size;
-        const uint32_t end = limit < job->count ? limit : job->count;
-        C3dP4Vtx *out = job->output + first;
-        if (job->all_inside) {
+        const uint32_t first = group * group_size;
+        const uint32_t limit = first + group_size;
+        const uint32_t end = limit < total ? limit : total;
+        C3dP4Vtx * __restrict out = base_out + first;
+        if (all_inside) {
             for (uint32_t i = first; i < end; ++i)
-                *out++ = s_clip_pack[job->indices[i] - job->first];
-            job->written[group] = (uint16_t)(end - first);
+                *out++ = pack[indices[i] - base_idx];
+            written[group] = (uint16_t)(end - first);
             continue;
         }
         for (uint32_t i = first; i < end; i += 3) {
-            const uint32_t a = job->indices[i] - job->first;
-            const uint32_t b = job->indices[i + 1] - job->first;
-            const uint32_t c = job->indices[i + 2] - job->first;
-            const unsigned ca = s_clip_pack_codes[a], cb = s_clip_pack_codes[b], cc = s_clip_pack_codes[c];
+            const uint32_t a = indices[i] - base_idx;
+            const uint32_t b = indices[i + 1] - base_idx;
+            const uint32_t c = indices[i + 2] - base_idx;
+            const unsigned ca = codes[a], cb = codes[b], cc = codes[c];
             if (((ca | cb | cc) & 0x80) || (ca & cb & cc)) continue;
-            *out++ = s_clip_pack[a];
-            *out++ = s_clip_pack[b];
-            *out++ = s_clip_pack[c];
+            *out++ = pack[a];
+            *out++ = pack[b];
+            *out++ = pack[c];
         }
-        job->written[group] = (uint16_t)(out - (job->output + first));
+        written[group] = (uint16_t)(out - (base_out + first));
     }
 }
 
 static int draw_contiguous_triangles(const StreamState *stream, uint32_t first,
                                      const uint32_t *indices, uint32_t count, int all_inside)
 {
-    if ((!s_field_ready && count < 3072) ||
+    if ((!s_field_ready && count < 1152) ||
         count >= STREAM_BASE_VERTICES || count > s_stream_capacity - s_vbuf_pos)
         return 0;
-    const uint32_t group_size = count < 3072 ? count : PACK_GROUP;
+    const uint32_t group_size = count < 1152 ? count : PACK_GROUP;
     const uint32_t start = s_vbuf_pos;
     const uint32_t groups = (count + group_size - 1) / group_size;
     uint16_t written[PACK_GROUPS];
     TrianglePackJob job = {indices, s_vbuf + start, first, count, group_size, written, all_inside};
     int parallel = 0;
     if (groups == 1) pack_triangle_groups(&job, 0, 1);
-    else parallel = p4_3ds_parallel_work(groups, 1, count < 6144 ? 1 : 2, pack_triangle_groups, &job);
+    else parallel = p4_3ds_parallel_work(groups, 1, count < 3072 ? 1 : 2, pack_triangle_groups, &job);
     uint32_t emitted = 0;
     for (uint32_t group = 0; group < groups; ++group) {
         const uint32_t offset = group * group_size;
@@ -3304,24 +3924,25 @@ static int draw_packed_triangles(const P4ClipVertex *verts, uint32_t base, uint3
         }
     }
     const uint32_t span = last - first + 1;
-    if (span > CLIP_PACK_CAPACITY || span > count / 2) return 0;
+    const uint32_t max_span = range_validated ? (count * 3u) / 4u : count / 2u;
+    if (span > CLIP_PACK_CAPACITY || span > max_span) return 0;
 
     unsigned outside = 0;
+    const P4ClipVertex * __restrict src = verts + (first - base);
+    C3dP4Vtx * __restrict dst = s_clip_pack;
+    uint8_t * __restrict codes = s_clip_pack_codes;
     for (uint32_t i = 0; i < span; ++i) {
-        const P4ClipVertex *v = verts + (first - base) + i;
+        const P4ClipVertex *v = src + i;
         const float *p = v->pos;
         if (!finite_position(p)) {
-            s_clip_pack_codes[i] = 0x80;
+            codes[i] = 0x80;
             outside |= 0x80;
             continue;
         }
-        s_clip_pack_codes[i] = clip_planes(p);
-        outside |= s_clip_pack_codes[i];
-        C3dP4Vtx *o = s_clip_pack + i;
-        memcpy(&o->x, p, sizeof(v->pos));
-        memcpy(&o->r, v->col, sizeof(v->col));
-        o->u = v->uv[0] * us;
-        o->v = 1.0f - v->uv[1] * vs;
+        const uint8_t code = (uint8_t)clip_planes(p);
+        codes[i] = code;
+        outside |= code;
+        pack_clip_vtx(&dst[i], v, us, vs);
     }
 
     if ((citro3d_p4_uses_indexed_stream() || (!outside && count >= 96)) &&
@@ -3355,10 +3976,28 @@ static StreamState clip_stream(C3dTexSlot *tex, const P4C3dDrawState *state)
     };
 }
 
+int citro3d_p4_cpu_lod_enabled(void)
+{
+    return s_field_ready && s_field_array_fallback && !title_cpu_transform;
+}
+
+int citro3d_p4_lod_material(GLuint texture, const P4C3dDrawState *state, int constant_alpha)
+{
+    const P4C3dDrawState effective = draw_state_for_gpu(state);
+    if (!effective.ztest || !effective.zwrite || effective.depthAlways ||
+        effective.blend || (!constant_alpha && (effective.alphaFunc || effective.alphaInvert)) ||
+        effective.colorMaskDisabled) return 0;
+    if (!texture) return 1;
+    const C3dTexSlot *slot = find_tex(texture, 0);
+    return slot && slot->opaque;
+}
+
 uint32_t citro3d_p4_static_generation(void)
 {
-    return s_static_dvlb && !s_static_unavailable && s_field_ready && !s_station_fallback &&
-        !title_cpu_transform && !s_indexed_stream ?
+    const int allow_static = !s_field_array_fallback || s_test_static_only ||
+        (s_static_projection_enabled && s_field_first_frame == FIELD_FRAME_COMPLETE);
+    return s_static_dvlb && !s_static_unavailable && s_field_ready &&
+        allow_static && !title_cpu_transform && !s_indexed_stream ?
         s_static_generation : 0;
 }
 
@@ -3366,22 +4005,22 @@ uint32_t citro3d_p4_static_generation(void)
 size_t citro3d_p4_reclaim_static_meshes(void)
 {
     if (!s_static_vbuf) return 0;
+    const size_t freed = s_static_capacity;
     if (s_stream_buffer == s_static_vbuf) s_stream_buffer = NULL;
     linearFree(s_static_vbuf);
     s_static_vbuf = NULL;
     s_static_pos = 0;
+    s_static_capacity = STATIC_BYTES;
     s_static_index_begin = STATIC_BYTES;
+    s_static_lod_bytes = 0;
     s_static_unavailable = 1;
     if (++s_static_generation == 0) ++s_static_generation;
-    return STATIC_BYTES;
+    return freed;
 }
 
 static void pack_static_vertex(C3dP4Vtx *out, const P4ClipVertex *vertex, float us, float vs)
 {
-    memcpy(&out->x, vertex->pos, sizeof vertex->pos);
-    memcpy(&out->r, vertex->col, sizeof vertex->col);
-    out->u = vertex->uv[0] * us;
-    out->v = 1.0f - vertex->uv[1] * vs;
+    pack_clip_vtx(out, vertex, us, vs);
 }
 
 int citro3d_p4_store_static_mesh(P4StaticMesh *mesh, const P4ClipVertex *vertices,
@@ -3389,12 +4028,15 @@ int citro3d_p4_store_static_mesh(P4StaticMesh *mesh, const P4ClipVertex *vertice
                                  uint32_t count, const P4MeshStrip *strip, GLuint texture)
 {
     const uint32_t generation = citro3d_p4_static_generation();
+    const int safe_no_strips = s_field_array_fallback && !s_test_static_only;
+    if (safe_no_strips && strip) return 0;
     const uint32_t refs = strip ? strip->count : count;
     if (!generation || refs < 3 || refs >= STREAM_BASE_VERTICES || first >= end)
         return 0;
     const uint32_t span = end - first;
     const uint32_t *list = indices;
-    const int try_indexed = s_static_indexed && refs >= 48 && span <= CLIP_PACK_CAPACITY;
+    const int try_indexed = s_static_indexed && refs >= 24 &&
+        span <= CLIP_PACK_CAPACITY && s_static_pos < STREAM_INDEX_MAX_VERTEX;
     uint32_t unique = 0;
     if (try_indexed) memset(s_clip_index_map, 0xff, span * sizeof *s_clip_index_map);
     for (uint32_t i = 0; i < refs; ++i) {
@@ -3411,27 +4053,43 @@ int citro3d_p4_store_static_mesh(P4StaticMesh *mesh, const P4ClipVertex *vertice
      * end, so both modes share the existing linear-memory budget. */
     const size_t start = s_static_pos * sizeof *s_static_vbuf;
     const size_t index_bytes = (refs * sizeof(uint16_t) + 15u) & ~15u;
-    const size_t available = s_static_index_begin - start;
+    const size_t available = start < s_static_index_begin ? s_static_index_begin - start : 0u;
     const size_t expanded_bytes = refs * sizeof *s_static_vbuf;
     const size_t compact_bytes = unique * sizeof *s_static_vbuf + index_bytes;
-    const int indexed = try_indexed && compact_bytes <= available &&
+    const int indexed = try_indexed && s_static_pos + unique <= STREAM_INDEX_MAX_VERTEX &&
+        compact_bytes <= available &&
         compact_bytes <= expanded_bytes - expanded_bytes / 5;
-    if (!indexed && expanded_bytes > available) return 0;
+    if (!indexed && expanded_bytes > available) {
+        if (s_static_vbuf) ++s_static_full_misses_frame;
+        return 0;
+    }
     if (!s_static_vbuf) {
-        s_static_vbuf = linearAlloc(STATIC_BYTES);
+        uint32_t alloc_bytes = STATIC_BYTES;
+#ifdef __3DS__
+        /* Size pool to 3 MiB / 2 MiB / 1.5 MiB while leaving >= 1.5 MiB linear RAM. */
+        const size_t lfree = linearSpaceFree();
+        if (lfree >= 3u * 1024u * 1024u + 1536u * 1024u) alloc_bytes = 3u * 1024u * 1024u;
+        else if (lfree >= 2u * 1024u * 1024u + 1536u * 1024u) alloc_bytes = 2u * 1024u * 1024u;
+        else if (lfree >= 1536u * 1024u + 1024u * 1024u) alloc_bytes = 1536u * 1024u;
+        else {
+            s_static_unavailable = 1;
+            return 0;
+        }
+#endif
+        s_static_vbuf = linearAlloc(alloc_bytes);
         if (!s_static_vbuf) {
             s_static_unavailable = 1;
             return 0;
         }
-        const u32 base = osConvertVirtToPhys(s_static_vbuf);
-        const u32 last = osConvertVirtToPhys((uint8_t *)s_static_vbuf + STATIC_BYTES - 1);
-        if (base < 0x18000000u || (base & 15u) || last > 0x27ffffffu ||
-            last != base + STATIC_BYTES - 1) {
+        if (!gpu_linear_span(s_static_vbuf, alloc_bytes)) {
             linearFree(s_static_vbuf);
             s_static_vbuf = NULL;
             s_static_unavailable = 1;
             return 0;
         }
+        s_static_capacity = alloc_bytes;
+        s_static_index_begin = alloc_bytes;
+        if (!indexed && expanded_bytes > alloc_bytes) return 0;
     }
 
     C3dTexSlot *tex = find_tex(texture, 0);
@@ -3464,6 +4122,33 @@ int citro3d_p4_store_static_mesh(P4StaticMesh *mesh, const P4ClipVertex *vertice
         .generation = generation, .first = draw_first, .count = refs,
         .u_scale = us, .v_scale = vs, .strip = strip != NULL, .indexed = indexed,
     };
+    if (s_static_lod_frame != s_frames) {
+        s_static_lod_frame = s_frames;
+        s_static_lod_refs = 0;
+    }
+    if (indexed && count >= LOD_MIN_REFS && count <= LOD_MAX_REFS &&
+        count <= STATIC_LOD_REFS_PER_FRAME - s_static_lod_refs &&
+        index_bytes <= STATIC_LOD_BYTES - s_static_lod_bytes &&
+        index_bytes <= available - compact_bytes && (!texture || (tex && tex->opaque))) {
+        /* A converted strip can only reuse vertices present in its GPU cache. */
+        uint32_t i = 0;
+        while (strip && i < count && list[i] >= first && list[i] < end &&
+               s_clip_index_map[list[i] - first] != UINT16_MAX) ++i;
+        s_static_lod_refs += count;
+        const unsigned lod_refs = !strip || i == count ?
+            build_mesh_lod(vertices, first, span, list, count, s_static_lod_indices, mesh->lod_error, NULL) : 0;
+        if (lod_refs && lod_refs <= refs - refs / 12) {
+            const size_t lod_bytes = (lod_refs * sizeof(uint16_t) + 15u) & ~15u;
+            s_static_index_begin -= lod_bytes;
+            s_static_lod_bytes += lod_bytes;
+            mesh->lod_first = s_static_index_begin / sizeof(uint16_t);
+            mesh->lod_count = lod_refs;
+            uint16_t *elements = (uint16_t *)s_static_vbuf + mesh->lod_first;
+            for (unsigned i = 0; i < lod_refs; ++i)
+                elements[i] = (uint16_t)(s_static_pos + s_clip_index_map[s_static_lod_indices[i]]);
+            GSPGPU_FlushDataCache(elements, lod_refs * sizeof *elements);
+        }
+    }
     s_static_pos += stored;
     return 1;
 }
@@ -3474,11 +4159,14 @@ int citro3d_p4_draw_static_mesh(const P4StaticMesh *mesh, const float d[24][4],
     if (!mesh->count || mesh->generation != citro3d_p4_static_generation()) return 0;
     if (!draw_has_output(state)) return 1;
     C3dTexSlot *tex = find_tex(texture, 0);
+    if (mesh->lod_count && mesh->first == mesh->lod_first &&
+        !citro3d_p4_lod_material(texture, state, 0)) return 0;
     const float us = tex ? (float)tex->w / tex->pw : 1.0f;
     const float vs = tex ? (float)tex->h / tex->ph : 1.0f;
     if (us != mesh->u_scale || vs != mesh->v_scale) return 0;
 
     FrameCommand *cmd = append_command();
+    ++s_static_draws_frame;
     *cmd = (FrameCommand){
         .stream = clip_stream(tex, state), .first = mesh->first, .count = mesh->count,
         .strip = mesh->strip, .indexed = mesh->indexed,
@@ -3501,7 +4189,7 @@ int citro3d_p4_draw_static_mesh(const P4StaticMesh *mesh, const float d[24][4],
 int citro3d_p4_redraw_mesh(const P4FrameMesh *mesh, GLuint texture, const P4C3dDrawState *state)
 {
     if (!s_inited || !mesh->count || mesh->generation != s_stream_generation ||
-        (mesh->indexed && (!s_clip_indices || !s_field_ready || s_station_fallback || title_cpu_transform))) return 0;
+        (mesh->indexed && (!s_clip_indices || !s_field_ready || s_field_array_fallback || title_cpu_transform))) return 0;
     if (!draw_has_output(state)) return 1;
     C3dTexSlot *tex = find_tex(texture, 0);
     const float us = tex ? (float)tex->w / tex->pw : 1.0f;
@@ -3510,7 +4198,8 @@ int citro3d_p4_redraw_mesh(const P4FrameMesh *mesh, GLuint texture, const P4C3dD
     const StreamState stream = clip_stream(tex, state);
     if (mesh->strip) {
         FrameCommand *cmd = append_command();
-        *cmd = (FrameCommand){.stream = stream, .first = mesh->first, .count = mesh->count, .strip = 1};
+    ++s_static_draws_frame;
+        *cmd = (FrameCommand){.stream = stream, .first = mesh->first, .count = mesh->count, .strip = 1, .indexed = mesh->indexed};
     } else {
         record_triangles(&stream, mesh->first, mesh->count, mesh->indexed);
     }
@@ -3537,26 +4226,50 @@ static int clip_strip(const P4ClipVertex *verts, uint32_t first_vertex, uint32_t
     const float us = tex ? (float)tex->w / tex->pw : 1.0f;
     const float vs = tex ? (float)tex->h / tex->ph : 1.0f;
     const uint32_t first = s_vbuf_pos;
+    /* Animated strips have a stable topology but new positions every frame.
+     * Pack each vertex once when the material span is dense. The sparse
+     * transform path can leave holes, so never read that span directly. */
+    const uint32_t span = end - first_vertex;
+    const uint32_t index_start = next_index_offset(&stream, strip->count, 1);
+    const int indexed = span && span <= list_count / 2 && strip->count >= 64 &&
+        span <= strip->count - strip->count / 5 &&
+        indexed_range_fits(span, index_start, strip->count);
     unsigned outside = 0x3f;
-    for (uint32_t i = 0; i < strip->count; ++i) {
-        const uint32_t index = strip->indices[i];
-        if (index < first_vertex || index >= end) return 0;
-        const P4ClipVertex *v = verts + (index - first_vertex);
+    if (indexed) {
+        uint16_t *indices = s_indexbuf + index_start;
+        for (uint32_t i = 0; i < strip->count; ++i) {
+            uint32_t local = strip->indices[i] - first_vertex;
+            if (local >= span) return 0;
+            indices[i] = (uint16_t)(first + local);
+        }
+    }
+    const uint32_t vertices = indexed ? span : strip->count;
+    for (uint32_t i = 0; i < vertices; ++i) {
+        uint32_t local = indexed ? i : strip->indices[i] - first_vertex;
+        if (local >= span) return 0;
+        const P4ClipVertex *v = verts + local;
         if (!finite_position(v->pos)) return 0;
-        outside &= clip_planes(v->pos);
-        C3dP4Vtx *o = s_vbuf + first + i;
-        memcpy(&o->x, v->pos, sizeof v->pos);
-        memcpy(&o->r, v->col, sizeof v->col);
-        o->u = v->uv[0] * us;
-        o->v = 1.0f - v->uv[1] * vs;
+        /* Once there is no common rejecting plane, subsequent vertices
+         * cannot make the strip invisible. PICA clips partial triangles. */
+        if (outside) outside &= clip_planes(v->pos);
+        pack_clip_vtx(s_vbuf + first + i, v, us, vs);
     }
     if (!outside) {
+        uint32_t start = indexed ? index_start : first;
         FrameCommand *cmd = append_command();
-        *cmd = (FrameCommand){.stream = stream, .first = first, .count = strip->count, .strip = 1};
-        s_vbuf_pos += strip->count;
+    ++s_static_draws_frame;
+        *cmd = (FrameCommand){.stream = stream, .first = start, .count = strip->count,
+                              .strip = 1, .indexed = indexed};
+        s_vbuf_pos += vertices;
+        if (indexed) {
+            s_index_pos = index_start + strip->count;
+            ++s_indexed_draws;
+            s_indexed_indices += strip->count;
+            s_indexed_saved += strip->count - vertices;
+        }
         if (mesh) *mesh = (P4FrameMesh){
-            .generation = s_stream_generation, .first = first, .count = strip->count,
-            .u_scale = us, .v_scale = vs, .strip = 1,
+            .generation = s_stream_generation, .first = start, .count = strip->count,
+            .u_scale = us, .v_scale = vs, .strip = 1, .indexed = indexed,
         };
         ++s_strip_draws;
         s_strip_vertices_saved += list_count - strip->count;
@@ -3675,16 +4388,14 @@ static void clip_draw(GLenum mode, const P4ClipVertex *verts, uint32_t base, uin
             for (unsigned k = 0; k < 6; ++k) {
                 const P4ClipVertex *p = v[endpoints[k]];
                 C3dP4Vtx *o = s_vbuf + s_vbuf_pos++;
-                memcpy(&o->x, p->pos, 16); memcpy(&o->r, p->col, 16);
+                pack_clip_vtx(o, p, us, vs);
                 o->x += sides[k]*(-dy/len)/400.0f * o->w;
                 o->y += sides[k]*( dx/len)/240.0f * o->w;
-                o->u = p->uv[0]*us; o->v = 1.0f - p->uv[1]*vs;
             }
         } else {
             for (unsigned k = 0; k < 3; ++k) {
                 C3dP4Vtx *o = s_vbuf + s_vbuf_pos++;
-                memcpy(&o->x, v[k]->pos, 16); memcpy(&o->r, v[k]->col, 16);
-                o->u = v[k]->uv[0]*us; o->v = 1.0f - v[k]->uv[1]*vs;
+                pack_clip_vtx(o, v[k], us, vs);
             }
         }
     }
@@ -3725,7 +4436,7 @@ void citro3d_p4_clip_mesh(GLenum mode, const P4ClipVertex *verts, uint32_t first
                          P4PackedTriangles *packed, P4FrameMesh *mesh)
 {
     if (mesh) mesh->count = 0;
-    if (strip && !s_station_fallback && !citro3d_p4_uses_indexed_stream() &&
+    if (strip && !s_field_array_fallback && !citro3d_p4_uses_indexed_stream() &&
         clip_strip(verts, first, end, strip, count, texture, state, mesh)) return;
     clip_draw(mode, verts, first, end, indices, GL_UNSIGNED_INT, count, texture, state, packed, 1, mesh);
 }
@@ -3774,12 +4485,17 @@ int citro3d_p4_native_mesh_enabled(void)
          * as well as at the title. Native meshes remain an explicit opt-in. */
         enabled = v && v[0] == '1';
     }
-    return enabled && !s_station_fallback && !s_indexed_stream;
+    return enabled && !s_field_array_fallback && !s_indexed_stream;
 }
 
 int citro3d_p4_uses_indexed_stream(void)
 {
-    return s_indexed_stream && s_field_ready && !s_station_fallback && !title_cpu_transform;
+    return s_indexed_stream && s_field_ready && !s_field_array_fallback && !title_cpu_transform;
+}
+
+int citro3d_p4_array_fallback(void)
+{
+    return s_field_array_fallback;
 }
 
 int citro3d_p4_atomic_draw(const void *vertices, const uint16_t *indices, uint32_t count,

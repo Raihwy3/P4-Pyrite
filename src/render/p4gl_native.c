@@ -108,6 +108,7 @@ extern void *RwRasterUnlockPalette(void *raster);
 static void *rasterFail(void *raster, int32_t errorCode)
 {
     fprintf(stderr, "p4gl_native: native texture read failed (error %d)\n", (int)errorCode);
+    fflush(stderr);
     if (raster != NULL) {
         func_003ec330(raster);
     }
@@ -151,6 +152,7 @@ void *func_003fd940(void *stream)
     void *raster = RwRasterCreate(w, h, depth, flags);
     if (raster == NULL) {
         fprintf(stderr, "p4gl_native: RwRasterCreate(%d, %d, %d, %#x) failed\n", (int)w, (int)h, (int)depth, (unsigned)flags);
+        fflush(stderr);
         return NULL;
     }
 
@@ -161,10 +163,21 @@ void *func_003fd940(void *stream)
         return rasterFail(raster, 1);
     }
     P4ContentReadScope inputScope;
-    uint8_t *data = malloc((size_t)(size > 0 ? size : 1));
+    const size_t dataBytes = (size_t)(size > 0 ? size : 1);
+    uint8_t *data = malloc(dataBytes);
+#ifdef __3DS__
+    if (data == NULL) {
+        extern void p4_3ds_geometry_clear_caches(void);
+        p4_3ds_geometry_clear_caches();
+        data = malloc(dataBytes);
+    }
+#endif
     if (p4_content_sources_enabled)
-        p4_content_host_read_begin(&inputScope,data,(size_t)(size>0?size:1));
+        p4_content_host_read_begin(&inputScope,data,dataBytes);
     if (data == NULL || func_003e2910(stream, data, size) != size) {
+        fprintf(stderr, "p4gl_native: data read failed (data=%p size=%d w=%d h=%d)\n",
+                (void *)data, (int)size, (int)w, (int)h);
+        fflush(stderr);
         if (p4_content_sources_enabled) p4_content_host_read_end(&inputScope);
         free(data);
         return rasterFail(raster, 0);
@@ -207,7 +220,15 @@ void *func_003fd940(void *stream)
         }
     } else {
         const uint32_t entries = depth == 8 ? 256u : 16u;
-        uint8_t *idx = malloc((size_t)w * (size_t)h);
+        const int direct8 = depth == 8 && stride == w;
+        uint8_t *idx = direct8 ? pixels : malloc((size_t)w * (size_t)h);
+#ifdef __3DS__
+        if (idx == NULL && !direct8) {
+            extern void p4_3ds_geometry_clear_caches(void);
+            p4_3ds_geometry_clear_caches();
+            idx = malloc((size_t)w * (size_t)h);
+        }
+#endif
         uint8_t palette[256 * 4];
 
         if (kind < 2) {
@@ -221,7 +242,7 @@ void *func_003fd940(void *stream)
         }
         if (ok) {
             if (depth == 8) {
-                memcpy(pixels, idx, (size_t)w * (size_t)h);
+                if (!direct8) memcpy(pixels, idx, (size_t)w * (size_t)h);
             } else {
                 for (int32_t y = 0; y < h; y++) {
                     for (int32_t x = 0; x < w; x += 2) {
@@ -247,7 +268,7 @@ void *func_003fd940(void *stream)
                 RwRasterUnlockPalette(raster);
             }
         }
-        free(idx);
+        if (!direct8) free(idx);
     }
     if (ok && hasOrigin && (kind<2 || depth==32))
         p4gl_raster_content_source(raster,&origin);
@@ -256,6 +277,7 @@ void *func_003fd940(void *stream)
     free(data);
     if (!ok) {
         fprintf(stderr, "p4gl_native: decode of a %dx%d depth %d kind %u texture failed\n", (int)w, (int)h, (int)depth, (unsigned)kind);
+        fflush(stderr);
     }
     return ok ? raster : rasterFail(raster, 0);
 }

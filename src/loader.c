@@ -197,6 +197,9 @@ int main(int argc, char **argv) {
     fprintf(stderr, "p4pc: patched %zu function pointers\n", patched);
     if (mode != P4_GAME_MODE_GOLDEN)
         fprintf(stderr, "p4pc: entering game (PS2 entry 0x%08x)\n", (unsigned)entry);
+#ifdef __3DS__
+    fflush(stderr);
+#endif
 
     p4_mod_save_native_init();
     if (optional && (p4_mod_game_bindings_init() != 0 || p4_package_boot_install() != 0 ||

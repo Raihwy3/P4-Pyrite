@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "citro3d_p4.h"
+#include "mesh_lod_3ds.h"
 
 typedef struct {
     uint8_t *data;
@@ -56,11 +57,12 @@ P4GeometryProfile p4_3ds_geometry_profile = {.sampling = 1};
 
 /* Keep prepared static materials across frames, within a fixed RAM budget. */
 enum {
-    CLIP_CACHE_COUNT = 256,
+    CLIP_CACHE_COUNT = 512,
     CLIP_CACHE_WAYS = 8,
-    CLIP_CACHE_BYTES = 2 * 1024 * 1024,
+    CLIP_CACHE_BYTES = 2560 * 1024,
     UNFOGGED_CACHE_BYTES = 512 * 1024,
-    PACKED_CACHE_BYTES = 32768 * sizeof(P4ClipVertex)
+    PACKED_CACHE_BYTES = 65536u * C3D_P4_PACKED_VERTEX_SIZE,
+    CPU_LOD_CACHE_BYTES = 256 * 1024
 };
 typedef struct {
     float lo[3], hi[3], magnitude[3];
@@ -72,6 +74,10 @@ typedef struct {
     float (*unfogged)[3];
     P4PackedTriangles packed;
     P4FrameMesh frame_mesh;
+    uint32_t *lod_indices;
+    uint32_t lod_count, projection_frame;
+    int lod_prepared, lod_display, lod_full_alpha, packed_is_lod;
+    float packed_hscale;
     size_t capacity, unfogged_capacity;
     GLuint vertex_buffer, index_buffer;
     uint32_t vertex_revision, index_revision;
@@ -80,17 +86,21 @@ typedef struct {
     MaterialBounds bounds;
     float uniforms[24][4];
     int valid;
+    uint8_t range_dense;
 } ClipCache;
 static ClipCache clip_cache[CLIP_CACHE_COUNT];
 static size_t clip_cache_bytes;
 static size_t unfogged_cache_bytes;
 static size_t packed_cache_bytes;
+static size_t cpu_lod_cache_bytes;
+static uint32_t cpu_lod_frame, cpu_lod_refs;
+static uint16_t cpu_lod_scratch[LOD_MAX_REFS];
 static uint32_t clip_cache_clock;
 unsigned p4_3ds_mesh_reused;
 
 enum {
-    STATIC_MATERIALS = 256, STATIC_PROBES = 8,
-    STATIC_CLUSTER_REFS = 192, STATIC_CLUSTER_LIMIT = 512,
+    STATIC_MATERIALS = 512, STATIC_PROBES = 16,
+    STATIC_CLUSTER_REFS = 192, STATIC_CLUSTER_LIMIT = 1024,
 };
 typedef struct {
     GLuint vbo, ibo;
@@ -142,7 +152,7 @@ void p4_3ds_bind_buffer(GLenum target, GLuint id)
 
 static size_t packed_bytes(const P4PackedTriangles *packed)
 {
-    return packed->count * sizeof(P4ClipVertex) + packed->index_count * sizeof(uint16_t);
+    return packed->count * C3D_P4_PACKED_VERTEX_SIZE + packed->index_count * sizeof(uint16_t);
 }
 
 static void discard_packed(ClipCache *entry)
@@ -150,6 +160,7 @@ static void discard_packed(ClipCache *entry)
     packed_cache_bytes -= packed_bytes(&entry->packed);
     free(entry->packed.vertices);
     entry->packed = (P4PackedTriangles){0};
+    entry->packed_is_lod = 0;
 }
 
 static void discard_unfogged(ClipCache *entry)
@@ -158,6 +169,15 @@ static void discard_unfogged(ClipCache *entry)
     free(entry->unfogged);
     entry->unfogged = NULL;
     entry->unfogged_capacity = 0;
+}
+
+static void discard_cpu_lod(ClipCache *entry)
+{
+    cpu_lod_cache_bytes -= entry->lod_count * sizeof *entry->lod_indices;
+    free(entry->lod_indices);
+    entry->lod_indices = NULL;
+    entry->lod_count = 0;
+    entry->lod_prepared = 0;
 }
 
 static void revise_buffer(Buffer *buffer)
@@ -201,6 +221,10 @@ void p4_3ds_buffer_data(GLenum target, GLsizeiptr size, const void *data, GLenum
         return;
     }
     uint8_t *grown = size ? (linear ? linearAlloc((size_t)size) : malloc((size_t)size)) : NULL;
+    if (size && !grown && !linear) {
+        p4_3ds_geometry_clear_caches();
+        grown = malloc((size_t)size);
+    }
     if (size && !grown && linear) {
         citro3d_p4_wait_gpu();
         if (reusable) {
@@ -221,6 +245,10 @@ void p4_3ds_buffer_data(GLenum target, GLsizeiptr size, const void *data, GLenum
         static int warned;
         if (!warned++) fprintf(stderr, "[P4PyriteCTR] linear mesh cache full; using CPU fallback\n");
         linear = 0; grown = malloc((size_t)size);
+        if (!grown) {
+            p4_3ds_geometry_clear_caches();
+            grown = malloc((size_t)size);
+        }
     }
     if (size && !grown && vertex && !native) {
         grown = linearAlloc((size_t)size);
@@ -281,12 +309,12 @@ void p4_3ds_delete_buffers(GLsizei count, const GLuint *ids)
 
 static void stop_transform_worker(void);
 
-void p4_3ds_geometry_shutdown(void)
+void p4_3ds_geometry_clear_caches(void)
 {
-    stop_transform_worker();
     for (unsigned i = 0; i < CLIP_CACHE_COUNT; ++i) {
         discard_packed(&clip_cache[i]);
         discard_unfogged(&clip_cache[i]);
+        discard_cpu_lod(&clip_cache[i]);
         free(clip_cache[i].vertices);
     }
     memset(clip_cache, 0, sizeof clip_cache);
@@ -295,6 +323,12 @@ void p4_3ds_geometry_shutdown(void)
     static_cluster_count = 0;
     clip_cache_bytes = 0;
     clip_cache_clock = 0;
+}
+
+void p4_3ds_geometry_shutdown(void)
+{
+    stop_transform_worker();
+    p4_3ds_geometry_clear_caches();
     for (size_t i = 0; i < s_capacity; i++) release_buffer(s_buffers + i);
     p4_3ds_geometry_fence();
     free(s_buffers); s_buffers = NULL; s_capacity = 0;
@@ -342,42 +376,246 @@ static inline void fog_vertex(P4ClipVertex *c, const float rgb[3], const float d
         c->col[k] = d[17][k] + (rgb[k] - d[17][k]) * opacity;
 }
 
-static void reproject_material(const AtomicVertex *verts, P4ClipVertex *out,
-                               const float d[24][4], const uint32_t *selected,
+static void reproject_material(const AtomicVertex * __restrict verts, P4ClipVertex * __restrict out,
+                               const float d[24][4], const uint32_t * __restrict selected,
                                uint32_t base, uint32_t first, uint32_t end,
-                               const float (*unfogged)[3])
+                               const float (* __restrict unfogged)[3])
 {
-    const float fogInv = unfogged ? 1.0f / fmaxf(d[19][1] - d[19][0], 1e-3f) : 0.0f;
+    const float m00 = d[0][0], m01 = d[0][1], m02 = d[0][2], m03 = d[0][3];
+    const float m10 = d[1][0], m11 = d[1][1], m12 = d[1][2], m13 = d[1][3];
+    const float m20 = d[2][0], m21 = d[2][1], m22 = d[2][2], m23 = d[2][3];
+    const float m30 = d[3][0], m31 = d[3][1], m32 = d[3][2], m33 = d[3][3];
+    if (!unfogged) {
+        for (uint32_t at = first; at < end; ++at) {
+            const uint32_t i = selected ? selected[at] : at;
+            const AtomicVertex *v = verts + i;
+            P4ClipVertex *c = out + (i - base);
+            const float px = v->pos[0], py = v->pos[1], pz = v->pos[2];
+            c->pos[0] = m00 * px + m10 * py + m20 * pz + m30;
+            c->pos[1] = m01 * px + m11 * py + m21 * pz + m31;
+            c->pos[2] = m02 * px + m12 * py + m22 * pz + m32;
+            c->pos[3] = m03 * px + m13 * py + m23 * pz + m33;
+        }
+        return;
+    }
+    const float fogEnd = d[19][1];
+    const float fogInv = 1.0f / fmaxf(fogEnd - d[19][0], 1e-3f);
+    const float fogR = d[17][0], fogG = d[17][1], fogB = d[17][2];
     for (uint32_t at = first; at < end; ++at) {
         const uint32_t i = selected ? selected[at] : at;
         const uint32_t local = i - base;
+        const AtomicVertex *v = verts + i;
         P4ClipVertex *c = out + local;
-        project_vertex(c, verts + i, d);
-        if (unfogged) fog_vertex(c, unfogged[local], d, fogInv);
+        const float px = v->pos[0], py = v->pos[1], pz = v->pos[2];
+        const float cw = m03 * px + m13 * py + m23 * pz + m33;
+        c->pos[0] = m00 * px + m10 * py + m20 * pz + m30;
+        c->pos[1] = m01 * px + m11 * py + m21 * pz + m31;
+        c->pos[2] = m02 * px + m12 * py + m22 * pz + m32;
+        c->pos[3] = cw;
+        const float opacity = saturate((fogEnd - cw) * fogInv);
+        c->col[0] = fogR + (unfogged[local][0] - fogR) * opacity;
+        c->col[1] = fogG + (unfogged[local][1] - fogG) * opacity;
+        c->col[2] = fogB + (unfogged[local][2] - fogB) * opacity;
     }
 }
 
-static void transform_material(const AtomicVertex *verts, P4ClipVertex *out,
-                               const float d[24][4], const uint32_t *selected,
+static void transform_material(const AtomicVertex * __restrict verts, P4ClipVertex * __restrict out,
+                               const float d[24][4], const uint32_t * __restrict selected,
                                uint32_t base, uint32_t first, uint32_t end,
-                               float (*unfogged)[3])
+                               float (* __restrict unfogged)[3], int object_space)
 {
     const int lit = d[10][3] != 0.0f;
     const int textured = d[11][3] != 0.0f;
     const int useUv2 = d[19][3] != 0.0f;
     const int useModelUv = d[10][0] > 1.0f;
     const int envMap = d[23][0] != 0.0f;
-    const int fog = d[17][3] != 0.0f;
-    const float fogInv = fog ? 1.0f / fmaxf(d[19][1]-d[19][0], 1e-3f) : 0.0f;
-    float tint[4];
-    for (int k = 0; k < 4; ++k)
-        tint[k] = d[16][k] * (1.0f/255.0f);
+    const int fog = !object_space && d[17][3] != 0.0f;
+    const float fogEnd = d[19][1];
+    const float fogInv = fog ? 1.0f / fmaxf(fogEnd - d[19][0], 1e-3f) : 0.0f;
+    const float fogR = d[17][0], fogG = d[17][1], fogB = d[17][2];
+
+    const float m00 = d[0][0], m01 = d[0][1], m02 = d[0][2], m03 = d[0][3];
+    const float m10 = d[1][0], m11 = d[1][1], m12 = d[1][2], m13 = d[1][3];
+    const float m20 = d[2][0], m21 = d[2][1], m22 = d[2][2], m23 = d[2][3];
+    const float m30 = d[3][0], m31 = d[3][1], m32 = d[3][2], m33 = d[3][3];
+
+    const float tint0 = d[16][0] * (1.0f / 255.0f);
+    const float tint1 = d[16][1] * (1.0f / 255.0f);
+    const float tint2 = d[16][2] * (1.0f / 255.0f);
+    const float tint3 = d[16][3] * (1.0f / 255.0f);
+
+    const float u00 = d[20][0], u01 = d[20][1];
+    const float u10 = d[21][0], u11 = d[21][1];
+    const float u20 = d[22][0], u21 = d[22][1];
+    const int identity_uv = textured && !envMap && !useModelUv &&
+        u00 == 1.0f && u01 == 0.0f && u10 == 0.0f && u11 == 1.0f && u20 == 0.0f && u21 == 0.0f;
+
+    /* Fast Path A: unlit world/static geometry (no envMap, no modelUv). */
+    if (!envMap && !lit && !useModelUv) {
+        for (uint32_t at = first; at < end; ++at) {
+            const uint32_t i = selected ? selected[at] : at;
+            const uint32_t local = i - base;
+            const AtomicVertex *v = verts + i;
+            P4ClipVertex *c = out + local;
+            float cw;
+            if (object_space) {
+                c->pos[0] = v->pos[0];
+                c->pos[1] = v->pos[1];
+                c->pos[2] = v->pos[2];
+                c->pos[3] = cw = 1.0f;
+            } else {
+                const float px = v->pos[0], py = v->pos[1], pz = v->pos[2];
+                c->pos[0] = m00 * px + m10 * py + m20 * pz + m30;
+                c->pos[1] = m01 * px + m11 * py + m21 * pz + m31;
+                c->pos[2] = m02 * px + m12 * py + m22 * pz + m32;
+                c->pos[3] = cw = m03 * px + m13 * py + m23 * pz + m33;
+            }
+            float cr = v->rgba[0] * tint0;
+            float cg = v->rgba[1] * tint1;
+            float cb = v->rgba[2] * tint2;
+            const float ca = v->rgba[3] * tint3;
+            if (fog) {
+                if (unfogged) {
+                    unfogged[local][0] = cr;
+                    unfogged[local][1] = cg;
+                    unfogged[local][2] = cb;
+                }
+                const float opacity = saturate((fogEnd - cw) * fogInv);
+                cr = fogR + (cr - fogR) * opacity;
+                cg = fogG + (cg - fogG) * opacity;
+                cb = fogB + (cb - fogB) * opacity;
+            }
+            c->col[0] = cr; c->col[1] = cg; c->col[2] = cb; c->col[3] = ca;
+            if (!textured) {
+                c->uv[0] = c->uv[1] = 0.0f;
+            } else if (identity_uv) {
+                const float *uv = useUv2 ? v->uv2 : v->uv;
+                c->uv[0] = uv[0];
+                c->uv[1] = uv[1];
+            } else {
+                const float *uv = useUv2 ? v->uv2 : v->uv;
+                c->uv[0] = u00 * uv[0] + u10 * uv[1] + u20;
+                c->uv[1] = u01 * uv[0] + u11 * uv[1] + u21;
+            }
+        }
+        return;
+    }
+
+    /* Fast Path B: lit meshes / characters (no envMap, no modelUv). */
+    if (!envMap && lit && !useModelUv) {
+        const int identity_rot =
+            d[7][0] == 1.0f && d[7][1] == 0.0f && d[7][2] == 0.0f &&
+            d[8][0] == 0.0f && d[8][1] == 1.0f && d[8][2] == 0.0f &&
+            d[9][0] == 0.0f && d[9][1] == 0.0f && d[9][2] == 1.0f;
+        const float r00 = d[7][0], r01 = d[7][1], r02 = d[7][2];
+        const float r10 = d[8][0], r11 = d[8][1], r12 = d[8][2];
+        const float r20 = d[9][0], r21 = d[9][1], r22 = d[9][2];
+        const float amb0 = d[11][0], amb1 = d[11][1], amb2 = d[11][2];
+        const float mat0 = d[16][0], mat1 = d[16][1], mat2 = d[16][2];
+        const float l0x = d[12][0], l0y = d[12][1], l0z = d[12][2];
+        const float l1x = d[13][0], l1y = d[13][1], l1z = d[13][2];
+        const float l0r = d[14][0], l0g = d[14][1], l0b = d[14][2];
+        const float l1r = d[15][0], l1g = d[15][1], l1b = d[15][2];
+        const int has_light0 = l0r != 0.0f || l0g != 0.0f || l0b != 0.0f;
+        const int has_light1 = l1r != 0.0f || l1g != 0.0f || l1b != 0.0f;
+        const int has_lights = has_light0 || has_light1;
+
+        for (uint32_t at = first; at < end; ++at) {
+            const uint32_t i = selected ? selected[at] : at;
+            const uint32_t local = i - base;
+            const AtomicVertex *v = verts + i;
+            P4ClipVertex *c = out + local;
+            float cw;
+            if (object_space) {
+                c->pos[0] = v->pos[0];
+                c->pos[1] = v->pos[1];
+                c->pos[2] = v->pos[2];
+                c->pos[3] = cw = 1.0f;
+            } else {
+                const float px = v->pos[0], py = v->pos[1], pz = v->pos[2];
+                c->pos[0] = m00 * px + m10 * py + m20 * pz + m30;
+                c->pos[1] = m01 * px + m11 * py + m21 * pz + m31;
+                c->pos[2] = m02 * px + m12 * py + m22 * pz + m32;
+                c->pos[3] = cw = m03 * px + m13 * py + m23 * pz + m33;
+            }
+            float addR = amb0, addG = amb1, addB = amb2;
+            if (has_lights) {
+                float nx, ny, nz;
+                if (identity_rot) {
+                    nx = v->nrm[0]; ny = v->nrm[1]; nz = v->nrm[2];
+                } else {
+                    const float sx = v->nrm[0], sy = v->nrm[1], sz = v->nrm[2];
+                    nx = r00 * sx + r10 * sy + r20 * sz;
+                    ny = r01 * sx + r11 * sy + r21 * sz;
+                    nz = r02 * sx + r12 * sy + r22 * sz;
+                }
+                const float len2 = nx * nx + ny * ny + nz * nz;
+                if (len2 > 1e-24f) {
+                    /* Most rigidly skinned normals are already unit length.
+                     * One Newton step around 1 has <0.000024 relative error
+                     * in this interval. Keep exact normalization for blends. */
+                    const float invLen = fabsf(len2 - 1.0f) <= 0.0078125f ?
+                        1.5f - 0.5f * len2 : 1.0f / sqrtf(len2);
+                    nx *= invLen; ny *= invLen; nz *= invLen;
+                }
+                float firstLight = 0.0f, secondLight = 0.0f;
+                if (has_light0) {
+                    const float light0 = (0.0f - nx * l0x) - ny * l0y - nz * l0z;
+                    if (light0 > 0.0f) firstLight = light0;
+                }
+                if (has_light1) {
+                    const float light1 = (0.0f - nx * l1x) - ny * l1y - nz * l1z;
+                    if (light1 > 0.0f) secondLight = light1;
+                }
+                addR += l0r * firstLight + l1r * secondLight;
+                addG += l0g * firstLight + l1g * secondLight;
+                addB += l0b * firstLight + l1b * secondLight;
+            }
+            float cr = saturate(v->rgba[0] * (1.0f / 255.0f) + addR) * mat0;
+            float cg = saturate(v->rgba[1] * (1.0f / 255.0f) + addG) * mat1;
+            float cb = saturate(v->rgba[2] * (1.0f / 255.0f) + addB) * mat2;
+            const float ca = v->rgba[3] * tint3;
+            if (fog) {
+                if (unfogged) {
+                    unfogged[local][0] = cr;
+                    unfogged[local][1] = cg;
+                    unfogged[local][2] = cb;
+                }
+                const float opacity = saturate((fogEnd - cw) * fogInv);
+                cr = fogR + (cr - fogR) * opacity;
+                cg = fogG + (cg - fogG) * opacity;
+                cb = fogB + (cb - fogB) * opacity;
+            }
+            c->col[0] = cr; c->col[1] = cg; c->col[2] = cb; c->col[3] = ca;
+            if (!textured) {
+                c->uv[0] = c->uv[1] = 0.0f;
+            } else if (identity_uv) {
+                const float *uv = useUv2 ? v->uv2 : v->uv;
+                c->uv[0] = uv[0];
+                c->uv[1] = uv[1];
+            } else {
+                const float *uv = useUv2 ? v->uv2 : v->uv;
+                c->uv[0] = u00 * uv[0] + u10 * uv[1] + u20;
+                c->uv[1] = u01 * uv[0] + u11 * uv[1] + u21;
+            }
+        }
+        return;
+    }
 
     for (uint32_t at = first; at < end; ++at) {
         const uint32_t i = selected ? selected[at] : at;
         const AtomicVertex *v = verts + i;
         P4ClipVertex *c = out + (i - base);
-        project_vertex(c, v, d);
+        if (object_space) {
+            memcpy(c->pos, v->pos, sizeof v->pos);
+            c->pos[3] = 1.0f;
+        } else {
+            const float px = v->pos[0], py = v->pos[1], pz = v->pos[2];
+            c->pos[0] = m00 * px + m10 * py + m20 * pz + m30;
+            c->pos[1] = m01 * px + m11 * py + m21 * pz + m31;
+            c->pos[2] = m02 * px + m12 * py + m22 * pz + m32;
+            c->pos[3] = m03 * px + m13 * py + m23 * pz + m33;
+        }
 
         if (envMap) {
             for (int k = 0; k < 3; ++k) c->col[k] = d[23][1];
@@ -401,9 +639,12 @@ static void transform_material(const AtomicVertex *verts, P4ClipVertex *out,
                 c->col[k] = saturate(color + d[11][k] + d[14][k]*firstLight +
                                      d[15][k]*secondLight) * d[16][k];
             }
-            c->col[3] = v->rgba[3] * tint[3];
+            c->col[3] = v->rgba[3] * tint3;
         } else {
-            for (int k = 0; k < 4; ++k) c->col[k] = v->rgba[k] * tint[k];
+            c->col[0] = v->rgba[0] * tint0;
+            c->col[1] = v->rgba[1] * tint1;
+            c->col[2] = v->rgba[2] * tint2;
+            c->col[3] = v->rgba[3] * tint3;
         }
 
         if (!textured) {
@@ -418,8 +659,8 @@ static void transform_material(const AtomicVertex *verts, P4ClipVertex *out,
             c->uv[1] = v->uv[1]*d[10][0] + d[10][2];
         } else {
             const float *uv = useUv2 ? v->uv2 : v->uv;
-            for (int k = 0; k < 2; ++k)
-                c->uv[k] = d[20][k]*uv[0] + d[21][k]*uv[1] + d[22][k];
+            c->uv[0] = u00 * uv[0] + u10 * uv[1] + u20;
+            c->uv[1] = u01 * uv[0] + u11 * uv[1] + u21;
         }
         if (fog) {
             if (unfogged) memcpy(unfogged[i - base], c->col, sizeof *unfogged);
@@ -428,6 +669,7 @@ static void transform_material(const AtomicVertex *verts, P4ClipVertex *out,
     }
 }
 
+#ifdef __3DS__
 typedef struct {
     Thread thread;
     LightEvent ready, done;
@@ -539,10 +781,8 @@ static void stop_transform_worker(void)
 int p4_3ds_parallel_work(uint32_t count, uint32_t grain, unsigned workers,
                          P4WorkSlice run, void *context)
 {
-    if (!citro3d_p4_scene_workers_enabled()) {
-        run(context, 0, count);
-        return 0;
-    }
+    const unsigned limit = citro3d_p4_scene_worker_limit();
+    if (workers > limit) workers = limit;
     if (!transform_pool.tried) start_transform_pool();
     if (workers > transform_pool.count) workers = transform_pool.count;
     if (!workers) {
@@ -580,6 +820,17 @@ int p4_3ds_parallel_work(uint32_t count, uint32_t grain, unsigned workers,
     __dmb();
     return 1;
 }
+#else
+static void stop_transform_worker(void) {}
+int p4_3ds_parallel_work(uint32_t count, uint32_t grain, unsigned workers,
+                         P4WorkSlice run, void *context)
+{
+    (void)grain;
+    (void)workers;
+    run(context, 0, count);
+    return 0;
+}
+#endif
 
 typedef struct {
     const AtomicVertex *vertices;
@@ -588,27 +839,51 @@ typedef struct {
     const uint32_t *selected;
     const float (*uniforms)[4];
     uint32_t base, first;
+    int object_space;
 } MaterialJob;
+
+static void reproject_slice(void *context, uint32_t first, uint32_t end)
+{
+    const MaterialJob *job = context;
+    reproject_material(job->vertices, job->output, job->uniforms, job->selected,
+                       job->base, job->first + first, job->first + end, job->unfogged);
+}
+
+static void reproject_material_parallel(const AtomicVertex *vertices, P4ClipVertex *output,
+                                        const float uniforms[24][4], const uint32_t *selected,
+                                        uint32_t base, uint32_t first, uint32_t end,
+                                        const float (*unfogged)[3])
+{
+    const uint32_t count = end - first;
+    if (count < 256) {
+        reproject_material(vertices, output, uniforms, selected, base, first, end, unfogged);
+        return;
+    }
+    MaterialJob job = {vertices, output, (float (*)[3])unfogged, selected, uniforms, base, first, 0};
+    if (p4_3ds_parallel_work(count, 128, count < 768 ? 1 : 2, reproject_slice, &job) &&
+        p4_3ds_geometry_profile.sampling)
+        ++p4_3ds_geometry_profile.parallel_draws;
+}
 
 static void transform_slice(void *context, uint32_t first, uint32_t end)
 {
     const MaterialJob *job = context;
     transform_material(job->vertices, job->output, job->uniforms, job->selected,
-                       job->base, job->first + first, job->first + end, job->unfogged);
+                       job->base, job->first + first, job->first + end, job->unfogged, job->object_space);
 }
 
 static void transform_material_parallel(const AtomicVertex *vertices, P4ClipVertex *output,
                                         const float uniforms[24][4], const uint32_t *selected,
                                         uint32_t base, uint32_t first, uint32_t end,
-                                        float (*unfogged)[3])
+                                        float (*unfogged)[3], int object_space)
 {
     const uint32_t count = end - first;
-    if (count < 512) {
-        transform_material(vertices, output, uniforms, selected, base, first, end, unfogged);
+    if (count < 256) {
+        transform_material(vertices, output, uniforms, selected, base, first, end, unfogged, object_space);
         return;
     }
-    MaterialJob job = {vertices, output, unfogged, selected, uniforms, base, first};
-    if (p4_3ds_parallel_work(count, 128, count < 1024 ? 1 : 2, transform_slice, &job) &&
+    MaterialJob job = {vertices, output, unfogged, selected, uniforms, base, first, object_space};
+    if (p4_3ds_parallel_work(count, 128, count < 768 ? 1 : 2, transform_slice, &job) &&
         p4_3ds_geometry_profile.sampling)
         ++p4_3ds_geometry_profile.parallel_draws;
 }
@@ -663,6 +938,7 @@ static P4ClipVertex *clip_cache_reserve(ClipCache *entry, uint32_t span)
         clip_cache_bytes -= victim->capacity * sizeof(P4ClipVertex);
         discard_packed(victim);
         discard_unfogged(victim);
+        discard_cpu_lod(victim);
         free(victim->vertices);
         memset(victim, 0, sizeof(*victim));
     }
@@ -738,15 +1014,17 @@ static int material_clip_bounds(const MaterialBounds *bounds, const float m[24][
     /* A linear homogeneous clip plane reaches its maximum at a corner of
      * the box. Leave an error margin for the separate X/Y/Z and W products
      * in project_vertex, including cancellation near the plane. */
+    const float hscale = citro3d_p4_clip_horizontal_scale();
     for (unsigned axis = 0; axis < 3; ++axis) {
-        float error = fabsf(m[3][3]) + fabsf(m[3][axis]);
+        const float w_scale = axis == 0 ? hscale : 1.0f;
+        float error = w_scale * fabsf(m[3][3]) + fabsf(m[3][axis]);
         for (unsigned k = 0; k < 3; ++k)
-            error += bounds->magnitude[k] * (fabsf(m[k][3]) + fabsf(m[k][axis]));
+            error += bounds->magnitude[k] * (w_scale * fabsf(m[k][3]) + fabsf(m[k][axis]));
         const float cutoff = -1.e-4f * error - 1.e-6f;
         for (int sign = -1; sign <= 1; sign += 2) {
-            float maximum = m[3][3] + sign * m[3][axis], minimum = maximum;
+            float maximum = w_scale * m[3][3] + sign * m[3][axis], minimum = maximum;
             for (unsigned k = 0; k < 3; ++k) {
-                const float coefficient = m[k][3] + sign * m[k][axis];
+                const float coefficient = w_scale * m[k][3] + sign * m[k][axis];
                 maximum += coefficient * (coefficient < 0 ? bounds->lo[k] : bounds->hi[k]);
                 if (partial && !*partial)
                     minimum += coefficient * (coefficient < 0 ? bounds->hi[k] : bounds->lo[k]);
@@ -761,6 +1039,55 @@ static int material_clip_bounds(const MaterialBounds *bounds, const float m[24][
 static int material_outside_clip(const MaterialBounds *bounds, const float m[24][4])
 {
     return material_clip_bounds(bounds, m, NULL);
+}
+
+static int material_lod_on_screen(const MaterialBounds *bounds, const float d[24][4],
+                                  const float error[3])
+{
+    float lo[3] = {INFINITY, INFINITY, INFINITY};
+    float hi[3] = {-INFINITY, -INFINITY, -INFINITY};
+    for (unsigned corner = 0; corner < 8; ++corner) {
+        float projected[4];
+        memcpy(projected, d[3], sizeof projected);
+        for (unsigned axis = 0; axis < 3; ++axis) {
+            const float p = corner & (1u << axis) ? bounds->hi[axis] : bounds->lo[axis];
+            for (unsigned k = 0; k < 4; ++k) projected[k] += p * d[axis][k];
+        }
+        const float w = projected[3];
+        if (!(w > 1.e-4f) || !isfinite(w)) return 0;
+        const float ndc[3] = {projected[0] / w, projected[1] / w, w};
+        for (unsigned k = 0; k < 3; ++k) {
+            if (!isfinite(ndc[k])) return 0;
+            lo[k] = fminf(lo[k], ndc[k]);
+            hi[k] = fmaxf(hi[k], ndc[k]);
+        }
+    }
+    /* Projection is rotated on PICA. Bound motion in pixels at the largest
+     * display mode, including the effect of a change in perspective W. */
+    const float pixels_per_ndc[] = {240.0f, 400.0f};
+    float dw = 0.0f, dz = 0.0f;
+    for (unsigned k = 0; k < 3; ++k) {
+        dw += fabsf(d[k][3]) * error[k];
+        dz += fabsf(d[k][2]) * error[k];
+    }
+    const int lossless = error[0] == 0.0f && error[1] == 0.0f && error[2] == 0.0f;
+    if (!lossless) {
+        if (!(dz + dw <= 0.01f * lo[2])) return 0;
+        for (unsigned axis = 0; axis < 2; ++axis) {
+            float delta = fmaxf(fabsf(lo[axis]), fabsf(hi[axis])) * dw;
+            for (unsigned k = 0; k < 3; ++k) delta += fabsf(d[k][axis]) * error[k];
+            if (!(delta * pixels_per_ndc[axis] <= 0.85f * lo[2]) ||
+                (hi[axis] - lo[axis]) * pixels_per_ndc[axis] > 128.0f) return 0;
+        }
+    }
+    if (d[17][3] != 0.0f) {
+        /* A fog transition introduces a non-affine colour into the shader. */
+        const float range = fmaxf(d[19][1] - d[19][0], 1.e-3f);
+        const float low = fmaxf(0.0f, fminf(1.0f, (d[19][1] - hi[2]) / range));
+        const float high = fmaxf(0.0f, fminf(1.0f, (d[19][1] - lo[2]) / range));
+        if (high - low > 1.0f / 255.0f) return 0;
+    }
+    return 1;
 }
 
 static void prepare_static_clusters(StaticMaterial *entry, const AtomicVertex *vertices,
@@ -794,10 +1121,23 @@ static int submit_static_material(const StaticMaterial *entry, const float d[24]
                                   GLuint texture, const P4C3dDrawState *state)
 {
     int partial = 0;
-    if (material_clip_bounds(&entry->bounds, d, entry->clusters ? &partial : NULL)) {
+    if (material_clip_bounds(&entry->bounds, d,
+                             entry->clusters || entry->mesh.lod_count ? &partial : NULL)) {
         if (p4_3ds_geometry_profile.sampling)
             p4_3ds_geometry_profile.culled_references += entry->mesh.count;
         return 1;
+    }
+    if (!partial && entry->mesh.lod_count &&
+        material_lod_on_screen(&entry->bounds, d, entry->mesh.lod_error)) {
+        P4StaticMesh lod = entry->mesh;
+        lod.first = lod.lod_first;
+        lod.count = lod.lod_count;
+        lod.strip = 0;
+        if (citro3d_p4_draw_static_mesh(&lod, d, texture, state)) {
+            ++p4_3ds_geometry_profile.lod_draws;
+            p4_3ds_geometry_profile.lod_saved_refs += entry->mesh.count - lod.count;
+            return 1;
+        }
     }
     if (!partial || !entry->clusters)
         return citro3d_p4_draw_static_mesh(&entry->mesh, d, texture, state);
@@ -840,7 +1180,7 @@ static int draw_static_material(const AtomicVertex *vertices, uint32_t vertex_co
                                 const float key[24][4], GLuint texture, const P4C3dDrawState *state)
 {
     const uint32_t generation = citro3d_p4_static_generation();
-    if (!generation || count < 48 || count >= 32768 || count % 3 || d[14][3] != 0.0f ||
+    if (!generation || count < 24 || count >= 32768 || count % 3 || d[14][3] != 0.0f ||
         d[23][0] != 0.0f || d[10][0] > 1.0f)
         return 0;
     if (generation != static_cluster_generation) {
@@ -891,14 +1231,8 @@ static int draw_static_material(const AtomicVertex *vertices, uint32_t vertex_co
 
     P4ClipVertex *prepared = scratch(end - lo);
     if (!prepared) return 0;
-    float material[24][4];
-    memcpy(material, d, sizeof material);
-    material[17][3] = 0.0f;
-    transform_material_parallel(vertices, prepared, material, NULL, lo, lo, end, NULL);
-    for (uint32_t i = lo; i < end; ++i) {
-        memcpy(prepared[i - lo].pos, vertices[i].pos, sizeof vertices[i].pos);
-        prepared[i - lo].pos[3] = 1.0f;
-    }
+    /* The static shader projects object-space positions and applies fog. */
+    transform_material_parallel(vertices, prepared, d, NULL, lo, lo, end, NULL, 1);
 
     P4StaticMesh mesh;
     if (!citro3d_p4_store_static_mesh(&mesh, prepared, lo, end, indices, count, strip, texture))
@@ -911,6 +1245,91 @@ static int draw_static_material(const AtomicVertex *vertices, uint32_t vertex_co
     memcpy(empty->uniforms, key, sizeof empty->uniforms);
     prepare_static_clusters(empty, vertices, indices, count);
     return submit_static_material(empty, d, texture, state);
+}
+
+static int submit_cpu_lod(ClipCache *entry, const AtomicVertex *vertices, const uint32_t *indices,
+                          GLuint texture, const P4C3dDrawState *state)
+{
+    if (!entry->bounds.valid || !citro3d_p4_cpu_lod_enabled() ||
+        entry->count > LOD_MAX_REFS || entry->end - entry->first > entry->count ||
+        !citro3d_p4_lod_material(texture, state, 1)) return 0;
+
+    const int display = citro3d_p4_display_actual();
+    if (entry->lod_prepared && entry->lod_display != display) discard_cpu_lod(entry);
+    if (!entry->lod_prepared) {
+        /* Wait for the mesh to be drawn on another frame with the same
+         * projection. Moving cameras keep using the normal stream. */
+        if (entry->projection_frame == s_frame_gen) return 0;
+        if (cpu_lod_frame != s_frame_gen) {
+            cpu_lod_frame = s_frame_gen;
+            cpu_lod_refs = 0;
+        }
+        if (entry->count > LOD_MAX_REFS - cpu_lod_refs) return 0;
+        cpu_lod_refs += entry->count;
+        P4ClipVertex *object = scratch(entry->end - entry->first);
+        if (!object) return 0;
+        int full_alpha = 1;
+        for (unsigned i = 0; i < entry->count; ++i) {
+            const uint32_t index = indices[i] - entry->first;
+            object[index] = entry->vertices[index];
+            memcpy(object[index].pos, vertices[indices[i]].pos, sizeof vertices[indices[i]].pos);
+            object[index].pos[3] = 1.0f;
+            full_alpha &= object[index].col[3] == 1.0f;
+        }
+        const LodView view = {
+            .projected = entry->vertices,
+            .pixels_per_ndc = {display == P4_DISPLAY_SSAA ? 240.0f : 120.0f,
+                               display == P4_DISPLAY_NATIVE ? 200.0f : 400.0f},
+        };
+        float error[3] = {0};
+        const unsigned count = build_mesh_lod(object, entry->first, entry->end - entry->first,
+                                             indices, entry->count, cpu_lod_scratch, error, &view);
+        entry->lod_prepared = 1;
+        entry->lod_display = display;
+        entry->lod_full_alpha = full_alpha;
+        const size_t bytes = count * sizeof *entry->lod_indices;
+        if (!count || bytes > CPU_LOD_CACHE_BYTES - cpu_lod_cache_bytes) return 0;
+        entry->lod_indices = malloc(bytes);
+        if (!entry->lod_indices) return 0;
+        for (unsigned i = 0; i < count; ++i) entry->lod_indices[i] = entry->first + cpu_lod_scratch[i];
+        cpu_lod_cache_bytes += bytes;
+        entry->lod_count = count;
+    }
+    if (!entry->lod_count || ((state->alphaFunc > 1 || state->alphaInvert) &&
+                             !entry->lod_full_alpha)) return 0;
+    P4FrameMesh *frame_mesh = &entry->frame_mesh;
+    if (!entry->packed_is_lod) {
+        discard_packed(entry);
+        frame_mesh->count = 0;
+        entry->packed_is_lod = 1;
+    }
+    if (!frame_mesh->strip && citro3d_p4_redraw_mesh(frame_mesh, texture, state)) {
+        ++p4_3ds_geometry_profile.lod_draws;
+        p4_3ds_geometry_profile.lod_saved_refs += entry->count - entry->lod_count;
+        return 1;
+    }
+    if (citro3d_p4_draw_cached(&entry->packed, texture, state, frame_mesh)) {
+        ++p4_3ds_geometry_profile.lod_draws;
+        p4_3ds_geometry_profile.lod_saved_refs += entry->count - entry->lod_count;
+        return 1;
+    }
+    discard_packed(entry);
+    entry->packed_is_lod = 1;
+    if (entry->lod_count <= (PACKED_CACHE_BYTES - packed_cache_bytes) / C3D_P4_PACKED_VERTEX_SIZE) {
+        citro3d_p4_clip_mesh(GL_TRIANGLES, entry->vertices, entry->first, entry->end,
+                             entry->lod_indices, entry->lod_count, texture, state,
+                             NULL, &entry->packed, frame_mesh);
+        packed_cache_bytes += packed_bytes(&entry->packed);
+        entry->packed_hscale = citro3d_p4_clip_horizontal_scale();
+    } else {
+        citro3d_p4_clip_mesh(GL_TRIANGLES, entry->vertices, entry->first, entry->end,
+                             entry->lod_indices, entry->lod_count, texture, state,
+                             NULL, NULL, frame_mesh);
+        entry->packed_hscale = citro3d_p4_clip_horizontal_scale();
+    }
+    ++p4_3ds_geometry_profile.lod_draws;
+    p4_3ds_geometry_profile.lod_saved_refs += entry->count - entry->lod_count;
+    return 1;
 }
 
 static void atomic_elements(GLenum mode, GLsizei count, GLenum type, const void *offset,
@@ -956,6 +1375,7 @@ static void atomic_elements(GLenum mode, GLsizei count, GLenum type, const void 
     const unsigned set = (hash ^ (hash >> 16)) % (CLIP_CACHE_COUNT / CLIP_CACHE_WAYS);
     ClipCache *bucket = &clip_cache[set * CLIP_CACHE_WAYS];
     ClipCache *victim = bucket;
+    const ClipCache *topology = NULL;
     for (unsigned i = 0; i < CLIP_CACHE_WAYS; ++i) {
         ClipCache *entry = bucket + i;
         if (!entry->valid || (victim->valid && entry->used < victim->used)) victim = entry;
@@ -964,6 +1384,11 @@ static void atomic_elements(GLenum mode, GLsizei count, GLenum type, const void 
             entry->count != (uint32_t)count)
             continue;
         if (entry->vertex_revision != vbo->revision || entry->index_revision != ibo->revision) {
+            /* Skinning updates the VBO every pose, but does not change
+             * the index range. Reuse only its validated limits, never the
+             * previous pose's bounds, transformed vertices or packed data. */
+            if (vbo->dynamic && entry->index_revision == ibo->revision && entry->end <= n)
+                topology = entry;
             victim = entry;
             break;
         }
@@ -989,8 +1414,12 @@ static void atomic_elements(GLenum mode, GLsizei count, GLenum type, const void 
             }
             return;
         }
+    } else if (topology) {
+        lo = topology->first;
+        end = topology->end;
     } else {
-        bounds.valid = !vbo->dynamic && mode == GL_TRIANGLES && count >= 96;
+        bounds.valid = !vbo->dynamic && !ibo->dynamic && mode == GL_TRIANGLES &&
+            count >= (citro3d_p4_cpu_lod_enabled() ? LOD_MIN_REFS : 96);
         const AtomicVertex *vertices = (const AtomicVertex *)vbo->data;
         for (int i = 0; i < count; ++i) {
             if (indices[i] >= n) return;
@@ -1013,9 +1442,21 @@ static void atomic_elements(GLenum mode, GLsizei count, GLenum type, const void 
 
     P4ClipVertex *out;
     P4FrameMesh *frame_mesh = NULL;
+    const AtomicVertex *source = (const AtomicVertex *)vbo->data;
     if (hit) {
         ++p4_3ds_mesh_reused;
         hit->used = ++clip_cache_clock;
+        const float hscale = citro3d_p4_clip_horizontal_scale();
+        if ((hit->packed.vertices || hit->frame_mesh.count) && hit->packed_hscale != hscale) {
+            discard_packed(hit);
+            hit->frame_mesh.count = 0;
+        }
+        if (!vbo->dynamic && !ibo->dynamic && mode == GL_TRIANGLES &&
+            submit_cpu_lod(hit, source, indices, texture, &state)) return;
+        if (hit->packed_is_lod) {
+            discard_packed(hit);
+            hit->frame_mesh.count = 0;
+        }
         if (mode == GL_TRIANGLES && (!strip || strip->ordered)) {
             frame_mesh = &hit->frame_mesh;
             if (frame_mesh->strip == (strip != NULL) &&
@@ -1024,19 +1465,23 @@ static void atomic_elements(GLenum mode, GLsizei count, GLenum type, const void 
         if (!strip && frame_mesh) {
             if (citro3d_p4_draw_cached(&hit->packed, texture, &state, frame_mesh)) return;
             discard_packed(hit);
-            if ((uint32_t)count <= (PACKED_CACHE_BYTES - packed_cache_bytes) / sizeof(P4ClipVertex)) {
+            if ((uint32_t)count <= (PACKED_CACHE_BYTES - packed_cache_bytes) / C3D_P4_PACKED_VERTEX_SIZE) {
                 citro3d_p4_clip_mesh(mode, hit->vertices, lo, end, indices, (uint32_t)count,
                                      texture, &state, NULL, &hit->packed, frame_mesh);
                 packed_cache_bytes += packed_bytes(&hit->packed);
+                hit->packed_hscale = hscale;
                 return;
             }
         }
+        hit->packed_hscale = hscale;
         out = hit->vertices;
     } else {
         ClipCache *entry = matching_range ? matching_range : victim;
+        int known_dense = matching_range ? matching_range->range_dense :
+                          (topology ? topology->range_dense : 0);
         const int fog = vertex_uniforms[17][3] != 0.0f;
         const uint32_t span = end - lo;
-        const int reproject = matching_range && !vbo->dynamic &&
+        const int reproject = matching_range &&
             matching_range->uniforms[17][3] == vertex_uniforms[17][3] &&
             (!fog || matching_range->unfogged_capacity >= span) &&
             same_material_inputs(matching_range->uniforms, vertex_uniforms);
@@ -1044,9 +1489,12 @@ static void atomic_elements(GLenum mode, GLsizei count, GLenum type, const void 
         out = clip_cache_reserve(entry, span);
         if (out) {
             discard_packed(entry);
+            discard_cpu_lod(entry);
+            entry->projection_frame = s_frame_gen;
             entry->frame_mesh.count = 0;
+            entry->packed_hscale = citro3d_p4_clip_horizontal_scale();
             if (mode == GL_TRIANGLES && (!strip || strip->ordered)) frame_mesh = &entry->frame_mesh;
-            if (!fog || vbo->dynamic || !reserve_unfogged(entry, span))
+            if (!fog || !reserve_unfogged(entry, span))
                 discard_unfogged(entry);
             unfogged = entry->unfogged;
             entry->vertex_buffer = s_array;
@@ -1067,17 +1515,25 @@ static void atomic_elements(GLenum mode, GLsizei count, GLenum type, const void 
         }
         P4GeometryProfile *profile = &p4_3ds_geometry_profile;
         const uint64_t started = profile->sampling ? svcGetSystemTick() : 0;
-        const uint32_t selected = select_material_vertices(indices, (uint32_t)count, lo, end);
+        uint32_t selected = 0;
+        if (!known_dense) {
+            selected = select_material_vertices(indices, (uint32_t)count, lo, end);
+            if (selected == span) {
+                known_dense = 1;
+                selected = 0;
+            }
+        }
+        if (out == entry->vertices) entry->range_dense = (uint8_t)known_dense;
         if (selected) p4_3ds_sparse_saved += end - lo - selected;
         const uint32_t first = selected ? 0 : lo;
         const uint32_t last = selected ? selected : end;
         if (reproject && out == entry->vertices) {
-            reproject_material((const AtomicVertex *)vbo->data, out, d,
-                               selected ? s_selected : NULL, lo, first, last, unfogged);
+            reproject_material_parallel((const AtomicVertex *)vbo->data, out, d,
+                                        selected ? s_selected : NULL, lo, first, last, unfogged);
             if (profile->sampling) profile->reprojected_vertices += last - first;
         } else {
             transform_material_parallel((const AtomicVertex *)vbo->data, out, d,
-                                        selected ? s_selected : NULL, lo, first, last, unfogged);
+                                        selected ? s_selected : NULL, lo, first, last, unfogged, 0);
         }
         if (profile->sampling) {
             profile->transformed_vertices += selected ? selected : end - lo;
@@ -1099,8 +1555,9 @@ void p4_3ds_atomic_strip_elements(GLsizei count, const void *offset,
 {
     const P4C3dDrawState *state = &p4_3ds_draw_state;
     /* The original PS2 strips can reorder triangles inside a material.
-     * Keep the list for passes that depend on the previous fragment. */
-    if (citro3d_p4_uses_indexed_stream() || !strip->indices || (!strip->ordered &&
+     * Keep the list for passes that depend on the previous fragment, and
+     * in fallback rooms where citro3d_p4_clip_mesh always draws lists. */
+    if (citro3d_p4_array_fallback() || citro3d_p4_uses_indexed_stream() || !strip->indices || (!strip->ordered &&
         (state->blend || !state->ztest || !state->zwrite || state->depthAlways ||
          state->colorMaskDisabled || d[14][3] != 0.0f)))
         strip = NULL;
@@ -1117,7 +1574,11 @@ int p4_3ds_clip_draw(GLenum mode, const P4ClipVertex *verts, uint32_t numVerts,
         out[i] = verts[i];
         for (int k = 0; k < 4; ++k) out[i].col[k] *= params->color[k];
     }
-    int textured = params->raster && p4gl_texture_bind(params->raster);
+    int textured = params->raster && (params->sampler ?
+        p4gl_texture_bind_sampler(params->raster, params->sampler) :
+        p4gl_texture_bind(params->raster));
+    /* Never draw a full solid rain quad if the texture upload failed. */
+    if (params->sampler && !textured) return 1;
     if (params->own) {
         if (params->blend) p4gl_gs_alpha_apply(params->alpha);
         else p4gl_glDisable(GL_BLEND);

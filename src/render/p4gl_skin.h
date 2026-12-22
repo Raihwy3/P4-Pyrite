@@ -24,14 +24,20 @@ typedef float P4SkinV4 __attribute__((vector_size(16), aligned(4), may_alias)); 
 /* out = a * b for RwMatrix (row vectors: right, up, at, pos rows of 16 bytes). */
 static inline void p4gl_skin_mat_mul_scalar(const float *a, const float *b, float *out)
 {
+    const float b00 = b[0],  b01 = b[1],  b02 = b[2];
+    const float b10 = b[4],  b11 = b[5],  b12 = b[6];
+    const float b20 = b[8],  b21 = b[9],  b22 = b[10];
+    const float b30 = b[12], b31 = b[13], b32 = b[14];
     int r;
-    int c;
 
     for (r = 0; r < 4; r++) {
-        for (c = 0; c < 3; c++) {
-            out[r * 4 + c] = a[r * 4 + 0] * b[0 * 4 + c] + a[r * 4 + 1] * b[1 * 4 + c] + a[r * 4 + 2] * b[2 * 4 + c] +
-                             (r == 3 ? b[3 * 4 + c] : 0.0f);
-        }
+        const float a0 = a[r * 4 + 0];
+        const float a1 = a[r * 4 + 1];
+        const float a2 = a[r * 4 + 2];
+
+        out[r * 4 + 0] = a0 * b00 + a1 * b10 + a2 * b20 + (r == 3 ? b30 : 0.0f);
+        out[r * 4 + 1] = a0 * b01 + a1 * b11 + a2 * b21 + (r == 3 ? b31 : 0.0f);
+        out[r * 4 + 2] = a0 * b02 + a1 * b12 + a2 * b22 + (r == 3 ? b32 : 0.0f);
         out[r * 4 + 3] = 0.0f;
     }
 }
@@ -104,9 +110,12 @@ static inline void p4gl_skin_verts_scalar(uint8_t *out, size_t stride, const uin
     }
 }
 
-/* ARM-friendly scalar path, also exercised against the reference on the host. */
-static inline __attribute__((always_inline)) void p4gl_skin_verts_aligned(uint8_t *out, size_t stride, const uint8_t *verts, const uint8_t *normals, const float *weights, const uint32_t *indices,
-                                          const float (*bones)[16], int32_t usable, int32_t numVertices, int haveNormals)
+/* ARM-friendly scalar path, also exercised against the reference on the host.
+ * When `prepared` is non-zero, the caller has validated that the skin's weight
+ * array was prepared by func_003b85e0 (low bits 2..9 hold PS2 matrix offsets),
+ * so single-bone unit weights match `(bits(w0) & ~0x3FCu) == 0x3F800000u`. */
+static inline __attribute__((always_inline)) void p4gl_skin_verts_aligned_impl(uint8_t *out, size_t stride, const uint8_t *verts, const uint8_t *normals, const float *weights, const uint32_t *indices,
+                                          const float (*bones)[16], int32_t usable, int32_t numVertices, int haveNormals, int prepared, unsigned *rigidOut)
 {
     /* The wrapper verifies these alignments. ARMv6 otherwise assembles each
      * float from four byte loads when copying through uint8_t pointers. */
@@ -114,28 +123,41 @@ static inline __attribute__((always_inline)) void p4gl_skin_verts_aligned(uint8_
     const float *np = normals ? (const float *)__builtin_assume_aligned(normals, 4) : NULL;
     const float *wp = weights;
     uint8_t *op = (uint8_t *)__builtin_assume_aligned(out, 4);
+    unsigned rigid = 0;
     int32_t i;
 
     for (i = 0; i < numVertices; i++, vp += 3, wp += 4, op += stride) {
-        float *dst = (float *)__builtin_assume_aligned(op, 4);
+        float * __restrict dst = (float *)__builtin_assume_aligned(op, 4);
         const float px = vp[0], py = vp[1], pz = vp[2];
         const float w0 = wp[0], w1 = wp[1], w2 = wp[2], w3 = wp[3];
         const uint32_t idx = indices[i];
+        int isUnit;
+
+        if (prepared) {
+            uint32_t w0_bits;
+            memcpy(&w0_bits, &w0, sizeof w0_bits);
+            isUnit = (w0_bits & ~0x3FCu) == 0x3F800000u;
+        } else {
+            isUnit = w0 == 1.0f;
+        }
 
         /* 1-bone unit-weight fast path (majority of vertices): exact same IEEE ops as scalar. */
-        if (w0 == 1.0f && w1 == 0.0f && w2 == 0.0f && w3 == 0.0f && (!haveNormals || np)) {
+        if (isUnit && w1 == 0.0f && w2 == 0.0f && w3 == 0.0f && (!haveNormals || np)) {
             const uint32_t bi = idx & 0xFFu;
             if ((int32_t)bi < usable) {
                 const float *m = bones[bi];
-                dst[0] = 0.0f + (px * m[0] + py * m[4] + pz * m[8] + m[12]);
-                dst[1] = 0.0f + (px * m[1] + py * m[5] + pz * m[9] + m[13]);
-                dst[2] = 0.0f + (px * m[2] + py * m[6] + pz * m[10] + m[14]);
+                const float m0 = m[0], m1 = m[1], m2 = m[2];
+                const float m4 = m[4], m5 = m[5], m6 = m[6];
+                const float m8 = m[8], m9 = m[9], m10 = m[10];
+                dst[0] = 0.0f + (px * m0 + py * m4 + pz * m8  + m[12]);
+                dst[1] = 0.0f + (px * m1 + py * m5 + pz * m9  + m[13]);
+                dst[2] = 0.0f + (px * m2 + py * m6 + pz * m10 + m[14]);
                 if (haveNormals) {
                     if (np) {
                         const float nx = np[0], ny = np[1], nz = np[2];
-                        dst[3] = 0.0f + (nx * m[0] + ny * m[4] + nz * m[8]);
-                        dst[4] = 0.0f + (nx * m[1] + ny * m[5] + nz * m[9]);
-                        dst[5] = 0.0f + (nx * m[2] + ny * m[6] + nz * m[10]);
+                        dst[3] = 0.0f + (nx * m0 + ny * m4 + nz * m8);
+                        dst[4] = 0.0f + (nx * m1 + ny * m5 + nz * m9);
+                        dst[5] = 0.0f + (nx * m2 + ny * m6 + nz * m10);
                     } else {
                         dst[3] = dst[4] = dst[5] = 0.0f;
                     }
@@ -143,6 +165,7 @@ static inline __attribute__((always_inline)) void p4gl_skin_verts_aligned(uint8_
                     dst[3] = dst[4] = dst[5] = 0.0f;
                 }
                 if (np) np += 3;
+                if (rigidOut) rigid++;
                 continue;
             }
         }
@@ -165,13 +188,16 @@ static inline __attribute__((always_inline)) void p4gl_skin_verts_aligned(uint8_
                 continue;
             }
             const float *m = bones[bi];
-            ax += wk * (px * m[0] + py * m[4] + pz * m[8] + m[12]);
-            ay += wk * (px * m[1] + py * m[5] + pz * m[9] + m[13]);
-            az += wk * (px * m[2] + py * m[6] + pz * m[10] + m[14]);
+            const float m0 = m[0], m1 = m[1], m2 = m[2];
+            const float m4 = m[4], m5 = m[5], m6 = m[6];
+            const float m8 = m[8], m9 = m[9], m10 = m[10];
+            ax += wk * (px * m0 + py * m4 + pz * m8  + m[12]);
+            ay += wk * (px * m1 + py * m5 + pz * m9  + m[13]);
+            az += wk * (px * m2 + py * m6 + pz * m10 + m[14]);
             if (haveNormals) {
-                bx += wk * (nx * m[0] + ny * m[4] + nz * m[8]);
-                by += wk * (nx * m[1] + ny * m[5] + nz * m[9]);
-                bz += wk * (nx * m[2] + ny * m[6] + nz * m[10]);
+                bx += wk * (nx * m0 + ny * m4 + nz * m8);
+                by += wk * (nx * m1 + ny * m5 + nz * m9);
+                bz += wk * (nx * m2 + ny * m6 + nz * m10);
             }
             wsum += wk;
         }
@@ -189,6 +215,7 @@ static inline __attribute__((always_inline)) void p4gl_skin_verts_aligned(uint8_
             dst[3] = nx; dst[4] = ny; dst[5] = nz;
         }
     }
+    if (rigidOut) *rigidOut = rigid;
 }
 
 /* Same arithmetic as the scalar reference; normalization by exactly one is
@@ -199,9 +226,29 @@ static inline void p4gl_skin_verts_fast(uint8_t *out, size_t stride, const uint8
     if (((uintptr_t)out | (uintptr_t)verts | (uintptr_t)normals | stride) & 3u) {
         p4gl_skin_verts_scalar(out, stride, verts, normals, weights, indices, bones, usable, count, haveNormals);
     } else if (haveNormals) {
-        p4gl_skin_verts_aligned(out, stride, verts, normals, weights, indices, bones, usable, count, 1);
+        p4gl_skin_verts_aligned_impl(out, stride, verts, normals, weights, indices, bones, usable, count, 1, 0, NULL);
     } else {
-        p4gl_skin_verts_aligned(out, stride, verts, normals, weights, indices, bones, usable, count, 0);
+        p4gl_skin_verts_aligned_impl(out, stride, verts, normals, weights, indices, bones, usable, count, 0, 0, NULL);
+    }
+}
+
+static inline void p4gl_skin_verts_fast_prepared(uint8_t *out, size_t stride, const uint8_t *verts, const uint8_t *normals,
+    const float *weights, const uint32_t *indices, const float (*bones)[16], int32_t usable, int32_t count, int haveNormals,
+    int prepared, unsigned *rigidOut)
+{
+    if (rigidOut) *rigidOut = 0;
+    if (((uintptr_t)out | (uintptr_t)verts | (uintptr_t)normals | stride) & 3u) {
+        p4gl_skin_verts_scalar(out, stride, verts, normals, weights, indices, bones, usable, count, haveNormals);
+    } else if (prepared) {
+        if (haveNormals) {
+            p4gl_skin_verts_aligned_impl(out, stride, verts, normals, weights, indices, bones, usable, count, 1, 1, rigidOut);
+        } else {
+            p4gl_skin_verts_aligned_impl(out, stride, verts, normals, weights, indices, bones, usable, count, 0, 1, rigidOut);
+        }
+    } else if (haveNormals) {
+        p4gl_skin_verts_aligned_impl(out, stride, verts, normals, weights, indices, bones, usable, count, 1, 0, NULL);
+    } else {
+        p4gl_skin_verts_aligned_impl(out, stride, verts, normals, weights, indices, bones, usable, count, 0, 0, NULL);
     }
 }
 

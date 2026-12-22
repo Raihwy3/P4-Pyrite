@@ -52,6 +52,18 @@ typedef struct {
     long long size;
 } entry_t;
 
+#ifdef __3DS__
+enum { PORTRAIT_CACHE_FILES = 64, PORTRAIT_CACHE_LIMIT = 256 * 1024 };
+typedef struct {
+    uint8_t *bytes;
+    int entry, layer, length;
+    unsigned readers;
+    uint64_t used;
+} PortraitCache;
+static PortraitCache portrait_cache[PORTRAIT_CACHE_FILES];
+static uint64_t portrait_access;
+#endif
+
 typedef struct {
     int used;
     FILE *fp;         /* disc image (shared, not owned) or host override file (owned) */
@@ -64,6 +76,10 @@ typedef struct {
     long long pos;
     void *virtual_handle;
     char virtual_chain[1024], virtual_sha256[65];
+#ifdef __3DS__
+    PortraitCache *portrait;
+    int cacheable_portrait;
+#endif
 } slot_t;
 
 static FILE *disc;
@@ -298,6 +314,267 @@ static int register_root(const char *root, const char *provider, P4VfsOriginKind
     return 0;
 }
 
+#ifdef __3DS__
+typedef struct {
+    char *canonical;
+    char *relative;
+    int is_dir;
+    long long size;
+} DirIndexEntry3ds;
+
+typedef struct {
+    DirIndexEntry3ds *entries;
+    size_t count;
+    size_t cap;
+    size_t file_count;
+} DirIndex3ds;
+
+static DirIndex3ds *dir_indices_3ds[OVERRIDE_MAX];
+static int dir_indices_count_3ds;
+
+static int dir_index_cmp_3ds(const void *a, const void *b)
+{
+    const DirIndexEntry3ds *ea = a;
+    const DirIndexEntry3ds *eb = b;
+    return strcmp(ea->canonical, eb->canonical);
+}
+
+static void dir_index_free_3ds(DirIndex3ds *idx)
+{
+    if (!idx) return;
+    for (size_t i = 0; i < idx->count; ++i) {
+        free(idx->entries[i].canonical);
+        free(idx->entries[i].relative);
+    }
+    free(idx->entries);
+    free(idx);
+}
+
+static void dir_indices_clear_3ds(void)
+{
+    for (int i = 0; i < dir_indices_count_3ds; ++i) {
+        dir_index_free_3ds(dir_indices_3ds[i]);
+        dir_indices_3ds[i] = NULL;
+    }
+    dir_indices_count_3ds = 0;
+}
+
+typedef struct {
+    DirIndex3ds *idx;
+    const char *root;
+    const char *rel_prefix;
+    char *host;
+    char *rel;
+    char *can;
+    char **pending;
+    size_t pending_count;
+    size_t pending_cap;
+    int depth;
+    int failed;
+} DirScanCtx3ds;
+
+static int dir_index_push_3ds(DirIndex3ds *idx, const char *can, const char *rel, int is_dir)
+{
+    if (idx->count == idx->cap) {
+        size_t next = idx->cap ? idx->cap * 2u : 64u;
+        DirIndexEntry3ds *grown = realloc(idx->entries, next * sizeof *grown);
+        if (!grown) return -1;
+        idx->entries = grown;
+        idx->cap = next;
+    }
+    char *c_copy = strdup(can);
+    char *r_copy = strdup(rel);
+    if (!c_copy || !r_copy) {
+        free(c_copy);
+        free(r_copy);
+        return -1;
+    }
+    idx->entries[idx->count++] = (DirIndexEntry3ds){c_copy, r_copy, is_dir, -1};
+    if (!is_dir) ++idx->file_count;
+    return 0;
+}
+
+static int dir_scan_queue_push_3ds(DirScanCtx3ds *ctx, const char *rel)
+{
+    if (ctx->pending_count == ctx->pending_cap) {
+        size_t next = ctx->pending_cap ? ctx->pending_cap * 2u : 16u;
+        char **grown = realloc(ctx->pending, next * sizeof *grown);
+        if (!grown) return -1;
+        ctx->pending = grown;
+        ctx->pending_cap = next;
+    }
+    char *copy = strdup(rel);
+    if (!copy) return -1;
+    ctx->pending[ctx->pending_count++] = copy;
+    return 0;
+}
+
+extern int p4_3ds_list_dir_typed(const char *path, void (*visit)(const char *name, int is_dir, void *user), void *user);
+
+static void dir_scan_visit_3ds(const char *name, int is_dir, void *user)
+{
+    DirScanCtx3ds *ctx = user;
+    if (ctx->failed || strcmp(name, ".") == 0 || strcmp(name, "..") == 0) return;
+    const size_t name_len = strlen(name);
+    if (!name_len || strchr(name, '/') || strchr(name, '\\')) return;
+
+    const int n_rel = ctx->rel_prefix[0]
+        ? snprintf(ctx->rel, KEY_MAX, "%s/%s", ctx->rel_prefix, name)
+        : snprintf(ctx->rel, KEY_MAX, "%s", name);
+    if (n_rel < 0 || (size_t)n_rel >= KEY_MAX) return;
+    for (size_t i = 0; i <= (size_t)n_rel; ++i) {
+        ctx->can[i] = upper_ascii((unsigned char)ctx->rel[i]);
+    }
+    if (is_dir < 0) {
+        if (snprintf(ctx->host, HOST_PATH_MAX, "%s/%s", ctx->root, ctx->rel) >= HOST_PATH_MAX) return;
+        P4HostStat st;
+        if (p4_host_stat(ctx->host, &st) != 0) return;
+        if (st.is_dir) is_dir = 1;
+        else if (st.is_file) is_dir = 0;
+        else return;
+    }
+    if (is_dir) {
+        if (dir_index_push_3ds(ctx->idx, ctx->can, ctx->rel, 1) != 0) {
+            ctx->failed = 1;
+            return;
+        }
+        if (ctx->depth < 12 && dir_scan_queue_push_3ds(ctx, ctx->rel) != 0) {
+            ctx->failed = 1;
+        }
+    } else {
+        if (dir_index_push_3ds(ctx->idx, ctx->can, ctx->rel, 0) != 0) {
+            ctx->failed = 1;
+        }
+    }
+}
+
+static DirIndexEntry3ds *dir_index_find_3ds(const DirIndex3ds *idx, const char *canonical)
+{
+    size_t lo = 0, hi = idx->count;
+    while (lo < hi) {
+        const size_t mid = lo + (hi - lo) / 2u;
+        const int cmp = strcmp(idx->entries[mid].canonical, canonical);
+        if (cmp < 0) lo = mid + 1u;
+        else if (cmp > 0) hi = mid;
+        else return &idx->entries[mid];
+    }
+    return NULL;
+}
+
+static const char *dir_index_resolve_3ds(const char *canonical, void *user)
+{
+    const DirIndex3ds *idx = user;
+    if (!canonical || !canonical[0]) return "";
+    const DirIndexEntry3ds *hit = dir_index_find_3ds(idx, canonical);
+    return hit ? hit->relative : NULL;
+}
+
+static DirIndexEntry3ds *dir_index_lookup_3ds(int layer, const char *key, int index, int container)
+{
+    if (layer < 0 || override_roots[layer].index.resolve != dir_index_resolve_3ds) return NULL;
+    const DirIndex3ds *idx = override_roots[layer].index_user;
+    DirIndexEntry3ds *e = dir_index_find_3ds(idx, key);
+    if (e) return e;
+    if (container < 0 && index >= 0 && entries[index].container < CONTAINERS) {
+        char qualified[KEY_MAX + 6];
+        int n = snprintf(qualified, sizeof qualified, "%s/%s",
+                         labels[entries[index].container], entries[index].path);
+        if (n >= 0 && (size_t)n < sizeof qualified)
+            return dir_index_find_3ds(idx, qualified);
+    }
+    return NULL;
+}
+
+static int dir_index_list_3ds(const char *canonical_dir, P4VfsPathVisitor visitor,
+                              void *visitor_user, void *index_user)
+{
+    const DirIndex3ds *idx = index_user;
+    char prefix[KEY_MAX];
+    size_t prefix_len = 0;
+    size_t start = 0;
+    if (canonical_dir && canonical_dir[0]) {
+        const DirIndexEntry3ds *dir_entry = dir_index_find_3ds(idx, canonical_dir);
+        if (!dir_entry || !dir_entry->is_dir) return 1;
+        const int n = snprintf(prefix, sizeof prefix, "%s/", canonical_dir);
+        if (n < 0 || (size_t)n >= sizeof prefix) return -1;
+        prefix_len = (size_t)n;
+        size_t lo = 0, hi = idx->count;
+        while (lo < hi) {
+            const size_t mid = lo + (hi - lo) / 2u;
+            if (strcmp(idx->entries[mid].canonical, prefix) < 0) lo = mid + 1u;
+            else hi = mid;
+        }
+        start = lo;
+    }
+    for (size_t i = start; i < idx->count; ++i) {
+        const DirIndexEntry3ds *e = &idx->entries[i];
+        if (prefix_len && strncmp(e->canonical, prefix, prefix_len) != 0) break;
+        const char *rest = e->canonical + prefix_len;
+        if (strchr(rest, '/') != NULL) continue;
+        if (visitor(e->relative, e->is_dir, visitor_user) != 0) return -1;
+    }
+    return 0;
+}
+
+static const P4VfsPathIndex dir_index_ops_3ds = {
+    dir_index_resolve_3ds,
+    dir_index_list_3ds,
+};
+
+static int register_indexed_dir_3ds(const char *root, const char *provider, P4VfsOriginKind kind)
+{
+    if (!root || !root[0] || !p4_os_is_dir_nofollow(root)) return 0;
+    DirIndex3ds *idx = calloc(1, sizeof *idx);
+    char *scratch = malloc(HOST_PATH_MAX + KEY_MAX * 2u + HOST_PATH_MAX);
+    if (!idx || !scratch) {
+        free(scratch);
+        dir_index_free_3ds(idx);
+        return -1;
+    }
+    DirScanCtx3ds scan = {
+        .idx = idx,
+        .root = root,
+        .rel_prefix = "",
+        .host = scratch,
+        .rel = scratch + HOST_PATH_MAX,
+        .can = scratch + HOST_PATH_MAX + KEY_MAX,
+        .depth = 0,
+        .failed = 0,
+    };
+    const uint64_t t0 = svcGetSystemTick();
+    char *dir_buf = scratch + HOST_PATH_MAX + KEY_MAX * 2u;
+    if (p4_3ds_list_dir_typed(root, dir_scan_visit_3ds, &scan) != 0) scan.failed = 1;
+    for (size_t head = 0; !scan.failed && head < scan.pending_count; ++head) {
+        const char *sub_rel = scan.pending[head];
+        int depth = 1;
+        for (const char *p = sub_rel; *p; ++p) if (*p == '/') ++depth;
+        scan.rel_prefix = sub_rel;
+        scan.depth = depth;
+        if (snprintf(dir_buf, HOST_PATH_MAX, "%s/%s", root, sub_rel) >= HOST_PATH_MAX) continue;
+        if (p4_3ds_list_dir_typed(dir_buf, dir_scan_visit_3ds, &scan) != 0) scan.failed = 1;
+    }
+    const size_t scanned_dirs = scan.pending_count;
+    for (size_t i = 0; i < scan.pending_count; ++i) free(scan.pending[i]);
+    free(scan.pending);
+    free(scratch);
+    fprintf(stderr, "[P4PyriteCTR] override index '%s': files=%zu dirs=%zu failed=%d time=%.1fms\n",
+            provider, idx->file_count, scanned_dirs, scan.failed,
+            (double)(svcGetSystemTick() - t0) * 1000.0 / SYSCLOCK_ARM11);
+    fflush(stderr);
+    if (scan.failed || !idx->file_count || dir_indices_count_3ds >= OVERRIDE_MAX) {
+        dir_index_free_3ds(idx);
+        return 0;
+    }
+    qsort(idx->entries, idx->count, sizeof *idx->entries, dir_index_cmp_3ds);
+    if (register_root(root, provider, kind, &dir_index_ops_3ds, idx) != 0) {
+        dir_index_free_3ds(idx);
+        return -1;
+    }
+    dir_indices_3ds[dir_indices_count_3ds++] = idx;
+    return 0;
+}
+#endif
+
 int vfs_override_register(const char *root, const char *provider,
                           const P4VfsPathIndex *index, void *user)
 {
@@ -306,8 +583,12 @@ int vfs_override_register(const char *root, const char *provider,
 
 void vfs_override_clear(void)
 {
-    if (!mounted)
+    if (!mounted) {
         override_count = 0;
+#ifdef __3DS__
+        dir_indices_clear_3ds();
+#endif
+    }
 }
 
 int vfs_virtual_register(const P4VfsVirtualSource *source)
@@ -343,10 +624,14 @@ int vfs_mount(const char *iso_path, const char *override_dir)
         (disc && !same_identity(disc, &source_disc_identity)))) return -1;
 #ifdef __3DS__
     const char *legacy = p4_host_getenv("P4PC_LEGACY_OVERRIDE_DIR");
-    if (legacy && legacy[0] && register_root(legacy, "legacy-override", P4_VFS_DEVELOPER, NULL, NULL) != 0)
+    if (legacy && legacy[0] &&
+        register_indexed_dir_3ds(legacy, "legacy-override", P4_VFS_DEVELOPER) != 0)
         return -1;
-#endif
+    if (override_dir && override_dir[0] &&
+        register_indexed_dir_3ds(override_dir, "mods", P4_VFS_MOD) != 0) {
+#else
     if (override_dir && override_dir[0] && register_root(override_dir, "developer", P4_VFS_DEVELOPER, NULL, NULL) != 0) {
+#endif
         override_count = before;
         return -1;
     }
@@ -355,6 +640,10 @@ int vfs_mount(const char *iso_path, const char *override_dir)
         return -1;
     }
     mounted = 1;
+#ifdef __3DS__
+    fprintf(stderr, "[P4PyriteCTR] vfs mounted (entries=%d overrides=%d)\n", n_entries, override_count);
+    fflush(stderr);
+#endif
     {
         const char *trace = getenv("P4PC_PROFILE_SPANS");
         if (trace && trace[0] && trace[0] != '0') {
@@ -508,7 +797,16 @@ static int resolve_root(const OverrideRoot *root, const char *key, char *out, si
     int n = relative[0] ? snprintf(out, cap, "%s/%s", root->path, relative)
                         : snprintf(out, cap, "%s", root->path);
     if (n < 0 || (size_t)n >= cap) return -1;
-    return root->index.resolve || p4_host_stat(out, &st) == 0 ? 0 : -1;
+    if (root->index.resolve) return 0;
+#ifdef __3DS__
+    extern void p4_3ds_hitch_add_stat(uint64_t ticks);
+    const uint64_t t0 = svcGetSystemTick();
+    const int ok = p4_host_stat(out, &st) == 0;
+    p4_3ds_hitch_add_stat(svcGetSystemTick() - t0);
+    return ok ? 0 : -1;
+#else
+    return p4_host_stat(out, &st) == 0 ? 0 : -1;
+#endif
 }
 
 static int host_path(const char *key, int index, int container, char *out, size_t cap)
@@ -542,6 +840,37 @@ static int host_size(const char *path, long long *size)
     return 0;
 }
 
+#ifdef __3DS__
+static int portrait_entry(int container, const char *path, int index)
+{
+    return !virtual_source.open && container == 0 && index >= 0 && !strncmp(path, "BUSTUP/", 7);
+}
+
+/* Access is serialized with the background disc worker. */
+static PortraitCache *cached_portrait_for_entry(int entry)
+{
+    for (unsigned i = 0; i < PORTRAIT_CACHE_FILES; ++i)
+        if (portrait_cache[i].bytes && portrait_cache[i].entry == entry)
+            return &portrait_cache[i];
+    return NULL;
+}
+
+static int open_cached_portrait(slot_t *slot, int entry)
+{
+    LightLock_Lock(&portrait_cache_lock);
+    PortraitCache *cached = cached_portrait_for_entry(entry);
+    if (cached) {
+        ++cached->readers;
+        cached->used = ++portrait_access;
+        *slot = (slot_t){.used = 1, .entry = entry, .layer = cached->layer,
+                         .base = cached->layer < 0 ? entries[entry].offset : 0,
+                         .size = cached->length, .portrait = cached};
+    }
+    LightLock_Unlock(&portrait_cache_lock);
+    return slot->used;
+}
+#endif
+
 int vfs_open(const char *path, int writable)
 {
     char key[KEY_MAX];
@@ -565,8 +894,41 @@ int vfs_open(const char *path, int writable)
     }
     container = split_label(key, &rest);
     idx = find_entry(rest, container);
+#ifdef __3DS__
+    /* Only use this fast path for the exact DATA/BUSTUP name. Unqualified
+     * aliases can have a different winner in the override search. */
+    const int cacheable_portrait = portrait_entry(container, rest, idx);
+    if (cacheable_portrait && open_cached_portrait(&slots[fd], idx)) return fd;
+#endif
 
     int layer = virtual_source.open ? -1 : host_path(key, idx, container, host, sizeof host);
+#ifdef __3DS__
+    if (layer >= 0 && override_roots[layer].index.resolve == dir_index_resolve_3ds) {
+        DirIndexEntry3ds *de = dir_index_lookup_3ds(layer, key, idx, container);
+        if (!de || de->is_dir) return -1;
+        fp = p4_host_fopen(host, "rb");
+        if (!fp) return -1;
+        struct stat fst;
+        if (fstat(fileno(fp), &fst) != 0 || !S_ISREG(fst.st_mode)) {
+            fclose(fp);
+            return -1;
+        }
+        de->size = (long long)fst.st_size;
+        slots[fd].used = 1;
+        slots[fd].fp = fp;
+        slots[fd].owned = 1;
+        slots[fd].entry = idx;
+        slots[fd].base = 0;
+        slots[fd].size = (long long)fst.st_size;
+        slots[fd].pos = 0;
+        slots[fd].layer = layer;
+        slots[fd].origin_key[0] = '\0';
+        slots[fd].cacheable_portrait = cacheable_portrait &&
+            override_roots[layer].kind == P4_VFS_MOD;
+        if (idx < 0) memcpy(slots[fd].origin_key, key, strlen(key) + 1);
+        return fd;
+    }
+#endif
     if (layer >= 0 && (!override_roots[layer].index.resolve || p4_os_is_file_nofollow(host)) &&
         p4_host_stat(host, &st) == 0 && st.is_file) {
         fp = p4_host_fopen(host, "rb");
@@ -580,6 +942,10 @@ int vfs_open(const char *path, int writable)
             slots[fd].pos = 0;
             slots[fd].layer = layer;
             slots[fd].origin_key[0] = '\0';
+#ifdef __3DS__
+            slots[fd].cacheable_portrait = cacheable_portrait &&
+                override_roots[layer].kind == P4_VFS_MOD;
+#endif
             if (idx < 0) memcpy(slots[fd].origin_key, key, strlen(key) + 1);
             return fd;
         }
@@ -617,6 +983,9 @@ int vfs_open(const char *path, int writable)
     slots[fd].pos = 0;
     slots[fd].layer = -1;
     slots[fd].origin_key[0] = '\0';
+#ifdef __3DS__
+    slots[fd].cacheable_portrait = cacheable_portrait;
+#endif
     return fd;
 }
 
@@ -671,7 +1040,8 @@ static void observe_slot(slot_t *slot, const void *bytes, size_t size)
     P4VfsOrigin origin;
     if (!slot_origin(slot, &origin)) {
         int64_t offset = slot->pos - (long long)size;
-        read_observer(&origin, bytes, size, offset, (slot->owned || slot->virtual_handle) ? -1 : slot->base + offset, read_observer_user);
+        read_observer(&origin, bytes, size, offset, (slot->owned || slot->virtual_handle ||
+                      slot->layer >= 0) ? -1 : slot->base + offset, read_observer_user);
     }
 }
 
@@ -689,17 +1059,6 @@ static void trace_read(slot_t *slot, uint64_t start, uint64_t end, uint64_t requ
 }
 
 #ifdef __3DS__
-/* The event engine closes and reopens the same portrait for consecutive
- * boxes. Cache successful whole-file reads of mounted assets in CPU RAM. */
-enum { PORTRAIT_CACHE_FILES = 4, PORTRAIT_CACHE_LIMIT = 256 * 1024 };
-typedef struct {
-    uint8_t *bytes;
-    int entry, layer, length;
-    uint64_t used;
-} PortraitCache;
-static PortraitCache portrait_cache[PORTRAIT_CACHE_FILES];
-static uint64_t portrait_access;
-
 static int read_portrait(slot_t *slot, void *dst, int n, long long offset)
 {
     LightLock_Lock(&portrait_cache_lock);
@@ -718,13 +1077,16 @@ static int read_portrait(slot_t *slot, void *dst, int n, long long offset)
     int result = iso_read_at(slot->fp, offset, dst, (size_t)n);
     if (result != 0) return result;
     LightLock_Lock(&portrait_cache_lock);
-    PortraitCache *oldest = portrait_cache;
-    for (unsigned i = 1; i < PORTRAIT_CACHE_FILES; ++i)
-        if (portrait_cache[i].used < oldest->used) oldest = &portrait_cache[i];
-    uint8_t *bytes = realloc(oldest->bytes, (size_t)n);
+    PortraitCache *oldest = NULL;
+    for (unsigned i = 0; i < PORTRAIT_CACHE_FILES; ++i) {
+        PortraitCache *candidate = &portrait_cache[i];
+        if (!candidate->readers && (!oldest || candidate->used < oldest->used)) oldest = candidate;
+    }
+    uint8_t *bytes = oldest ? realloc(oldest->bytes, (size_t)n) : NULL;
     if (bytes) {
         memcpy(bytes, dst, (size_t)n);
-        *oldest = (PortraitCache){ bytes, slot->entry, slot->layer, n, ++portrait_access };
+        *oldest = (PortraitCache){.bytes = bytes, .entry = slot->entry, .layer = slot->layer,
+                                 .length = n, .used = ++portrait_access};
     }
     LightLock_Unlock(&portrait_cache_lock);
     return 0;
@@ -751,10 +1113,12 @@ FILE *vfs_worker_stream_extent(int fd, long long *offset, size_t size)
 static int read_host_slot(slot_t *slot, void *dst, int n, long long offset)
 {
 #ifdef __3DS__
-    if (mounted && slot->entry >= 0 && slot->pos == 0 && n == slot->size &&
-        n > 0 && n <= PORTRAIT_CACHE_LIMIT &&
-        (slot->layer == -1 || (slot->layer >= 0 && override_roots[slot->layer].kind == P4_VFS_MOD)) &&
-        !strncmp(entries[slot->entry].path, "BUSTUP/", 7))
+    if (slot->portrait) {
+        memcpy(dst, slot->portrait->bytes + slot->pos, (size_t)n);
+        return 0;
+    }
+    if (slot->cacheable_portrait && slot->pos == 0 && n == slot->size &&
+        n > 0 && n <= PORTRAIT_CACHE_LIMIT)
         return read_portrait(slot, dst, n, offset);
 #endif
     return iso_read_at(slot->fp, offset, dst, (size_t)n);
@@ -911,6 +1275,13 @@ int vfs_close(int fd)
         return -1;
     }
     s = &slots[fd];
+#ifdef __3DS__
+    if (s->portrait) {
+        LightLock_Lock(&portrait_cache_lock);
+        --s->portrait->readers;
+        LightLock_Unlock(&portrait_cache_lock);
+    }
+#endif
     if (s->virtual_handle) virtual_source.release(virtual_source.user, s->virtual_handle);
     if (s->owned) {
         fclose(s->fp);
@@ -960,7 +1331,8 @@ int vfs_disc_extent(int fd, long long *offset, int *container)
 
 int vfs_is_override(int fd)
 {
-    return fd >= 0 && fd < OPEN_MAX && slots[fd].used && (slots[fd].owned || slots[fd].virtual_handle);
+    return fd >= 0 && fd < OPEN_MAX && slots[fd].used &&
+           (slots[fd].owned || slots[fd].virtual_handle || slots[fd].layer >= 0);
 }
 
 int vfs_disc_read_sectors(unsigned int lsn, unsigned int sectors, void *dst)
@@ -1331,8 +1703,41 @@ int vfs_stat(const char *path, int *is_dir, long long *size)
     }
     container = split_label(key, &rest);
     idx = find_entry(rest, container);
+#ifdef __3DS__
+    if (portrait_entry(container, rest, idx)) {
+        LightLock_Lock(&portrait_cache_lock);
+        const PortraitCache *cached = cached_portrait_for_entry(idx);
+        if (cached) *size = cached->length;
+        LightLock_Unlock(&portrait_cache_lock);
+        if (cached) {
+            *is_dir = 0;
+            return 0;
+        }
+    }
+#endif
     int layer = virtual_source.open ? -1 : host_path(key, idx, container, host, sizeof host);
     if (layer >= 0) {
+#ifdef __3DS__
+        if (override_roots[layer].index.resolve == dir_index_resolve_3ds) {
+            DirIndexEntry3ds *de = dir_index_lookup_3ds(layer, key, idx, container);
+            if (!de) return -1;
+            if (de->is_dir) {
+                *is_dir = 1;
+                *size = 0;
+                return 0;
+            }
+            if (de->size >= 0) {
+                *is_dir = 0;
+                *size = de->size;
+                return 0;
+            }
+            if (p4_host_stat(host, &st) != 0 || !st.is_file) return -1;
+            de->size = (long long)st.size;
+            *is_dir = 0;
+            *size = de->size;
+            return 0;
+        }
+#endif
         if (p4_host_stat(host, &st) != 0 || (override_roots[layer].index.resolve &&
             !p4_os_is_file_nofollow(host) && !p4_os_is_dir_nofollow(host))) return -1;
         if (st.is_file) {

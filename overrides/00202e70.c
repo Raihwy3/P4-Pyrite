@@ -28,6 +28,15 @@ s32 btlSelectionReadInput(u8 *input)
             selection->first = 0;
         }
     }
+#ifdef __3DS__
+    /* Sub-lists keep their real names and scrolling on the upper LCD. */
+    int touch = 0;
+    if (selection->pageSize == 3 || selection->pageSize == 4) {
+        extern int p4_3ds_battle_list(u32 owner, int selected, int count);
+        touch = p4_3ds_battle_list(P4_H2G(input), selection->selected, count);
+        if (!D_008C024E[0] && (touch == 1 || touch == 2)) return touch;
+    }
+#endif
     if (D_008C024E[0] & 0x40) {
         return 2;
     }
@@ -42,6 +51,10 @@ s32 btlSelectionReadInput(u8 *input)
         return 4;
     }
     repeat = D_008C027A[0];
+#ifdef __3DS__
+    if (!repeat && touch == 5) repeat = selection->previous;
+    if (!repeat && touch == 6) repeat = selection->next;
+#endif
     if ((repeat & selection->previous) != 0 ||
         ((flags & 1) != 0 && (repeat & selection->previousPage) != 0)) {
         s32 moved;

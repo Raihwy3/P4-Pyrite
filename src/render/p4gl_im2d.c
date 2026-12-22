@@ -1358,6 +1358,13 @@ static int im2d_prepare_texture(ImTextureState *out)
     *out = (ImTextureState){0};
     if (rasterValue == 0) return 1;
     if (!p4gl_texture_bind(rasterValue)) {
+#ifdef __3DS__
+        /* Sprite packs can be pending across several frames. Avoid a
+         * diagnostic SD write loop while the game waits for their textures. */
+        static unsigned missing_texture_warnings;
+        if (missing_texture_warnings >= 8) return 0;
+        ++missing_texture_warnings;
+#endif
         fprintf(stderr, "p4gl: Im2D textured draw of a raster with no GL texture\n");
         return 0;
     }
@@ -2383,6 +2390,7 @@ static unsigned im2d_pass_cull(int32_t func, float ref, int line, int cells, con
  * skip identity, DATE snapshot, or alpha-failure ordering is split by transport. */
 #ifdef __3DS__
 #include "../../platform/3ds/citro3d_p4.h"
+#include "../../platform/3ds/movie_aspect.h"
 #endif
 
 static int32_t im2d_draw(GLenum mode, const P4Sky2Vertex *vertices, int32_t numVertices,
@@ -2640,6 +2648,14 @@ int32_t func_0040c0f0(int32_t primType, uint8_t *vertices, int32_t numVertices)
  * dialogue portraits, event letterboxes or an unrelated 640-wide texture. */
 int32_t p4gl_movie_draw(int32_t primitive, uint8_t *vertices, int32_t count)
 {
+#ifdef __3DS__
+    P4Sky2Vertex quad[4];
+    if (vertices && primitive == 4 && count == 4) {
+        p4_3ds_movie_quad(quad, (const P4Sky2Vertex *)vertices,
+                          p4_3ds_movie_fill(), p4_3ds_movie_layout());
+        vertices = (uint8_t *)quad;
+    }
+#endif
     const int oldMovieFit = sMovieFit, oldLayout = sLayout, oldModelFit = sModelFit;
     sMovieFit = p4cfg_video()->movieFit;
     sLayout = P4GL_LAYOUT_CENTER;

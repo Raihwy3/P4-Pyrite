@@ -8,6 +8,7 @@
 #include <string.h>
 
 #include "pad_sdl.h"
+#include "touch_ui.h"
 
 void (*p4pc_pad_read_hook)(uint64_t now, uint64_t pump_ns, int pumped);
 
@@ -125,8 +126,13 @@ static void set_bit(P4PadSnapshot *out, uint16_t bit, int press_idx)
 void p4pc_pad_sdl_read(P4PadSnapshot *out)
 {
     static unsigned s_reads;
+    static int verbose = -1;
+    if (verbose < 0) {
+        const char *env = getenv("P4PC_3DS_TRACE_VERBOSE");
+        verbose = env && env[0] == '1';
+    }
     s_reads++;
-    if (s_reads == 1 || (s_reads % 60) == 0) {
+    if (verbose && (s_reads == 1 || (s_reads % 60) == 0)) {
         fprintf(stderr, "[P4PyriteCTR] pad_read #%u\n", s_reads);
     }
     memset(out, 0, sizeof *out);
@@ -143,8 +149,10 @@ void p4pc_pad_sdl_read(P4PadSnapshot *out)
     const u32 pressed = hidKeysDown();
     touch_pending = (pressed & KEY_TOUCH) != 0;
     config_pressed = (pressed & KEY_SELECT) != 0;
-    if (touch_pending)
+    const int touching = (hidKeysHeld() & KEY_TOUCH) != 0;
+    if (touching)
         hidTouchRead(&touch_point);
+    touch_ui_input(touch_pending, touching, touch_point.px, touch_point.py);
     irrstScanInput();
     u32 held = hidKeysHeld() | irrstKeysHeld();
 
@@ -189,3 +197,5 @@ void p4pc_pad_sdl_read(P4PadSnapshot *out)
         s_inject_frames--;
     }
 }
+
+

@@ -41,12 +41,21 @@ int iso_read_at(FILE *fp, long long offset, void *dst, size_t n)
     int rc;
 
 #ifdef __3DS__
+    extern void p4_3ds_hitch_add_iso(uint64_t lock_ticks, uint64_t read_ticks, unsigned bytes);
     if (!s_iso_lock_init) {
         LightLock_Init(&s_iso_lock);
         s_iso_lock_init = 1;
     }
+    const uint64_t iso_t0 = svcGetSystemTick();
     LightLock_Lock(&s_iso_lock);
-#define ISO_UNLOCK_RETURN(val) do { LightLock_Unlock(&s_iso_lock); return (val); } while (0)
+    const uint64_t iso_t1 = svcGetSystemTick();
+    const unsigned iso_req = (unsigned)n;
+#define ISO_UNLOCK_RETURN(val) do { \
+    const uint64_t iso_t2 = svcGetSystemTick(); \
+    LightLock_Unlock(&s_iso_lock); \
+    p4_3ds_hitch_add_iso(iso_t1 - iso_t0, iso_t2 - iso_t1, iso_req); \
+    return (val); \
+} while (0)
 #else
 #define ISO_UNLOCK_RETURN(val) return (val)
 #endif
