@@ -471,13 +471,14 @@ static void battle(Canvas dst)
     };
 
     if (pyrite) {
-        /* Pyrite UI dialogue-box colour style: keep the warm golden-brown
-         * dialogue gradient as the main surface, framed with the dialogue
-         * box's PANEL_YELLOW (0xFFEB35) and amber-orange (0xff8e12) accents. */
+        /* Pyrite UI dialogue-box colour style: warm golden-brown dialogue
+         * gradient backdrop with the command circle filled in PANEL_YELLOW
+         * (0xFFEB35), framed by amber-orange (0xff8e12) and dark ink rings. */
         touch_ui_dialogue_gradient(dst);
-        ring(dst, 160, 134, 152, 3, PYRITE_ORANGE);
-        ring(dst, 160, 134, 149, 2, PYRITE_YELLOW);
-        ring(dst, 160, 134, 146, 1, PYRITE_RIM);
+        ring(dst, 160, 134, 154, 4, PYRITE_ORANGE);
+        ring(dst, 160, 134, 150, 150, PILL);
+        ring(dst, 160, 134, 145, 145, PYRITE_YELLOW);
+        ring(dst, 160, 134, 139, 1, PYRITE_ORANGE);
     } else {
         /* Classic Persona 4 yellow command disc on a clean dark battle backdrop. */
         box(dst, (Rect){0, 0, 320, 240}, 0, BG);
@@ -495,7 +496,6 @@ static void battle(Canvas dst)
 
     if (!wheel) {
         ring(dst, 160, 135, 48, 3, pyrite ? PYRITE_ORANGE : BORANGE);
-        if (pyrite) ring(dst, 160, 135, 45, 2, PYRITE_YELLOW);
         ring(dst, 160, 135, 42, 42, PILL);
         label(dst, 124, 135, 72, 18, 1, pyrite ? PYRITE_YELLOW : BYELLOW, visible.title);
     }
@@ -509,31 +509,18 @@ static void battle(Canvas dst)
         if (i == focus) {
             int pw = wheel ? 132 : 122, ph = 32;
             int px = x - pw / 2, py = y - ph / 2;
-            if (pyrite) {
-                battle_tilted_pill(dst, (float)x + 1.5f, (float)y + 1.5f,
-                                   pw * 0.5f, ph * 0.5f - 0.5f, ph * 0.5f - 1.f, 0.05f, PYRITE_ORANGE);
-                box(dst, (Rect){px, py, pw, ph}, ph / 2, enabled ? PYRITE_YELLOW : PILL);
-                if (wheel) arrow(dst, px + 14, y, 1, 5, enabled ? INK : PYRITE_LOCKED);
-                label(dst, px + (wheel ? 20 : 8), y, pw - (wheel ? 28 : 16), 24, 1,
-                      enabled ? INK : PYRITE_LOCKED, names[id - 36]);
-            } else {
-                battle_tilted_pill(dst, (float)x + 1.5f, (float)y + 1.5f,
-                                   pw * 0.5f, ph * 0.5f - 0.5f, ph * 0.5f - 1.f, 0.05f, BORANGE);
-                box(dst, (Rect){px, py, pw, ph}, ph / 2, PILL);
-                if (wheel) arrow(dst, px + 14, y, 1, 5, enabled ? BYELLOW : LOCKED);
-                label(dst, px + (wheel ? 20 : 8), y, pw - (wheel ? 28 : 16), 24, 1,
-                      enabled ? BYELLOW : LOCKED, names[id - 36]);
-            }
+            unsigned accent = pyrite ? PYRITE_ORANGE : BORANGE;
+            unsigned hi = pyrite ? PYRITE_YELLOW : BYELLOW;
+            battle_tilted_pill(dst, (float)x + 1.5f, (float)y + 1.5f,
+                               pw * 0.5f, ph * 0.5f - 0.5f, ph * 0.5f - 1.f, 0.05f, accent);
+            box(dst, (Rect){px, py, pw, ph}, ph / 2, PILL);
+            if (wheel) arrow(dst, px + 14, y, 1, 5, enabled ? hi : LOCKED);
+            label(dst, px + (wheel ? 20 : 8), y, pw - (wheel ? 28 : 16), 24, 1,
+                  enabled ? hi : LOCKED, names[id - 36]);
         } else if (enabled) {
-            if (pyrite) {
-                /* Subtle dark shadow + crisp PAPER text on the warm golden-brown face. */
-                label(dst, r.x + 16, y + 1, r.w - 30, 24, 1, PYRITE_RIM, names[id - 36]);
-                label(dst, r.x + 15, y, r.w - 30, 24, 1, PAPER, names[id - 36]);
-            } else {
-                camp_word(dst, id, x - camp_rects[id][2] / 2, y);
-            }
+            camp_word(dst, id, x - camp_rects[id][2] / 2, y);
         } else {
-            label(dst, r.x + 15, y, r.w - 30, 24, 1, pyrite ? PYRITE_LOCKED : LOCKED, names[id - 36]);
+            label(dst, r.x + 15, y, r.w - 30, 24, 1, LOCKED, names[id - 36]);
         }
     }
 }

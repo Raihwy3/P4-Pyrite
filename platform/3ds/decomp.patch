@@ -1,3 +1,249 @@
+diff --git a/src/Battle/btlEffect_inferred_00202c60.c b/src/Battle/btlEffect_inferred_00202c60.c
+index 19a2716..c7501b0 100644
+--- a/src/Battle/btlEffect_inferred_00202c60.c
++++ b/src/Battle/btlEffect_inferred_00202c60.c
+@@ -2228,7 +2228,22 @@ s32 btlSelectionHandleInput(u8 *selection, s32 workAddress, u8 **nextPanel)
+     if (panelWork->cursorSlide != 0) {
+         return 1;
+     }
++#ifdef __3DS__
++    /* A tap uses the same switch, restrictions and target flow as Cross. */
++    {
++        extern int p4_3ds_battle_command(u32 owner);
++        int hit = p4_3ds_battle_command((u32)selection);
++        if ((u32)hit < 8) {
++            selectionState->selected = hit;
++            selectionState->first = 0;
++            input = 2;
++        } else {
++            input = btlSelectionReadInput(selection) & 0xFFFF;
++        }
++    }
++#else
+     input = btlSelectionReadInput(selection) & 0xFFFF;
++#endif
+     if (input == 1) {
+     if (selectionState->selected != 3) {
+         sdkSndStartStream(0, 0, 0, 2);
+@@ -2434,6 +2449,13 @@ void btlSelectionDrawCommands(u8 *selection, s32 workAddress, u8 *drawState)
+     }
+     translationX = offsetX;
+     btlUiSetOrigin(glyphs, origin[0] + offsetX, origin[1] + offsetY);
++#ifdef __3DS__
++    int hideWheel = 0;
++    {
++        extern int p4_3ds_pyrite_ui(void);
++        hideWheel = p4_3ds_pyrite_ui();
++    }
++#endif
+     renderer = (BtlPanelRenderDispatch *)D_00887300;
+     renderer->setState(8, 1);
+     renderer->setState(1, 0);
+@@ -2464,6 +2486,9 @@ void btlSelectionDrawCommands(u8 *selection, s32 workAddress, u8 *drawState)
+         color.bytes.c1 = 0x1B;
+         color.bytes.c2 = 0x1B;
+         color.bytes.c3 = 0xFF;
++#ifdef __3DS__
++        if (!hideWheel)
++#endif
+         shdDrawRadialFan(position, 150.0f, color.word, color.word, outlineGrowth * 81.0f, 0.0f, 0x30, 1.0f, 1.0f, 1);
+     }
+     if (((BtlPanelWork *)work)->circleFrame < 2) {
+@@ -2490,9 +2515,15 @@ void btlSelectionDrawCommands(u8 *selection, s32 workAddress, u8 *drawState)
+     {
+         f32 radius;
+         radius = circle.progress * 78.0f;
++#ifdef __3DS__
++        if (!hideWheel) {
++#endif
+         shdDrawRadialFan(position, 150.0f, color.word, color.word, radius, 0.0f, 0x30, 1.0f, 1.0f, 1);
+         color.bytes.c3 = 0;
+         shdDrawRadialFan(position, 150.0f, color.word, color.word, radius + 1.0f, 0.0f, 0x30, 1.0f, 1.0f, 1);
++#ifdef __3DS__
++        }
++#endif
+     }
+     renderer = (BtlPanelRenderDispatch *)D_00887300;
+     renderer->setState(8, 0);
+@@ -2513,6 +2544,9 @@ void btlSelectionDrawCommands(u8 *selection, s32 workAddress, u8 *drawState)
+         drawOpacity = (u8)opacity;
+         if (drawOpacity != 0) {
+             f32 rowY;
++#ifdef __3DS__
++            u32 enabled = 0;
++#endif
+             rowY = 259.0f;
+             command = 0;
+             row = 0;
+@@ -2520,20 +2554,42 @@ void btlSelectionDrawCommands(u8 *selection, s32 workAddress, u8 *drawState)
+                 u8 tone;
+                 available = btlTargetCheckCommandAvailability(((BtlPanelWork *)work)->action, D_00626BD0[command]);
+                 if (available != 0 && (command != 6 || (s16)((BtlPanelWork *)work)->itemCount > 0)) {
++#ifdef __3DS__
++                    enabled |= 1u << command;
++#endif
+                     tone = 0x1B;
+                 } else {
+                     tone = 0x96;
+                 }
+                 func_0044b310(fptodp((f32)((BtlPanelWork *)work)->cursorSlide / 3.0f));
++#ifdef __3DS__
++                if (!hideWheel)
++#endif
+                 btlUiDrawSpriteFaded(glyphs, 9, command + 8, 52.0f, rowY - completeProgress, tone, tone, tone, drawOpacity);
+                 rowY += 15.0f;
+             }
+             selectedCommand = ((BtlSelection *)selection)->selected;
++#ifdef __3DS__
++            {
++                extern void p4_3ds_battle_show(u32 owner, s32 cursor, u32 enabled);
++                p4_3ds_battle_show((u32)selection, selectedCommand, enabled);
++            }
++            if (!hideWheel) {
++#endif
+             renderer = (BtlPanelRenderDispatch *)D_00887300;
+             renderer->setState(6, 1);
+             btlPanelDrawStrip(3, translationX, ((f32)selectedCommand - 3.0f) * 15.0f + offsetY, 110.0f, 0.0f, 0);
+             renderer->setState(6, 0);
++#ifdef __3DS__
++            }
++#endif
+             if ((u8)opacity == 0xFF) {
++#ifdef __3DS__
++                if (hideWheel) {
++                    /* Draw the command description text centered on the bottom red bar. */
++                    btlUiDrawSpriteEntry(glyphs, 9, selectedCommand + 0x10, 196.0f - translationX, ((f32)0x1AC - offsetY) - completeProgress);
++                } else {
++#endif
+                 u8 red;
+                 u8 green;
+                 u8 blue;
+@@ -2549,23 +2605,44 @@ void btlSelectionDrawCommands(u8 *selection, s32 workAddress, u8 *drawState)
+                 }
+                 btlUiDrawSpriteFaded(glyphs, 9, selectedCommand, 33.0f, (f32)selectedCommand * 15.0f + 258.0f, red, green, blue, 0xFF);
+                 btlUiDrawSpriteEntry(glyphs, 9, selectedCommand + 0x10, 196.0f - translationX, ((f32)0x19B - offsetY) - completeProgress);
++#ifdef __3DS__
++                }
++#endif
+             }
+         } else {
++#ifdef __3DS__
++            if (!hideWheel) {
++#endif
+             renderer = (BtlPanelRenderDispatch *)D_00887300;
+             renderer->setState(6, 1);
+             btlPanelDrawStrip(3, translationX, offsetY, 110.0f, (completeProgress - circle.progress) * 45.0f, 0);
+             renderer->setState(6, 0);
++#ifdef __3DS__
++            }
++#endif
+         }
+         if (circle.progress >= completeProgress && menuFlags == 0 && btlTargetCanControlDamagePhase() != 0) {
++#ifdef __3DS__
++            f32 rushX = hideWheel ? 24.0f : 110.0f;
++            f32 rushY = hideWheel ? 399.0f : 383.0f;
++            btlUiDrawSpriteFaded(glyphs, 9, 0x18, rushX, rushY, 0x1B, 0x1B, 0x1B, 0xFF);
++            btlUiDrawSpriteEntry(glyphs, 9, 0x1C, rushX, rushY);
++            btlUiDrawSpriteFaded(glyphs, 9, 0x1A, rushX + 19.0f, rushY, 0x1B, 0x1B, 0x1B, 0xFF);
++            btlUiDrawSpriteEntry(glyphs, 9, 0x19, rushX + 19.0f, rushY);
++#else
+             btlUiDrawSpriteFaded(glyphs, 9, 0x18, 110.0f, 383.0f, 0x1B, 0x1B, 0x1B, 0xFF);
+             btlUiDrawSpriteEntry(glyphs, 9, 0x1C, 110.0f, 383.0f);
+             btlUiDrawSpriteFaded(glyphs, 9, 0x1A, 129.0f, 383.0f, 0x1B, 0x1B, 0x1B, 0xFF);
+             btlUiDrawSpriteEntry(glyphs, 9, 0x19, 129.0f, 383.0f);
++#endif
+         }
+     } else {
+         BtlPanelRenderDispatch *modeRenderer;
+         /* This phase acquires the table independently of earlier circle draws. */
+         modeRenderer = (BtlPanelRenderDispatch *)D_00887300;
++#ifdef __3DS__
++        if (!hideWheel)
++#endif
+         btlPanelDrawExtendedStrip(modeRenderer, translationX, offsetY, rotationProgress);
+         if (menuFlags == 0) {
+             s32 showHints;
+@@ -2576,6 +2653,9 @@ void btlSelectionDrawCommands(u8 *selection, s32 workAddress, u8 *drawState)
+             }
+             switch (selectedCommand) {
+             case 3:
++#ifdef __3DS__
++                if (!hideWheel) {
++#endif
+                 btlUiSetOrigin(glyphs, origin[0], origin[1]);
+                 btlUiDrawSpriteFaded(glyphs, 9, 0x20, 75.0f, 317.0f, 0x1B, 0x1B, 0x1B, 0xFF);
+                 renderer = (BtlPanelRenderDispatch *)D_00887300;
+@@ -2585,9 +2665,15 @@ void btlSelectionDrawCommands(u8 *selection, s32 workAddress, u8 *drawState)
+                 renderer->setState(6, 0);
+                 btlUiSetAlpha(glyphs, 0.0f);
+                 btlUiSetOrigin(glyphs, origin[0] + translationX, origin[1] + offsetY);
++#ifdef __3DS__
++                }
++#endif
+                 showHints = 1;
+                 break;
+             case 0:
++#ifdef __3DS__
++                if (!hideWheel) {
++#endif
+                 btlUiSetOrigin(glyphs, origin[0], origin[1]);
+                 btlUiDrawSpriteFaded(glyphs, 9, 0x1E, 75.0f, 317.0f, 0x1B, 0x1B, 0x1B, 0xFF);
+                 renderer = (BtlPanelRenderDispatch *)D_00887300;
+@@ -2596,20 +2682,39 @@ void btlSelectionDrawCommands(u8 *selection, s32 workAddress, u8 *drawState)
+                 btlUiDrawSpriteFaded(glyphs, 9, 0x34, 8.0f, 297.0f, 0x1B, 0x1B, 0x1B, 0xFF);
+                 renderer->setState(6, 0);
+                 btlUiSetOrigin(glyphs, origin[0] + translationX, origin[1] + offsetY);
++#ifdef __3DS__
++                }
++#endif
+                 showHints = 1;
+                 break;
+             default:
+                 showHints = 0;
+             }
+             if (showHints != 0) {
++#ifdef __3DS__
++                f32 hintY = (hideWheel ? 428.0f : 412.0f) - offsetY;
++                btlUiDrawSpriteEntry(glyphs, 9, 0x32, 215.0f - translationX, hintY);
++                btlUiDrawSpriteEntry(glyphs, 9, 0x33, 193.0f - translationX, hintY);
++                btlUiDrawSpriteEntry(glyphs, 9, 0x33, 413.0f - translationX, hintY);
++#else
+                 btlUiDrawSpriteEntry(glyphs, 9, 0x32, 215.0f - translationX, 412.0f - offsetY);
+                 btlUiDrawSpriteEntry(glyphs, 9, 0x33, 193.0f - translationX, 412.0f - offsetY);
+                 btlUiDrawSpriteEntry(glyphs, 9, 0x33, 413.0f - translationX, 412.0f - offsetY);
++#endif
+                 if (circle.progress >= completeProgress && menuFlags == 0 && btlTargetCanControlDamagePhase() != 0) {
++#ifdef __3DS__
++                    f32 rushX = hideWheel ? 24.0f : 110.0f;
++                    f32 rushY = hideWheel ? 399.0f : 383.0f;
++                    btlUiDrawSpriteFaded(glyphs, 9, 0x18, rushX, rushY, 0x1B, 0x1B, 0x1B, 0xFF);
++                    btlUiDrawSpriteEntry(glyphs, 9, 0x1C, rushX, rushY);
++                    btlUiDrawSpriteFaded(glyphs, 9, 0x1A, rushX + 19.0f, rushY, 0x1B, 0x1B, 0x1B, 0xFF);
++                    btlUiDrawSpriteEntry(glyphs, 9, 0x19, rushX + 19.0f, rushY);
++#else
+                     btlUiDrawSpriteFaded(glyphs, 9, 0x18, 110.0f, 383.0f, 0x1B, 0x1B, 0x1B, 0xFF);
+                     btlUiDrawSpriteEntry(glyphs, 9, 0x1C, 110.0f, 383.0f);
+                     btlUiDrawSpriteFaded(glyphs, 9, 0x1A, 129.0f, 383.0f, 0x1B, 0x1B, 0x1B, 0xFF);
+                     btlUiDrawSpriteEntry(glyphs, 9, 0x19, 129.0f, 383.0f);
++#endif
+                 }
+             }
+         }
+@@ -2654,7 +2759,14 @@ void btlSelectionDrawBar(u8 *unused, u8 *panel, f32 *origin)
+     color.c2 = 0;
+     color.c3 = 0xFF;
+     values[0] = -10;
++#ifdef __3DS__
++    {
++        extern int p4_3ds_pyrite_ui(void);
++        top = (1.0f - eased) * 11.0f + (p4_3ds_pyrite_ui() ? 426.0f : 410.0f);
++    }
++#else
+     top = (1.0f - eased) * 11.0f + 410.0f;
++#endif
+     values[1] = (s32)top;
+     values[2] = 0x294;
+     values[3] = (s32)(eased * 22.0f);
 diff --git a/src/Battle/btlUnit.c b/src/Battle/btlUnit.c
 index ca02f9f..e76d72d 100644
 --- a/src/Battle/btlUnit.c
@@ -58,7 +304,7 @@ index d46f587..b5b47e8 100644
 @@ -541,6 +541,10 @@ s32 fieldRoomFileExists(s32 fieldId, s32 roomId)
      return result;
  }
-
+ 
 +#ifdef __3DS__
 +extern void p4_3ds_scene_load_checkpoint(int phase, s32 field, s32 room);
 +#endif
@@ -201,7 +447,7 @@ index 6770365..62c6514 100644
 --- a/src/Kosaka/k_clump/k_clump_inferred.c
 +++ b/src/Kosaka/k_clump/k_clump_inferred.c
 @@ -315,6 +315,11 @@ void sdkOtFlushBuckets(u8 *firstBucket)
-
+ 
      bucket = firstBucket;
      while (bucket != NULL) {
 +#ifdef __3DS__
@@ -219,7 +465,7 @@ index 6770365..62c6514 100644
 +#ifdef __3DS__
 +        p4_3ds_choice_route(previousRoute);
 +#endif
-
+ 
          bucket = *(u8 **)bucket;
      }
 diff --git a/src/Yajima/y_timeLimit_inferred_002a03b0.c b/src/Yajima/y_timeLimit_inferred_002a03b0.c
@@ -233,7 +479,7 @@ index 4d1efc1..15a6ef7 100644
 +#ifdef __3DS__
 +#include "p4pc/name_entry_default.h"
 +#endif
-
+ 
  extern void (*jtbl_008873EC[])(void *);
  extern u16 *D_00764658;
 @@ -306,28 +309,39 @@ void yTimeNameDrawKeyboard(u8 *task) {
@@ -295,7 +541,7 @@ index c155449..6bb13a0 100644
 +#ifdef __3DS__
 +#include "p4pc/name_entry_default.h"
 +#endif
-
+ 
  extern void (*jtbl_008873EC[])(void *);
  extern u16 *D_00764658;
 @@ -185,6 +188,9 @@ s32 yTimeLimitDraw(u8 *task) {
@@ -308,6 +554,56 @@ index c155449..6bb13a0 100644
                      firstNameOffset = 0xE;
                      goto loop_25_cond;
  loop_25_body:
+diff --git a/src/datCalendar_inferred_001228c0.c b/src/datCalendar_inferred_001228c0.c
+index b256312..c5a4c07 100644
+--- a/src/datCalendar_inferred_001228c0.c
++++ b/src/datCalendar_inferred_001228c0.c
+@@ -293,6 +293,14 @@ void calendarDrawBackdrop(void *unusedNode, void *work)
+     }
+     if ((calendar->field_0C & 2) != 0) {
+         calSplitDayOfYear(calendar->daysSinceApr5, &month, &day);
++#ifdef __3DS__
++        /* Let the calendar own visibility, timing, holidays and day rollover. */
++        extern s32 p4_3ds_hud_date(s32 month, s32 day, s32 weekday, s32 holiday,
++                                   s32 offset, s32 opacity);
++        if (!p4_3ds_hud_date(month, day, calGetWeekdayOfDay(calendar->daysSinceApr5),
++                              calHasDayEntry(calendar->daysSinceApr5),
++                              (s32)calendar->records[2].field_10, calendar->records[2].field_1A)) {
++#endif
+         value = (s32)calendar->records[2].field_10;
+         sdkSpriteDrawOnceTinted(parent, calendar->field_110, 7, (f32)(value + 0x1C2), 17.0f + calendar->records[2].field_14, (0xFF - calendar->records[2].field_1A) & 0xFF, 0x19, 0x19, 0x19, 0.0f, 1);
+         sdkSpriteDrawOnceTinted(parent, calendar->field_110, 8, (f32)(value + 0x246), 17.0f + calendar->records[2].field_14, (0xFF - calendar->records[2].field_1A) & 0xFF, 0x19, 0x19, 0x19, 0.0f, 1);
+@@ -320,6 +328,9 @@ void calendarDrawBackdrop(void *unusedNode, void *work)
+             xOffset = (f32)0x219;
+             sdkSpriteDrawOnceTinted(parent, calendar->field_110, value, xOffset + calendar->records[2].field_10, 17.0f + calendar->records[2].field_14, (0xFF - calendar->records[2].field_1A) & 0xFF, 0xFF, 0xFF, 0xFF, 0.0f, 1);
+         }
++#ifdef __3DS__
++        }
++#endif
+         startFrame = calendar->records[3].field_28;
+         value = calendar->field_10;
+         if (value < startFrame) {
+@@ -363,6 +374,10 @@ void calendarDrawBackdrop(void *unusedNode, void *work)
+                     break;
+                 }
+         }
++#ifdef __3DS__
++        extern s32 p4_3ds_hud_period(s32 sprite, s32 progress, s32 opacity);
++        if (!p4_3ds_hud_period(spriteIndex, progress, calendar->records[3].field_1A)) {
++#endif
+         sprite = (u8 *)sdkSpriteNewNode((u32)calendar->field_110, spriteIndex);
+         spriteSample = (SdkSpriteSample *)sprite;
+         ((SdkSpriteSample *)sprite)->depthBits = 0;
+@@ -380,6 +395,9 @@ void calendarDrawBackdrop(void *unusedNode, void *work)
+         /* Preserve the forwarded word before releasing the temporary sprite. */
+         parent = (s32)sprite;
+         sdkSpriteFreeNode(sprite);
++#ifdef __3DS__
++        }
++#endif
+     }
+     if ((calendar->field_0C & 4) != 0) {
+         if (calendar->field_18 != 0) {
 diff --git a/src/itfMesManager_inferred_0027a6f0.c b/src/itfMesManager_inferred_0027a6f0.c
 index aa61061..3cd4eba 100644
 --- a/src/itfMesManager_inferred_0027a6f0.c
@@ -369,12 +665,12 @@ index 07c2084..6809567 100644
 +#endif
                  u8 *state;
                  s32 current;
-
+ 
 diff --git a/src/itfMesManager_inferred_0027b7c0.c b/src/itfMesManager_inferred_0027b7c0.c
-index 775ae7b..93ad028 100644
+index 775ae7b..a875193 100644
 --- a/src/itfMesManager_inferred_0027b7c0.c
 +++ b/src/itfMesManager_inferred_0027b7c0.c
-@@ -164,6 +164,20 @@ s32 itfMesWindowSendChoiceBuilt(s32 handle)
+@@ -164,6 +164,22 @@ s32 itfMesWindowSendChoiceBuilt(s32 handle)
      }
      return 1;
  }
@@ -383,8 +679,10 @@ index 775ae7b..93ad028 100644
 +{
 +    extern s32 p4_3ds_choice_scope(s32 enabled);
 +    extern s32 p4_3ds_choice_route(s32 enabled);
++    extern void p4_3ds_choice_phase(s32 handle, s32 operation);
 +    const s32 previousScope = p4_3ds_choice_scope(1);
 +    const s32 previousRoute = p4_3ds_choice_route(1);
++    p4_3ds_choice_phase(handle, operation);
 +    const s32 completed = procedure(handle, operation);
 +    p4_3ds_choice_route(previousRoute);
 +    p4_3ds_choice_scope(previousScope);
@@ -395,7 +693,7 @@ index 775ae7b..93ad028 100644
  /* Poll op 11 while the choice transition group is opening; absent handlers return completion. */
  // FUN_0027BC20
  s32 itfMesWindowSendChoiceOpeningStep(s32 handle)
-@@ -173,7 +187,11 @@ s32 itfMesWindowSendChoiceOpeningStep(s32 handle)
+@@ -173,7 +189,11 @@ s32 itfMesWindowSendChoiceOpeningStep(s32 handle)
      itfMesWindowGetSubTable(handle);
      procedure = ((ItfMesProcedure *)itfMesWindowGetSubTable(handle))->callback;
      if (procedure != NULL) {
@@ -407,7 +705,7 @@ index 775ae7b..93ad028 100644
      }
      return 1;
  }
-@@ -186,7 +204,11 @@ s32 itfMesWindowSendChoiceActiveStep(s32 handle)
+@@ -186,7 +206,11 @@ s32 itfMesWindowSendChoiceActiveStep(s32 handle)
      itfMesWindowGetSubTable(handle);
      procedure = ((ItfMesProcedure *)itfMesWindowGetSubTable(handle))->callback;
      if (procedure != NULL) {
@@ -419,7 +717,7 @@ index 775ae7b..93ad028 100644
      }
      return 1;
  }
-@@ -199,7 +221,11 @@ s32 itfMesWindowSendChoiceClosingStep(s32 handle)
+@@ -199,7 +223,11 @@ s32 itfMesWindowSendChoiceClosingStep(s32 handle)
      itfMesWindowGetSubTable(handle);
      procedure = ((ItfMesProcedure *)itfMesWindowGetSubTable(handle))->callback;
      if (procedure != NULL) {
@@ -432,16 +730,19 @@ index 775ae7b..93ad028 100644
      return 1;
  }
 diff --git a/src/itfMsgProcedure_Window.c b/src/itfMsgProcedure_Window.c
-index 23f3e8f..8d3b5f9 100644
+index 23f3e8f..bd7ae2a 100644
 --- a/src/itfMsgProcedure_Window.c
 +++ b/src/itfMsgProcedure_Window.c
-@@ -146,6 +146,29 @@ extern char D_0063C120[];
+@@ -146,6 +146,34 @@ extern char D_0063C120[];
  extern char D_0063C170[];
  extern MsgProcWindowF2 D_0063C030[10];
-
+ 
 +#ifdef __3DS__
 +/* PrimBatchExecute uses this state to give the dialogue accent a coverage edge. */
 +#define DIALOGUE_ACCENT_STATE 2
++extern int p4_3ds_pyrite_ui(void);
++extern void p4_3ds_dialogue_window(s32 handle);
++extern void p4_3ds_dialogue_panel(int frame, int closing, void *back, void *front);
 +#else
 +#define DIALOGUE_ACCENT_STATE 1
 +#endif
@@ -451,6 +752,8 @@ index 23f3e8f..8d3b5f9 100644
 +{
 +#ifdef __3DS__
 +    extern void p4_3ds_indicator_setup(s32, float, float);
++    /* Keep the native centre for both sprites through rotation and fade.
++     * Moving it down and right puts the ring on the Pyrite panel rim. */
 +    p4_3ds_indicator_setup(window, x, y);
 +#endif
 +    sdkSpriteDrawQueued(x, y, 0.0f, ringColor, alpha, 2, (void *)iGpffffb4d8, 1, 0xE, 0xE,
@@ -462,10 +765,44 @@ index 23f3e8f..8d3b5f9 100644
 +    p4_3ds_indicator_setup(-1, 0.0f, 0.0f);
 +#endif
 +}
-
+ 
  /* Advance one queued window exit effect; return nonzero when its frame sequence ends. */
  // FUN_0027CAE0
-@@ -237,7 +260,8 @@ s32 msgWinEntryStep(MsgProcWindowEntry *entry)
+@@ -162,16 +190,23 @@ s32 msgWinEntryStep(MsgProcWindowEntry *entry)
+     entry->elapsed++;
+     switch (entry->kind) {
+     case 0:
+-        if (entry->elapsed < 4) {
+-            msgWinDrawShape(0x23, 0x128, 0xFFA107, 0xFF, 0, 0, 0.0f, -4.7f, 1.0f, 1.0f, D_00796430);
+-            msgWinDrawShape(0x25, 0x152, 0x423C2B, 0xFF, 0, 0, 0.0f, 0.0f, 1.0f, 1.0f, D_00796490);
+-        } else if (entry->elapsed < 7) {
+-            ease = (float)(entry->elapsed - 3) / 3.0f;
+-            msgWinDrawShape((s32)(ease * 2.0f + 35.0f), (s32)(ease * 42.0f + 296.0f), 0xFFA107, 0xFF, 0, 0, 0.0f, -4.7f * (1.0f - ease), 1.0f, 1.0f, D_00796430);
+-            msgWinDrawShape(0x25, 0x152, 0x423C2B, 0xFF, 0, 0, 0.0f, 0.0f, 1.0f, 1.0f, D_00796490);
+-        } else if (entry->elapsed < 12) {
+-            ease = sinf(iGpffff8094 * (float)(entry->elapsed - 6) / 5.0f);
+-            msgWinDrawShape((s32)(ease * 200.0f + 37.0f), (s32)(ease * 200.0f + 338.0f), 0x423C2B, 0xFF, 0, 0, 0.0f, ease * 10.0f, 1.0f, 1.0f, D_00796490);
++#ifdef __3DS__
++        if (p4_3ds_pyrite_ui()) {
++            p4_3ds_dialogue_panel(entry->elapsed, 1, D_00796430, D_00796490);
++        } else
++#endif
++        {
++            if (entry->elapsed < 4) {
++                msgWinDrawShape(0x23, 0x128, 0xFFA107, 0xFF, 0, 0, 0.0f, -4.7f, 1.0f, 1.0f, D_00796430);
++                msgWinDrawShape(0x25, 0x152, 0x423C2B, 0xFF, 0, 0, 0.0f, 0.0f, 1.0f, 1.0f, D_00796490);
++            } else if (entry->elapsed < 7) {
++                ease = (float)(entry->elapsed - 3) / 3.0f;
++                msgWinDrawShape((s32)(ease * 2.0f + 35.0f), (s32)(ease * 42.0f + 296.0f), 0xFFA107, 0xFF, 0, 0, 0.0f, -4.7f * (1.0f - ease), 1.0f, 1.0f, D_00796430);
++                msgWinDrawShape(0x25, 0x152, 0x423C2B, 0xFF, 0, 0, 0.0f, 0.0f, 1.0f, 1.0f, D_00796490);
++            } else if (entry->elapsed < 12) {
++                ease = sinf(iGpffff8094 * (float)(entry->elapsed - 6) / 5.0f);
++                msgWinDrawShape((s32)(ease * 200.0f + 37.0f), (s32)(ease * 200.0f + 338.0f), 0x423C2B, 0xFF, 0, 0, 0.0f, ease * 10.0f, 1.0f, 1.0f, D_00796490);
++            }
+         }
+         if (entry->elapsed < 11) {
+             break;
+@@ -237,7 +272,8 @@ s32 msgWinEntryStep(MsgProcWindowEntry *entry)
      case 6:
          ease = sinf(iGpffff8094 * (float)entry->elapsed / 10.0f);
          fade = (1.0f - ease) * 255.0f;
@@ -475,21 +812,21 @@ index 23f3e8f..8d3b5f9 100644
          if (entry->elapsed < 10) {
              break;
          }
-@@ -482,7 +506,9 @@ void msgWinDrawShape(s32 x, s32 y, s32 rgb, s32 opacity, s16 pivotX, s16 pivotY,
+@@ -482,7 +518,9 @@ void msgWinDrawShape(s32 x, s32 y, s32 rgb, s32 opacity, s16 pivotX, s16 pivotY,
      color->a = (u8) alpha;
    }
-
+ 
 -  PrimQueueBatchAlpha(&work.colors[0], &work.points[0], depth, 10, 4, 1, pivotX, pivotY, rotation, scaleX, scaleY, queue);
 +  PrimQueueBatchAlpha(&work.colors[0], &work.points[0], depth, 10, 4,
 +                     rgb == 0xFFA107 ? DIALOGUE_ACCENT_STATE : 1,
 +                     pivotX, pivotY, rotation, scaleX, scaleY, queue);
  }
-
+ 
  /* Message-window choice phases (cases 0-18); case 8 comes before case 7 and point tables are copied
-@@ -522,6 +548,36 @@ static inline MsgProcWindowEntry *msgWinFreeEntry(void)
+@@ -522,6 +560,36 @@ static inline MsgProcWindowEntry *msgWinFreeEntry(void)
      return (MsgProcWindowEntry *)0;
  }
-
+ 
 +#ifdef __3DS__
 +static float msgWinChoiceBoxRight(s32 window)
 +{
@@ -523,8 +860,8 @@ index 23f3e8f..8d3b5f9 100644
  /* Dispatch choice-window setup, text layout, opening/closing animations and cursor phases. */
  // FUN_0027D970
  s32 msgWinChoicePhase(s32 window, u32 operation)
-@@ -570,6 +626,18 @@ s32 msgWinChoicePhase(s32 window, u32 operation)
-
+@@ -570,6 +638,18 @@ s32 msgWinChoicePhase(s32 window, u32 operation)
+ 
      flags = itfMesWindowGetFlags((s32)window);
      completed = 0;
 +#ifdef __3DS__
@@ -542,25 +879,238 @@ index 23f3e8f..8d3b5f9 100644
      switch (operation) {
      case 0:
          itfMesWindowClearFlagBits((void *)window, 0x100000);
-@@ -629,7 +697,7 @@ s32 msgWinChoicePhase(s32 window, u32 operation)
+@@ -592,105 +672,121 @@ s32 msgWinChoicePhase(s32 window, u32 operation)
+             if (D_00882004[0] < 11) {
+                 fclBankSetReadyFlag();
+             }
+-            if (D_00882004[0] < 11) {
+-                progress = cosf(iGpffff8094 * (float)D_00882004[0] / 10.0f);
+-                *(MsgProcWindowCopy10 *)introBackground.points = *(MsgProcWindowCopy10 *)D_0063C030;
+-                introBackground.points[1].y = 83.0f;
+-                introBackground.points[3].y = 85.0f;
+-                introBackground.points[5].y = 87.0f;
+-                introBackground.points[7].y = 88.0f;
+-                introBackground.points[9].y = 88.0f;
+-                for (i = 0; i < 10; i++) {
+-                    point = &introBackground.points[i];
+-                    point->x += 37.0f;
+-                    point->y += 338.0f;
+-                    color = &introBackground.colors[i];
+-                    color->r = 0x42;
+-                    color->g = 0x3C;
+-                    color->b = 0x2B;
+-                    color->a = 0xFF;
++#ifdef __3DS__
++            p4_3ds_dialogue_window((s32)window);
++            if (p4_3ds_pyrite_ui()) {
++                p4_3ds_dialogue_panel(D_00882004[0], 0, D_00796430, D_00796490);
++            } else
++#endif
++            {
++                if (D_00882004[0] < 11) {
++                    progress = cosf(iGpffff8094 * (float)D_00882004[0] / 10.0f);
++                    *(MsgProcWindowCopy10 *)introBackground.points = *(MsgProcWindowCopy10 *)D_0063C030;
++                    introBackground.points[1].y = 83.0f;
++                    introBackground.points[3].y = 85.0f;
++                    introBackground.points[5].y = 87.0f;
++                    introBackground.points[7].y = 88.0f;
++                    introBackground.points[9].y = 88.0f;
++                    for (i = 0; i < 10; i++) {
++                        point = &introBackground.points[i];
++                        point->x += 37.0f;
++                        point->y += 338.0f;
++                        color = &introBackground.colors[i];
++                        color->r = 0x42;
++                        color->g = 0x3C;
++                        color->b = 0x2B;
++                        color->a = 0xFF;
++                    }
++                    PrimQueueBatchAlpha(&introBackground.colors[0], &introBackground.points[0], 0.0f, 10, 4, 1, 2000, 0, progress * 5.0f, 1.0f, 1.0f, D_00796490);
++                } else if (D_00882004[0] >= 11) {
++                    progress = 1.0f - (float)(D_00882004[0] - 11) / 3.0f;
++                    *(MsgProcWindowCopy10 *)outroAccent.points = *(MsgProcWindowCopy10 *)D_0063C030;
++                    outroAccent.points[1].y = 83.0f;
++                    outroAccent.points[3].y = 85.0f;
++                    outroAccent.points[5].y = 87.0f;
++                    outroAccent.points[7].y = 88.0f;
++                    outroAccent.points[9].y = 88.0f;
++                    for (i = 0; i < 10; i++) {
++                        point = &outroAccent.points[i];
++                        point->x += (float)(int)(35.0f + 2.0f * progress);
++                        point->y += (float)(int)(296.0f + 42.0f * progress);
++                        color = &outroAccent.colors[i];
++                        color->r = 0xFF;
++                        color->g = 0xA1;
++                        color->b = 0x07;
++                        color->a = 0xFF;
++                    }
++                    PrimQueueBatchAlpha(&outroAccent.colors[0], &outroAccent.points[0], 0.0f, 10, 4, DIALOGUE_ACCENT_STATE, 0, 0, iGpffff81e8 * (1.0f - progress), 1.0f, 1.0f, D_00796430);
++                    *(MsgProcWindowCopy10 *)outroBackground.points = *(MsgProcWindowCopy10 *)D_0063C030;
++                    outroBackground.points[1].y = 83.0f;
++                    outroBackground.points[3].y = 85.0f;
++                    outroBackground.points[5].y = 87.0f;
++                    outroBackground.points[7].y = 88.0f;
++                    outroBackground.points[9].y = 88.0f;
++                    for (i = 0; i < 10; i++) {
++                        point = &outroBackground.points[i];
++                        point->x += 37.0f;
++                        point->y += 338.0f;
++                        color = &outroBackground.colors[i];
++                        color->r = 0x42;
++                        color->g = 0x3C;
++                        color->b = 0x2B;
++                        color->a = 0xFF;
++                    }
++                    PrimQueueBatchAlpha(&outroBackground.colors[0], &outroBackground.points[0], 0.0f, 10, 4, 1, 0, 0, 0.0f, 1.0f, 1.0f, D_00796490);
+                 }
+-                PrimQueueBatchAlpha(&introBackground.colors[0], &introBackground.points[0], 0.0f, 10, 4, 1, 2000, 0, progress * 5.0f, 1.0f, 1.0f, D_00796490);
+-            } else if (D_00882004[0] >= 11) {
+-                progress = 1.0f - (float)(D_00882004[0] - 11) / 3.0f;
+-                *(MsgProcWindowCopy10 *)outroAccent.points = *(MsgProcWindowCopy10 *)D_0063C030;
+-                outroAccent.points[1].y = 83.0f;
+-                outroAccent.points[3].y = 85.0f;
+-                outroAccent.points[5].y = 87.0f;
+-                outroAccent.points[7].y = 88.0f;
+-                outroAccent.points[9].y = 88.0f;
++            }
++            if (D_00882004[0] >= 13) {
++                D_00882000[0] &= ~2;
++                D_00882004[0] = 0;
++                completed = 1;
++            }
++        }
++        break;
++    case 5:
++        if (itfMsgWindowCanDraw((s32)window) != 0) {
++#ifdef __3DS__
++            p4_3ds_dialogue_window((s32)window);
++            if (p4_3ds_pyrite_ui()) {
++                p4_3ds_dialogue_panel(13, 0, D_00796430, D_00796490);
++            } else
++#endif
++            {
++                *(MsgProcWindowCopy10 *)idleAccent.points = *(MsgProcWindowCopy10 *)D_0063C030;
++                idleAccent.points[1].y = 83.0f;
++                idleAccent.points[3].y = 85.0f;
++                idleAccent.points[5].y = 87.0f;
++                idleAccent.points[7].y = 88.0f;
++                idleAccent.points[9].y = 88.0f;
+                 for (i = 0; i < 10; i++) {
+-                    point = &outroAccent.points[i];
+-                    point->x += (float)(int)(35.0f + 2.0f * progress);
+-                    point->y += (float)(int)(296.0f + 42.0f * progress);
+-                    color = &outroAccent.colors[i];
++                    point = &idleAccent.points[i];
++                    point->x += 35.0f;
++                    point->y += 296.0f;
++                    color = &idleAccent.colors[i];
+                     color->r = 0xFF;
+                     color->g = 0xA1;
                      color->b = 0x07;
                      color->a = 0xFF;
                  }
 -                PrimQueueBatchAlpha(&outroAccent.colors[0], &outroAccent.points[0], 0.0f, 10, 4, 1, 0, 0, iGpffff81e8 * (1.0f - progress), 1.0f, 1.0f, D_00796430);
-+                PrimQueueBatchAlpha(&outroAccent.colors[0], &outroAccent.points[0], 0.0f, 10, 4, DIALOGUE_ACCENT_STATE, 0, 0, iGpffff81e8 * (1.0f - progress), 1.0f, 1.0f, D_00796430);
-                 *(MsgProcWindowCopy10 *)outroBackground.points = *(MsgProcWindowCopy10 *)D_0063C030;
-                 outroBackground.points[1].y = 83.0f;
-                 outroBackground.points[3].y = 85.0f;
-@@ -673,7 +741,7 @@ s32 msgWinChoicePhase(s32 window, u32 operation)
-                 color->b = 0x07;
-                 color->a = 0xFF;
+-                *(MsgProcWindowCopy10 *)outroBackground.points = *(MsgProcWindowCopy10 *)D_0063C030;
+-                outroBackground.points[1].y = 83.0f;
+-                outroBackground.points[3].y = 85.0f;
+-                outroBackground.points[5].y = 87.0f;
+-                outroBackground.points[7].y = 88.0f;
+-                outroBackground.points[9].y = 88.0f;
++                PrimQueueBatchAlpha(&idleAccent.colors[0], &idleAccent.points[0], 0.0f, 10, 4, DIALOGUE_ACCENT_STATE, 0, 0, iGpffff81e8, 1.0f, 1.0f, D_00796430);
++                *(MsgProcWindowCopy10 *)idleBackground.points = *(MsgProcWindowCopy10 *)D_0063C030;
++                idleBackground.points[1].y = 83.0f;
++                idleBackground.points[3].y = 85.0f;
++                idleBackground.points[5].y = 87.0f;
++                idleBackground.points[7].y = 88.0f;
++                idleBackground.points[9].y = 88.0f;
+                 for (i = 0; i < 10; i++) {
+-                    point = &outroBackground.points[i];
++                    point = &idleBackground.points[i];
+                     point->x += 37.0f;
+                     point->y += 338.0f;
+-                    color = &outroBackground.colors[i];
++                    color = &idleBackground.colors[i];
+                     color->r = 0x42;
+                     color->g = 0x3C;
+                     color->b = 0x2B;
+                     color->a = 0xFF;
+                 }
+-                PrimQueueBatchAlpha(&outroBackground.colors[0], &outroBackground.points[0], 0.0f, 10, 4, 1, 0, 0, 0.0f, 1.0f, 1.0f, D_00796490);
++                PrimQueueBatchAlpha(&idleBackground.colors[0], &idleBackground.points[0], 0.0f, 10, 4, 1, 0, 0, 0.0f, 1.0f, 1.0f, D_00796490);
              }
+-            if (D_00882004[0] >= 13) {
+-                D_00882000[0] &= ~2;
+-                D_00882004[0] = 0;
+-                completed = 1;
+-            }
+-        }
+-        break;
+-    case 5:
+-        if (itfMsgWindowCanDraw((s32)window) != 0) {
+-            *(MsgProcWindowCopy10 *)idleAccent.points = *(MsgProcWindowCopy10 *)D_0063C030;
+-            idleAccent.points[1].y = 83.0f;
+-            idleAccent.points[3].y = 85.0f;
+-            idleAccent.points[5].y = 87.0f;
+-            idleAccent.points[7].y = 88.0f;
+-            idleAccent.points[9].y = 88.0f;
+-            for (i = 0; i < 10; i++) {
+-                point = &idleAccent.points[i];
+-                point->x += 35.0f;
+-                point->y += 296.0f;
+-                color = &idleAccent.colors[i];
+-                color->r = 0xFF;
+-                color->g = 0xA1;
+-                color->b = 0x07;
+-                color->a = 0xFF;
+-            }
 -            PrimQueueBatchAlpha(&idleAccent.colors[0], &idleAccent.points[0], 0.0f, 10, 4, 1, 0, 0, iGpffff81e8, 1.0f, 1.0f, D_00796430);
-+            PrimQueueBatchAlpha(&idleAccent.colors[0], &idleAccent.points[0], 0.0f, 10, 4, DIALOGUE_ACCENT_STATE, 0, 0, iGpffff81e8, 1.0f, 1.0f, D_00796430);
-             *(MsgProcWindowCopy10 *)idleBackground.points = *(MsgProcWindowCopy10 *)D_0063C030;
-             idleBackground.points[1].y = 83.0f;
-             idleBackground.points[3].y = 85.0f;
-@@ -771,7 +839,12 @@ s32 msgWinChoicePhase(s32 window, u32 operation)
+-            *(MsgProcWindowCopy10 *)idleBackground.points = *(MsgProcWindowCopy10 *)D_0063C030;
+-            idleBackground.points[1].y = 83.0f;
+-            idleBackground.points[3].y = 85.0f;
+-            idleBackground.points[5].y = 87.0f;
+-            idleBackground.points[7].y = 88.0f;
+-            idleBackground.points[9].y = 88.0f;
+-            for (i = 0; i < 10; i++) {
+-                point = &idleBackground.points[i];
+-                point->x += 37.0f;
+-                point->y += 338.0f;
+-                color = &idleBackground.colors[i];
+-                color->r = 0x42;
+-                color->g = 0x3C;
+-                color->b = 0x2B;
+-                color->a = 0xFF;
+-            }
+-            PrimQueueBatchAlpha(&idleBackground.colors[0], &idleBackground.points[0], 0.0f, 10, 4, 1, 0, 0, 0.0f, 1.0f, 1.0f, D_00796490);
+         }
+         completed = 1;
+         break;
+@@ -713,13 +809,23 @@ s32 msgWinChoicePhase(s32 window, u32 operation)
+         void *bodyList;
+         void *textList;
+         if ((bodyList = (void *)itfMesWindowGetBodyList((void *)window)) != (void *)0) {
+-            frFontMoveListToFloat(bodyList, 44.0f, 306.0f);
++#ifdef __3DS__
++            if (p4_3ds_pyrite_ui())
++                frFontMoveListToFloat(bodyList, 28.0f, 302.0f);
++            else
++#endif
++                frFontMoveListToFloat(bodyList, 44.0f, 306.0f);
+             frFontSetListSlot(bodyList, 0);
+             frFontSetGlyphAux(bodyList, 0);
+             frFontSetGlyphColor(bodyList, 0x1B1B1BFF);
+         }
+         if ((textList = (void *)itfMesWindowGetTextList((void *)window)) != (void *)0) {
+-            frFontMoveListToFloat(textList, 57.0f, 338.0f);
++#ifdef __3DS__
++            if (p4_3ds_pyrite_ui())
++                frFontMoveListToFloat(textList, 34.0f, 339.0f);
++            else
++#endif
++                frFontMoveListToFloat(textList, 57.0f, 338.0f);
+             frFontSetListSlot(textList, 0);
+             frFontReplaceGlyphAux(textList, 0, 0);
+         }
+@@ -771,7 +877,12 @@ s32 msgWinChoicePhase(s32 window, u32 operation)
              openingY = (5 - openingRowCount) * 0x1E + 0x87;
              *(MsgProcWindowCopy16 *)introChoices.points = *(MsgProcWindowCopy16 *)D_0063C080;
              product = (float)(5 - openingRowCount) * 30.0f;
@@ -573,7 +1123,7 @@ index 23f3e8f..8d3b5f9 100644
              introChoices.points[1].y = extent;
              introChoices.points[3].y = extent + 2.0f;
              introChoices.points[5].y = extent + 4.0f;
-@@ -817,9 +890,18 @@ s32 msgWinChoicePhase(s32 window, u32 operation)
+@@ -817,9 +928,18 @@ s32 msgWinChoicePhase(s32 window, u32 operation)
                  selectedRow = itfMesWindowGetAnimAux((s32)window);
                  rowCount = (s16)itfMesWindowGetChoiceCount((s32)window);
                  rowY = (5 - rowCount) * 0x1E + 0x87;
@@ -592,7 +1142,7 @@ index 23f3e8f..8d3b5f9 100644
                  idleChoices.points[1].y = extent;
                  idleChoices.points[3].y = extent + 2.0f;
                  idleChoices.points[5].y = extent + 4.0f;
-@@ -904,7 +986,18 @@ s32 msgWinChoicePhase(s32 window, u32 operation)
+@@ -904,7 +1024,18 @@ s32 msgWinChoicePhase(s32 window, u32 operation)
                      }
                      cursorY = (5 - closingRowCount) * 0x1E + 0x87;
                      *(MsgProcWindowCopy16 *)outroChoices.points = *(MsgProcWindowCopy16 *)D_0063C080;
@@ -611,7 +1161,7 @@ index 23f3e8f..8d3b5f9 100644
                      outroChoices.points[1].y = extent;
                      outroChoices.points[3].y = extent + 2.0f;
                      outroChoices.points[5].y = extent + 4.0f;
-@@ -971,8 +1064,8 @@ s32 msgWinChoicePhase(s32 window, u32 operation)
+@@ -971,8 +1102,8 @@ s32 msgWinChoicePhase(s32 window, u32 operation)
                  }
                  frame++;
                  progress = sinf(iGpffff8094 * (float)frame / 5.0f);
@@ -622,7 +1172,7 @@ index 23f3e8f..8d3b5f9 100644
                  if (frame >= 5) {
                      D_00882000[0] &= ~0x20;
                      frame = 0;
-@@ -986,8 +1079,8 @@ s32 msgWinChoicePhase(s32 window, u32 operation)
+@@ -986,8 +1117,8 @@ s32 msgWinChoicePhase(s32 window, u32 operation)
      case 17:
          if (itfMsgWindowCanDraw((s32)window) != 0) {
              if (msgWinReady() != 0) {
@@ -633,7 +1183,7 @@ index 23f3e8f..8d3b5f9 100644
              }
          }
          break;
-@@ -1749,8 +1842,8 @@ s32 msgWinDrawSelection(s32 window, u32 operation)
+@@ -1749,8 +1880,8 @@ s32 msgWinDrawSelection(s32 window, u32 operation)
                  firstProduct = (float)windowX16;
                  secondProduct = (float)windowY16;
                  angle = progress * 180.0f;
@@ -644,7 +1194,7 @@ index 23f3e8f..8d3b5f9 100644
                  if (frameCountWord >= 5) {
                      D_00882020[0] &= ~0x20u;
                      frameCount = 0;
-@@ -1782,8 +1875,8 @@ s32 msgWinDrawSelection(s32 window, u32 operation)
+@@ -1782,8 +1913,8 @@ s32 msgWinDrawSelection(s32 window, u32 operation)
                      windowY17 = 0x142;
                      break;
                  }
@@ -655,7 +1205,7 @@ index 23f3e8f..8d3b5f9 100644
              }
          }
          break;
-@@ -1817,7 +1910,9 @@ s32 msgWinDrawSelection(s32 window, u32 operation)
+@@ -1817,7 +1948,9 @@ s32 msgWinDrawSelection(s32 window, u32 operation)
                  frameCount++;
                  frameCountWord = (s32)frameCount;
                  progress = sinf((iGpffff8094 * (float)frameCountWord) / 10.0f);
@@ -666,7 +1216,7 @@ index 23f3e8f..8d3b5f9 100644
                  if (frameCountWord >= 10) {
                      D_00882020[0] &= ~0x80u;
                      frameCount = 0;
-@@ -2008,6 +2103,13 @@ s32 msgWinRunPhaseAlt(u8 *window, s32 operation)
+@@ -2008,6 +2141,13 @@ s32 msgWinRunPhaseAlt(u8 *window, s32 operation)
      s32 backgroundY;
      itfMesWindowGetFlags((s32)window);
      completed = 0;
@@ -680,7 +1230,7 @@ index 23f3e8f..8d3b5f9 100644
      switch (operation) {
      case 0:
          itfMesWindowSetFlagBits(window, 0x100000);
-@@ -2145,6 +2247,10 @@ s32 msgWinRunPhaseAlt(u8 *window, s32 operation)
+@@ -2145,6 +2285,10 @@ s32 msgWinRunPhaseAlt(u8 *window, s32 operation)
                  backgroundY = rowOffset + 0xCE;
                  sflDataDrawNarrowRoundedFrame(-5, backgroundY, 0.0f, 0x1C0, (rowCount - 4) * 0x1E + 0xB3, 0x1B1811, 0xE5, 1, 0, 0, (void *)D_00796490, 0.0f, 1.0f, 1.0f);
                  baseline = rowOffset + 0xD5;
@@ -691,7 +1241,7 @@ index 23f3e8f..8d3b5f9 100644
                  rowPosition = (s32)((float)selectedRow * 30.0f + (float)baseline + 0.0f);
                  sdkSpriteDrawQueuedUnscaled(23.0f, (float)rowPosition, 0.0f, 0xFFAE20, 0xFF, 0, (void *)iGpffffb4d8, 1, (void *)D_00796490);
                  sdkSpriteDrawQueuedUnscaled(407.0f, (float)rowPosition, 0.0f, 0xFFAE20, 0xFF, 1, (void *)iGpffffb4d8, 1, (void *)D_00796490);
-@@ -2468,7 +2574,11 @@ void msgCalendarDraw(u8 *unusedTask, u8 *parameters)
+@@ -2468,7 +2612,11 @@ void msgCalendarDraw(u8 *unusedTask, u8 *parameters)
          if (handle == NULL) {
              break;
          }
@@ -704,7 +1254,7 @@ index 23f3e8f..8d3b5f9 100644
              break;
          }
          frame = args.elapsed;
-@@ -2612,7 +2722,11 @@ void msgCalendarDraw(u8 *unusedTask, u8 *parameters)
+@@ -2612,7 +2760,11 @@ void msgCalendarDraw(u8 *unusedTask, u8 *parameters)
          if (handle == NULL) {
              break;
          }
@@ -717,7 +1267,7 @@ index 23f3e8f..8d3b5f9 100644
              break;
          }
          color.value = iGpffffa78c;
-@@ -2879,3 +2993,73 @@ s32 msgWinRunPhaseAux(void *window, s32 operation)
+@@ -2879,3 +3031,74 @@ s32 msgWinRunPhaseAux(void *window, s32 operation)
      }
      return completed;
  }
@@ -744,7 +1294,8 @@ index 23f3e8f..8d3b5f9 100644
 +
 +    if (work->flags == 2)
 +        return -1;
-+    if ((work->flags && (D_008C024E[0] & 0x800)) ||
++    extern s32 p4_3ds_forecast_touch(u32 owner);
++    if ((work->flags && ((D_008C024E[0] & 0x800) || p4_3ds_forecast_touch((u32)task))) ||
 +        (D_008C024E[0] & 0x20)) {
 +        /* Keep field controls blocked through the dismissal frame. */
 +        work->flags = 2;
@@ -792,11 +1343,11 @@ index 23f3e8f..8d3b5f9 100644
 +}
 +#endif
 diff --git a/src/promoted/code1_0012.c b/src/promoted/code1_0012.c
-index 9c3b0f0..fb2e434 100644
+index 9c3b0f0..066e862 100644
 --- a/src/promoted/code1_0012.c
 +++ b/src/promoted/code1_0012.c
 @@ -730,6 +730,10 @@ void titleDrawTaskView(void *unusedDrawData, void *task) {
-
+ 
      workWords = (u32 *)kwlnTaskGetWork((void*)(task));
      titleTask = (TitleTask *)workWords;
 +#ifdef __3DS__
@@ -806,11 +1357,12 @@ index 9c3b0f0..fb2e434 100644
      titleYawAxis = D_005E5628;
      titlePitchAxis = D_005E5638;
      fileSize = 0;
-@@ -737,6 +741,13 @@ void titleDrawTaskView(void *unusedDrawData, void *task) {
+@@ -737,6 +741,14 @@ void titleDrawTaskView(void *unusedDrawData, void *task) {
      drawColor = initialColor;
      effMiscDrawScreenColor((u8 *)&drawColor, 1);
      drawState = (u32)(titleTask->state);
 +#ifdef __3DS__
++    extern int p4_3ds_violet_title(void);
 +    extern s32 p4_3ds_bottom_title(s32 selection, s32 white, s32 prompt, s32 cursor);
 +    if (drawState <= 3)
 +        p4_3ds_bottom_title(-1, 255, 0, 0);
@@ -820,7 +1372,7 @@ index 9c3b0f0..fb2e434 100644
      switch (drawState) {
      case 0:
          titleTask->barFrame = 0;
-@@ -772,6 +783,12 @@ void titleDrawTaskView(void *unusedDrawData, void *task) {
+@@ -772,6 +784,12 @@ void titleDrawTaskView(void *unusedDrawData, void *task) {
      case 5:
          frame = (s32)(titleTask->timer + 1);
          titleTask->timer = frame;
@@ -833,7 +1385,7 @@ index 9c3b0f0..fb2e434 100644
          if (frame > 0x19) {
              if (frame < 0x74) {
                  shdSpriteDrawNow(-1.0f, -1.0f, 0.0f, 0xFFFFFFU, 0xFF, 0, 0, titleTask->sprites, 1);
-@@ -1040,6 +1057,9 @@ void titleDrawTaskView(void *unusedDrawData, void *task) {
+@@ -1040,6 +1058,9 @@ void titleDrawTaskView(void *unusedDrawData, void *task) {
              }
              if (frame < 0x74) {
                  backgroundFade = sinf(((((1.5707964f * (f32) (frame - 0x19)) / 90.0f))));
@@ -843,7 +1395,7 @@ index 9c3b0f0..fb2e434 100644
                  fadeSource1Byte = fadeSource1.bytes;
                  clearCount7 = 4;
                  if (fadeSource1Byte != NULL) {
-@@ -1488,6 +1508,9 @@ spriteBlend = sinf(((((1.5707964f * (f32) (frame - 0x5A)) / 10.0f))));
+@@ -1488,11 +1509,25 @@ spriteBlend = sinf(((((1.5707964f * (f32) (frame - 0x5A)) / 10.0f))));
          }
          titleDrawScene(0xA, 0xFF, 0xFF, 0x40, (u8 *)workWords);
          shdSpriteDrawNow(195.0f, 72.0f, 0.0f, 0xFFFFFFU, 0xFF, 0x10001, 0, titleTask->sprites, 1);
@@ -853,7 +1405,31 @@ index 9c3b0f0..fb2e434 100644
          shdSpriteDrawNowEx(204.0f, (f32) 0x143, 0.0f, 0xFFFFFFU, (u8)(255.0f * fadeT), 0x10007, 0, titleTask->sprites, 1, 0, 0, 0.0f, 1.0f, 1.0f);
          shdSpriteDrawNow(268.0f, (f32) 0x169, 0.0f, 0xFFFFFFU, 0xFF, 0x10002, 0, titleTask->sprites, 1);
          break;
-@@ -1624,10 +1647,15 @@ spriteBlend = sinf(((((1.5707964f * (f32) (frame - 0x5A)) / 10.0f))));
+     case 8:
+     case 9:
++#ifdef __3DS__
++        if (p4_3ds_violet_title()) {
++            extern void p4_3ds_title_stars(s32 frame, s32 selection);
++            if (titleTask->timer < 600) titleTask->timer++;
++            p4_3ds_title_stars(titleTask->timer, titleTask->scroll);
++            /* Center the original title sprite on the optional star background. */
++            shdSpriteDrawNowEx(195.0f, 72.0f, 0.0f, 0xFFFFFFU, 0xFF, 0x10001,
++                               0, titleTask->sprites, 1, 0, 0, 0.0f, 1.0f, 1.0f);
++        } else
++#endif
++        {
+         if (titleTask->timer == 0) {
+             firstModelIndex = (f32)((TitleRecordBlock *)(D_005E5230 + titleTask->selectedScene * 0x28))->modelIndex;
+             if (((s32)(firstModelIndex)) >= 0xF) {
+@@ -1598,6 +1633,7 @@ spriteBlend = sinf(((((1.5707964f * (f32) (frame - 0x5A)) / 10.0f))));
+             logoScale = 0.87f;
+             shdSpriteDrawNowEx(52.0f + 246.0f * (1.0f - logoProgress), 81.0f, logoDepth, 0xFFFFFFU, (u8)(255.0f * logoProgress), 0x10001, 0, titleTask->sprites, 1, 0, 0, logoDepth, logoScale, logoScale);
+         }
++        }
+         if (titleTask->scrollPosition != (titleTask->scroll << 0x10)) {
+     /* ACC seed */;
+             scrollDistance = (titleTask->scroll << 0x10) - titleTask->scrollPosition;
+@@ -1624,10 +1660,15 @@ spriteBlend = sinf(((((1.5707964f * (f32) (frame - 0x5A)) / 10.0f))));
              scrollPosition = (s32)((f32)scrollStep + scrollTarget);
          }
          scrollQuarterStep = 32.0f * ((f32)scrollPosition / 65535.0f) + 327.0f;
@@ -869,7 +1445,7 @@ index 9c3b0f0..fb2e434 100644
          break;
      case 10:
      case 11:
-@@ -1662,6 +1690,9 @@ spriteBlend = sinf(((((1.5707964f * (f32) (frame - 0x5A)) / 10.0f))));
+@@ -1662,6 +1703,9 @@ spriteBlend = sinf(((((1.5707964f * (f32) (frame - 0x5A)) / 10.0f))));
          sflDataDrawTexturedQuad(0, 0, 0.0f, 0x280, 0x1C0, 0xFFFFFF, fadeAlpha,
                        1, 0, 0, NULL, RpSkyGetDisplayBufferRaster(), fadeUv.pairs);
      }
@@ -879,7 +1455,7 @@ index 9c3b0f0..fb2e434 100644
  }
  #pragma pop
  typedef struct Code12FrameVector { f32 x, y, z; } Code12FrameVector;
-@@ -1790,6 +1821,10 @@ s32 titleTaskUpdate(u8 *task)
+@@ -1790,6 +1834,10 @@ s32 titleTaskUpdate(u8 *task)
      translation.vector = initialTranslation.vector;
      ((TitleTask *)(work))->state = ((TitleTask *)work)->currentState;
      state = ((TitleTask *)work)->currentState;
@@ -890,28 +1466,86 @@ index 9c3b0f0..fb2e434 100644
      switch (state) {
      case 0:
          ((TitleTask *)work)->currentState = 1;
-@@ -1959,6 +1994,14 @@ s32 titleTaskUpdate(u8 *task)
+@@ -1950,15 +1998,45 @@ s32 titleTaskUpdate(u8 *task)
+         matrix.flags |= 0x20003;
+         func_003e9cb0((u8 *)(u32)((RwObject *)kwlnGetCamera())->parent, &matrix, 0);
+         K_View_SetFov(kwlnGetCamera(), 70.0f);
++#ifdef __3DS__
++        {
++            extern int p4_3ds_violet_title(void);
++            const int initial = p4_3ds_violet_title() ? 1 : 0;
++            titleWork->scrollPosition = initial << 16;
++            titleWork->previousScroll = initial;
++            titleWork->scroll = initial;
++        }
++#else
+         ((TitleTask *)(work))->scrollPosition = 0;
+         ((TitleTask *)(work))->previousScroll = 0;
+         ((TitleTask *)(work))->scroll = 0;
++#endif
+     case 9:
+         ((TitleTask *)(work))->sceneFrame = ((TitleTask *)(work))->sceneFrame + 1;
+         if ((D_008C024E[0] & 0x20) || (titleWork->sceneFrame >= 0x1C2)) {
              ((TitleTask *)(work))->fadeFrames = 0xD;
              ((TitleTask *)work)->currentState = 6;
          } else {
 +#ifdef __3DS__
 +            extern int p4_3ds_title_touch(int prompt);
++            extern int p4_3ds_title_move(int current, int pressed);
 +            const int tapped = p4_3ds_title_touch(0);
++            extern int p4_3ds_violet_title(void);
++            const int violet = p4_3ds_violet_title();
++            const int next = violet ? p4_3ds_title_move(titleWork->scroll, D_008C024E[0]) : titleWork->scroll;
 +            if (tapped >= 0) {
 +                sdkSndStartStream(0, 0, 0, 1);
 +                result = tapped + 1;
++            } else if (next != titleWork->scroll) {
++                titleWork->previousScroll = titleWork->scroll;
++                titleWork->scrollPosition = titleWork->scroll << 16;
++                titleWork->scroll = next;
++                sdkSndStartStream(0, 0, 0, 0);
++                result = 0;
++            } else if (violet && (D_008C024E[0] & 0xF000)) {
++                result = -1;
 +            } else
 +#endif
              result = titleSelectMenu(work);
              switch (result) {
              case 0:
+@@ -2343,6 +2421,16 @@ s32 titleSlotUpdateAndDraw(u8 *menu)
+     sdkRenderStateSetDefault();
+     selection = ((CampMenuWork *)(bytes))->selection;
+     visibleCount = ((CampMenuWork *)(bytes))->optionCount;
++#ifdef __3DS__
++    /* Keep the native task, animation clock, money and button footer. */
++    {
++        extern s32 p4_3ds_camp_draw(const s32 *ids, s32 count, s32 selection,
++                                     s32 mode, s32 frame, s32 alpha);
++        if (p4_3ds_camp_draw(menuWork->visibleOptions, visibleCount, selection,
++                             menuWork->state, menuWork->frame, menuWork->tweens[0].alpha))
++            goto campFooter;
++    }
++#endif
+     for (row = 0; row < visibleCount; row++) {
+         u8 *rowBytes = bytes + row * 0x30;
+         s32 option;
+@@ -2383,6 +2471,9 @@ s32 titleSlotUpdateAndDraw(u8 *menu)
+                       0xFF, 0xFF, 0xFF, selectedAlpha, 0x1000,
+                       tween->scaleY, 0, 0.0f, 0);
+     }
++#ifdef __3DS__
++campFooter:
++#endif
+     pos.x = ((TitleSlotMenu *)(bytes))->slots[8].currentX.f + 18.0f;
+     labelY = (f32)0x17D;
+     labelY += ((TitleSlotMenu *)(bytes))->slots[8].currentY.f;
 diff --git a/src/sdkOt.c b/src/sdkOt.c
 index d0fb18e..e051ea9 100644
 --- a/src/sdkOt.c
 +++ b/src/sdkOt.c
 @@ -21,6 +21,10 @@ void PrimAppendNode(u8 *list, u8 *node)
      u8 *tail;
-
+ 
      tail = list;
 +#ifdef __3DS__
 +    extern void p4_3ds_choice_queue_node(void *node);
@@ -971,6 +1605,30 @@ index 4c3c250..46d6a22 100644
      case 1:
          if (kwlnTaskIsLinked(((FldEventWork *)work)->scriptTask) != 1) {
              if (((FldFrame *)MT_Scene_GetFrameState())->panelTask != 0)
+diff --git a/src/unplaced/unplaced_inferred_00189600.c b/src/unplaced/unplaced_inferred_00189600.c
+index a27638f..35759d4 100644
+--- a/src/unplaced/unplaced_inferred_00189600.c
++++ b/src/unplaced/unplaced_inferred_00189600.c
+@@ -259,8 +259,19 @@ s32 FldPanel2dUpdate(u8 *task)
+         ((FldPanel2dWork *)work)->posY = ((f32)371 + 0.0f) + 30.0f * panelWork->alpha;
+         /* fallthrough */
+     case 2:
++#ifdef __3DS__
++        /* Keep the native 25..326 clipping window and room-name slide.
++         * All three layers share its queue so fades and dialogue cover them. */
++        sflDataDrawNarrowRoundedFrame((s32)panelWork->posX - 7, (s32)panelWork->posY + 1,
++            59000.0f, 294, 28, 0xFFEE2A, 255, 1, 147, 14, D_00794C60, -4.0f, 1.0f, 1.0f);
++        sflDataDrawNarrowRoundedFrame((s32)panelWork->posX + 7, (s32)panelWork->posY,
++            59000.0f, 298, 26, 0xFF9900, 255, 1, 149, 13, D_00794C60, -2.0f, 1.0f, 1.0f);
++        sflDataDrawNarrowRoundedFrame(25, 398, 59000.0f, 301, 31, 0x222020, 255,
++            1, 150, 15, D_00794C60, 0.0f, 1.0f, panelWork->alpha);
++#else
+         sflDataDrawNarrowRoundedFrame((s32)((FldPanel2dWork *)work)->posX, (s32)((FldPanel2dWork *)work)->posY, (f32)59000, 301, 26, 0xFAFF20, 255, 1, 150, 13, D_00794C60, -5.0f, 1.0f, 1.0f);
+         sflDataDrawNarrowRoundedFrame(25, 401, (f32)59000, 301, 26, 0x191919, 255, 1, 150, 13, D_00794C60, 0.0f, 1.0f, ((FldPanel2dWork *)work)->alpha);
++#endif
+         if (!(panelWork->alpha < 1.0f)) {
+             if (panelWork->textHandles[!panelWork->side] != 0) {
+                 progress = sinf((D_00761184 * (f32)((FldPanel2dWork *)work)->blinkTimer) / 10.0f);
 diff --git a/src/unplaced/unplaced_inferred_0025e9e0.c b/src/unplaced/unplaced_inferred_0025e9e0.c
 index 0fd1fc7..8ab6982 100644
 --- a/src/unplaced/unplaced_inferred_0025e9e0.c
@@ -1000,14 +1658,14 @@ index 0fd1fc7..8ab6982 100644
 +#endif
      sdkSpriteFreeNode(sprite);
  }
-
+ 
 diff --git a/src/unplaced/unplaced_inferred_00285cc0.c b/src/unplaced/unplaced_inferred_00285cc0.c
 index 7ec9e01..297d15c 100644
 --- a/src/unplaced/unplaced_inferred_00285cc0.c
 +++ b/src/unplaced/unplaced_inferred_00285cc0.c
 @@ -146,6 +146,13 @@ s32 evtStepEventTask(u8 *sdkTaskBytes) {
      char path[64];
-
+ 
      data = (u8 *)kwlnTaskGetWork(sdkTaskBytes);
 +#ifdef __3DS__
 +    const EvtEventWork *event = (const EvtEventWork *)data;
