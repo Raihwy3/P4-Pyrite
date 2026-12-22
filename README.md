@@ -5,6 +5,7 @@ P4PyriteCTR is an unofficial native New Nintendo 3DS port of the USA PlayStation
 > [!IMPORTANT]
 > Use a disc image from your own USA PS2 copy of Persona 4. The repository contains source code and setup tools. The game files come from your disc image.
 
+>Check out the latest [Release](https://github.com/Raihwy3/P4-Pyrite/releases)
 ---
 
 ## Status and features
